@@ -610,6 +610,91 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .gb-note{margin-top:9px;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border);font-size:9.5px;color:var(--sub);line-height:1.55;}
 .gb-note b{color:var(--brass-hi);}
 
+/* ⚗️ 용병 조합 (주점 탭) */
+.tv-tabs{margin-bottom:9px;}
+.cm-card{padding:8px 9px;border-radius:8px;border:1.5px solid #6b3a34;background:linear-gradient(180deg,#2a1a22,#160f12);margin-bottom:6px;}
+.cm-card.ready{border-color:var(--gMASTER);box-shadow:0 0 12px rgba(255,107,74,.28), inset 0 0 10px rgba(255,107,74,.08);}
+.cm-head{display:flex;align-items:center;gap:7px;}
+.cm-face{width:38px;height:36px;flex:none;border-radius:5px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;background:radial-gradient(circle at 50% 28%, #3a2c46 0%, #171210 78%);}
+.cm-face img{height:52px;width:auto;max-width:none;margin-top:-1px;image-rendering:pixelated;pointer-events:none;}
+.cm-info{flex:1;min-width:0;}
+.cm-name{font-size:11.5px;font-weight:700;color:#FFD9A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-name em{font-style:normal;font-size:8px;font-weight:700;color:#1a120e;background:var(--gMASTER);padding:1px 4px;border-radius:2px;margin-right:4px;}
+.cm-sub{font-size:9.5px;color:var(--sub);margin-top:2px;line-height:1.4;}
+.cm-sub b{color:var(--brass-hi);}
+.cm-mats{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap;}
+.cm-mat{display:flex;align-items:center;gap:4px;padding:3px 6px 3px 3px;border-radius:6px;border:1.5px solid #4d4a52;background:#150e0b;font-size:9.5px;font-weight:700;color:var(--sub);}
+.cm-mat img{height:26px;width:auto;image-rendering:pixelated;}
+.cm-mat.on{border-color:var(--brass);color:var(--text);}
+.cm-mat.off{opacity:.5;filter:grayscale(.7);}
+.cm-plus{font-size:11px;color:var(--brass);font-weight:700;}
+.cm-gold{font-size:10px;font-weight:700;color:var(--brass-hi);white-space:nowrap;}
+.cm-gold.lack{color:#F07A6A;}
+.cm-btn{width:100%;min-height:40px;margin-top:7px;border-radius:7px;font-size:11.5px;font-weight:700;
+  background:linear-gradient(180deg,#3a2a20,#231913);border:1.5px solid #6b5230;color:#8a7d70;}
+.cm-btn:not(:disabled){background:linear-gradient(180deg,#ffb08a 0%,#FF6B4A 48%,#c2402a 100%);border-color:#7a2a18;color:#2a0e08;
+  box-shadow:inset 0 1px 0 rgba(255,235,220,.6), 0 2px 0 #4d1a10, 0 0 14px rgba(255,107,74,.4);}
+.cm-btn:active{transform:translateY(1px);}
+.cm-grade-row{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:8px;border:1.5px solid var(--border);
+  background:linear-gradient(180deg,#2c2019,#19120f);margin-bottom:5px;}
+.cm-grade-tags{display:flex;align-items:center;gap:3px;flex:none;}
+.cm-gtag{font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;color:#1a120e;line-height:1.2;}
+.cm-arrow{font-size:10px;color:var(--brass);}
+.cm-grade-mid{flex:1;min-width:0;}
+.cm-grade-t{font-size:10.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-grade-s{font-size:9px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-grade-s b{color:var(--brass-hi);}
+.cm-grade-btn{flex:none;min-width:74px;min-height:40px;padding:3px 7px;border-radius:6px;font-size:10px;font-weight:700;line-height:1.25;
+  background:linear-gradient(180deg,#3a2a20,#231913);border:1.5px solid #6b5230;color:#8a7d70;}
+.cm-grade-btn:not(:disabled){background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border-color:#6b4a17;color:#241a12;}
+.cm-grade-btn small{display:block;font-size:8.5px;font-weight:400;opacity:.85;}
+.cm-grade-btn:disabled{opacity:.5;filter:saturate(.4);}
+.cm-grade-btn:active{transform:translateY(1px);}
+
+/* ⚗️ 장비 합성 (장비함 상단) */
+.gs-panel{padding:8px 9px;border-radius:8px;margin-bottom:8px;background:linear-gradient(180deg,#1f1a2a,#130f18);border:1.5px solid #5a4a78;}
+.gs-title{font-size:11.5px;font-weight:700;color:#cfc4e6;display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px;}
+.gs-title span{font-size:9px;color:var(--sub);font-weight:400;}
+.gs-row{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:7px;border:1px solid rgba(77,74,82,.7);background:#150e0b;margin-bottom:5px;}
+.gs-row:last-child{margin-bottom:0;}
+.gs-mid{flex:1;min-width:0;}
+.gs-name{font-size:10.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gs-sub{font-size:9px;color:var(--sub);margin-top:2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gs-sub b{color:var(--brass-hi);}
+.gs-count{font-size:9px;font-weight:700;color:#cfc4e6;flex:none;}
+.gs-count.off{color:var(--sub);}
+.gs-btn{flex:none;min-width:70px;min-height:38px;padding:3px 6px;border-radius:6px;font-size:10px;font-weight:700;line-height:1.25;
+  background:linear-gradient(180deg,#3a2a20,#231913);border:1.5px solid #6b5230;color:#8a7d70;}
+.gs-btn:not(:disabled){background:linear-gradient(180deg,#d8c8ff,#9b7cff 55%,#6a48c8);border-color:#3d2a7a;color:#140a2a;
+  box-shadow:inset 0 1px 0 rgba(245,235,255,.6), 0 2px 0 #2a1d5a, 0 0 12px rgba(155,124,255,.4);}
+.gs-btn:disabled{opacity:.5;filter:saturate(.4);}
+.gs-btn:active{transform:translateY(1px);}
+.gs-confirm{margin-top:6px;padding:6px 8px;border-radius:6px;border:1px solid #8a6ae0;background:#1c1430;font-size:10px;color:#d8ccf5;line-height:1.45;}
+.gs-confirm b{color:#FFE9A0;}
+.gs-confirm .gs-cbtns{display:flex;gap:5px;margin-top:5px;}
+.gs-confirm .gs-cbtn{flex:1;min-height:36px;border-radius:5px;font-size:10px;font-weight:700;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);}
+.gs-confirm .gs-cbtn.yes{border-color:#3d2a7a;background:linear-gradient(180deg,#d8c8ff,#9b7cff 55%,#6a48c8);color:#140a2a;}
+.gs-note{font-size:9px;color:var(--sub);line-height:1.5;margin-top:6px;}
+
+/* 📖 도감 */
+.codex-box{margin-top:8px;padding:7px 9px;border-radius:8px;background:linear-gradient(180deg,#1f1a2a,#130f18);border:1px solid #5a4a78;}
+.codex-box summary{cursor:pointer;font-size:10.5px;font-weight:700;color:#cfc4e6;outline:none;list-style:none;line-height:1.45;}
+.codex-box summary::-webkit-details-marker{display:none;}
+.codex-box summary::after{content:' ▾';font-size:9px;color:var(--sub);}
+.codex-box[open] summary::after{content:' ▴';}
+.codex-box summary b{color:#FFE9A0;}
+.codex-line{font-size:9.5px;color:var(--sub);line-height:1.55;margin-top:5px;}
+.codex-line b{color:var(--brass-hi);}
+.cx-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:5px;}
+.cx-cell{position:relative;height:42px;border-radius:5px;border:1px solid #4d4a52;background:radial-gradient(circle at 50% 28%, #3a2c46 0%, #171210 78%);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.cx-cell img{height:38px;width:auto;margin-top:-2px;image-rendering:pixelated;pointer-events:none;}
+.cx-cell.off img{filter:grayscale(1) brightness(.35);opacity:.5;}
+.cx-cell span{position:absolute;bottom:0;left:0;right:0;font-size:7px;text-align:center;background:rgba(10,7,6,.72);color:#cfc4e6;line-height:1.35;white-space:nowrap;overflow:hidden;}
+.cx-cell.off span{color:#7d7368;}
+.cx-gear{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+.cx-gchip{font-size:8.5px;padding:1.5px 5px;border-radius:3px;border:1px solid #4d4a52;background:#150e0b;color:#6f645a;}
+.cx-gchip.on{color:#FFE9A0;border-color:rgba(230,195,106,.6);}
+
 /* ❓ 게임 가이드 버튼 · 첫 접속 배너 */
 #btn-guide{color:var(--brass-hi);border-color:#8a6a20;background:linear-gradient(180deg,#3a2c10,#1f1708);font-weight:700;padding:0 8px;white-space:nowrap;}
 #btn-guide.pulse{animation:guidePulse 1.6s ease-in-out infinite;}
@@ -783,6 +868,22 @@ const GRADE_ORDER = ['LEGENDARY','MASTER','SSR','SR','R','N'];
 const GACHA_RATE = { MASTER:0.003, SSR:0.015, SR:0.085, R:0.30, N:0.597 };
 const UNION_IDS = ['baldur','aria','ignis','seraphina'];
 const UNION_COST = { gold:5000, medal:50 };   // 아스텔 중복 돌파 비용
+
+/* ⚗️ 세븐나이츠식 용병 조합 — ① 확정 사천왕 레시피 4종 / ② 등급 합성(진화) */
+const COMBO_RECIPES = [
+  { result:'baldur',    mats:['otto','leon'],    gold:3000 },
+  { result:'aria',      mats:['griff','bella'],  gold:5000 },
+  { result:'ignis',     mats:['hart','cassian'], gold:5000 },
+  { result:'seraphina', mats:['gordon','moloch'], gold:3000 },
+];
+const MERC_SYNTH = {
+  N:  { next:'R',   gold:500  },
+  R:  { next:'SR',  gold:1500 },
+  SR: { next:'SSR', gold:4000 },
+};
+const MERC_SYNTH_ORDER = ['N','R','SR'];
+/* 📖 도감 영구 보너스 — 새 용병 1종: HP +2%·ATK +1% / 새 장비 1종: DEF +2%·ATK +1% */
+const CODEX_BONUS = { mercHp:0.02, mercAtk:0.01, gearDef:0.02, gearAtk:0.01 };
 
 const ROLE = {
   '탱커': { hp:1200, atk:70,  def:95, spd:8 },
@@ -973,6 +1074,12 @@ const GEAR_UPG_COST = {
   LEGENDARY: [900, 1450, 2300, 3600, 5600, 8600, 13200, 20400, 31500, 48500],
 };
 const GEAR_SALVAGE_BASE = { R: 150, SR: 400, LEGENDARY: 1200 };
+/* ⚗️ 장비 합성 — 미장착 R 2개 + 800G → SR 1개 / 미장착 SR 2개 + 2,500G → 보스 전용 전설 1개 (+0) */
+const GEAR_SYNTH = {
+  R:  { target:'SR',        gold:800  },
+  SR: { target:'LEGENDARY', gold:2500 },
+};
+const GEAR_SYNTH_ORDER = ['R','SR'];
 
 function gearStatAt(defId, lv){
   const d = GEAR_DEFS[defId];
@@ -1036,6 +1143,7 @@ function grantGear(defId, lv){
   if(!Array.isArray(state.gearInv)) state.gearInv = [];
   const it = { uid: newGearUid(), defId, lv: clamp(Math.round(Number(lv) || 0), 0, GEAR_MAX_LV) };
   state.gearInv.push(it);
+  registerCodexGear(defId);   // 📖 도감 최초 획득 시 영구 보너스
   return it;
 }
 function ensureEquipMap(mercId){
@@ -1150,6 +1258,218 @@ function countEquipped(){
   return n;
 }
 
+/* ══════════════════════════════════════════════════════════
+   📖 도감 영구 보너스 — 최초 획득 1종마다 누적
+   ══════════════════════════════════════════════════════════ */
+function codexData(){
+  if(!state.codex || typeof state.codex !== 'object') state.codex = { mercs: [], gear: [] };
+  if(!Array.isArray(state.codex.mercs)) state.codex.mercs = [];
+  if(!Array.isArray(state.codex.gear)) state.codex.gear = [];
+  return state.codex;
+}
+function sanitizeCodex(s){
+  const d = (s.codex && typeof s.codex === 'object') ? s.codex : {};
+  const ms = Array.isArray(d.mercs) ? d.mercs.filter(id => MERC[id]) : [];
+  const gs = Array.isArray(d.gear) ? d.gear.filter(id => GEAR_DEFS[id]) : [];
+  for(const id of Object.keys(s.owned || {})){ if(MERC[id] && !ms.includes(id)) ms.push(id); }
+  for(const g of (s.gearInv || [])){ if(g && GEAR_DEFS[g.defId] && !gs.includes(g.defId)) gs.push(g.defId); }
+  s.codex = { mercs: ms, gear: gs };
+  return s.codex;
+}
+function codexBonus(){
+  const c = codexData();
+  const m = c.mercs.length, g = c.gear.length;
+  return {
+    hp: 1 + m * CODEX_BONUS.mercHp,
+    atk: 1 + m * CODEX_BONUS.mercAtk + g * CODEX_BONUS.gearAtk,
+    def: 1 + g * CODEX_BONUS.gearDef,
+    mercs: m, gear: g,
+    hpPct: Math.round(m * CODEX_BONUS.mercHp * 100),
+    atkPct: Math.round((m * CODEX_BONUS.mercAtk + g * CODEX_BONUS.gearAtk) * 100),
+    defPct: Math.round(g * CODEX_BONUS.gearDef * 100),
+  };
+}
+function registerCodexMerc(id){
+  if(!MERC[id]) return false;
+  const c = codexData();
+  if(c.mercs.includes(id)) return false;
+  c.mercs.push(id);
+  return true;
+}
+function registerCodexGear(defId){
+  if(!GEAR_DEFS[defId]) return false;
+  const c = codexData();
+  if(c.gear.includes(defId)) return false;
+  c.gear.push(defId);
+  return true;
+}
+function codexSummaryLine(){
+  const b = codexBonus();
+  return `📖 도감 <b>용병 ${b.mercs}/${MERC_IDS.length} · 장비 ${b.gear}/${GEAR_IDS.length}</b> · 영구 <b>HP+${b.hpPct}% ATK+${b.atkPct}% DEF+${b.defPct}%</b>`;
+}
+function codexBoxHtml(){
+  const b = codexBonus(), c = codexData();
+  const mercCells = MERC_IDS.map(id => {
+    const m = MERC[id], on = c.mercs.includes(id);
+    return `<div class="cx-cell${on ? '' : ' off'}"><img src="assets/dot/${m.sprite}.png" alt=""><span>${on ? m.short : '???'}</span></div>`;
+  }).join('');
+  const gearChips = GEAR_IDS.map(id => {
+    const d = GEAR_DEFS[id], on = c.gear.includes(id);
+    return `<span class="cx-gchip${on ? ' on' : ''}">${on ? d.name : '???'}</span>`;
+  }).join('');
+  return `<details class="codex-box">
+    <summary>📖 도감 수집 — 용병 <b>${b.mercs}/${MERC_IDS.length}</b> · 장비 <b>${b.gear}/${GEAR_IDS.length}</b> · 영구 보너스 ATK <b>+${b.atkPct}%</b></summary>
+    <div class="codex-line">영구 보너스 <b>HP +${b.hpPct}%</b> (용병) · <b>ATK +${b.atkPct}%</b> · <b>DEF +${b.defPct}%</b> (장비) — 새 용병 1종 최초 획득마다 전체 HP +2%·ATK +1%, 새 장비 1종 최초 획득마다 전체 DEF +2%·ATK +1%가 영구히 쌓입니다.</div>
+    <div class="sec-title" style="margin-top:8px">용병 도감 ${b.mercs}/${MERC_IDS.length}</div>
+    <div class="cx-grid">${mercCells}</div>
+    <div class="sec-title" style="margin-top:8px">장비 도감 ${b.gear}/${GEAR_IDS.length}</div>
+    <div class="cx-gear">${gearChips}</div>
+  </details>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ⚗️ 용병 조합(사천왕 레시피 · 등급 합성)
+   ══════════════════════════════════════════════════════════ */
+function consumeMercOne(id){
+  const o = state.owned[id];
+  if(!o) return false;
+  if(o.star > 1){ o.star -= 1; }
+  else {
+    delete state.owned[id];
+    if(state.equipped) delete state.equipped[id];
+    state.party = state.party.filter(x => x !== id);
+  }
+  return true;
+}
+/* 재료 소모 뒤 출전 파티가 비면 남은 보유 용병 중 자동 편성 (새 용병 우선) */
+function ensurePartyAfterConsume(preferId){
+  state.party = (state.party || []).filter(id => state.owned[id]);
+  if(!state.party.length){
+    const pool = MERC_IDS.filter(id => state.owned[id]);
+    if(pool.length){
+      const pick = (preferId && state.owned[preferId]) ? preferId : pool[0];
+      state.party.push(pick);
+    }
+  }
+  return state.party.length > 0;
+}
+function comboReady(r){
+  return r.mats.every(id => !!state.owned[id]) && state.gold >= r.gold;
+}
+/* 확정 사천왕 조합 */
+function comboRecipe(resultId){
+  const rc = COMBO_RECIPES.find(r => r.result === resultId);
+  if(!rc) return { ok:false, msg:'알 수 없는 조합입니다.' };
+  if(rt.busy) return { ok:false, msg:'원정 중에는 조합할 수 없습니다.' };
+  if(rt.pendingReveal) return { ok:false, msg:'모집 연출이 끝난 뒤 다시 시도하세요.' };
+  for(const id of rc.mats){
+    if(!state.owned[id]) return { ok:false, msg:`재료 용병 ${MERC[id].short}이(가) 부족합니다.` };
+  }
+  if(state.gold < rc.gold) return { ok:false, msg:`골드가 부족합니다. (${fmt(rc.gold)}G 필요)` };
+  state.gold -= rc.gold;
+  for(const id of rc.mats) consumeMercOne(id);
+  const res = grantMerc(rc.result);
+  res.uid = 'c' + Date.now().toString(36);
+  ensurePartyAfterConsume(rc.result);
+  rt.lastPull = { results: [res], revealed: true };
+  saveState(); updateHud(); renderPartyCards(); renderInfo();
+  sfx('gachaSSR');
+  const m = MERC[rc.result];
+  const tag = res.isNew ? 'NEW' : res.starUp ? `★${res.starUp}` : `메달 +${res.medals}`;
+  const matsTxt = rc.mats.map(id => MERC[id].short).join(' + ');
+  addLog(`[용병 조합] ${matsTxt} → ${m.name} (${tag})`, 'good');
+  toast(`⚗️ [용병 조합] ${m.name} 획득! (${tag})`);
+  refreshModal();
+  showGachaFx('MASTER', () => { if(rt.modalKind === 'tavern') refreshModal(); });
+  return { ok:true, result: rc.result, res, used: rc.mats.slice(), cost: rc.gold };
+}
+/* 등급 합성 — 미출전(또는 여유) 같은 등급 2명 + 골드 → 상위 등급 랜덤 1명 */
+function gradeCopyList(grade){
+  const out = [];
+  const nonParty = [], partySpare = [];
+  for(const id of MERC_IDS){
+    if(MERC[id].grade !== grade) continue;
+    const o = state.owned[id];
+    if(!o) continue;
+    if(state.party.includes(id)){
+      const n = Math.max(0, (o.star || 1) - 1);
+      for(let i = 0; i < n; i++) partySpare.push(id);
+    } else {
+      const n = Math.max(1, o.star || 1);
+      for(let i = 0; i < n; i++) nonParty.push(id);
+    }
+  }
+  for(const id of nonParty.concat(partySpare)) out.push(id);
+  return out;
+}
+function gradeCopyCount(grade){ return gradeCopyList(grade).length; }
+function comboGrade(grade){
+  const cfg = MERC_SYNTH[grade];
+  if(!cfg) return { ok:false, msg:'알 수 없는 등급입니다.' };
+  if(rt.busy) return { ok:false, msg:'원정 중에는 합성할 수 없습니다.' };
+  if(rt.pendingReveal) return { ok:false, msg:'모집 연출이 끝난 뒤 다시 시도하세요.' };
+  const copies = gradeCopyList(grade);
+  if(copies.length < 2) return { ok:false, msg:`합성할 ${grade} 등급 미출전·여유 용병이 2명 필요합니다.` };
+  if(state.gold < cfg.gold) return { ok:false, msg:`골드가 부족합니다. (${fmt(cfg.gold)}G 필요)` };
+  state.gold -= cfg.gold;
+  const used = copies.slice(0, 2);
+  for(const id of used) consumeMercOne(id);
+  const pool = POOL[cfg.next] || [];
+  const outId = pool[Math.floor(Math.random() * pool.length)];
+  const res = grantMerc(outId);
+  res.uid = 's' + Date.now().toString(36);
+  ensurePartyAfterConsume(outId);
+  rt.lastPull = { results: [res], revealed: true };
+  saveState(); updateHud(); renderPartyCards(); renderInfo();
+  sfx('gachaSR');
+  const m = MERC[outId];
+  const tag = res.isNew ? 'NEW' : res.starUp ? `★${res.starUp}` : `메달 +${res.medals}`;
+  const usedTxt = used.map(id => MERC[id].short).join(' + ');
+  addLog(`[용병 합성] ${usedTxt} → ${m.name} (${m.grade} ${tag})`, 'good');
+  toast(`⚗️ [용병 합성] ${usedTxt} → ${m.grade} ${m.name} 획득!`);
+  refreshModal();
+  showGachaFx(cfg.next, () => { if(rt.modalKind === 'tavern') refreshModal(); });
+  return { ok:true, result: outId, used, cost: cfg.gold, res };
+}
+
+/* ══════════════════════════════════════════════════════════
+   ⚗️ 장비 합성 — 미장착 R 2 → SR / 미장착 SR 2 → 보스 전설
+   ══════════════════════════════════════════════════════════ */
+function gearSynthCandidates(grade){
+  return (state.gearInv || []).filter(it => GEAR_DEFS[it.defId] && GEAR_DEFS[it.defId].grade === grade && !gearEquippedBy(it.uid))
+    .sort((a, b) => a.lv - b.lv || (a.uid < b.uid ? -1 : 1));
+}
+function gearSynthInfo(grade){
+  const cfg = GEAR_SYNTH[grade];
+  if(!cfg) return null;
+  const cands = gearSynthCandidates(grade);
+  const targetPool = cfg.target === 'LEGENDARY' ? BOSS_GEAR.reduce((a, b) => a.concat(b), []) : (GEAR_POOLS[cfg.target] || []);
+  return { grade, cfg, cands, count: cands.length, targetPool, can: cands.length >= 2 && state.gold >= cfg.gold, goldOk: state.gold >= cfg.gold };
+}
+function synthGear(grade){
+  const cfg = GEAR_SYNTH[grade];
+  if(!cfg) return { ok:false, msg:'알 수 없는 장비 등급입니다.' };
+  if(rt.busy) return { ok:false, msg:'원정 중에는 장비를 합성할 수 없습니다.' };
+  const cands = gearSynthCandidates(grade);
+  if(cands.length < 2) return { ok:false, msg:`미장착 ${grade} 장비가 2개 이상 필요합니다.` };
+  if(state.gold < cfg.gold) return { ok:false, msg:`골드가 부족합니다. (${fmt(cfg.gold)}G 필요)` };
+  const used = cands.slice(0, 2);
+  const usedInfo = used.map(it => ({ defId: it.defId, lv: it.lv, name: GEAR_DEFS[it.defId].name }));
+  const usedUids = new Set(used.map(it => it.uid));
+  state.gold -= cfg.gold;
+  state.gearInv = state.gearInv.filter(g => !usedUids.has(g.uid));
+  const pool = cfg.target === 'LEGENDARY' ? BOSS_GEAR.reduce((a, b) => a.concat(b), []) : (GEAR_POOLS[cfg.target] || []);
+  const defId = pool[Math.floor(Math.random() * pool.length)];
+  const got = grantGear(defId, 0);
+  const gd = GEAR_DEFS[defId];
+  saveState(); updateHud(); renderPartyCards(); renderInfo();
+  sfx('gachaSSR');
+  const usedTxt = usedInfo.map(u => u.name + (u.lv ? ' +' + u.lv : '')).join(' + ');
+  addLog(`[장비 합성] ${usedTxt} → ${gd.grade} ${gd.name} +0 획득!`, 'good');
+  toast(`⚗️ [장비 합성] ${gd.grade} ${gd.name} +0 획득!`);
+  return { ok:true, defId, item: got, used: usedInfo, cost: cfg.gold };
+}
+
 // 영지 시설 최대 Lv.20 — 기존 Lv.1~5 곡선 뒤에 Lv.20까지 완만한 누적 곡선으로 연결
 const STABLE_CAP = [120, 165, 215, 270, 330, 395, 465, 540, 620, 705, 795, 890, 990, 1100, 1215, 1335, 1460, 1590, 1725, 1865];
 const FAC_COSTS = {
@@ -1189,35 +1509,48 @@ const ZONE_GOLD = [
   [9000, 11000, 13500, 17000, 26000],
 ];
 
-/* 적 — fx: 피격 연출, stat: 적이 거는 상태이상 */
+/* 적 — fx: 피격 연출, stat: 기본 공격 상태이상, skill: 예고(Intent) 후 발동하는 고유 스킬
+   skill.chance: 확률 발동 / skill.every: 매 N번째 행동마다 확정 발동
+target: one | all | front(count) | multi(count) */
+const ENEMY_BASIC_SKILL = { id:'basic', name:'일반 공격', basic:true, intent:{ icon:'⚔️', label:'공격' } };
 const ENEMY = {
   wolf:           { name:'가시덩굴 늑대', tag:'늑대', sprite:'wolf', hp:300, atk:55, def:20, spd:10, h:66, fx:'slash',
-                    stat:{ bleed:{ chance:0.3, turns:2, ratio:0.05 } } },
+                    stat:{ bleed:{ chance:0.3, turns:2, ratio:0.05 } },
+                    skill:{ id:'frenzy', name:'광란의 물어뜯기', icon:'🩸', intent:{ icon:'🩸', label:'출혈 강타' }, chance:0.42, mult:1.25, target:'one', fx:'clawX',
+                      stat:{ bleed:{ chance:1.0, turns:2, ratio:0.06 } }, prof:{ style:'claw', dur:0.56, hitMs:165 } } },
   gross_boss:     { name:'가시나무 목동 그로스', tag:'그로스', sprite:'gross_boss', hp:820, atk:82, def:32, spd:6, h:100, boss:true, fx:'plague',
-                    stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } } },
+                    stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
+                    skill:{ id:'earthCrush', name:'야수왕의 대지 분쇄', icon:'💥', intent:{ icon:'💥', label:'전열 강타' }, every:3, mult:1.40, target:'front', count:2, fx:'earthCrush', shake:5,
+                      stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } }, prof:{ style:'slam', dur:0.74, hitMs:300, elem:'fire', leap:true } } },
   cultist:        { name:'타락한 수도사', tag:'수도사', sprite:'cultist', hp:430, atk:72, def:26, spd:9, h:84, fx:'plague',
-                    stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } } },
+                    stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } },
+                    skill:{ id:'hexOrb', name:'저주의 암흑구', icon:'🌑', intent:{ icon:'☠️', label:'저주' }, chance:0.42, mult:1.30, target:'one', fx:'hexOrb',
+                      stat:{ plague:{ chance:0.85, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'orb', flightMs:280, launchMs:100, dur:0.46, tint:'190,110,230' } } },
   penitent_boss:  { name:'가시관 고행자', tag:'고행자', sprite:'penitent_boss', hp:1850, atk:112, def:46, spd:7, h:104, boss:true, fx:'bleed',
-                    stat:{ bleed:{ chance:0.7, turns:3, ratio:0.06 } } },
+                    stat:{ bleed:{ chance:0.7, turns:3, ratio:0.06 } },
+                    skill:{ id:'bloodCross', name:'피의 십자 심판', icon:'✝️', intent:{ icon:'✝️', label:'십자 심판' }, every:2, mult:1.30, target:'multi', count:2, fx:'bloodCross',
+                      stat:{ bleed:{ chance:0.8, turns:3, ratio:0.06 } }, prof:{ style:'slam', dur:0.68, hitMs:270, elem:'bleed' } } },
   skeleton_knight:{ name:'해골 기사', tag:'해골 기사', sprite:'skeleton_knight', hp:620, atk:92, def:45, spd:9, h:88, fx:'slash',
-                    stat:{ bleed:{ chance:0.35, turns:2, ratio:0.05 } } },
+                    stat:{ bleed:{ chance:0.35, turns:2, ratio:0.05 } },
+                    skill:{ id:'boneSlash', name:'망자의 뼈 검기', icon:'🦴', intent:{ icon:'⚔️', label:'검기' }, chance:0.42, mult:1.35, target:'one', fx:'boneSlash',
+                      stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.60, hitMs:215, elem:'slash' } } },
   morvan_boss:    { name:'사신왕 모르반', tag:'모르반', sprite:'morvan_boss', hp:3300, atk:150, def:70, spd:11, h:106, boss:true, fx:'fire',
-                    stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } } },
+                    stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } },
+                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'🛡️', label:'방어 파동' }, every:2, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
+                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
   /* ── S4 망자의 마탑 — 대마법사 리치와 수하들 ── */
   death_knight:   { name:'데스 나이트', tag:'데스 나이트', sprite:'death_knight', hp:780, atk:108, def:56, spd:10, h:92, fx:'frost',
                     stat:{ bleed:{ chance:0.45, turns:2, ratio:0.05 } },
-                    skill:{ name:'빙결 참격', icon:'❄️', chance:0.35, mult:1.35, fx:'frostBurst',
-                      stat:{ bleed:{ chance:1.0, turns:2, ratio:0.06 } } } },
+                    skill:{ id:'darkThunder', name:'암흑 뇌전 돌진', icon:'🌩️', intent:{ icon:'⚡', label:'돌진 강타' }, chance:0.45, mult:1.65, target:'one', fx:'darkDash',
+                      stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'dash', dur:0.60, hitMs:160, tint1:'dark', tint2:'purple', dashCol:['90,35,160','200,120,255'] } } },
   lich_wraith:    { name:'망령 마도사', tag:'망령 마도사', sprite:'lich_wraith', hp:540, atk:114, def:38, spd:12, h:86, fx:'arcane',
                     stat:{ plague:{ chance:0.35, turns:2, ratio:0.04 } },
-                    skill:{ name:'비전 화살', icon:'🏹', chance:0.35, mult:1.45, fx:'arcaneBurst',
-                      stat:{ plague:{ chance:0.7, turns:2, ratio:0.04 } } } },
+                    skill:{ id:'frostShot', name:'혹한의 빙결탄', icon:'❄️', intent:{ icon:'❄️', label:'빙결' }, chance:0.45, mult:1.20, target:'multi', count:2, fx:'iceCrystal',
+                      stat:{ plague:{ chance:0.4, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'frostorb', flightMs:250, launchMs:80, dur:0.46, tint:'110,225,250', fx:'staffGlow' } } },
   lich_boss:      { name:'대마법사 리치', tag:'대마법사 리치', sprite:'lich_boss', hp:4600, atk:178, def:84, spd:12, h:112, boss:true, fx:'soul',
                     stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
-                    skill:{ name:'죽음의 고리', icon:'☠️', every:3, aoe:true, mult:0.9, fx:'soulRing',
-                      stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } } },
-                    skill2:{ name:'소울 블래스트', icon:'🌌', chance:0.30, mult:1.75, fx:'soulBurst',
-                      stat:{ plague:{ chance:0.4, turns:2, ratio:0.04 } } } },
+                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
+                      stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -1239,6 +1572,7 @@ function defaultState(){
     winStreak: 0, wins: 0, defeats: 0,
     gearInv: [],
     equipped: {},
+    codex: { mercs: [], gear: [] },
     tourDone: false,
   };
 }
@@ -1280,18 +1614,19 @@ function sanitize(raw){
   if(!s.party.length) s.party = Object.keys(s.owned).slice(0, 4);
   if(!s.stage || !/^[1-4]-[1-5]$/.test(s.stage)) s.stage = '1-1';
   sanitizeGear(s);
+  sanitizeCodex(s);
   return s;
 }
 let stateLoaded = false;   // 시작 시 기존 저장 데이터를 실제로 불러왔는지
 function loadState(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
-    if(!raw) return defaultState();
+    if(!raw) return sanitize(defaultState());
     const parsed = JSON.parse(raw);
-    if(!parsed || typeof parsed !== 'object') return defaultState();
+    if(!parsed || typeof parsed !== 'object') return sanitize(defaultState());
     stateLoaded = true;
     return sanitize(parsed);
-  }catch(e){ return defaultState(); }
+  }catch(e){ return sanitize(defaultState()); }
 }
 let lastSaveAt = null;
 function hhmmss(d){
@@ -1374,15 +1709,17 @@ function mercStats(id){
   const m = MERC[id], g = GRADE[m.grade], rb = ROLE[m.role];
   const o = state.owned[id] || { lv:1, star:1 };
   const lm = 1 + 0.03*(o.lv - 1), sm = 1 + 0.08*(o.star - 1), fm = 1 + 0.06*(state.fac.forge - 1);
+  // 📖 도감 영구 보너스 배율 (용병 HP·ATK / 장비 DEF·ATK)
+  const cx = codexBonus();
   // 천상의 주신 아스텔 — 기본 체력 3배 · 공격력(스킬 데미지) 2배 상향
   const hpMul = id === 'astell' ? 3 : 1;
   const atkMul = id === 'astell' ? 2 : 1;
   // ⚔️ 장착 장비 보너스 (무기 + 방어구, 레벨 0~10 합산)
   const gb = gearBonus(id);
   return {
-    hp:  Math.round(rb.hp  * g.mult * lm * sm * hpMul) + gb.hp,
-    atk: Math.round(rb.atk * g.mult * lm * sm * fm * atkMul) + gb.atk,
-    def: Math.round(rb.def * g.mult * lm * sm * fm) + gb.def,
+    hp:  Math.round(rb.hp  * g.mult * lm * sm * hpMul * cx.hp) + gb.hp,
+    atk: Math.round(rb.atk * g.mult * lm * sm * fm * atkMul * cx.atk) + gb.atk,
+    def: Math.round(rb.def * g.mult * lm * sm * fm * cx.def) + gb.def,
     spd: r1(r1(rb.spd * lm * sm) + gb.spd),
   };
 }
@@ -1531,6 +1868,7 @@ const rt = {
   hoverEnemy: null,
   projectiles: [], motionCounts: {}, motionLog: [], autoNextTimer: null,
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
+  tavTab: 'recruit', gearSynth: null,
   guideTab: 'starter', tourStep: 0,
 };
 let battleToken = 0;
@@ -1777,7 +2115,7 @@ function statusBadges(u){
 }
 
 /* ── 무기별 공격 모션 포즈 · 잔상 틴트 ── */
-const TINT_COLORS = { purple: '#B07CFF', crimson: '#E0363F', silver: '#DCEBFF', gold: '#FFE08A', lightning: '#A8E8FF' };
+const TINT_COLORS = { purple: '#B07CFF', crimson: '#E0363F', silver: '#DCEBFF', gold: '#FFE08A', lightning: '#A8E8FF', dark: '#3A1660', frost: '#8FE8FF' };
 const TINTS = {};
 function getTint(name, color){
   const key = name + '|' + color;
@@ -1827,13 +2165,13 @@ function attackPose(u, anim, p){
     // 대검·화염 도끼: 살짝 공중 도약(dy 위) → 앞으로 기울며 내리찍기 → 복귀
     if(p < 0.34){
       const q = p / 0.34;
-      out.dy = -Math.sin(Math.PI * 0.5 * q) * 11;
+      out.dy = -Math.sin(Math.PI * 0.5 * q) * 11 * (anim.leap ? 1.9 : 1);
       out.dx = 4 * q;
       out.tilt = -dir * 0.24 * q;
     } else if(p < 0.62){
       const q = (p - 0.34) / 0.28;
       const e = q * q;
-      out.dy = -11 + 11 * e;
+      out.dy = -11 * (anim.leap ? 1.9 : 1) + 11 * (anim.leap ? 1.9 : 1) * e;
       out.dx = 4 + (dist - 4) * (1 - Math.pow(1 - q, 2));
       out.tilt = dir * (0.05 + 0.30 * Math.sin(Math.PI * Math.min(1, q * 1.1)));
       out.sy = 1 + 0.05 * q;
@@ -2001,6 +2339,52 @@ function drawUnit(u){
   ctx.restore();
 }
 
+/* 적 스킬 예고(Intent) 배지 — HP 바 위에 아이콘+라벨 */
+function drawIntentBadge(u){
+  const sk = u.nextSkill;
+  if(!sk || !sk.intent) return;
+  const dx = u._dx || 0, cx = u.x + dx;
+  const cnt = rt.battle ? rt.battle.enemies.length : 1;
+  const bob = Math.sin(rt.clock * 1.9 + (u.depth || 0) * 1.3) * 0.7;
+  const by = px(u.y - u.h - 6 + bob - (u.depth % 2) * 6);
+  const basic = !!sk.basic;
+  const label = sk.intent.icon + ' ' + sk.intent.label;
+  ctx.save();
+  ctx.font = (cnt >= 3 ? '6px' : '7px') + ' Galmuri11, Pretendard, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(label).width + 6;
+  const bw = Math.max(20, Math.round(tw)), bh = 10;
+  const bx = px(clamp(cx - bw / 2, 2, VW - bw - 2));
+  const iy = Math.max(2, by - bh - 7);
+  const pulse = 0.72 + 0.28 * Math.sin(rt.clock * 4 + (u.depth || 0));
+  ctx.globalAlpha = basic ? 0.82 : 1;
+  const fill = basic ? 'rgba(18,14,12,.84)' : 'rgba(38,14,22,.94)';
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(bx, iy, bw, bh, 2.5); else ctx.rect(bx, iy, bw, bh);
+  ctx.fill();
+  ctx.strokeStyle = basic ? 'rgba(120,104,92,.85)' : 'rgba(255,110,90,' + (0.62 + 0.38 * pulse).toFixed(2) + ')';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(bx + 0.5, iy + 0.5, bw - 1, bh - 1, 2.5); else ctx.rect(bx + 0.5, iy + 0.5, bw - 1, bh - 1);
+  ctx.stroke();
+  // 머리 위를 가리키는 꼬리
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.moveTo(px(cx - 2.5), iy + bh);
+  ctx.lineTo(px(cx + 2.5), iy + bh);
+  ctx.lineTo(px(cx), iy + bh + 3);
+  ctx.closePath(); ctx.fill();
+  // 라벨
+  ctx.fillStyle = basic ? '#B7AB9A' : (sk.fx === 'zeroCircle' || sk.fx === 'iceCrystal' || sk.fx === 'hexOrb' ? '#EBD3FF' : '#FFE3C0');
+  ctx.fillText(label, bx + bw / 2, iy + bh / 2 + 0.5);
+  if(!basic){
+    ctx.fillStyle = 'rgba(255,210,120,' + (0.35 + 0.65 * pulse).toFixed(2) + ')';
+    ctx.fillRect(bx + 1.5, iy + 1.5, 2, 2);
+  }
+  ctx.restore();
+}
+
 /* HP 바·이름·상태 배지는 스프라이트를 모두 그린 뒤 별도 패스로 */
 function drawUnitHud(u){
   const h = u.h, dx = u._dx || 0;
@@ -2013,6 +2397,7 @@ function drawUnitHud(u){
     const bw = u.boss ? 44 : cnt >= 3 ? 18 : 24;
     const by = px(u.y - h - 6 + bob - (u.depth % 2) * 6);
     bar(cx, by, u.hp / u.maxHp, u.boss ? '#A61E2A' : '#D2483A', bw, 3);
+    drawIntentBadge(u);
     if(u.showTag){
       ctx.save();
       ctx.font = (cnt >= 3 ? '6px' : '7px') + ' Galmuri11, Pretendard, sans-serif';
@@ -2091,6 +2476,7 @@ function addFx(type, target, opt){
   if(opt.c1) f.c1 = opt.c1;
   if(opt.c2) f.c2 = opt.c2;
   rt.fx.push(f);
+  if(rt.fxLog) rt.fxLog.push({ type, x, y, w: f.w, t0: f.t0 });
 }
 function addParts(n, x, y, color, spread, life, size){
   for(let i = 0; i < n; i++){
@@ -2564,6 +2950,7 @@ function drawFx(){
                 : sub === 'knife'? ['255,255,255', '225,235,250', '130,150,180']
                 : sub === 'arcane' ? ['220,255,250', '80,220,210', '25,70,80']
                 : sub === 'soul' ? ['245,225,255', '170,95,240', '55,20,80']
+                : sub === 'frostorb' ? ['245,255,255', '120,225,250', '30,90,160']
                 : ['255,255,235', '255,215,120', '200,110,40'];
       const r = f.w * (0.14 + p * (sub === 'orb' ? 0.5 : 0.36));
       const gg = ctx.createRadialGradient(px(f.x), px(f.y), 1, px(f.x), px(f.y), r);
@@ -2732,6 +3119,352 @@ function drawFx(){
       for(let k = 0; k < 4; k++){
         const ang = k * 1.57 + p * 3;
         ctx.fillRect(px(f.x + Math.cos(ang) * r * 0.7), px(f.y + Math.sin(ang) * r * 0.7), 2, 2);
+      }
+    } else if(f.type === 'clawX'){
+      // 늑대 「광란의 물어뜯기」 — 붉은 발톱 X자 할퀴기 궤적
+      const w = f.w * 0.95, R = w * (0.28 + p * 0.5);
+      const open = Math.min(1, p * 2.2);
+      ctx.save();
+      ctx.translate(px(f.x), px(f.y));
+      for(let s = 0; s < 2; s++){
+        ctx.save();
+        ctx.rotate((s === 0 ? -0.78 : 0.78) + (s === 0 ? 0.08 * p : -0.08 * p));
+        for(let k = 0; k < 3; k++){
+          const off = (k - 1) * R * 0.28 + (k - 1) * 1.5;
+          const len = R * 1.5 * open;
+          ctx.strokeStyle = 'rgba(224,54,63,' + (a * 0.30).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(2, 11 * (1 - p * 0.5));
+          ctx.beginPath(); ctx.moveTo(-len, off); ctx.quadraticCurveTo(0, off + 6, len, off - 2); ctx.stroke();
+          const col = k === 1 ? 'rgba(255,235,225,' : 'rgba(224,54,63,';
+          const al = a * (k === 1 ? 0.98 : 0.88 - k * 0.12);
+          ctx.strokeStyle = col + al.toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1, (4.6 - k * 1.2) * (1 - p * 0.45));
+          ctx.beginPath(); ctx.moveTo(-len, off); ctx.quadraticCurveTo(0, off + 6, len, off - 2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      for(let k = 0; k < 6; k++){
+        const ang = k * 1.05 + 0.4;
+        const rr = w * (0.2 + p * 0.62);
+        ctx.fillStyle = 'rgba(224,40,55,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(Math.cos(ang) * rr), px(Math.sin(ang) * rr * 0.8), 2, 2);
+      }
+      ctx.restore();
+    } else if(f.type === 'hexWave'){
+      // 수도사 「저주의 암흑구」 — 보랏빛 저주 파동 + 역삼각 문양
+      const w = f.w || 50, R = w * (0.16 + p * 0.66);
+      ctx.strokeStyle = 'rgba(176,90,240,' + (a * 0.95).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1, 3.2 * a);
+      ctx.beginPath(); ctx.arc(px(f.x), px(f.y), R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,180,255,' + (a * 0.7).toFixed(3) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(px(f.x), px(f.y), R * 0.66, p * 4, p * 4 + 4.2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px(f.x), px(f.y), R * 1.12, -p * 3, -p * 3 + 3.0); ctx.stroke();
+      const gg = ctx.createRadialGradient(px(f.x), px(f.y), 1, px(f.x), px(f.y), R * 1.15);
+      gg.addColorStop(0, 'rgba(70,20,110,' + (a * 0.55).toFixed(3) + ')');
+      gg.addColorStop(0.6, 'rgba(140,60,200,' + (a * 0.3).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(40,10,60,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(px(f.x), px(f.y), R * 1.15, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(235,190,255,' + (a * 0.85).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      const tr = R * 0.8;
+      ctx.beginPath();
+      for(let k = 0; k < 3; k++){ const ang = -1.57 + k * 2.094 + p * 1.2; const xx = f.x + Math.cos(ang) * tr, yy = f.y + Math.sin(ang) * tr; if(k === 0) ctx.moveTo(px(xx), px(yy)); else ctx.lineTo(px(xx), px(yy)); }
+      ctx.closePath(); ctx.stroke();
+      for(let k = 0; k < 5; k++){
+        const ang = k * 1.256 + p * 2.4;
+        ctx.fillStyle = 'rgba(190,120,255,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(f.x + Math.cos(ang) * R * 1.05), px(f.y + Math.sin(ang) * R * 0.9), 2, 2);
+      }
+    } else if(f.type === 'boneSlash'){
+      // 해골 기사 「망자의 뼈 검기」 — 뼈빛 호선 참격 + 붉은 충격파
+      const w = f.w || 54, R = w * (0.52 + p * 0.16);
+      ctx.save();
+      ctx.translate(px(f.x), px(f.y));
+      ctx.rotate((f.dir || 1) * -0.4);
+      const sweep = -1.6 + p * 2.4;
+      ctx.strokeStyle = 'rgba(224,54,63,' + (a * 0.75).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1, 5 * (1 - p * 0.5));
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.12, sweep - 0.9, sweep + 0.35); ctx.stroke();
+      const cols = ['255,252,240', '232,224,198', '180,170,140'];
+      for(let k = 0; k < 3; k++){
+        ctx.strokeStyle = 'rgba(' + cols[k] + ',' + (a * (0.98 - k * 0.22)).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(1, (7.5 - k * 2.3) * (1 - p * 0.5));
+        ctx.beginPath(); ctx.arc(0, 0, R * (1 - k * 0.16), sweep - 0.85 + k * 0.05, sweep + 0.3); ctx.stroke();
+      }
+      for(let k = 0; k < 5; k++){
+        const ang = sweep + 0.1 + k * 0.2;
+        ctx.fillStyle = 'rgba(245,240,225,' + (a * 0.95).toFixed(3) + ')';
+        ctx.fillRect(px(Math.cos(ang) * R * 1.02), px(Math.sin(ang) * R * 1.02), 2, 1);
+      }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,80,80,' + (a * 0.55).toFixed(3) + ')';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(px(f.x), px(f.y + w * 0.22), w * (0.2 + p * 0.6), w * (0.07 + p * 0.2), 0, 0, 6.283); ctx.stroke();
+    } else if(f.type === 'darkBurst'){
+      // 데스 나이트 「암흑 뇌전 돌진」 — 검은·보라 번개 잔상 폭발
+      const w = f.w || 50, h = w * 1.25;
+      const cx = f.x, cy = f.y;
+      for(let k = 0; k < 5; k++){
+        const a0 = k * 1.256 + p * 1.4;
+        ctx.strokeStyle = k % 2 ? 'rgba(200,130,255,' + (a * 0.95).toFixed(3) + ')' : 'rgba(40,10,70,' + (a * 0.95).toFixed(3) + ')';
+        ctx.lineWidth = k % 2 ? 2.2 : 3.4;
+        ctx.beginPath();
+        let xx = cx, yy = cy;
+        ctx.moveTo(px(xx), px(yy));
+        for(let i = 1; i <= 4; i++){
+          const q = i / 4;
+          xx = cx + Math.cos(a0) * w * 0.7 * q + Math.sin(i * 3.1 + k + p * 9) * 4.5 * q;
+          yy = cy + Math.sin(a0) * h * 0.55 * q + Math.cos(i * 2.3 + k + p * 7) * 4.5 * q;
+          ctx.lineTo(px(xx), px(yy));
+        }
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(190,115,255,' + (a * 0.85).toFixed(3) + ')';
+        ctx.fillRect(px(xx) - 1, px(yy) - 1, 2, 2);
+      }
+      const r = w * (0.12 + p * 0.4);
+      const gg = ctx.createRadialGradient(px(cx), px(cy), 1, px(cx), px(cy), r);
+      gg.addColorStop(0, 'rgba(235,205,255,' + (a * 0.95).toFixed(3) + ')');
+      gg.addColorStop(0.35, 'rgba(120,50,200,' + (a * 0.85).toFixed(3) + ')');
+      gg.addColorStop(0.7, 'rgba(25,5,45,' + (a * 0.8).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(10,0,25,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(px(cx), px(cy), r, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.7).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px(cx - w * 0.42), px(cy + 2)); ctx.lineTo(px(cx + w * 0.42), px(cy - 4)); ctx.stroke();
+    } else if(f.type === 'iceCrystal'){
+      // 망령 마도사 「혹한의 빙결탄」 — 얼음 결정 폭발
+      const w = f.w || 48;
+      const R = w * (0.16 + p * 0.6);
+      ctx.save();
+      ctx.translate(px(f.x), px(f.y));
+      ctx.strokeStyle = 'rgba(150,240,255,' + (a * 0.9).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1, 2.6 * a);
+      ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.75).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.62, 0, 6.283); ctx.stroke();
+      for(let k = 0; k < 8; k++){
+        const ang = k * 0.785 + 0.3 + p * 0.4;
+        const dist = R * (0.55 + 0.35 * Math.sin(p * 5 + k));
+        const cl = w * 0.14 * (0.6 + p * 0.6);
+        ctx.save();
+        ctx.translate(Math.cos(ang) * dist, Math.sin(ang) * dist);
+        ctx.rotate(ang + 0.4);
+        ctx.fillStyle = k % 2 ? 'rgba(215,252,255,' + (a * 0.95).toFixed(3) + ')' : 'rgba(110,220,245,' + (a * 0.9).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(0, -cl * 1.5); ctx.lineTo(cl * 0.55, 0); ctx.lineTo(0, cl * 1.5); ctx.lineTo(-cl * 0.55, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(-1, -cl * 0.8, 1, cl * 1.6);
+        ctx.restore();
+      }
+      ctx.fillStyle = 'rgba(170,245,255,' + (a * 0.3).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.72, 0, 6.283); ctx.fill();
+      for(let k = 0; k < 8; k++){
+        const ang = k * 0.785 + p * 2;
+        ctx.fillStyle = 'rgba(240,255,255,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(Math.cos(ang) * R * 1.05), px(Math.sin(ang) * R * 1.05), 2, 2);
+      }
+      ctx.restore();
+    } else if(f.type === 'earthCrush'){
+      // 그로스 「야수왕의 대지 분쇄」 — 붉은 충격파 기둥 + 바닥 균열 링
+      const w = f.w || 64;
+      const gy = f.y + w * 0.30;
+      const bx = px(f.x);
+      const rise = Math.min(1, p * 2.4);
+      const fade = p < 0.6 ? 1 : Math.max(0, 1 - (p - 0.6) / 0.4);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      const H = w * (1.0 + p * 1.15) * rise;
+      const BW = w * (0.5 - p * 0.12);
+      const layers = [
+        { k: 1.0, col: '200,40,30', al: 0.72 },
+        { k: 0.72, col: '235,85,40', al: 0.82 },
+        { k: 0.46, col: '255,170,80', al: 0.9 },
+        { k: 0.22, col: '255,240,190', al: 0.96 },
+      ];
+      for(const L of layers){
+        ctx.fillStyle = 'rgba(' + L.col + ',' + L.al.toFixed(2) + ')';
+        const sw = BW * L.k;
+        for(let i = 0; i < 5; i++){
+          const q = i / 4;
+          const segY = gy - H * (q * 0.86 + 0.06);
+          const wob = Math.sin(p * 15 + i * 1.8 + L.k * 2.5) * (1.5 + q * 3) * (0.5 + p);
+          const ws = sw * (1 - q * 0.5) * (0.85 + 0.15 * Math.sin(p * 10 + i));
+          ctx.fillRect(px(bx - ws / 2 + wob), px(segY - H * 0.12), px(Math.max(1, ws)), px(Math.max(1, H * 0.24)));
+        }
+      }
+      const rr = w * (0.28 + p * 0.95);
+      ctx.strokeStyle = 'rgba(255,110,60,' + (0.95 * a).toFixed(3) + ')';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(bx, px(gy), rr, rr * 0.34, 0, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,225,150,' + (0.85 * a).toFixed(3) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(bx, px(gy), rr * 0.62, rr * 0.21, 0, 0, 6.283); ctx.stroke();
+      for(let k = 0; k < 7; k++){
+        const ang = -2.6 + k * 0.5;
+        const d2 = w * (0.25 + p * 0.7);
+        ctx.fillStyle = 'rgba(150,80,50,' + (0.9 * a).toFixed(3) + ')';
+        ctx.fillRect(px(bx + Math.cos(ang) * d2), px(gy + Math.sin(ang) * d2 * 0.5 - p * 18), 2, 2);
+      }
+      ctx.restore();
+    } else if(f.type === 'bloodCross'){
+      // 고행자 「피의 십자 심판」 — 거대한 붉은 십자 참격
+      const w = f.w || 60;
+      const grow = Math.min(1, p * 2.6);
+      const cx = px(f.x), cy = px(f.y);
+      const L = w * 1.15 * grow;
+      ctx.save();
+      const beam = (x0, y0, x1, y1, bw, col, al) => {
+        ctx.strokeStyle = 'rgba(' + col + ',' + al.toFixed(3) + ')';
+        ctx.lineWidth = bw; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      };
+      beam(cx, cy - L, cx, cy + L, Math.max(2, w * 0.30 * (1 - p * 0.4)), '150,15,25', a * 0.55);
+      beam(cx, cy - L, cx, cy + L, Math.max(1, w * 0.15 * (1 - p * 0.4)), '224,54,63', a * 0.9);
+      beam(cx, cy - L * 0.94, cx, cy + L * 0.94, Math.max(1, w * 0.05), '255,240,235', a * 0.95);
+      beam(cx - L, cy, cx + L, cy, Math.max(2, w * 0.30 * (1 - p * 0.4)), '150,15,25', a * 0.55);
+      beam(cx - L, cy, cx + L, cy, Math.max(1, w * 0.15 * (1 - p * 0.4)), '224,54,63', a * 0.9);
+      beam(cx - L * 0.94, cy, cx + L * 0.94, cy, Math.max(1, w * 0.05), '255,240,235', a * 0.95);
+      const r = w * (0.14 + p * 0.42);
+      const gg = ctx.createRadialGradient(cx, cy, 1, cx, cy, r);
+      gg.addColorStop(0, 'rgba(255,245,240,' + (a * 0.98).toFixed(3) + ')');
+      gg.addColorStop(0.35, 'rgba(224,54,63,' + (a * 0.85).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(100,10,20,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.fill();
+      for(let k = 0; k < 8; k++){
+        const ang = k * 0.785 + 0.2;
+        const d2 = w * (0.3 + p * 0.8);
+        ctx.fillStyle = 'rgba(224,40,54,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(f.x + Math.cos(ang) * d2), px(f.y + Math.sin(ang) * d2), 2, 2);
+      }
+      ctx.restore();
+    } else if(f.type === 'blackIronWave'){
+      // 모르반 「성채의 흑철 파동」 — 어둠·황금 방패 충격파
+      const w = f.w || 64;
+      const R = w * (0.18 + p * 0.8);
+      const cx = px(f.x), cy = px(f.y);
+      ctx.strokeStyle = 'rgba(35,20,45,' + (a * 0.85).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(2, 9 * (1 - p * 0.5));
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(230,195,106,' + (a * 0.95).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1, 3.2 * a);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.04, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,240,180,' + (a * 0.7).toFixed(3) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, p * 3.4, p * 3.4 + 4.3); ctx.stroke();
+      const s = R * 0.5;
+      ctx.strokeStyle = 'rgba(240,210,120,' + (a * 0.85).toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - s); ctx.lineTo(cx, cy + s);
+      ctx.moveTo(cx - s * 0.8, cy - s * 0.15); ctx.lineTo(cx + s * 0.8, cy - s * 0.15);
+      ctx.stroke();
+      for(let k = 0; k < 8; k++){
+        const ang = k * 0.785 - p * 1.6;
+        ctx.fillStyle = k % 2 ? 'rgba(255,225,140,' + (a * 0.9).toFixed(3) + ')' : 'rgba(80,55,95,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(f.x + Math.cos(ang) * R * 1.08), px(f.y + Math.sin(ang) * R * 1.08), 2, 2);
+      }
+    } else if(f.type === 'zeroField'){
+      // 리치 「절대 영도의 마법진」 — 전장을 덮는 거대 보라 마법진
+      const R = (f.w || 150) * (0.4 + p * 0.7);
+      const cx = px(f.x), cy = px(f.y);
+      const fade = p < 0.75 ? 1 : Math.max(0, 1 - (p - 0.75) / 0.25);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      const gg = ctx.createRadialGradient(cx, cy, 1, cx, cy, R);
+      gg.addColorStop(0, 'rgba(190,130,255,' + (0.28 * a).toFixed(3) + ')');
+      gg.addColorStop(0.6, 'rgba(110,50,200,' + (0.22 * a).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(40,10,80,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(215,170,255,' + (a * 0.95).toFixed(3) + ')';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(150,235,255,' + (a * 0.85).toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.74, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,225,255,' + (a * 0.7).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.44, 0, 6.283); ctx.stroke();
+      for(let k = 0; k < 16; k++){
+        const ang = k * 0.3927 + p * 1.8;
+        const r1 = R * 0.78, r2 = R * 0.96;
+        ctx.strokeStyle = k % 2 ? 'rgba(230,195,255,' + (a * 0.9).toFixed(3) + ')' : 'rgba(140,230,255,' + (a * 0.85).toFixed(3) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1); ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(195,140,255,' + (a * 0.85).toFixed(3) + ')';
+      ctx.lineWidth = 1.3;
+      for(let s = 0; s < 2; s++){
+        ctx.beginPath();
+        for(let k = 0; k < 3; k++){
+          const ang = -1.5708 + k * 2.094 + p * 0.6 + s * 1.047;
+          const xx = cx + Math.cos(ang) * R * 0.74, yy = cy + Math.sin(ang) * R * 0.74;
+          if(k === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.closePath(); ctx.stroke();
+      }
+      for(let k = 0; k < 10; k++){
+        const ang = k * 0.628 - p * 2.2;
+        ctx.fillStyle = 'rgba(180,245,255,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(f.x + Math.cos(ang) * R * 0.86), px(f.y + Math.sin(ang) * R * 0.86), 2, 2);
+      }
+      ctx.restore();
+    } else if(f.type === 'zeroCircle'){
+      // 「절대 영도의 마법진」 — 아군 머리 위에 뜨는 보라 마법진
+      const w = f.w || 50;
+      const R = w * 0.62;
+      const ox = f.x, oy = f.y;
+      const fade = p < 0.78 ? 1 : Math.max(0, 1 - (p - 0.78) / 0.22);
+      const spin = p * 3.2;
+      ctx.save();
+      ctx.globalAlpha = a * fade;
+      const gg = ctx.createRadialGradient(px(ox), px(oy), 1, px(ox), px(oy), R);
+      gg.addColorStop(0, 'rgba(180,120,255,.35)');
+      gg.addColorStop(0.7, 'rgba(100,45,190,.25)');
+      gg.addColorStop(1, 'rgba(40,10,80,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(px(ox), px(oy), R, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(210,165,255,.95)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px(ox), px(oy), R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(140,235,255,.85)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(px(ox), px(oy), R * 0.7, 0, 6.283); ctx.stroke();
+      for(let k = 0; k < 8; k++){
+        const ang = k * 0.785 + spin;
+        ctx.strokeStyle = k % 2 ? 'rgba(235,205,255,.9)' : 'rgba(150,240,255,.85)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px(ox + Math.cos(ang) * R * 0.72), px(oy + Math.sin(ang) * R * 0.72));
+        ctx.lineTo(px(ox + Math.cos(ang) * R * 0.98), px(oy + Math.sin(ang) * R * 0.98));
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if(f.type === 'zeroBolt'){
+      // 「절대 영도의 마법진」 — 마법진에서 떨어지는 냉기·암흑 낙뢰
+      const w = f.w || 50;
+      const cx = f.x, cy = f.y;
+      const top = cy - w * 1.05, bot = cy + w * 0.30;
+      for(let k = 0; k < 3; k++){
+        ctx.strokeStyle = k === 0 ? 'rgba(225,245,255,.95)' : k === 1 ? 'rgba(175,120,255,.9)' : 'rgba(120,90,230,.7)';
+        ctx.lineWidth = k === 0 ? 2.8 : 1.6;
+        ctx.beginPath();
+        const segs = 6;
+        for(let i = 0; i <= segs; i++){
+          const q = i / segs;
+          const xx = cx + (k - 1) * w * 0.16 + (i === 0 || i === segs ? 0 : Math.sin(i * 2.9 + k * 1.7 + p * 8) * w * 0.18);
+          const yy = top + (bot - top) * q;
+          if(i === 0) ctx.moveTo(px(xx), px(yy)); else ctx.lineTo(px(xx), px(yy));
+        }
+        ctx.stroke();
+      }
+      const r = w * (0.18 + p * 0.4);
+      const gg = ctx.createRadialGradient(px(cx), px(cy), 1, px(cx), px(cy), r);
+      gg.addColorStop(0, 'rgba(235,250,255,' + (a * 0.9).toFixed(3) + ')');
+      gg.addColorStop(0.4, 'rgba(160,110,255,' + (a * 0.7).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(60,20,120,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(px(cx), px(cy), r, 0, 6.283); ctx.fill();
+      for(let k = 0; k < 6; k++){
+        const ang = k * 1.047 + p * 2;
+        ctx.fillStyle = 'rgba(200,248,255,' + (a * 0.9).toFixed(3) + ')';
+        ctx.fillRect(px(cx + Math.cos(ang) * r * 0.9), px(cy + Math.sin(ang) * r * 0.9), 2, 2);
       }
     }
     ctx.restore();
@@ -2919,6 +3652,24 @@ function drawProjectiles(){
         ctx.fillStyle = 'rgba(165,105,255,.5)';
         ctx.fillRect(px(x - (x - q.x0) * (k * 0.06)), px(y + Math.sin(p * 11 + k) * 2), 2, 2);
       }
+    } else if(q.type === 'frostorb'){
+      // 망령 마도사 「혹한의 빙결탄」 — 청백빛 얼음 결정 구체
+      const gg = ctx.createRadialGradient(px(x), px(y), 1, px(x), px(y), 11);
+      gg.addColorStop(0, 'rgba(245,255,255,.98)');
+      gg.addColorStop(0.45, 'rgba(120,225,250,.82)');
+      gg.addColorStop(1, 'rgba(30,90,160,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(px(x), px(y), 11, 0, 6.283); ctx.fill();
+      ctx.save();
+      ctx.translate(px(x), px(y)); ctx.rotate(p * 5 * q.dir);
+      ctx.fillStyle = '#D8FAFF';
+      ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(4, 0); ctx.lineTo(0, 5); ctx.lineTo(-4, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#8FE8FF'; ctx.fillRect(-1, -2, 2, 4);
+      ctx.restore();
+      for(let k = 1; k <= 3; k++){
+        ctx.fillStyle = 'rgba(170,240,255,.6)';
+        ctx.fillRect(px(x - (x - q.x0) * (k * 0.07)), px(y + Math.sin(p * 13 + k) * 2), 2, 2);
+      }
     }
     ctx.restore();
   }
@@ -3040,6 +3791,7 @@ function toast(msg){
 function addLog(text, cls){
   rt.log.push({ text, cls: cls || 'sys' });
   if(rt.log.length > 3) rt.log.shift();
+  if(rt.logLog) rt.logLog.push(text);
   renderLog();
 }
 function renderLog(){
@@ -3264,7 +4016,8 @@ function renderInfo(){
     <div class="info-head"><b>${zone.code} ${st.label} ${st.name}</b><span class="tag">${zone.days}일 일정</span></div>
     <div class="info-line">조우 <b>${encs.length}회</b> · 적 <b>${enemyName}</b> · 보상 <b>${fmt(ZONE_GOLD[st.zone][st.idx-1])}G</b></div>
     <div class="info-line">적 구성 <b>${encDesc}</b> · 권장 전투력 <span class="info-pw${mine < rec ? ' low' : ''}">${fmt(rec)}</span> / 내 <span class="info-pw">${fmt(mine)}</span></div>
-    <div class="info-line">편성 <b>${comp}</b></div>`;
+    <div class="info-line">편성 <b>${comp}</b></div>
+    <div class="info-line">${codexSummaryLine()}</div>`;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -3288,6 +4041,7 @@ function makeEnemy(spec, j){
     hp, maxHp: hp, atk: Math.round(d.atk * spec.mult), def: Math.round(d.def * spec.mult), spd: d.spd,
     alive: true, st: { bleed:null, burn:null, plague:null, taunt:null, stun:null }, buff: { prot:null, atk:null },
     anim: null, showTag: true, idx: j, _dx: 0, deadAt: 0,
+    nextSkill: null, acts: 0,
   };
 }
 function aliveList(arr){ return arr.filter(u => u.alive); }
@@ -3438,7 +4192,7 @@ function startAttackFx(u, card, prof, tgt){
 function launchProjectile(u, tgt, prof){
   const dir = u.side === 'ally' ? 1 : -1;
   const type = prof.proj || 'bullet';
-  const arc = type === 'flask' ? 10 : type === 'knife' ? 2 : type === 'orb' ? 3 : (type === 'fireball' || type === 'radiant' || type === 'arcane' || type === 'soul') ? 2 : 0;
+  const arc = type === 'flask' ? 10 : type === 'knife' ? 2 : type === 'orb' ? 3 : (type === 'fireball' || type === 'radiant' || type === 'arcane' || type === 'soul' || type === 'frostorb') ? 2 : 0;
   rt.projectiles.push({
     type, dir,
     x0: u.x + dir * (u.h * 0.42), y0: u.y - u.h * 0.60,
@@ -3458,7 +4212,17 @@ function addHitFx(actor, tgt, cardFx, prof){
       addFx('slash', tgt, { dir, life: 0.26 });
     }
   } else if(style === 'slam'){
-    addFx('slamArc', tgt, { life: 0.46, dir, elem: prof.elem || 'slash', w: tgt.h * 1.7 });
+    if(cardFx === 'boneSlash'){
+      addFx('boneSlash', tgt, { life: 0.62, dir, w: tgt.h * 2.1 });
+      addFx('pierceRing', tgt, { life: 0.48, color: '#FF6A6A', w: tgt.h * 1.9 });
+    } else if(cardFx === 'bloodCross'){
+      addFx('bloodCross', tgt, { life: 0.68, dir, w: tgt.h * 2.35 });
+      addFx('bleed', tgt, { life: 0.5 });
+    } else if(cardFx === 'earthCrush'){
+      addFx('earthCrush', tgt, { life: 0.78, dir, w: tgt.h * 2.5 });
+    } else {
+      addFx('slamArc', tgt, { life: 0.46, dir, elem: prof.elem || 'slash', w: tgt.h * 1.7 });
+    }
     if(prof.pillar) addFx('firePillar', tgt, { life: 0.66, w: tgt.h * 1.25 });
     if(prof.elem === 'fire' || cardFx === 'fire') addFx('fire', tgt, { life: 0.4, w: tgt.h * 1.2 });
     if(cardFx === 'bleed') addFx('bleed', tgt, { life: 0.42 });
@@ -3466,7 +4230,12 @@ function addHitFx(actor, tgt, cardFx, prof){
     else if(cardFx === 'holy') addFx('holy', tgt, { life: 0.42 });
     else if(cardFx === 'frost' || cardFx === 'frostBurst') addFx('frostBurst', tgt, { life: 0.5, w: tgt.h * 1.55 });
   } else if(style === 'dash'){
-    addFx('crossSlash', tgt, { life: 0.42, w: tgt.h * 1.65, elem: prof.elem });
+    if(cardFx === 'darkDash'){
+      addFx('darkBurst', tgt, { life: 0.58, dir, w: tgt.h * 2.0 });
+      addFx('bleed', tgt, { life: 0.42 });
+    } else {
+      addFx('crossSlash', tgt, { life: 0.42, w: tgt.h * 1.65, elem: prof.elem });
+    }
     if(cardFx === 'bleed') addFx('bleed', tgt, { life: 0.42 });
   } else if(style === 'god'){
     addFx('skyLightning', tgt, { life: 0.56, w: tgt.h * 1.55 });
@@ -3475,14 +4244,33 @@ function addHitFx(actor, tgt, cardFx, prof){
     addParts(8, tgt.x, tgt.y - tgt.h * 0.45, '#FFD700', 26, 0.45, 1.5);
     if(state.settings.shake) rt.shake = Math.max(rt.shake, 4);
   } else if(style === 'shot'){
-    addFx('impact', tgt, { life: 0.4, sub: prof.proj, w: tgt.h * 1.35 });
+    if(cardFx === 'hexOrb'){
+      addFx('impact', tgt, { life: 0.5, sub: 'orb', w: tgt.h * 1.9 });
+      addFx('hexWave', tgt, { life: 0.68, w: tgt.h * 2.25 });
+    } else if(cardFx === 'iceCrystal'){
+      addFx('impact', tgt, { life: 0.42, sub: 'frostorb', w: tgt.h * 1.6 });
+      addFx('iceCrystal', tgt, { life: 0.64, w: tgt.h * 2.05 });
+    } else if(cardFx === 'zeroCircle'){
+      addFx('zeroBolt', tgt, { life: 0.62, w: tgt.h * 1.95, y: tgt.y - tgt.h * 0.5 });
+      addFx('soulBurst', tgt, { life: 0.5, w: tgt.h * 1.55 });
+    } else if(cardFx === 'blackIronWave'){
+      addFx('blackIronWave', tgt, { life: 0.62, w: tgt.h * 1.7 });
+      addFx('impact', tgt, { life: 0.42, sub: 'soul', w: tgt.h * 1.4 });
+    } else {
+      addFx('impact', tgt, { life: 0.4, sub: prof.proj, w: tgt.h * 1.35 });
+    }
     if(cardFx === 'plague' || prof.poisonFlask) addFx('plague', tgt, { life: 0.5 });
     if(cardFx === 'fire') addFx('fire', tgt, { life: 0.42 });
     if(cardFx === 'bleed') addFx('bleed', tgt, { life: 0.4 });
     if(cardFx === 'arcaneBurst') addFx('arcaneBurst', tgt, { life: 0.46, w: tgt.h * 1.5 });
     if(cardFx === 'soulBurst' || cardFx === 'soul') addFx('soulBurst', tgt, { life: 0.46, w: tgt.h * 1.5 });
   } else if(style === 'claw'){
-    addFx('claw', tgt, { life: 0.36, dir, w: tgt.h * 1.5 });
+    if(cardFx === 'clawX'){
+      addFx('clawX', tgt, { life: 0.62, dir, w: tgt.h * 2.0 });
+      addFx('bleed', tgt, { life: 0.5 });
+    } else {
+      addFx('claw', tgt, { life: 0.36, dir, w: tgt.h * 1.5 });
+    }
     if(cardFx === 'plague') addFx('plague', tgt, { life: 0.42 });
   } else if(style === 'orb'){
     addFx('impact', tgt, { life: 0.46, sub: 'orb', w: tgt.h * 1.5 });
@@ -3496,7 +4284,15 @@ function addHitFx(actor, tgt, cardFx, prof){
 }
 function addHitParts(tgt, cardFx, prof){
   const x = tgt.x, y = tgt.y - tgt.h * 0.5;
-  if(prof.style === 'thrust' && !prof.shieldBash) addParts(5, x, y, '#DCEBFF', 18, 0.4, 1);
+  if(cardFx === 'clawX') addParts(7, x, y, '#E0363F', 24, 0.6, 2);
+  else if(cardFx === 'hexOrb') addParts(7, x, y, '#B05AF0', 20, 0.6, 2);
+  else if(cardFx === 'boneSlash') addParts(7, x, y, '#F0EAD8', 22, 0.55, 2);
+  else if(cardFx === 'darkDash') addParts(7, x, y, '#B07CFF', 22, 0.55, 2);
+  else if(cardFx === 'iceCrystal' || cardFx === 'zeroCircle') addParts(8, x, y, '#A8F2FF', 22, 0.6, 2);
+  else if(cardFx === 'earthCrush') addParts(8, x, y, '#D95A32', 24, 0.65, 2);
+  else if(cardFx === 'bloodCross') addParts(8, x, y, '#E0363F', 24, 0.6, 2);
+  else if(cardFx === 'blackIronWave') addParts(6, x, y, '#E6C36A', 20, 0.55, 2);
+  else if(prof.style === 'thrust' && !prof.shieldBash) addParts(5, x, y, '#DCEBFF', 18, 0.4, 1);
   else if(prof.style === 'slam' && (prof.elem === 'fire' || cardFx === 'fire')) addParts(7, x, y, '#FFB347', 26, 0.5, 2);
   else if(prof.style === 'slam' && (prof.elem === 'frost' || cardFx === 'frostBurst')) addParts(7, x, y, '#9FF0FF', 24, 0.5, 2);
   else if(prof.style === 'dash' || cardFx === 'bleed') addParts(5, x, y, '#E0363F', 20, 0.55, 2);
@@ -3744,32 +4540,63 @@ async function performCard(actor, card, token){
 }
 
 /* 적 행동 */
-/* 적 1회 타격 처리 — 일반 공격과 「빙결 참격·비전 화살·소울 블래스트」 같은 특수 스킬이 공유 */
-async function enemyStrike(e, tgt, prof, opt, token){
+/* 다음 턴 예고(Intent) 결정 — 턴 시작·종료 때 미리 뽑아 머리 위 배지로 보여 준다 */
+function pickEnemySkill(e){
+  const d = ENEMY[e.kind];
+  const sk = d && d.skill;
+  if(!sk) return ENEMY_BASIC_SKILL;
+  const nextAct = (e.acts || 0) + 1;
+  if(sk.every){
+    const enraged = e.kind === 'lich_boss' && e.hp <= e.maxHp * 0.5;
+    const period = (enraged && sk.enrageEvery) ? sk.enrageEvery : sk.every;
+    return (nextAct % period === 0) ? sk : ENEMY_BASIC_SKILL;
+  }
+  return Math.random() < (sk.chance || 0.4) ? sk : ENEMY_BASIC_SKILL;
+}
+/* 스킬 대상 결정 — all(전체) / front(전열 count명) / multi(무작위 count명) / one(도발 우선 단일) */
+function enemySkillTargets(e, sk){
+  const B = rt.battle;
+  const pool = aliveList(B.allies);
+  const taunters = pool.filter(a => a.st.taunt && a.st.taunt.turns > 0);
+  if(sk.target === 'all') return pool.slice();
+  if(sk.target === 'front') return pool.slice().sort((a, b) => a.idx - b.idx).slice(0, sk.count || 2);
+  if(sk.target === 'multi'){
+    const arr = pool.slice();
+    const out = [];
+    const n = Math.min(sk.count || 2, arr.length);
+    for(let i = 0; i < n; i++) out.push(arr.splice(Math.floor(Math.random() * arr.length), 1)[0]);
+    return out;
+  }
+  const src = taunters.length ? taunters : pool;
+  return [src[Math.floor(Math.random() * src.length)]];
+}
+/* 적 1회 타격 피해·이펙트 적용 (단일 평타와 모든 고유 스킬이 공유) */
+async function enemyHitOnce(e, tgt, prof, opt, token){
   opt = opt || {};
   const atk = e.atk * (e.buff.atk && e.buff.atk.turns > 0 ? 1 + e.buff.atk.val : 1);
   const r = calcDmg(atk, opt.mult || 1, tgt.def, opt.critChance != null ? opt.critChance : 0.06);
-  noteMotion(e, prof);
-  e.anim = { type:'attack', t0: rt.clock, dur: prof.dur / (state.speed || 1), style: prof.style, dist: prof.dist, elem: prof.elem };
-  startAttackFx(e, null, prof, tgt);
-  if(opt.label) addLog(opt.label, 'skill');
-  if(prof.style === 'shot'){
-    if(prof.launchMs){ await sleepGame(prof.launchMs); if(token !== battleToken) return false; }
-    launchProjectile(e, tgt, prof);
-    await sleepGame(prof.flightMs);
-    if(token !== battleToken) return false;
-  } else {
-    await sleepGame(prof.hitMs);
-    if(token !== battleToken) return false;
-  }
   const fx = opt.fx || 'slash';
   addHitFx(e, tgt, fx, prof);
-  if(fx === 'plague' || prof.proj === 'flask' || prof.proj === 'orb') addParts(5, tgt.x, tgt.y - tgt.h * 0.5, prof.proj === 'orb' ? '#C58CFF' : '#8FBF4A', 16, 0.6, 2);
-  else if(prof.proj === 'arcane' || fx === 'arcaneBurst') addParts(6, tgt.x, tgt.y - tgt.h * 0.5, '#8FF0E6', 18, 0.6, 2);
-  else if(prof.proj === 'soul' || fx === 'soulBurst' || fx === 'soul') addParts(7, tgt.x, tgt.y - tgt.h * 0.5, '#C58CFF', 20, 0.65, 2);
-  else if(prof.elem === 'frost' || fx === 'frost' || fx === 'frostBurst') addParts(6, tgt.x, tgt.y - tgt.h * 0.5, '#A8F2FF', 20, 0.55, 2);
-  else addParts(3, tgt.x, tgt.y - tgt.h * 0.5, '#FFB4A0', 14, 0.35, 1);
+  addHitParts(tgt, fx, prof);
+  if(opt.skill && opt.skill.shake && state.settings.shake) rt.shake = Math.max(rt.shake, opt.skill.shake);
+  const cx = tgt.x, cy = tgt.y - tgt.h * 0.5;
+  if(fx === 'clawX') addParts(8, cx, cy, '#E0363F', 22, 0.65, 2);
+  else if(fx === 'hexOrb') addParts(8, cx, cy, '#B05AF0', 20, 0.65, 2);
+  else if(fx === 'boneSlash') { addParts(7, cx, cy, '#F0EAD8', 22, 0.55, 2); addParts(5, cx, cy, '#E0363F', 18, 0.55, 2); }
+  else if(fx === 'darkDash') addParts(8, cx, cy, '#B07CFF', 22, 0.6, 2);
+  else if(fx === 'iceCrystal') addParts(8, cx, cy, '#A8F2FF', 22, 0.6, 2);
+  else if(fx === 'earthCrush') addParts(9, cx, tgt.y, '#D95A32', 24, 0.7, 2);
+  else if(fx === 'bloodCross') addParts(8, cx, cy, '#E0363F', 24, 0.65, 2);
+  else if(fx === 'blackIronWave') { addParts(6, cx, cy, '#E6C36A', 20, 0.6, 2); addParts(6, cx, cy, '#3A2248', 18, 0.6, 2); }
+  else if(fx === 'zeroCircle') addParts(8, cx, cy, '#C8A8FF', 22, 0.65, 2);
+  else if(fx === 'plague' || prof.proj === 'flask' || prof.proj === 'orb') addParts(5, cx, cy, prof.proj === 'orb' ? '#C58CFF' : '#8FBF4A', 16, 0.6, 2);
+  else if(prof.proj === 'arcane' || fx === 'arcaneBurst') addParts(6, cx, cy, '#8FF0E6', 18, 0.6, 2);
+  else if(prof.proj === 'frostorb' || fx === 'iceCrystal') addParts(6, cx, cy, '#A8F2FF', 20, 0.55, 2);
+  else if(prof.proj === 'soul' || fx === 'soulBurst' || fx === 'soul') addParts(7, cx, cy, '#C58CFF', 20, 0.65, 2);
+  else if(prof.elem === 'frost' || fx === 'frost' || fx === 'frostBurst') addParts(6, cx, cy, '#A8F2FF', 20, 0.55, 2);
+  else addParts(3, cx, cy, '#FFB4A0', 14, 0.35, 1);
   sfx('hurt');
+  addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}`, 'dmg');
   await dealDamage(e, tgt, r.dmg, { crit: r.crit });
   if(token !== battleToken) return false;
   if(opt.stat && tgt.alive){
@@ -3781,8 +4608,124 @@ async function enemyStrike(e, tgt, prof, opt, token){
       }
     }
   }
+  syncPanelHp();
+  return true;
+}
+/* 적 1회 타격 처리 (일반 평타·단일 스킬 공용) */
+async function enemyStrike(e, tgt, prof, opt, token){
+  opt = opt || {};
+  noteMotion(e, prof);
+  e.anim = { type:'attack', t0: rt.clock, dur: prof.dur / (state.speed || 1), style: prof.style, dist: prof.dist, elem: prof.elem, leap: !!prof.leap, tint1: prof.tint1, tint2: prof.tint2 };
+  startAttackFx(e, null, prof, tgt);
+  if(opt.label) addLog(opt.label, 'skill');
+  if(prof.style === 'shot'){
+    if(prof.launchMs){ await sleepGame(prof.launchMs); if(token !== battleToken) return false; }
+    launchProjectile(e, tgt, prof);
+    await sleepGame(prof.flightMs);
+    if(token !== battleToken) return false;
+  } else {
+    await sleepGame(prof.hitMs);
+    if(token !== battleToken) return false;
+  }
+  const ok = await enemyHitOnce(e, tgt, prof, opt, token);
+  if(!ok) return false;
   await sleepGame(150);
   return true;
+}
+/* 고유 스킬 발동 — 예고된 e.nextSkill(sk)을 그대로 사용한다 */
+async function enemySkillAct(e, sk, token){
+  const targets = enemySkillTargets(e, sk);
+  if(!targets.length) return;
+  const tag = sk.target === 'all' ? `아군 전체 ${targets.length}명`
+            : sk.target === 'front' ? `전열 ${targets.length}명`
+            : targets.map(t => t.name).join(' · ');
+  addLog(`[${e.name}] 「${sk.name}」 → ${tag}`, 'skill');
+  const profBase = attackProfile(e, null, targets[0]);
+  const prof = Object.assign({}, profBase, sk.prof || {});
+  if(targets[0] && (prof.style === 'dash' || prof.style === 'claw' || prof.style === 'slam' || prof.style === 'thrust')){
+    const gap = Math.abs(targets[0].x - e.x);
+    if(prof.style === 'dash') prof.dist = clamp(gap - 14, 16, 46);
+    else if(prof.style === 'slam') prof.dist = clamp(gap - 28, 14, 30);
+    else if(prof.style === 'claw') prof.dist = clamp(gap - 24, 12, 26);
+  }
+  if(sk.leap) prof.leap = true;
+  const opt = { mult: sk.mult || 1, fx: sk.fx || 'slash', stat: sk.stat || null, critChance: sk.critChance != null ? sk.critChance : 0.08, skill: sk };
+  // 스킬별 사운드 · 화면 흔들림
+  if(sk.fx === 'clawX' || sk.fx === 'bloodCross') sfx('bleed');
+  else if(sk.fx === 'hexOrb') sfx('plague');
+  else if(sk.fx === 'iceCrystal' || sk.fx === 'zeroCircle') sfx('plague');
+  else if(sk.fx === 'earthCrush'){ sfx('crit'); if(state.settings.shake) rt.shake = Math.max(rt.shake, sk.shake || 4); }
+  else if(sk.fx === 'blackIronWave') sfx('guard');
+  else sfx('hurt');
+
+  // 시전 전용 대형 예고 이펙트
+  if(sk.fx === 'zeroCircle'){
+    // 「절대 영도의 마법진」: 아군 전체 머리 위 냉기·암흑 마법진 + 중앙 대형 보라 마법진
+    addFx('zeroField', targets[0], { life: 1.5, x: VW * 0.40, y: GY - Math.min(62, VH * 0.3), w: Math.max(150, VW * 0.9), dir: -1 });
+    for(const t of targets) addFx('zeroCircle', t, { life: 1.35, w: t.h * 2.0, y: t.y - t.h * 0.92 });
+    e.anim = { type:'cast', t0: rt.clock, dur: 0.5 / (state.speed || 1) };
+    await sleepGame(430);
+    if(token !== battleToken) return;
+  } else if(sk.fx === 'blackIronWave'){
+    // 「성채의 흑철 파동」: 시전자 주변에서 퍼지는 어둠·황금 방패 파동
+    addFx('blackIronWave', e, { life: 0.72, w: e.h * 2.5, y: e.y - e.h * 0.5, dir: -1 });
+    e.anim = { type:'cast', t0: rt.clock, dur: 0.5 / (state.speed || 1) };
+    await sleepGame(330);
+    if(token !== battleToken) return;
+  }
+
+  const ranged = (prof.style === 'shot') && !sk.noProjectile;
+  if(ranged){
+    noteMotion(e, prof);
+    e.anim = { type:'attack', t0: rt.clock, dur: prof.dur / (state.speed || 1), style: prof.style, dist: prof.dist, elem: prof.elem };
+    startAttackFx(e, null, prof, targets[0]);
+    if(prof.launchMs){ await sleepGame(prof.launchMs); if(token !== battleToken) return; }
+    for(const t of targets){
+      if(token !== battleToken) return;
+      if(!t.alive) continue;
+      launchProjectile(e, t, prof);
+      await sleepGame(prof.flightMs);
+      if(token !== battleToken) return;
+      if(!t.alive) continue;
+      const ok = await enemyHitOnce(e, t, prof, opt, token);
+      if(!ok) return;
+      await sleepGame(120);
+    }
+  } else if(sk.noProjectile){
+    noteMotion(e, prof);
+    await sleepGame(prof.hitMs || 300);
+    if(token !== battleToken) return;
+    for(const t of targets){
+      if(token !== battleToken) return;
+      if(!t.alive) continue;
+      const ok = await enemyHitOnce(e, t, prof, opt, token);
+      if(!ok) return;
+      await sleepGame(140);
+    }
+  } else {
+    noteMotion(e, prof);
+    e.anim = { type:'attack', t0: rt.clock, dur: prof.dur / (state.speed || 1), style: prof.style, dist: prof.dist, elem: prof.elem, leap: !!prof.leap, tint1: prof.tint1, tint2: prof.tint2 };
+    startAttackFx(e, null, prof, targets[0]);
+    await sleepGame(prof.hitMs);
+    if(token !== battleToken) return;
+    for(const t of targets){
+      if(token !== battleToken) return;
+      if(!t.alive) continue;
+      const ok = await enemyHitOnce(e, t, prof, opt, token);
+      if(!ok) return;
+      await sleepGame(130);
+    }
+  }
+  // 자가 방어 버프 (모르반 「성채의 흑철 파동」)
+  if(sk.selfGuard){
+    e.buff.prot = { val: sk.selfGuard.prot, turns: sk.selfGuard.turns };
+    addFx('shield', e, { w: e.h * 1.35 });
+    spawnFloat(e, '방어↑', '#E6C36A', false);
+    addLog(`　${e.name} 방어 태세 (피해 -${Math.round(sk.selfGuard.prot * 100)}% · ${sk.selfGuard.turns}턴)`, 'skill');
+    await sleepGame(240);
+    if(token !== battleToken) return;
+  }
+  await sleepGame(120);
 }
 
 async function enemyAct(e, token){
@@ -3791,64 +4734,22 @@ async function enemyAct(e, token){
   const pool = aliveList(B.allies);
   if(!pool.length) return;
   const d = ENEMY[e.kind];
-  const taunters = pool.filter(a => a.st.taunt && a.st.taunt.turns > 0);
-  const tgt = taunters.length ? taunters[Math.floor(Math.random() * taunters.length)]
-                              : pool[Math.floor(Math.random() * pool.length)];
-  const enraged = e.kind === 'lich_boss' && e.hp <= e.maxHp * 0.5;
-  const skillReady = (sk, isSecond) => {
-    if(!sk) return false;
-    if(sk.every) return B.round % (enraged ? Math.max(2, sk.every - 1) : sk.every) === 0;
-    return Math.random() < (sk.chance || 0) * (enraged && isSecond ? 1.5 : 1);
-  };
-  let sk = null;
-  if(d.skill2 && skillReady(d.skill2, true) && !skillReady(d.skill, false)) sk = d.skill2;
-  if(d.skill && skillReady(d.skill, false)) sk = d.skill;
-  // 「죽음의 고리」 — 아군 전체를 훑는 광역 죽음 마력
-  if(sk && sk.aoe){
-    addLog(`${e.name} 「${sk.icon || '✨'} ${sk.name}」 — 죽음의 마력이 사방으로 번진다!`, 'skill');
-    e.anim = { type:'cast', t0: rt.clock, dur: 0.42 / (state.speed || 1) };
-    addFx(sk.fx || 'soulRing', e, { life: 0.55, w: e.h * 1.7, y: e.y - e.h * 0.52, dir: -1 });
-    sfx('plague');
-    await sleepGame(360);
-    if(token !== battleToken) return;
-    for(const t of aliveList(B.allies)){
-      if(token !== battleToken) return;
-      addFx(sk.fx || 'soulRing', t, { life: 0.5, w: t.h * 1.5, y: t.y - t.h * 0.5 });
-      const atk = e.atk * (e.buff.atk && e.buff.atk.turns > 0 ? 1 + e.buff.atk.val : 1);
-      const r = calcDmg(atk, sk.mult || 0.9, t.def, 0.05);
-      addLog(`　→ ${t.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}`, 'dmg');
-      await dealDamage(e, t, r.dmg, { crit: r.crit });
-      if(token !== battleToken) return;
-      if(sk.stat && t.alive){
-        for(const kind of ['bleed','burn','plague']){
-          const s = sk.stat[kind];
-          if(s && Math.random() < s.chance){
-            const label = applyStatus(t, kind, s.turns, s.ratio, e.atk, 1);
-            addLog(`　${t.name}에 ${label} ${s.turns}턴`, 'dmg');
-          }
-        }
-      }
-      addParts(5, t.x, t.y - t.h * 0.5, '#C58CFF', 18, 0.6, 2);
-      syncPanelHp();
-      await sleepGame(180);
-    }
-    await sleepGame(160);
-    return;
-  }
-  const profBase = attackProfile(e, null, tgt);
+  if(e.nextSkill == null) e.nextSkill = pickEnemySkill(e);
+  const sk = (e.nextSkill && !e.nextSkill.basic) ? e.nextSkill : null;
+  e.acts = (e.acts || 0) + 1;
   if(sk){
-    const prof = Object.assign({}, profBase, sk.prof || {});
-    if(sk.style) prof.style = sk.style;
-    if(sk.dur) prof.dur = sk.dur;
-    if(sk.fx === 'soulBurst' || sk.fx === 'frostBurst' || sk.fx === 'arcaneBurst') addFx(sk.fx, e, { life: 0.34, w: e.h * 1.25, y: e.y - e.h * 0.55, dir: -1 });
-    await enemyStrike(e, tgt, prof, {
-      mult: sk.mult || 1, fx: sk.fx || d.fx || 'slash', stat: sk.stat || d.stat,
-      label: `${e.name} 「${sk.icon || '✨'} ${sk.name}」 → ${tgt.tag || tgt.name}`
-    }, token);
+    await enemySkillAct(e, sk, token);
+    if(token !== battleToken) return;
   } else {
+    const taunters = pool.filter(a => a.st.taunt && a.st.taunt.turns > 0);
+    const tgt = taunters.length ? taunters[Math.floor(Math.random() * taunters.length)]
+                                : pool[Math.floor(Math.random() * pool.length)];
     addLog(`${e.name} → ${tgt.name}`, 'dmg');
-    await enemyStrike(e, tgt, profBase, { mult: 1, fx: d.fx || 'slash', stat: d.stat }, token);
+    await enemyStrike(e, tgt, attackProfile(e, null, tgt), { mult: 1, fx: d.fx || 'slash', stat: d.stat }, token);
+    if(token !== battleToken) return;
   }
+  // 발동 후 다음 턴 예고를 새로 뽑는다
+  e.nextSkill = pickEnemySkill(e);
 }
 
 /* 턴 시작 시 상태이상 피해 */
@@ -3922,6 +4823,7 @@ function aiChoose(actor){
 async function runEncounter(token){
   const B = rt.battle;
   B.round = 1;
+  B.enemies.forEach(e => { if(e.nextSkill == null) e.nextSkill = pickEnemySkill(e); });   // 턴 시작 시 예고(Intent) 확정
   B.queue = buildQueue();
   B.qi = 0;
   B.phase = 'idle';
@@ -3953,7 +4855,7 @@ async function runEncounter(token){
       const lich = B.enemies.find(e => e.alive && e.kind === 'lich_boss');
       if(lich && !B.lichPhase && lich.hp <= lich.maxHp * 0.5){
         B.lichPhase = true;
-        addLog('[대마법사 리치] 「죽음의 고리」 — 보랏빛·청록 소혼의 파도가 전장을 옥죄어 온다!', 'sys');
+        addLog('[대마법사 리치] 「절대 영도의 마법진」 격노 — 냉기가 마탑을 얼려 온다! (스킬 주기 단축)', 'sys');
         sfx('lose');
         addFx('soulRing', lich, { life: 1.0, w: 150 });
         await sleepGame(500);
@@ -4076,6 +4978,7 @@ async function runExpedition(){
   let victory = true;
   for(let i = 0; i < encs.length; i++){
     rt.battle.enemies = encs[i].map((sp, j) => makeEnemy(sp, j));
+    rt.battle.enemies.forEach(e => { e.nextSkill = pickEnemySkill(e); e.acts = 0; });
     layoutUnits();
     rt.battle.round = 1; rt.battle.queue = []; rt.battle.qi = 0; rt.battle.actor = null; rt.battle.shroud = false; rt.battle.lichPhase = false;
     addLog(`[조우 ${i+1}/${encs.length}] ${rt.battle.enemies.map(e => e.name).join(', ')} 출현!`, 'sys');
@@ -4233,6 +5136,7 @@ function grantMerc(mercId){
   } else {
     res.medals = g.medal; state.medals += g.medal;
   }
+  res.codexNew = registerCodexMerc(mercId);   // 📖 도감 최초 획득 시 영구 보너스
   return res;
 }
 function rollMany(n){
@@ -4352,7 +5256,8 @@ function showGachaFx(topGrade, onDone){
 const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 연속 자동전투 설정' };
 function openModal(kind){
   rt.modalKind = kind;
-  if(kind === 'roster'){ rt.rosterTab = 'party'; rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null; rt.gearFilter = 'all'; }
+  if(kind === 'tavern'){ rt.tavTab = 'recruit'; }
+  if(kind === 'roster'){ rt.rosterTab = 'party'; rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null; rt.gearFilter = 'all'; rt.gearSynth = null; }
   $('#modal-title').textContent = kind === 'guide' ? (rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드') : (MODAL_TITLES[kind] || '');
   $('#modal-backdrop').classList.remove('hidden');
   refreshModal();
@@ -4413,6 +5318,12 @@ function resultCardHtml(r, idx){
   </div>`;
 }
 function renderTavern(){
+  const tab = rt.tavTab === 'combo' ? 'combo' : 'recruit';
+  const tabs = `<nav class="rs-tabs tv-tabs" role="tablist" aria-label="주점 모집·용병 조합 전환">
+    <button class="rs-tab${tab === 'recruit' ? ' sel' : ''}" data-act="tavern-tab" data-tab="recruit" role="tab" aria-selected="${tab === 'recruit'}">🍺 용병 모집</button>
+    <button class="rs-tab${tab === 'combo' ? ' sel' : ''}" data-act="tavern-tab" data-tab="combo" role="tab" aria-selected="${tab === 'combo'}">⚗️ 용병 조합</button>
+  </nav>`;
+  if(tab === 'combo') return tabs + renderTavernCombo();
   const pityLeft = Math.max(0, 80 - state.pity);
   const haveUnion = UNION_IDS.filter(id => state.owned[id]).length;
   const canUnion = haveUnion === UNION_IDS.length;
@@ -4440,7 +5351,7 @@ function renderTavern(){
     resHtml = arr.map(resultCardHtml).join('');
   }
   const can1 = state.gold >= 300, can10 = state.gold >= 2700;
-  return `
+  return tabs + `
   ${unionHtml}
   <div class="pity-box">
     <div class="pity-row"><span>다음 SSR까지</span><b>${pityLeft}회</b></div>
@@ -4474,9 +5385,63 @@ function renderTavern(){
       · SSR 천장: 1~69회차 1.5%, 70회차 10%부터 매 회차 +10%p, 79회차 100% — 80회 이내 확정. 카운터는 이월됩니다.<br>
       · MASTER(사천왕)는 위 천장·확률 상승과 무관한 순수 0.3% 확률로만 등장합니다.<br>
       · LEGENDARY(천상의 주신 아스텔)는 주점 가챠에 등장하지 않으며, 주점 상단 [👑 사천왕 조합]에서 사천왕 4명을 모두 보유하면 소환됩니다.<br>
-      · 별 1개당 스탯 +8%, 같은 용병 중복 시 별이 오릅니다.
+      · 별 1개당 스탯 +8%, 같은 용병 중복 시 별이 오릅니다.<br>
+      · ⚗️ <b>[용병 조합]</b> 탭에서 재료를 모아 사천왕을 확정 조합하거나, 남는 N/R/SR 용병 2명을 합성해 상위 등급을 뽑을 수 있습니다.<br>
+      · 📖 도감: 새 용병·장비를 <b>최초</b> 획득할 때마다 영구 보너스가 쌓입니다(용병 HP +2%·ATK +1% / 장비 DEF +2%·ATK +1%).
     </div>
   </details>`;
+}
+/* ⚗️ 용병 조합 탭 — 확정 사천왕 레시피 4종 + 등급 합성 */
+function renderTavernCombo(){
+  const recipes = COMBO_RECIPES.map(rc => {
+    const m = MERC[rc.result], g = GRADE[m.grade];
+    const mats = rc.mats.map(id => {
+      const mm = MERC[id], have = !!state.owned[id];
+      const extra = have && state.owned[id].star > 1 ? ` ★${state.owned[id].star}` : '';
+      return `<span class="cm-mat ${have ? 'on' : 'off'}"><img src="assets/dot/${mm.sprite}.png" alt="">${mm.short}${extra}</span>`;
+    }).join('<span class="cm-plus">+</span>');
+    const ok = comboReady(rc);
+    const goldCls = state.gold >= rc.gold ? '' : ' lack';
+    return `<div class="cm-card${ok ? ' ready' : ''}" data-recipe="${rc.result}">
+      <div class="cm-head">
+        <div class="cm-face"><img src="assets/dot/${m.sprite}.png" alt=""></div>
+        <div class="cm-info">
+          <div class="cm-name"><em>${m.grade}</em>${m.name}</div>
+          <div class="cm-sub">${m.role} · ${m.weight.toFixed(1)}kg · ${(CARDS[rc.result] || []).slice(0, 2).map(c => c.name).join(' · ')}</div>
+        </div>
+      </div>
+      <div class="cm-mats">${mats}<span class="cm-plus">+</span><span class="cm-gold${goldCls}">${fmt(rc.gold)}G</span></div>
+      <button class="cm-btn" data-act="combo-recipe" data-result="${rc.result}" ${ok ? '' : 'disabled'}>⚗️ 확정 조합 → ${m.short} 제작</button>
+    </div>`;
+  }).join('');
+  const grades = MERC_SYNTH_ORDER.map(gr => {
+    const cfg = MERC_SYNTH[gr];
+    const n = gradeCopyCount(gr);
+    const goldOk = state.gold >= cfg.gold;
+    const can = n >= 2 && goldOk;
+    const gd = GRADE[gr], nd = GRADE[cfg.next];
+    return `<div class="cm-grade-row" data-grade="${gr}">
+      <div class="cm-grade-tags">
+        <span class="cm-gtag" style="background:${gd.c}">${gr}</span><span class="cm-arrow">＋</span>
+        <span class="cm-gtag" style="background:${gd.c}">${gr}</span><span class="cm-arrow">→</span>
+        <span class="cm-gtag" style="background:${nd.c}">${cfg.next}</span>
+      </div>
+      <div class="cm-grade-mid">
+        <div class="cm-grade-t">${gr} 2명 → ${cfg.next} 랜덤 1명</div>
+        <div class="cm-grade-s">여유 ${gr} 용병 <b>${n}명</b> · 미출전 우선 소모 · <b>${fmt(cfg.gold)}G</b></div>
+      </div>
+      <button class="cm-grade-btn" data-act="combo-grade" data-grade="${gr}" ${can ? '' : 'disabled'}>합성<small>${fmt(cfg.gold)}G</small></button>
+    </div>`;
+  }).join('');
+  return `
+  <div class="sec-title">① 확정 사천왕 조합 (레시피 4종)</div>
+  <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">가챠 0.3% 운에 기대지 않고, 모은 용병 2명 + 골드로 사천왕을 확정 제작합니다. 재료는 각 1명씩 소모되며(중복 보유분은 ★ 1개만 차감), 출전 용병이 모자라게 남으면 남은 용병으로 자동 편성됩니다.</div>
+  ${recipes}
+  <div class="sec-title">② 등급 합성 (세븐나이츠식 진화)</div>
+  <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">미출전 용병(또는 출전 용병의 중복 여유분) 같은 등급 2명 + 골드로 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
+  ${grades}
+  <div class="sec-title">③ 사천왕 조합 → 아스텔</div>
+  <div class="union-note" style="margin-top:0;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border)">사천왕 4명(프레이야 · 아리아 · 이그니스 · 세라피나)을 모두 모으면 <b>[🍺 용병 모집]</b> 탭 맨 위의 <b>[👑 사천왕 조합]</b>에서 레전더리 [천상의 주신 아스텔]을 조합 소환할 수 있습니다.</div>`;
 }
 function renderRoster(){
   const cap = capacity(), w = totalWeight();
@@ -4536,6 +5501,7 @@ function renderRoster(){
     <div class="load-note">마구간 Lv.${state.fac.stable} <b>${STABLE_CAP[state.fac.stable-1]}kg</b>${qm ? ' + 고든 보급 <b>+15kg</b>' : ' · 고든 출전 시 +15kg'} · 용병 ${r1(w - fw).toFixed(1)}kg + 식량 ${fw.toFixed(1)}kg</div>
     ${over > 1e-9 ? `<div class="warn-text">⚠ ${over.toFixed(1)}kg 초과 — 이대로는 출발할 수 없습니다.</div>` : `<div class="load-note" style="margin-top:2px">여유 적재 <b>${(cap - w).toFixed(1)}kg</b></div>`}
   </div>
+  ${codexBoxHtml()}
 
   <div class="sec-title">출전 용병 (최대 4명 · 왼쪽이 전열)</div>
   <div class="slot-grid">${slots}</div>
@@ -4613,6 +5579,36 @@ function renderGearPicker(){
     <button class="gp-btn" data-act="gear-pick-close">닫기</button>
   </div>`;
 }
+/* ⚗️ 장비 합성 패널 (장비함 상단) */
+function gearSynthPanelHtml(){
+  const rows = GEAR_SYNTH_ORDER.map(gr => {
+    const info = gearSynthInfo(gr);
+    const cfg = info.cfg;
+    const tgtLabel = cfg.target === 'LEGENDARY' ? '보스 전설' : 'SR';
+    const pickTxt = info.count >= 2 ? info.cands.slice(0, 2).map(it => {
+      const d = GEAR_DEFS[it.defId];
+      return `${d.name}${it.lv ? ' +' + it.lv : ''}`;
+    }).join(' + ') : '';
+    const picking = rt.gearSynth === gr && info.can;
+    const confirm = picking ? `<div class="gs-confirm">
+      <div>소모 장비: <b>${pickTxt}</b> → <b>${cfg.target === 'SR' ? '무작위 SR' : '무작위 보스 전설'} 장비 +0</b> 1개 획득<br>정말 합성할까요? 소모 장비 2개는 사라지고 <b>-${fmt(cfg.gold)}G</b>가 차감됩니다.</div>
+      <div class="gs-cbtns"><button class="gs-cbtn yes" data-act="gear-synth-yes" data-grade="${gr}">⚗️ 합성하기 (-${fmt(cfg.gold)}G)</button><button class="gs-cbtn" data-act="gear-synth-no">취소</button></div>
+    </div>` : '';
+    return `<div class="gs-row" data-synth="${gr}">
+      <div class="gs-mid">
+        <div class="gs-name">${gr} 2개 + ${fmt(cfg.gold)}G → ${tgtLabel} 장비 +0</div>
+        <div class="gs-sub">미장착 ${gr} 장비 <b>${info.count}개</b>${info.count >= 2 ? ` · 자동 선택: ${pickTxt}` : ' · 2개 이상 필요'}</div>
+      </div>
+      <span class="gs-count${info.count >= 2 ? '' : ' off'}">${info.count}/2</span>
+      <button class="gs-btn" data-act="gear-synth" data-grade="${gr}" ${info.can ? '' : 'disabled'}>합성</button>
+    </div>${confirm}`;
+  }).join('');
+  return `<div class="gs-panel">
+    <div class="gs-title">⚗️ 장비 합성 <span>미장착만 · 강화 낮은 순 자동 선택</span></div>
+    ${rows}
+    <div class="gs-note">R 2개 + 800G → 무작위 SR 장비 +0 · SR 2개 + 2,500G → 무작위 <b>보스 전용 전설</b> 장비 +0 (8종 중 1종)</div>
+  </div>`;
+}
 /* ⚔️ 장비함 탭 — 부위 필터 · 장착/해제 · +1 강화 · 미장착 분해 */
 function renderGearBag(){
   const filter = (rt.gearFilter === 'weapon' || rt.gearFilter === 'armor') ? rt.gearFilter : 'all';
@@ -4664,6 +5660,7 @@ function renderGearBag(){
   const filters = [['all','전체'],['weapon','⚔️ 무기'],['armor','🛡️ 방어구']];
   return renderRosterTabs('gear') + `
   <div class="gb-bar"><span>보유 장비 <b>${counts.all}</b>종 · 장착 <b>${countEquipped()}</b></span><span>🪙 <b>${fmt(state.gold)}G</b></span></div>
+  ${gearSynthPanelHtml()}
   <div class="gb-filters">${filters.map(([k, label]) => `<button class="gb-filter${filter === k ? ' sel' : ''}" data-act="gear-filter" data-filter="${k}">${label} (${counts[k]})</button>`).join('')}</div>
   <div class="gear-list">${cards || `<div class="gp-empty">${filter === 'all' ? '보유한 장비가 없습니다.' : '이 부위의 보유 장비가 없습니다.'}<br>스테이지를 클리어하면 일정 확률로 장비가 드롭됩니다.</div>`}</div>
   <div class="gb-note"><b>드롭</b> · 일반 스테이지 35% (S1~S2 R · S3~S4 SR) · 보스(1-5·2-5·3-5·4-5) 45% 보스 전용 전설, 미당첨 시 40% SR<br><b>강화</b> 최대 +10 · <b>분해</b>는 미장착 장비만 가능합니다.</div>`;
@@ -4834,6 +5831,15 @@ function renderGuideUnion(){
     <p><b>${ast.name}</b> · ${ast.role} · ${ast.weight.toFixed(1)}kg. 같은 등급 대비 <b>기본 체력 ×3 · 공격력 ×2</b>. 전술 카드 3장이 모두 <b>전체공격</b>입니다.</p>
     <div class='gd-note' style='margin:6px 0 7px'><b>고유 패시브(공격 적중 시)</b> — 1% 확률로 적 <b>즉사</b> · 10% 확률로 적 <b>현재 체력의 50%를 깎습니다(반감)</b>.</div>
     ${astCards}
+  </div>
+  <div class='gd-card acc'><h4>⚗️ 용병 조합 — 사천왕 확정 제작 · 등급 합성</h4>
+    <p>주점의 <b>[⚗️ 용병 조합]</b> 탭에서 추첨 운 없이 사천왕을 확정 제작할 수 있습니다.</p>
+    ${COMBO_RECIPES.map(rc => `<div class='gd-row'><span>${rc.mats.map(id => MERC[id].short).join(' + ')} <span style='color:var(--sub)'>→</span> <b>${MERC[rc.result].short}</b></span><b>${fmt(rc.gold)}G</b></div>`).join('')}
+    <div class='gd-note'>등급 합성: <b>N+N → R (${fmt(MERC_SYNTH.N.gold)}G)</b> · <b>R+R → SR (${fmt(MERC_SYNTH.R.gold)}G)</b> · <b>SR+SR → SSR (${fmt(MERC_SYNTH.SR.gold)}G)</b> — 미출전·중복 여유분 2명을 소모해 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
+  </div>
+  <div class='gd-card acc'><h4>📖 도감 영구 보너스</h4>
+    <p><b>새 용병 1종</b> 최초 획득 → 전체 용병 <b>HP +2% · ATK +1%</b> · <b>새 장비 1종</b> 최초 획득 → 전체 용병 <b>DEF +2% · ATK +1%</b>. 도감 기록은 영구히 남으며 기존 보유 용병·장비도 자동 등록됩니다.</p>
+    <div class='gd-note'>${codexSummaryLine()}</div>
   </div>`;
 }
 function renderGuideGear(){
@@ -4864,7 +5870,8 @@ function renderGuideGear(){
     ${gradeCost}
     <div class='gd-note'><b>분해</b>는 <b>미장착 장비만</b> 가능하며 기본값 ×(1 + 0.3 × 강화 단계)의 골드를 돌려받습니다(장착 중 분해 불가).<br>
     <b>일반 스테이지</b> 승리 시 35% 확률로 장비 드롭 — S1~S2는 공용 R 4종, S3~S4는 공용 SR 4종. 보스 전설 미당첨 시 40% 확률로 공용 SR이 드롭됩니다.<br>
-    <b>공용 R:</b> 철제 장검 · 사냥꾼 석궁 · 가죽 갑옷 · 철제 사슬갑옷 / <b>공용 SR:</b> 은빛 미늘창 · 비전 지팡이 · 미스릴 흉갑 · 순례자의 성광 로브</div>
+    <b>공용 R:</b> 철제 장검 · 사냥꾼 석궁 · 가죽 갑옷 · 철제 사슬갑옷 / <b>공용 SR:</b> 은빛 미늘창 · 비전 지팡이 · 미스릴 흉갑 · 순례자의 성광 로브<br>
+    <b>장비 합성:</b> 장비함 상단 [⚗️ 장비 합성] — 미장착 R 2개 + ${fmt(GEAR_SYNTH.R.gold)}G → 무작위 SR +0 · 미장착 SR 2개 + ${fmt(GEAR_SYNTH.SR.gold)}G → 무작위 보스 전용 전설 +0.</div>
   </div>`;
 }
 function renderGuide(){
@@ -5034,6 +6041,22 @@ $('#modal-body').addEventListener('click', (e) => {
   if(act === 'pull1'){ doPull(1); return; }
   if(act === 'pull10'){ doPull(10); return; }
   if(act === 'union-summon'){ unionSummon(); return; }
+  if(act === 'tavern-tab'){
+    rt.tavTab = el.dataset.tab === 'combo' ? 'combo' : 'recruit';
+    sfx('click'); refreshModal();
+    const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
+    return;
+  }
+  if(act === 'combo-recipe'){
+    const r = comboRecipe(el.dataset.result);
+    if(!r.ok){ sfx('click'); toast(r.msg); }
+    return;
+  }
+  if(act === 'combo-grade'){
+    const r = comboGrade(el.dataset.grade);
+    if(!r.ok){ sfx('click'); toast(r.msg); }
+    return;
+  }
   if(act === 'deploy'){
     const id = el.dataset.id;
     if(!id){
@@ -5073,9 +6096,27 @@ $('#modal-body').addEventListener('click', (e) => {
   }
   if(act === 'roster-tab'){
     rt.rosterTab = el.dataset.tab === 'gear' ? 'gear' : 'party';
-    rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null;
+    rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null; rt.gearSynth = null;
     sfx('click'); refreshModal();
     const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
+    return;
+  }
+  if(act === 'gear-synth'){
+    const gr = el.dataset.grade;
+    const info = gearSynthInfo(gr);
+    if(!info){ sfx('click'); return; }
+    if(!info.count || info.count < 2){ sfx('click'); toast(`미장착 ${gr} 장비가 2개 이상 필요합니다.`); return; }
+    if(!info.goldOk){ sfx('click'); toast(`골드가 부족합니다. (${fmt(info.cfg.gold)}G 필요)`); return; }
+    rt.gearSynth = (rt.gearSynth === gr) ? null : gr; rt.gearEquip = null; rt.gearSalvage = null;
+    sfx('click'); refreshModal();
+    return;
+  }
+  if(act === 'gear-synth-no'){ rt.gearSynth = null; sfx('click'); refreshModal(); return; }
+  if(act === 'gear-synth-yes'){
+    const r = synthGear(el.dataset.grade);
+    rt.gearSynth = null;
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
+    refreshModal();
     return;
   }
   if(act === 'gear-filter'){
@@ -5240,8 +6281,9 @@ function resetAllData(){
   rt.busy = false; rt.mode = 'idle'; rt.battle = null;
   rt.floats = []; rt.parts = []; rt.fx = []; rt.log = []; rt.selected = null;
   rt.lastPull = null; rt.pendingReveal = null;
+  rt.tavTab = 'recruit'; rt.gearSynth = null;
   rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
-  state = defaultState();
+  state = sanitize(defaultState());
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
   saveState();
   hideModalSilent();
@@ -5463,10 +6505,18 @@ window.__BOA__ = {
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER,
   GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
+  GEAR_SYNTH, GEAR_SYNTH_ORDER, COMBO_RECIPES, MERC_SYNTH, MERC_SYNTH_ORDER, CODEX_BONUS, ENEMY_BASIC_SKILL,
   gearStatAt, gearBonus, gearById, gearEquippedBy, gearUpgradeCost, gearSalvageValue, rollGearDrop,
-  drawErrors, imgStats, setAuto,
+  gearSynthCandidates, gearSynthInfo, synthGear,
+  comboRecipe, comboGrade, gradeCopyCount, gradeCopyList, comboReady, consumeMercOne, ensurePartyAfterConsume,
+  codexData, codexBonus, registerCodexMerc, registerCodexGear, codexSummaryLine, codexBoxHtml,
+  pickEnemySkill, enemySkillTargets, enemySkillAct, enemyAct, drawIntentBadge, addFx, launchProjectile,
+  renderTavern, renderTavernCombo, renderGearBag,
+  drawErrors, imgStats, setAuto, saveState,
   GUIDE_TABS, TOUR_STEPS, renderGuide, openModal, closeModal, markTourSeen, updateTourUi,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
+  makeAlly, makeEnemy, layoutUnits, buildQueue,
+  get battleToken(){ return battleToken; },
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
   /* 검수용: 지정한 이펙트를 적 하나에 재생 (게임 상태에는 영향 없음) */
