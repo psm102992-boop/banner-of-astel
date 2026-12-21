@@ -119,7 +119,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   box-shadow:0 0 8px rgba(230,195,106,.5);}
 
 #vp-result{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:6;}
-.res-ribbon{padding:10px 26px;font-size:19px;font-weight:700;letter-spacing:1px;text-align:center;line-height:1.35;
+.res-ribbon{padding:10px 26px;max-width:94%;white-space:pre-line;font-size:19px;font-weight:700;letter-spacing:1px;text-align:center;line-height:1.35;
   background:linear-gradient(180deg,rgba(36,26,21,.95),rgba(18,13,11,.95));
   border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);color:var(--brass-hi);
   text-shadow:0 2px 0 #000;box-shadow:0 0 26px rgba(230,195,106,.35);animation:ribbonIn .38s ease-out;}
@@ -518,6 +518,97 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 @media (min-width:560px) and (min-height:741px){
   #viewport{max-height:46dvh;}
 }
+
+/* ⚔️ 장비함 · 장비 칸 */
+.rs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;}
+.rs-tab{min-height:44px;padding:4px 6px;border-radius:7px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);
+  font-size:11.5px;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
+.rs-tab small{font-size:8.5px;font-weight:700;color:var(--sub);background:#150e0b;border:1px solid var(--border);border-radius:8px;padding:0 5px;line-height:1.5;}
+.rs-tab.sel{border-color:var(--brass);color:var(--brass-hi);background:linear-gradient(180deg,#4a3520,#2a1d14);
+  box-shadow:inset 0 0 0 1px rgba(230,195,106,.35), 0 0 10px rgba(201,151,58,.22);}
+.rs-tab.sel small{color:var(--brass-hi);border-color:rgba(230,195,106,.5);}
+.rs-tab:active{transform:translateY(1px);}
+.m-card{display:flex;flex-direction:column;}
+.m-card .m-row{border-radius:7px 7px 0 0;}
+.m-gear{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px 6px 6px;border:1.5px solid var(--border);border-top:1px solid rgba(77,74,82,.7);
+  border-radius:0 0 7px 7px;background:#17110e;}
+.m-card.dep .m-gear{border-color:var(--brass);}
+.gear-chip{min-width:0;min-height:42px;padding:4px 7px;border-radius:6px;border:1.5px solid #4d4a52;background:linear-gradient(180deg,#2a1f18,#181210);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;line-height:1.25;}
+.gear-chip i{font-style:normal;font-size:8.5px;color:var(--sub);font-weight:700;}
+.gear-chip span{display:block;max-width:100%;font-size:10px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gear-chip.on span{color:var(--text);}
+.gear-chip.g-R{border-color:var(--gR);} .gear-chip.g-SR{border-color:var(--gSR);}
+.gear-chip.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:0 0 7px rgba(255,215,0,.32), inset 0 0 6px rgba(255,215,0,.1);}
+.gear-chip.g-LEGENDARY.on span{color:#FFE9A0;}
+.gear-chip:active{transform:translateY(1px);}
+
+.gp-head{padding:8px 10px;border-radius:8px;background:#150e0b;border:1px solid var(--border);margin-bottom:8px;}
+.gp-title{font-size:12.5px;font-weight:700;color:var(--brass-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gp-cur{font-size:10px;color:var(--sub);margin-top:3px;line-height:1.45;}
+.gp-cur b{color:var(--green-hi);}
+.gp-list{display:flex;flex-direction:column;gap:5px;}
+.gp-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:6px 8px;border-radius:7px;min-height:48px;
+  border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);}
+.gp-row.g-R{border-color:var(--gR);} .gp-row.g-SR{border-color:var(--gSR);}
+.gp-row.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:inset 0 0 8px rgba(255,215,0,.12);}
+.gp-row.cur{border-color:var(--brass-hi);box-shadow:0 0 0 1px rgba(230,195,106,.5), 0 0 9px rgba(230,195,106,.3);}
+.gp-row:active{transform:scale(.99);}
+.gp-mid{flex:1;min-width:0;}
+.gp-name{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gp-name em{font-style:normal;font-size:8.5px;color:#1a120e;padding:1px 4px;border-radius:2px;font-weight:700;flex:none;}
+.gp-stats{font-size:9.5px;color:#c9d8c0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gp-tag{flex:none;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;
+  background:#241a15;color:var(--brass-hi);border:1px solid rgba(201,151,58,.5);}
+.gp-tag.on{background:var(--green);color:#0e1710;border-color:#3e6b42;}
+.gp-tag.other{background:#2e2440;color:#cfc4e6;border-color:#5a4a78;}
+.gp-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;}
+.gp-foot.three{grid-template-columns:1fr 1fr 1fr;}
+.gp-btn{min-height:44px;padding:4px 6px;border-radius:7px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);
+  font-size:10.5px;font-weight:700;color:var(--text);}
+.gp-btn.danger{border-color:#8f3a3a;color:#ffb9b0;}
+.gp-btn:active{transform:translateY(1px);}
+.gp-empty{padding:16px 10px;border-radius:8px;border:1.5px dashed #4a3b2d;color:var(--sub);font-size:10.5px;text-align:center;line-height:1.55;}
+
+.gb-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:#150e0b;border:1px solid var(--border);font-size:10.5px;color:var(--sub);margin-bottom:7px;}
+.gb-bar b{font-size:14px;color:var(--brass-hi);}
+.gb-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px;}
+.gb-filter{min-height:40px;padding:3px 4px;border-radius:7px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);
+  font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gb-filter.sel{border-color:var(--brass);color:var(--brass-hi);background:linear-gradient(180deg,#4a3520,#2a1d14);box-shadow:inset 0 0 0 1px rgba(230,195,106,.35);}
+.gb-filter:active{transform:translateY(1px);}
+.gear-list{display:flex;flex-direction:column;gap:6px;}
+.gear-card{padding:7px 8px;border-radius:8px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);}
+.gear-card.g-R{border-color:var(--gR);} .gear-card.g-SR{border-color:var(--gSR);}
+.gear-card.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:0 0 10px rgba(255,215,0,.28), inset 0 0 8px rgba(255,215,0,.1);}
+.gear-card.equipped{background:linear-gradient(180deg,#34261c,#1b1410);}
+.gc-head{display:flex;align-items:center;gap:5px;min-width:0;}
+.gc-grade{flex:none;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:3px;color:#1a120e;line-height:1.3;}
+.gc-name{flex:1;min-width:0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gc-lv{flex:none;font-size:12px;font-weight:700;color:var(--brass-hi);}
+.gear-card.g-LEGENDARY .gc-lv{color:#FFD700;}
+.gc-sub{font-size:9.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gc-sub b{color:var(--green-hi);}
+.gc-stats{display:flex;flex-wrap:wrap;gap:2px 9px;margin-top:4px;font-size:10px;color:#c9d8c0;line-height:1.35;}
+.gc-stats b{color:var(--brass-hi);font-weight:700;}
+.gc-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.gc-btn{flex:1 1 84px;min-height:42px;padding:4px 5px;border-radius:6px;border:1.5px solid #6b5230;
+  background:linear-gradient(180deg,#3a2a20,#231913);font-size:10px;font-weight:700;color:var(--text);line-height:1.25;}
+.gc-btn.up{background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border-color:#6b4a17;color:#241a12;}
+.gc-btn.danger{border-color:#8f3a3a;color:#ffb9b0;background:linear-gradient(180deg,#3a2222,#1c1212);}
+.gc-btn:disabled{opacity:.42;filter:saturate(.4);}
+.gc-btn:active{transform:translateY(1px);}
+.gc-targets{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;padding:6px;border-radius:6px;border:1px solid rgba(201,151,58,.45);background:#150e0b;}
+.gc-targets span{font-size:9.5px;color:var(--brass-hi);font-weight:700;flex:none;}
+.gc-tbtn{min-height:38px;padding:3px 8px;border-radius:5px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);font-size:10px;font-weight:700;color:var(--text);}
+.gc-tbtn.cur{border-color:var(--brass-hi);color:var(--brass-hi);}
+.gc-tbtn.cancel{border-color:var(--border);color:var(--sub);}
+.gc-confirm{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px;padding:5px 7px;border-radius:6px;
+  border:1px solid #8f3a3a;background:#2a1214;font-size:10px;color:#ffd9d2;line-height:1.4;}
+.gc-confirm button{min-height:36px;padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;border:1px solid #8f3a3a;background:#5a2128;color:#ffd9d2;flex:none;}
+.gc-confirm button.keep{border-color:var(--border);background:#2a1f18;color:var(--text);}
+.gb-note{margin-top:9px;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border);font-size:9.5px;color:var(--sub);line-height:1.55;}
+.gb-note b{color:var(--brass-hi);}
 </style>
 </head>
 <body>
@@ -746,6 +837,234 @@ const FOODS = {
 };
 const FOOD_ORDER = ['hardtack','jerk','mead'];
 
+/* ══════════════════════════════════════════════════════════
+   ⚔️ 전용 장비 시스템 — 장비 정의 · 강화 · 분해 · 보스 전용 전설
+   ══════════════════════════════════════════════════════════ */
+const GEAR_MAX_LV = 10;
+const GEAR_SLOTS = ['weapon','armor'];
+const GEAR_SLOT_INFO = {
+  weapon: { name:'무기',   icon:'⚔️' },
+  armor:  { name:'방어구', icon:'🛡️' },
+};
+// base: +0 스탯 · perLv: 강화 1단계당 증가량 (실제 스탯 = base + perLv × lv, lv 0~10)
+const GEAR_DEFS = {
+  /* ── 공용 R (S1~S2 일반 스테이지 드롭) ── */
+  iron_longsword:  { name:'철제 장검',       slot:'weapon', grade:'R', base:{hp:60,  atk:8,  def:2,  spd:0},   perLv:{hp:14,  atk:2,   def:1,   spd:0.10} },
+  hunter_crossbow: { name:'사냥꾼 석궁',     slot:'weapon', grade:'R', base:{hp:40,  atk:10, def:0,  spd:0.5}, perLv:{hp:10,  atk:2.4, def:0,   spd:0.20} },
+  leather_armor:   { name:'가죽 갑옷',       slot:'armor',  grade:'R', base:{hp:150, atk:0,  def:9,  spd:0},   perLv:{hp:34,  atk:0.4, def:2.2, spd:0} },
+  chain_mail:      { name:'철제 사슬갑옷',   slot:'armor',  grade:'R', base:{hp:180, atk:2,  def:7,  spd:0},   perLv:{hp:40,  atk:0.6, def:1.8, spd:0.05} },
+  /* ── 공용 SR (S3~S4 일반 · 보스 미당첨 드롭) ── */
+  silver_halberd:  { name:'은빛 미늘창',     slot:'weapon', grade:'SR', base:{hp:120, atk:17, def:4,  spd:0.5}, perLv:{hp:28,  atk:3.8, def:1.2, spd:0.20} },
+  arcane_staff:    { name:'비전 지팡이',     slot:'weapon', grade:'SR', base:{hp:90,  atk:20, def:2,  spd:1},   perLv:{hp:22,  atk:4.4, def:0.8, spd:0.30} },
+  mithril_cuirass: { name:'미스릴 흉갑',     slot:'armor',  grade:'SR', base:{hp:280, atk:2,  def:18, spd:0},   perLv:{hp:64,  atk:0.6, def:4.0, spd:0.10} },
+  pilgrim_robe:    { name:'순례자의 성광 로브', slot:'armor', grade:'SR', base:{hp:230, atk:5, def:13, spd:0.5}, perLv:{hp:52, atk:1.2, def:2.9, spd:0.15} },
+  /* ── 보스 전용 전설 (1-5 ~ 4-5 보스 드롭) ── */
+  gross_axe:       { name:'야수왕의 피묻은 도끼',   slot:'weapon', grade:'LEGENDARY', base:{hp:320, atk:40, def:8,  spd:0.5}, perLv:{hp:74,  atk:9.2,  def:2.2, spd:0.30} },
+  gross_mail:      { name:'야수왕의 강철 모피갑',   slot:'armor',  grade:'LEGENDARY', base:{hp:900, atk:6,  def:44, spd:0},   perLv:{hp:190, atk:1.4,  def:10,  spd:0.10} },
+  penitent_mace:   { name:'참회자의 심판 철퇴',     slot:'weapon', grade:'LEGENDARY', base:{hp:360, atk:42, def:12, spd:0},   perLv:{hp:82,  atk:9.5,  def:3.0, spd:0.20} },
+  penitent_plate:  { name:'고행자의 가시 판금',     slot:'armor',  grade:'LEGENDARY', base:{hp:840, atk:10, def:48, spd:0},   perLv:{hp:176, atk:2.2,  def:11,  spd:0} },
+  morvan_greatsword:{ name:'성채 수호자의 대검',    slot:'weapon', grade:'LEGENDARY', base:{hp:380, atk:46, def:14, spd:0.5}, perLv:{hp:86,  atk:10.4, def:3.4, spd:0.30} },
+  morvan_plate:    { name:'성채 흑철 중갑',         slot:'armor',  grade:'LEGENDARY', base:{hp:880, atk:8,  def:52, spd:0},   perLv:{hp:186, atk:1.8,  def:12,  spd:0.10} },
+  lich_staff:      { name:'말라카르의 비전 지팡이', slot:'weapon', grade:'LEGENDARY', base:{hp:420, atk:52, def:16, spd:1},   perLv:{hp:94,  atk:11.8, def:3.8, spd:0.35} },
+  lich_robe:       { name:'영생자의 빙옥 로브',     slot:'armor',  grade:'LEGENDARY', base:{hp:920, atk:12, def:56, spd:0.5}, perLv:{hp:196, atk:2.6,  def:13,  spd:0.15} },
+};
+const GEAR_IDS = Object.keys(GEAR_DEFS);
+const GEAR_POOLS = {
+  R:  GEAR_IDS.filter(id => GEAR_DEFS[id].grade === 'R'),
+  SR: GEAR_IDS.filter(id => GEAR_DEFS[id].grade === 'SR'),
+};
+// 구역(0~3 = S1~S4) 보스 전용 전설 [무기, 방어구]
+const BOSS_GEAR = [
+  ['gross_axe', 'gross_mail'],
+  ['penitent_mace', 'penitent_plate'],
+  ['morvan_greatsword', 'morvan_plate'],
+  ['lich_staff', 'lich_robe'],
+];
+const GEAR_DROP_RATE = { normal: 0.35, bossLegendary: 0.45, bossSR: 0.40 };
+// +0 → +1 … +9 → +10 강화 비용 (등급별 10단계)
+const GEAR_UPG_COST = {
+  R:         [200, 320, 500, 780, 1200, 1850, 2850, 4400, 6800, 10500],
+  SR:        [450, 720, 1120, 1750, 2700, 4150, 6400, 9900, 15200, 23500],
+  LEGENDARY: [900, 1450, 2300, 3600, 5600, 8600, 13200, 20400, 31500, 48500],
+};
+const GEAR_SALVAGE_BASE = { R: 150, SR: 400, LEGENDARY: 1200 };
+
+function gearStatAt(defId, lv){
+  const d = GEAR_DEFS[defId];
+  if(!d) return { hp:0, atk:0, def:0, spd:0 };
+  const L = clamp(Math.round(Number(lv) || 0), 0, GEAR_MAX_LV);
+  return {
+    hp:  Math.round(d.base.hp  + d.perLv.hp  * L),
+    atk: Math.round(d.base.atk + d.perLv.atk * L),
+    def: Math.round(d.base.def + d.perLv.def * L),
+    spd: r1(d.base.spd + d.perLv.spd * L),
+  };
+}
+function gearById(uid){
+  if(!uid || !Array.isArray(state.gearInv)) return null;
+  return state.gearInv.find(g => g.uid === uid) || null;
+}
+function equippedUid(mercId, slot){
+  const e = state.equipped && state.equipped[mercId];
+  return (e && e[slot]) ? e[slot] : null;
+}
+function gearEquippedBy(uid){
+  const eq = state.equipped || {};
+  for(const id of MERC_IDS){
+    const e = eq[id]; if(!e) continue;
+    for(const s of GEAR_SLOTS){ if(e[s] === uid) return id; }
+  }
+  return null;
+}
+function gearBonus(mercId){
+  const out = { hp:0, atk:0, def:0, spd:0 };
+  const e = state.equipped && state.equipped[mercId];
+  if(!e) return out;
+  for(const slot of GEAR_SLOTS){
+    const uid = e[slot]; if(!uid) continue;
+    const it = gearById(uid); if(!it) continue;
+    const s = gearStatAt(it.defId, it.lv);
+    out.hp += s.hp; out.atk += s.atk; out.def += s.def; out.spd += s.spd;
+  }
+  out.spd = r1(out.spd);
+  return out;
+}
+function gearUpgradeCost(it){
+  if(!it) return 0;
+  const d = GEAR_DEFS[it.defId];
+  if(!d || it.lv >= GEAR_MAX_LV) return 0;
+  return (GEAR_UPG_COST[d.grade] || GEAR_UPG_COST.R)[it.lv];
+}
+function gearSalvageValue(it){
+  if(!it) return 0;
+  const d = GEAR_DEFS[it.defId];
+  if(!d) return 0;
+  return Math.round((GEAR_SALVAGE_BASE[d.grade] || 100) * (1 + 0.3 * it.lv));
+}
+function newGearUid(){
+  let uid;
+  do { uid = 'g' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); } while(gearById(uid));
+  return uid;
+}
+function grantGear(defId, lv){
+  if(!GEAR_DEFS[defId]) return null;
+  if(!Array.isArray(state.gearInv)) state.gearInv = [];
+  const it = { uid: newGearUid(), defId, lv: clamp(Math.round(Number(lv) || 0), 0, GEAR_MAX_LV) };
+  state.gearInv.push(it);
+  return it;
+}
+function ensureEquipMap(mercId){
+  if(!state.equipped || typeof state.equipped !== 'object') state.equipped = {};
+  if(!state.equipped[mercId] || typeof state.equipped[mercId] !== 'object') state.equipped[mercId] = { weapon:null, armor:null };
+  const e = state.equipped[mercId];
+  if(e.weapon === undefined) e.weapon = null;
+  if(e.armor === undefined) e.armor = null;
+  return e;
+}
+function equipGearTo(mercId, uid){
+  if(!MERC[mercId] || !state.owned[mercId]) return { ok:false, msg:'보유하지 않은 용병입니다.' };
+  const it = gearById(uid);
+  if(!it) return { ok:false, msg:'장비를 찾을 수 없습니다.' };
+  const d = GEAR_DEFS[it.defId], slot = d.slot;
+  const prevOwner = gearEquippedBy(uid);
+  if(prevOwner === mercId) return { ok:true, already:true };
+  if(prevOwner){ ensureEquipMap(prevOwner)[slot] = null; }
+  const e = ensureEquipMap(mercId);
+  const oldUid = e[slot];
+  e[slot] = uid;
+  return { ok:true, oldUid: oldUid === uid ? null : oldUid, movedFrom: prevOwner };
+}
+function unequipUid(uid){
+  const owner = gearEquippedBy(uid);
+  if(!owner) return null;
+  const it = gearById(uid);
+  if(it) ensureEquipMap(owner)[GEAR_DEFS[it.defId].slot] = null;
+  return owner;
+}
+function upgradeGear(uid){
+  const it = gearById(uid);
+  if(!it) return { ok:false, msg:'장비를 찾을 수 없습니다.' };
+  if(it.lv >= GEAR_MAX_LV) return { ok:false, msg:'이미 최대 강화(+10)입니다.' };
+  const cost = gearUpgradeCost(it);
+  if(state.gold < cost) return { ok:false, msg:'골드가 부족합니다. (' + fmt(cost) + 'G 필요)' };
+  state.gold -= cost; it.lv++;
+  return { ok:true, cost, lv: it.lv };
+}
+function salvageGear(uid){
+  const it = gearById(uid);
+  if(!it) return { ok:false, msg:'장비를 찾을 수 없습니다.' };
+  if(gearEquippedBy(uid)) return { ok:false, msg:'장착 중인 장비는 분해할 수 없습니다.' };
+  const val = gearSalvageValue(it);
+  state.gearInv = state.gearInv.filter(g => g.uid !== uid);
+  state.gold += val;
+  return { ok:true, val };
+}
+/* 원정 승리 시 장비 드롭 판정 — 일반 35%(S1~S2 R · S3~S4 SR) / 보스 45% 전설 · 미당첨 시 40% SR */
+function rollGearDrop(st){
+  if(!st) return null;
+  const z = clamp(st.zone | 0, 0, ZONES.length - 1), idx = st.idx | 0;
+  if(idx === 5){
+    if(Math.random() < GEAR_DROP_RATE.bossLegendary){
+      const pool = BOSS_GEAR[z] || BOSS_GEAR[0];
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    if(Math.random() < GEAR_DROP_RATE.bossSR){
+      const pool = GEAR_POOLS.SR;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    return null;
+  }
+  if(Math.random() < GEAR_DROP_RATE.normal){
+    const pool = z >= 2 ? GEAR_POOLS.SR : GEAR_POOLS.R;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  return null;
+}
+function sanitizeGear(s){
+  const inv = [], seen = {};
+  const rawInv = Array.isArray(s.gearInv) ? s.gearInv : [];
+  for(const g of rawInv){
+    if(!g || typeof g !== 'object') continue;
+    const defId = String(g.defId || '');
+    if(!GEAR_DEFS[defId]) continue;
+    let uid = (typeof g.uid === 'string' && g.uid) ? g.uid : ('g' + (inv.length + 1));
+    while(seen[uid]) uid += 'x';
+    seen[uid] = true;
+    inv.push({ uid, defId, lv: clamp(Math.round(Number(g.lv) || 0), 0, GEAR_MAX_LV) });
+  }
+  s.gearInv = inv;
+  const byUid = {}; inv.forEach(g => byUid[g.uid] = g);
+  const eqRaw = (s.equipped && typeof s.equipped === 'object') ? s.equipped : {};
+  const eq = {}, used = {};
+  for(const mercId of MERC_IDS){
+    const e = eqRaw[mercId];
+    if(!e || typeof e !== 'object' || !s.owned[mercId]) continue;
+    const out = { weapon: null, armor: null };
+    for(const slot of GEAR_SLOTS){
+      const u = typeof e[slot] === 'string' ? e[slot] : null;
+      if(!u || !byUid[u] || used[u]) continue;
+      if(GEAR_DEFS[byUid[u].defId].slot !== slot) continue;
+      out[slot] = u; used[u] = mercId;
+    }
+    if(out.weapon || out.armor) eq[mercId] = out;
+  }
+  s.equipped = eq;
+}
+function gearSorted(){
+  const order = { LEGENDARY:0, SR:1, R:2 };
+  return (state.gearInv || []).slice().sort((a, b) => {
+    const da = GEAR_DEFS[a.defId], db = GEAR_DEFS[b.defId];
+    return (order[da.grade] - order[db.grade]) || (b.lv - a.lv)
+      || (GEAR_SLOTS.indexOf(da.slot) - GEAR_SLOTS.indexOf(db.slot)) || da.name.localeCompare(db.name, 'ko');
+  });
+}
+function countEquipped(){
+  let n = 0;
+  const eq = state.equipped || {};
+  for(const id of MERC_IDS){ const e = eq[id]; if(!e) continue; if(e.weapon) n++; if(e.armor) n++; }
+  return n;
+}
+
 // 영지 시설 최대 Lv.20 — 기존 Lv.1~5 곡선 뒤에 Lv.20까지 완만한 누적 곡선으로 연결
 const STABLE_CAP = [120, 165, 215, 270, 330, 395, 465, 540, 620, 705, 795, 890, 990, 1100, 1215, 1335, 1460, 1590, 1725, 1865];
 const FAC_COSTS = {
@@ -833,6 +1152,8 @@ function defaultState(){
     cleared: {},
     fac: { stable:1, forge:1, tavern:1 },
     winStreak: 0, wins: 0, defeats: 0,
+    gearInv: [],
+    equipped: {},
   };
 }
 function sanitize(raw){
@@ -871,6 +1192,7 @@ function sanitize(raw){
   s.party = (Array.isArray(s.party) ? s.party : []).filter((id,i,arr) => MERC[id] && s.owned[id] && arr.indexOf(id) === i).slice(0, 4);
   if(!s.party.length) s.party = Object.keys(s.owned).slice(0, 4);
   if(!s.stage || !/^[1-4]-[1-5]$/.test(s.stage)) s.stage = '1-1';
+  sanitizeGear(s);
   return s;
 }
 let stateLoaded = false;   // 시작 시 기존 저장 데이터를 실제로 불러왔는지
@@ -968,11 +1290,13 @@ function mercStats(id){
   // 천상의 주신 아스텔 — 기본 체력 3배 · 공격력(스킬 데미지) 2배 상향
   const hpMul = id === 'astell' ? 3 : 1;
   const atkMul = id === 'astell' ? 2 : 1;
+  // ⚔️ 장착 장비 보너스 (무기 + 방어구, 레벨 0~10 합산)
+  const gb = gearBonus(id);
   return {
-    hp:  Math.round(rb.hp  * g.mult * lm * sm * hpMul),
-    atk: Math.round(rb.atk * g.mult * lm * sm * fm * atkMul),
-    def: Math.round(rb.def * g.mult * lm * sm * fm),
-    spd: r1(rb.spd * lm * sm),
+    hp:  Math.round(rb.hp  * g.mult * lm * sm * hpMul) + gb.hp,
+    atk: Math.round(rb.atk * g.mult * lm * sm * fm * atkMul) + gb.atk,
+    def: Math.round(rb.def * g.mult * lm * sm * fm) + gb.def,
+    spd: r1(r1(rb.spd * lm * sm) + gb.spd),
   };
 }
 function unitPower(s){ return s.atk*2 + s.def*1.5 + s.hp*0.25 + s.spd*4; }
@@ -1119,6 +1443,7 @@ const rt = {
   modalKind: null, pendingReveal: null, lastPull: null,
   hoverEnemy: null,
   projectiles: [], motionCounts: {}, motionLog: [], autoNextTimer: null,
+  rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
 };
 let battleToken = 0;
 const drawErrors = [];
@@ -3713,11 +4038,21 @@ async function finishExpedition(victory, st, token){
       addLog(`[진행] 다음 스테이지 ${stageInfo(nextKey).label} ${stageInfo(nextKey).name}(으)로 이동!`, 'good');
     }
     const nextLine = advanced ? `\n➡ 다음: ${stageInfo(nextKey).label} ${stageInfo(nextKey).name}` : (state.auto ? `\n🔁 ${st.label} 자동 반복 대기` : '');
+    // 🎁 장비 드롭 — 일반 35%(S1~S2 R · S3~S4 SR) / 보스 45% 보스 전용 전설 · 미당칩 시 40% SR
+    let dropLine = '';
+    const dropDef = rollGearDrop(st);
+    if(dropDef){
+      const got = grantGear(dropDef);
+      const gd = GEAR_DEFS[dropDef];
+      addLog(`[장비 획득] ${gd.grade} ${gd.name} +${got.lv} (${GEAR_SLOT_INFO[gd.slot].name})`, 'good');
+      dropLine = `\n🎁 장비 획득: ${gd.name} +${got.lv}`;
+      sfx('coin');
+    }
     if(wasNew && st.idx === 5){
       addLog(`🚩 ${zone.name}에 아스텔의 배너를 게양했다!`, 'sys');
-      showResult(`🚩 ${zone.name} 정복!\n+${fmt(gold)}G` + nextLine, true);
+      showResult(`🚩 ${zone.name} 정복!\n+${fmt(gold)}G` + dropLine + nextLine, true);
     } else {
-      showResult(`원정 성공!\n+${fmt(gold)}G` + nextLine, true);
+      showResult(`원정 성공!\n+${fmt(gold)}G` + dropLine + nextLine, true);
     }
   } else {
     state.winStreak = 0; state.defeats++;
@@ -3868,7 +4203,7 @@ function consumeMercCopy(id){
   if(!o) return false;
   // 중복분(별)이 남아 있으면 1개만 소모해 별 -1, 1성뿐이면 보유 목록에서 제거(미보유 → 재획득 가능)
   if(o.star > 1){ o.star -= 1; }
-  else { delete state.owned[id]; }
+  else { delete state.owned[id]; if(state.equipped) delete state.equipped[id]; }
   state.party = state.party.filter(x => x !== id);
   return true;
 }
@@ -3927,6 +4262,7 @@ function showGachaFx(topGrade, onDone){
 const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 연속 자동전투 설정' };
 function openModal(kind){
   rt.modalKind = kind;
+  if(kind === 'roster'){ rt.rosterTab = 'party'; rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null; rt.gearFilter = 'all'; }
   $('#modal-title').textContent = MODAL_TITLES[kind] || '';
   $('#modal-backdrop').classList.remove('hidden');
   refreshModal();
@@ -3943,7 +4279,7 @@ function hideModalSilent(){
 function refreshModal(){
   const body = $('#modal-body');
   if(rt.modalKind === 'tavern') body.innerHTML = renderTavern();
-  else if(rt.modalKind === 'roster') body.innerHTML = renderRoster();
+  else if(rt.modalKind === 'roster') body.innerHTML = renderRosterModal();
   else if(rt.modalKind === 'estate') body.innerHTML = renderEstate();
   else if(rt.modalKind === 'stages') body.innerHTML = renderStages();
   else if(rt.modalKind === 'settings') body.innerHTML = renderSettings();
@@ -4069,21 +4405,23 @@ function renderRoster(){
     </button>`;
   }
 
-  const ownedIds = MERC_IDS.filter(id => state.owned[id]).sort((a, b) =>
-    GRADE_ORDER.indexOf(MERC[a].grade) - GRADE_ORDER.indexOf(MERC[b].grade) || MERC[a].weight - MERC[b].weight);
+  const ownedIds = ownedSortedIds();
   let list = '';
   for(const id of ownedIds){
     const m = MERC[id], o = state.owned[id], s = mercStats(id);
     const dep = state.party.includes(id);
     const skills = (CARDS[id] || []).map(c => c.name).join(' · ');
-    list += `<button class="m-row${dep ? ' dep' : ''}" data-act="deploy" data-id="${id}">
-      <div class="p-face-wrap small"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div>
-      <div class="m-info">
-        <div class="m-line1"><b>${m.name}</b><span class="gbadge" style="background:${GRADE[m.grade].c}">${m.grade}</span><span class="m-role">${m.role}</span>${dep ? '<span class="dep-tag">출전</span>' : ''}</div>
-        <div class="m-line2">Lv.${o.lv} ★${o.star} · <b>${m.weight.toFixed(1)}kg</b> · HP <b>${s.hp}</b> · ATK <b>${s.atk}</b> · DEF <b>${s.def}</b></div>
-        <div class="m-line2">전술 ${skills}</div>
-      </div>
-    </button>`;
+    list += `<div class="m-card${dep ? ' dep' : ''}">
+      <button class="m-row${dep ? ' dep' : ''}" data-act="deploy" data-id="${id}">
+        <div class="p-face-wrap small"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div>
+        <div class="m-info">
+          <div class="m-line1"><b>${m.name}</b><span class="gbadge" style="background:${GRADE[m.grade].c}">${m.grade}</span><span class="m-role">${m.role}</span>${dep ? '<span class="dep-tag">출전</span>' : ''}</div>
+          <div class="m-line2">Lv.${o.lv} ★${o.star} · <b>${m.weight.toFixed(1)}kg</b> · HP <b>${s.hp}</b> · ATK <b>${s.atk}</b> · DEF <b>${s.def}</b></div>
+          <div class="m-line2">전술 ${skills}</div>
+        </div>
+      </button>
+      <div class="m-gear">${gearChipHtml(id, 'weapon')}${gearChipHtml(id, 'armor')}</div>
+    </div>`;
   }
 
   let foodHtml = '';
@@ -4100,7 +4438,7 @@ function renderRoster(){
   const over = w - cap;
   const check = canDepart();
 
-  return `
+  return renderRosterTabs('party') + `
   <div class="load-box">
     <div class="load-head ${cls}"><span>마차 적재</span><b>${w.toFixed(1)} / ${cap} kg</b></div>
     <div class="load-bar ${cls}"><i style="width:${clamp(ratio * 100, 0, 100)}%"></i></div>
@@ -4120,6 +4458,124 @@ function renderRoster(){
     출발 사기 <b>${dm}</b> (전투력 ×${mm.toFixed(2)}) · 식량 계산 <b>${state.party.length}명 × ${zone.days}일 × ${FOODS[state.food].kg.toFixed(1)}kg${qm ? ' × 0.85(고든)' : ''} = ${fw.toFixed(1)}kg</b><br>
     총 적재 <b>${w.toFixed(1)}kg / ${cap}kg</b> · ${check.ok ? '출발 가능 ✅' : check.msg}
   </div>`;
+}
+function ownedSortedIds(){
+  return MERC_IDS.filter(id => state.owned[id]).sort((a, b) =>
+    GRADE_ORDER.indexOf(MERC[a].grade) - GRADE_ORDER.indexOf(MERC[b].grade) || MERC[a].weight - MERC[b].weight);
+}
+function renderRosterTabs(tab){
+  const n = (state.gearInv || []).length;
+  return `<nav class="rs-tabs" role="tablist" aria-label="편성·장비함 전환">
+    <button class="rs-tab${tab === 'party' ? ' sel' : ''}" data-act="roster-tab" data-tab="party" role="tab" aria-selected="${tab === 'party'}">🎒 편성·보급</button>
+    <button class="rs-tab${tab === 'gear' ? ' sel' : ''}" data-act="roster-tab" data-tab="gear" role="tab" aria-selected="${tab === 'gear'}">⚔️ 장비함<small>${n}</small></button>
+  </nav>`;
+}
+function gearChipHtml(mercId, slot){
+  const uid = equippedUid(mercId, slot);
+  const it = uid ? gearById(uid) : null;
+  const def = it ? GEAR_DEFS[it.defId] : null;
+  const info = GEAR_SLOT_INFO[slot];
+  const cls = 'gear-chip' + (def ? ' g-' + def.grade + ' on' : '');
+  const label = def ? (def.name + ' +' + it.lv) : '없음';
+  return `<button class="${cls}" data-act="gear-pick" data-id="${mercId}" data-slot="${slot}" aria-label="${MERC[mercId].short} ${info.name} 장착·교체">
+    <i>${info.icon} ${info.name}</i><span>${label}</span></button>`;
+}
+function renderRosterModal(){
+  if(rt.gearPick) return renderGearPicker();
+  if(rt.rosterTab === 'gear') return renderGearBag();
+  return renderRoster();
+}
+/* 해당 부위 보유 장비 중 선택해 장착·교체·해제하는 선택 패널 */
+function renderGearPicker(){
+  const pick = rt.gearPick || {};
+  const mercId = pick.mercId, slot = pick.slot;
+  const m = MERC[mercId];
+  if(!m || !state.owned[mercId] || !GEAR_SLOT_INFO[slot]){ rt.gearPick = null; return renderRoster(); }
+  const info = GEAR_SLOT_INFO[slot];
+  const curUid = equippedUid(mercId, slot);
+  const curIt = curUid ? gearById(curUid) : null;
+  const curDef = curIt ? GEAR_DEFS[curIt.defId] : null;
+  const list = gearSorted().filter(it => GEAR_DEFS[it.defId].slot === slot);
+  let rows = '';
+  for(const it of list){
+    const d = GEAR_DEFS[it.defId], s = gearStatAt(it.defId, it.lv);
+    const owner = gearEquippedBy(it.uid);
+    const isCur = it.uid === curUid;
+    const tag = isCur ? '<span class="gp-tag on">장착 중</span>'
+      : (owner ? `<span class="gp-tag other">${MERC[owner].short} 사용 중</span>` : '<span class="gp-tag">미장착</span>');
+    rows += `<button class="gp-row g-${d.grade}${isCur ? ' cur' : ''}" data-act="gear-equip" data-id="${mercId}" data-uid="${it.uid}" data-slot="${slot}">
+      <div class="gp-mid">
+        <div class="gp-name"><em style="background:${GRADE[d.grade].c}">${d.grade}</em>${d.name} <span style="color:var(--brass-hi)">+${it.lv}</span></div>
+        <div class="gp-stats">HP +${s.hp} · ATK +${s.atk} · DEF +${s.def} · SPD +${s.spd}</div>
+      </div>${tag}
+    </button>`;
+  }
+  const curTxt = curDef ? `${curDef.name} +${curIt.lv}` : '없음';
+  return renderRosterTabs('party') + `<div class="gp-head">
+    <div class="gp-title">${m.name} · ${info.icon} ${info.name} 선택</div>
+    <div class="gp-cur">현재 장착: <b>${curTxt}</b><br>항목을 누르면 즉시 장착·교체됩니다. 다른 용병이 착용 중이던 장비는 옮겨집니다.</div>
+  </div>
+  <div class="gp-list">${rows || `<div class="gp-empty">보유한 ${info.name} 장비가 없습니다.<br>스테이지를 클리어하면 일정 확률로 장비가 드롭됩니다.</div>`}</div>
+  <div class="gp-foot${curUid ? ' three' : ''}">
+    ${curUid ? `<button class="gp-btn danger" data-act="gear-pick-unequip" data-id="${mercId}" data-slot="${slot}">해제하기</button>` : ''}
+    <button class="gp-btn" data-act="gear-pick-goto" data-slot="${slot}">⚔️ 장비함</button>
+    <button class="gp-btn" data-act="gear-pick-close">닫기</button>
+  </div>`;
+}
+/* ⚔️ 장비함 탭 — 부위 필터 · 장착/해제 · +1 강화 · 미장착 분해 */
+function renderGearBag(){
+  const filter = (rt.gearFilter === 'weapon' || rt.gearFilter === 'armor') ? rt.gearFilter : 'all';
+  const all = gearSorted();
+  const counts = { all: all.length, weapon: 0, armor: 0 };
+  all.forEach(it => { counts[GEAR_DEFS[it.defId].slot]++; });
+  const list = filter === 'all' ? all : all.filter(it => GEAR_DEFS[it.defId].slot === filter);
+  const ownedIds = ownedSortedIds();
+  let cards = '';
+  for(const it of list){
+    const d = GEAR_DEFS[it.defId], s = gearStatAt(it.defId, it.lv);
+    const owner = gearEquippedBy(it.uid);
+    const maxed = it.lv >= GEAR_MAX_LV;
+    const cost = gearUpgradeCost(it);
+    const canUp = !maxed && state.gold >= cost;
+    const sal = gearSalvageValue(it);
+    const picking = !owner && rt.gearEquip === it.uid;
+    let actions = '';
+    if(owner){
+      actions += `<button class="gc-btn" data-act="gear-unequip" data-uid="${it.uid}">해제 (${MERC[owner].short})</button>`;
+    } else if(!picking){
+      actions += `<button class="gc-btn" data-act="gear-equip-open" data-uid="${it.uid}">장착</button>`;
+    }
+    actions += `<button class="gc-btn up" data-act="gear-upgrade" data-uid="${it.uid}" ${canUp ? '' : 'disabled'}>${maxed ? '✨ +10 최대' : `+1 강화 (${fmt(cost)}G)`}</button>`;
+    if(!owner) actions += `<button class="gc-btn danger" data-act="gear-salvage-ask" data-uid="${it.uid}">분해 (+${fmt(sal)}G)</button>`;
+    let targetRow = '';
+    if(picking){
+      targetRow = `<div class="gc-targets"><span>장착할 용병</span>${ownedIds.map(id => {
+        const cur = equippedUid(id, d.slot);
+        return `<button class="gc-tbtn${cur ? ' cur' : ''}" data-act="gear-equip-to" data-uid="${it.uid}" data-id="${id}">${MERC[id].short}${cur ? ' (교체)' : ''}</button>`;
+      }).join('')}<button class="gc-tbtn cancel" data-act="gear-equip-cancel">취소</button></div>`;
+    }
+    let confirmRow = '';
+    if(!owner && rt.gearSalvage === it.uid){
+      confirmRow = `<div class="gc-confirm"><span>정말 분해할까요? +${fmt(sal)}G를 받고 사라집니다.</span><span style="display:flex;gap:5px"><button data-act="gear-salvage-yes" data-uid="${it.uid}">분해</button><button class="keep" data-act="gear-salvage-no">취소</button></span></div>`;
+    }
+    cards += `<div class="gear-card g-${d.grade}${owner ? ' equipped' : ''}" data-uid="${it.uid}" data-def="${it.defId}">
+      <div class="gc-head">
+        <span class="gc-grade" style="background:${GRADE[d.grade].c}">${d.grade}</span>
+        <span class="gc-name">${d.name}</span>
+        <span class="gc-lv">+${it.lv}</span>
+      </div>
+      <div class="gc-sub">${GEAR_SLOT_INFO[d.slot].icon} ${GEAR_SLOT_INFO[d.slot].name} · ${owner ? `<b>${MERC[owner].short}</b> 장착 중` : '미장착'}</div>
+      <div class="gc-stats"><span>HP <b>+${s.hp}</b></span><span>ATK <b>+${s.atk}</b></span><span>DEF <b>+${s.def}</b></span><span>SPD <b>+${s.spd}</b></span></div>
+      <div class="gc-actions">${actions}</div>
+      ${targetRow}${confirmRow}
+    </div>`;
+  }
+  const filters = [['all','전체'],['weapon','⚔️ 무기'],['armor','🛡️ 방어구']];
+  return renderRosterTabs('gear') + `
+  <div class="gb-bar"><span>보유 장비 <b>${counts.all}</b>종 · 장착 <b>${countEquipped()}</b></span><span>🪙 <b>${fmt(state.gold)}G</b></span></div>
+  <div class="gb-filters">${filters.map(([k, label]) => `<button class="gb-filter${filter === k ? ' sel' : ''}" data-act="gear-filter" data-filter="${k}">${label} (${counts[k]})</button>`).join('')}</div>
+  <div class="gear-list">${cards || `<div class="gp-empty">${filter === 'all' ? '보유한 장비가 없습니다.' : '이 부위의 보유 장비가 없습니다.'}<br>스테이지를 클리어하면 일정 확률로 장비가 드롭됩니다.</div>`}</div>
+  <div class="gb-note"><b>드롭</b> · 일반 스테이지 35% (S1~S2 R · S3~S4 SR) · 보스(1-5·2-5·3-5·4-5) 45% 보스 전용 전설, 미당첨 시 40% SR<br><b>강화</b> 최대 +10 · <b>분해</b>는 미장착 장비만 가능합니다.</div>`;
 }
 function renderEstate(){
   let cards = '';
@@ -4343,6 +4799,109 @@ $('#modal-body').addEventListener('click', (e) => {
     sfx('up'); saveState(); updateHud(); renderPartyCards();
     toast(`${f.name} Lv.${state.fac[key]} 업그레이드 완료! ${f.eff(state.fac[key])}`);
     refreshModal();
+    return;
+  }
+  if(act === 'roster-tab'){
+    rt.rosterTab = el.dataset.tab === 'gear' ? 'gear' : 'party';
+    rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null;
+    sfx('click'); refreshModal();
+    const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
+    return;
+  }
+  if(act === 'gear-filter'){
+    rt.gearFilter = (el.dataset.filter === 'weapon' || el.dataset.filter === 'armor') ? el.dataset.filter : 'all';
+    rt.gearEquip = null; rt.gearSalvage = null;
+    sfx('click'); refreshModal();
+    return;
+  }
+  if(act === 'gear-pick'){
+    const id = el.dataset.id, slot = el.dataset.slot;
+    if(!MERC[id] || !state.owned[id] || !GEAR_SLOT_INFO[slot]) return;
+    rt.gearPick = { mercId: id, slot };
+    rt.gearEquip = null; rt.gearSalvage = null;
+    sfx('click'); refreshModal();
+    const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
+    return;
+  }
+  if(act === 'gear-pick-close'){ rt.gearPick = null; sfx('click'); refreshModal(); return; }
+  if(act === 'gear-pick-goto'){
+    rt.gearPick = null; rt.rosterTab = 'gear';
+    rt.gearFilter = GEAR_SLOT_INFO[el.dataset.slot] ? el.dataset.slot : 'all';
+    rt.gearEquip = null; rt.gearSalvage = null;
+    sfx('click'); refreshModal();
+    const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
+    return;
+  }
+  if(act === 'gear-equip'){
+    const id = el.dataset.id, uid = el.dataset.uid;
+    const r = equipGearTo(id, uid);
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
+    const it = gearById(uid), d = GEAR_DEFS[it.defId];
+    sfx('up'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+    let msg = `⚔️ ${MERC[id].short}에게 [${d.name} +${it.lv}] 장착!`;
+    if(r.movedFrom) msg = `⚔️ ${MERC[r.movedFrom].short}에게서 옮겨 ${MERC[id].short}에게 장착!`;
+    else if(r.oldUid){ const old = gearById(r.oldUid); if(old) msg += ` (${GEAR_DEFS[old.defId].name} 장비함으로)`; }
+    toast(msg);
+    return;
+  }
+  if(act === 'gear-pick-unequip'){
+    const id = el.dataset.id, slot = el.dataset.slot;
+    if(MERC[id] && GEAR_SLOT_INFO[slot]){
+      const e = ensureEquipMap(id); const old = e[slot]; e[slot] = null;
+      rt.gearPick = null; sfx('click'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+      if(old) toast('장비를 해제했습니다.');
+    }
+    return;
+  }
+  if(act === 'gear-unequip'){
+    const owner = unequipUid(el.dataset.uid);
+    sfx('click'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+    if(owner) toast(`${MERC[owner].short}의 장비를 해제했습니다.`);
+    return;
+  }
+  if(act === 'gear-equip-open'){
+    rt.gearEquip = el.dataset.uid; rt.gearSalvage = null; sfx('click'); refreshModal();
+    return;
+  }
+  if(act === 'gear-equip-cancel'){
+    rt.gearEquip = null; sfx('click'); refreshModal();
+    return;
+  }
+  if(act === 'gear-equip-to'){
+    const uid = el.dataset.uid, id = el.dataset.id;
+    const r = equipGearTo(id, uid);
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
+    rt.gearEquip = null;
+    const it = gearById(uid), d = GEAR_DEFS[it.defId];
+    sfx('up'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+    toast(`⚔️ ${MERC[id].short}에게 [${d.name} +${it.lv}] 장착!`);
+    return;
+  }
+  if(act === 'gear-upgrade'){
+    const uid = el.dataset.uid;
+    const r = upgradeGear(uid);
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
+    const it = gearById(uid), d = GEAR_DEFS[it.defId];
+    sfx('up'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+    toast(`⚒️ [${d.name}] +${it.lv} 강화 완료! (-${fmt(r.cost)}G)`);
+    return;
+  }
+  if(act === 'gear-salvage-ask'){
+    rt.gearSalvage = el.dataset.uid; rt.gearEquip = null; sfx('click'); refreshModal();
+    return;
+  }
+  if(act === 'gear-salvage-no'){
+    rt.gearSalvage = null; sfx('click'); refreshModal();
+    return;
+  }
+  if(act === 'gear-salvage-yes'){
+    const uid = el.dataset.uid;
+    const it = gearById(uid), nm = it ? GEAR_DEFS[it.defId].name : '';
+    const r = salvageGear(uid);
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
+    rt.gearSalvage = null;
+    sfx('coin'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+    toast(`♻️ [${nm}] 분해 → +${fmt(r.val)}G`);
     return;
   }
   if(act === 'reset-ask'){
@@ -4619,6 +5178,8 @@ window.__BOA__ = {
   rt, canDepart, totalWeight, capacity, foodWeight, departMorale, partyPower,
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER,
+  GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
+  gearStatAt, gearBonus, gearById, gearEquippedBy, gearUpgradeCost, gearSalvageValue, rollGearDrop,
   drawErrors, imgStats, setAuto,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
   get battle(){ return rt.battle; },
