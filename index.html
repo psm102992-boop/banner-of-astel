@@ -1546,7 +1546,8 @@ function layoutUnits(){
   const B = rt.battle;
   if(!B) return;
   B.allies.forEach((a, i) => {
-    a.h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
+    const mul = a.id === 'baldur' ? 1.18 : 1;
+    a.h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K * mul);
     a.x = Math.round(VW * (0.43 - 0.10 * i));
     a.y = GY - (i % 2) * 3;
     a.depth = i;
@@ -1948,7 +1949,8 @@ function drawIdleParty(t){
   state.party.forEach((id, i) => {
     const m = MERC[id];
     if(!m) return;
-    const h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
+    const mul = id === 'baldur' ? 1.18 : 1;
+    const h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K * mul);
     const x = Math.round(VW * (0.48 - step * i));
     const y = GY - (i % 2) * 3;
     const im = IMG[m.sprite];
