@@ -609,6 +609,84 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .gc-confirm button.keep{border-color:var(--border);background:#2a1f18;color:var(--text);}
 .gb-note{margin-top:9px;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border);font-size:9.5px;color:var(--sub);line-height:1.55;}
 .gb-note b{color:var(--brass-hi);}
+
+/* ❓ 게임 가이드 버튼 · 첫 접속 배너 */
+#btn-guide{color:var(--brass-hi);border-color:#8a6a20;background:linear-gradient(180deg,#3a2c10,#1f1708);font-weight:700;padding:0 8px;white-space:nowrap;}
+#btn-guide.pulse{animation:guidePulse 1.6s ease-in-out infinite;}
+@keyframes guidePulse{0%,100%{box-shadow:0 0 0 0 rgba(230,195,106,0);}50%{box-shadow:0 0 10px 1px rgba(230,195,106,.75);border-color:var(--brass-hi);}}
+#tour-banner{flex:none;display:flex;align-items:center;gap:7px;margin:0 6px;padding:6px 8px;border-radius:7px;
+  background:linear-gradient(180deg,#3a2c14,#211809);border:1.5px solid var(--brass);
+  box-shadow:0 0 12px rgba(201,151,58,.25), inset 0 0 8px rgba(230,195,106,.08);}
+#tour-banner .tb-ico{font-size:18px;flex:none;line-height:1;filter:drop-shadow(0 1px 1px #000);}
+#tour-banner .tb-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;}
+#tour-banner .tb-txt b{font-size:10.5px;color:var(--brass-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#tour-banner .tb-txt span{font-size:8.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#tour-banner .tb-btn{flex:none;height:30px;padding:0 10px;border-radius:6px;font-size:10.5px;font-weight:700;
+  background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border:1.5px solid #6b4a17;color:#241a12;}
+#tour-banner .tb-x{flex:none;width:28px;height:30px;border-radius:6px;border:1px solid var(--border);background:#1a1310;color:var(--sub);font-size:11px;}
+#tour-banner .tb-btn:active,#tour-banner .tb-x:active{transform:translateY(1px);}
+#panel.battle #tour-banner{display:none !important;}
+
+/* ❓ 게임 가이드 모달 */
+.gd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px;}
+.gd-tab{min-height:42px;padding:4px 6px;border-radius:7px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);
+  font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gd-tab.sel{border-color:var(--brass);color:var(--brass-hi);background:linear-gradient(180deg,#4a3520,#2a1d14);
+  box-shadow:inset 0 0 0 1px rgba(230,195,106,.35), 0 0 10px rgba(201,151,58,.18);}
+.gd-tab:active{transform:translateY(1px);}
+.gd-hero{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;margin-bottom:8px;
+  background:linear-gradient(180deg,#3a2c14,#1f1709);border:1.5px solid rgba(201,151,58,.6);}
+.gd-hero .gd-ico{font-size:24px;flex:none;line-height:1;}
+.gd-hero b{display:block;font-size:12.5px;color:var(--brass-hi);line-height:1.3;}
+.gd-hero span{display:block;font-size:9.5px;color:var(--sub);line-height:1.5;margin-top:2px;}
+.gd-hero span b{display:inline;font-size:inherit;}
+.gd-card{padding:8px 10px;border-radius:8px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);margin-bottom:6px;}
+.gd-card.acc{border-color:rgba(201,151,58,.55);}
+.gd-card h4{margin:0 0 4px;font-size:11.5px;color:var(--brass-hi);display:flex;align-items:center;gap:5px;line-height:1.3;}
+.gd-card p{margin:0;font-size:10.5px;color:#cfc2aa;line-height:1.55;}
+.gd-card p+p{margin-top:4px;}
+.gd-card p b,.gd-card li b,.gd-note b{color:var(--brass-hi);font-weight:700;}
+.gd-card ul{margin:3px 0 0;padding-left:14px;font-size:10.5px;color:#cfc2aa;line-height:1.55;}
+.gd-card li{margin:0;}
+.gd-step{display:flex;gap:7px;align-items:flex-start;padding:8px 9px;border-radius:8px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);margin-bottom:6px;}
+.gd-step .gd-num{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A);border:1px solid #6b4a17;}
+.gd-step .gd-sico{flex:none;font-size:16px;line-height:1.4;}
+.gd-step .gd-sb{flex:1;min-width:0;}
+.gd-step .gd-st{font-size:11.5px;font-weight:700;color:var(--brass-hi);line-height:1.3;}
+.gd-step .gd-sd{font-size:10px;color:#cfc2aa;line-height:1.5;margin-top:2px;}
+.gd-step .gd-sd b{color:var(--brass-hi);}
+.gd-note{margin-top:7px;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border);font-size:9.5px;color:var(--sub);line-height:1.55;}
+.gd-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid rgba(77,74,82,.45);font-size:10.5px;color:#cfc2aa;line-height:1.4;}
+.gd-row:last-child{border-bottom:none;}
+.gd-row b{color:var(--brass-hi);font-weight:700;text-align:right;}
+.gd-tag{display:inline-block;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:3px;color:#1a120e;line-height:1.3;flex:none;}
+.gd-boss{padding:8px 9px;border-radius:8px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#2a1f18,#17110e);margin-bottom:6px;}
+.gd-boss .gd-bh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;}
+.gd-boss .gd-bh b{font-size:11.5px;color:var(--brass-hi);}
+.gd-boss .gd-bh span{font-size:9px;color:var(--sub);flex:none;}
+.gd-gear{display:flex;gap:6px;align-items:flex-start;padding:5px 6px;border-radius:6px;background:#150e0b;border:1px solid rgba(230,195,106,.35);margin-top:4px;}
+.gd-gear .gd-gi{flex:none;font-size:13px;line-height:1.3;}
+.gd-gear .gd-gm{flex:1;min-width:0;}
+.gd-gear .gd-gn{font-size:10.5px;font-weight:700;color:#FFE9A0;line-height:1.3;}
+.gd-gear .gd-gs{font-size:9px;color:var(--sub);line-height:1.45;margin-top:2px;}
+.gd-tour-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.gd-dots{display:flex;gap:5px;}
+.gd-dot{width:8px;height:8px;border-radius:50%;background:#3a2c20;border:1px solid #6b5230;}
+.gd-dot.on{background:var(--brass-hi);border-color:var(--brass-hi);box-shadow:0 0 6px rgba(230,195,106,.7);}
+.gd-tour-n{font-size:10px;font-weight:700;color:var(--brass-hi);}
+.gd-tour-art{display:flex;align-items:center;justify-content:center;gap:8px;font-size:42px;line-height:1;padding:16px 0 14px;
+  border-radius:9px;margin-bottom:9px;background:radial-gradient(circle at 50% 45%, rgba(230,195,106,.18), rgba(20,14,11,.7) 70%);border:1.5px solid rgba(201,151,58,.45);}
+.gd-tour-t{font-size:15px;font-weight:700;color:var(--brass-hi);margin:0 0 6px;line-height:1.3;}
+.gd-tour-d{font-size:11px;color:#d8ccb5;line-height:1.65;margin:0;}
+.gd-tour-d b{color:var(--brass-hi);}
+.gd-tour-foot{display:flex;align-items:center;gap:6px;margin-top:12px;}
+.gd-tour-foot .gd-skip{flex:none;min-height:42px;padding:0 10px;border-radius:7px;border:1.5px solid var(--border);background:#211812;color:var(--sub);font-size:10.5px;font-weight:700;}
+.gd-tour-foot .gd-prev{flex:none;min-height:42px;padding:0 10px;border-radius:7px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);font-size:10.5px;font-weight:700;}
+.gd-tour-foot .gd-next{flex:1;min-height:44px;border-radius:7px;border:1.5px solid #6b4a17;background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);color:#241a12;font-size:12px;font-weight:700;}
+.gd-tour-foot button:active{transform:translateY(1px);}
+.gd-reopen{width:100%;min-height:42px;margin-top:6px;border-radius:7px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);font-size:11px;font-weight:700;}
+.gd-reopen:active{transform:translateY(1px);}
+@media (prefers-reduced-motion: reduce){#btn-guide.pulse{animation:none;}}
 </style>
 </head>
 <body>
@@ -625,6 +703,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
       <div id="save-status" aria-live="polite">💾 —</div>
       <div class="hud-btns">
         <button id="btn-speed" class="chip-btn" aria-label="배속">1x</button>
+        <button id="btn-guide" class="chip-btn" aria-label="게임 가이드">❓ 가이드</button>
         <button id="btn-settings" class="chip-btn" aria-label="설정">⚙️ 설정</button>
       </div>
     </div>
@@ -646,6 +725,12 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   </main>
 
   <section id="panel">
+    <div id="tour-banner" class="hidden" role="note" aria-label="시작 가이드 안내">
+      <span class="tb-ico">📖</span>
+      <div class="tb-txt"><b>처음 오셨나요? 30초 게임 가이드</b><span>주점 모집 → 편성 → 원정 출발, 3단계로 알려드려요</span></div>
+      <button id="tour-banner-open" class="tb-btn">보기</button>
+      <button id="tour-banner-close" class="tb-x" aria-label="튜토리얼 배너 닫기">✕</button>
+    </div>
     <div id="party-row"></div>
     <div id="cards-row" class="hidden"></div>
     <div id="card-hint"></div>
@@ -1154,6 +1239,7 @@ function defaultState(){
     winStreak: 0, wins: 0, defeats: 0,
     gearInv: [],
     equipped: {},
+    tourDone: false,
   };
 }
 function sanitize(raw){
@@ -1177,6 +1263,7 @@ function sanitize(raw){
   s.speed = set.speed;
   s.sound = s.sound !== false;
   s.auto = s.auto === true;
+  s.tourDone = s.tourDone === true;
   s.cleared = (s.cleared && typeof s.cleared === 'object') ? s.cleared : {};
   s.fac = Object.assign({ stable:1, forge:1, tavern:1 }, s.fac || {});
   FAC_ORDER.forEach(k => { s.fac[k] = clamp(Number(s.fac[k]) || 1, 1, FAC[k].maxLv); });
@@ -1444,6 +1531,7 @@ const rt = {
   hoverEnemy: null,
   projectiles: [], motionCounts: {}, motionLog: [], autoNextTimer: null,
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
+  guideTab: 'starter', tourStep: 0,
 };
 let battleToken = 0;
 const drawErrors = [];
@@ -4265,7 +4353,7 @@ const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편�
 function openModal(kind){
   rt.modalKind = kind;
   if(kind === 'roster'){ rt.rosterTab = 'party'; rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null; rt.gearFilter = 'all'; }
-  $('#modal-title').textContent = MODAL_TITLES[kind] || '';
+  $('#modal-title').textContent = kind === 'guide' ? (rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드') : (MODAL_TITLES[kind] || '');
   $('#modal-backdrop').classList.remove('hidden');
   refreshModal();
 }
@@ -4286,6 +4374,7 @@ function refreshModal(){
   else if(rt.modalKind === 'stages') body.innerHTML = renderStages();
   else if(rt.modalKind === 'settings') body.innerHTML = renderSettings();
   else if(rt.modalKind === 'autoRepeat') body.innerHTML = renderAutoRepeat();
+  else if(rt.modalKind === 'guide'){ $('#modal-title').textContent = rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드'; body.innerHTML = renderGuide(); }
 }
 function renderAutoRepeat(){
   const st = stageInfo(state.stage);
@@ -4643,6 +4732,171 @@ function renderStages(){
   return html;
 }
 
+/* ══════════════════════════════════════════════════════════
+   📖 게임 가이드 · 3단계 시작 튜토리얼
+   ══════════════════════════════════════════════════════════ */
+const GUIDE_TABS = [
+  ['starter', '📖 초보자 3분 공략'],
+  ['battle',  '⚔️ 전투 · 보급'],
+  ['union',   '👑 등급 · 사천왕'],
+  ['gear',    '🎁 보스 장비 도감'],
+];
+const TOUR_STEPS = [
+  { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점(가챠)</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
+  { icon:'⚔️ 🤖', title:'전술 카드 & 자동전투', body:`전투가 시작되면 내 용병 차례에 아래 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼 — <b>5 · 10 · 20 · 50회 · ∞</b> 연속 자동전투로 같은 스테이지를 반복합니다. 상단 <b>1x</b> 버튼은 3배속까지 올라갑니다.` },
+  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
+];
+function renderGuideTour(){
+  const n = TOUR_STEPS.length;
+  const i = clamp(Number(rt.tourStep) || 0, 0, n - 1);
+  const st = TOUR_STEPS[i], last = i === n - 1;
+  return `<div class='gd-tour' data-tour-step='${i + 1}'>
+    <div class='gd-tour-top'><span class='gd-tour-n'>${i + 1} / ${n} 단계</span><div class='gd-dots'>${TOUR_STEPS.map((_, k) => `<i class='gd-dot${k === i ? ' on' : ''}'></i>`).join('')}</div></div>
+    <div class='gd-tour-art'>${st.icon}</div>
+    <h3 class='gd-tour-t'>${st.title}</h3>
+    <p class='gd-tour-d'>${st.body}</p>
+    <div class='gd-tour-foot'>
+      <button class='gd-skip' data-act='guide-tour-skip'>건너뛰기</button>
+      ${i > 0 ? `<button class='gd-prev' data-act='guide-tour-prev'>← 이전</button>` : ''}
+      <button class='gd-next' data-act='guide-tour-next'>${last ? '⚔️ 모험 시작하기' : '다음 →'}</button>
+    </div>
+  </div>`;
+}
+function renderGuideStarter(){
+  const steps = [
+    ['🍺', '주점에서 10연 모집', `시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>. 남는 300G로 단차 모집을 한 번 더 돌려도 좋습니다.`],
+    ['🎒', '편성·보급에서 마차 적재 맞추기', `상단 <b>적재량(kg)</b> 안에 용병을 최대 <b>4명</b>까지 배치합니다. <b>왼쪽 슬롯이 전열 탱커</b>, 오른쪽이 후열 딜러·힐러. 식량 무게도 적재량에 포함됩니다.`],
+    ['⚔️', '원정 출발 → 전술 카드 지휘', `<b>🗺️ 스테이지</b>에서 도전할 단계를 고르고 <b>⚔️ 원정 출발</b>. 내 차례에 <b>전술 카드 3장</b> 중 하나를 눌러 지휘합니다(키보드 1~3 · 적 탭으로 표적 지정).`],
+    ['🏰', '골드로 영지·장비 강화', `<b>마구간</b>=적재량↑ · <b>대장간</b>=ATK·DEF↑ · <b>주점</b>=출발 사기↑. 보스가 떨군 <b>전설 장비</b>는 편성·보급의 <b>⚔️ 장비함</b>에서 <b>+10</b>까지 강화합니다.`],
+  ];
+  const path = ZONES.map(z => `${z.code} ${z.name}`).join(' → ');
+  return `<div class='gd-hero'><span class='gd-ico'>🗺️</span><div><b>목표: 대마법사 리치의 마탑 정복</b><span>${path}</span></div></div>` +
+    steps.map(([ic, t, d], i) => `<div class='gd-step'><span class='gd-num'>${i + 1}</span><span class='gd-sico'>${ic}</span><div class='gd-sb'><div class='gd-st'>${t}</div><div class='gd-sd'>${d}</div></div></div>`).join('') +
+    `<div class='gd-note'><b>첫 30초 순서:</b> 🍺 주점 → 10연 모집 → 🎒 편성·보급에서 출전 확인 → ⚔️ 원정 출발. 막히면 언제든 상단 <b>❓ 가이드</b>를 여세요.</div>`;
+}
+function renderGuideBattle(){
+  const cap0 = STABLE_CAP[0], capMax = STABLE_CAP[STABLE_CAP.length - 1];
+  const foodRows = FOOD_ORDER.map(k => `<div class='gd-row'><span>${FOODS[k].icon} ${FOODS[k].name}</span><b>${FOODS[k].kg.toFixed(1)}kg · 사기 +${FOODS[k].morale}</b></div>`).join('');
+  const days = ZONES.map(z => `${z.code} ${z.name} ${z.days}일`).join(' · ');
+  return `<div class='gd-card acc'><h4>⚖️ 마차 적재량 — 출발 조건</h4>
+    <p><b>총 적재 = 용병 무게 합 + 식량 무게</b>. 적재량을 넘으면 출발할 수 없습니다. 편성을 줄이거나 <b>마구간</b>을 업그레이드하세요.</p>
+    <ul><li>기본 적재량 <b>${cap0}kg</b>(마구간 Lv.1) — 마구간 Lv.20까지 <b>${capMax}kg</b></li>
+    <li><b>고든(보급)</b>이 출전하면 적재량 <b>+15kg</b> · 식량 무게 <b>×0.85</b></li></ul>
+  </div>
+  <div class='gd-card'><h4>🍞 식량 — 사기와 적재의 맞바꿈</h4>
+    <p><b>식량 무게 = 출전 인원 × 원정 일수 × 식량 1인분 무게</b>(고든 출전 시 ×0.85). 식량이 무거울수록 출발 사기가 오르고, 그만큼 마차 적재 여유가 줄어듭니다.</p>
+    ${foodRows}
+    <div class='gd-note'>구역별 원정 일수: ${days}</div>
+  </div>
+  <div class='gd-card'><h4>📐 전열 · 후열 배치</h4>
+    <p>편성 슬롯 <b>왼쪽부터 전열</b> — 첫 번째 슬롯이 전장에서 가장 앞에 서는 탱커 자리입니다. 적은 기본적으로 생존한 아군 중 <b>무작위로 노립니다</b>.</p>
+    <p>그래서 탱커의 <b>도발 스킬</b>(방패벽·창공의 성역 등)로 적의 표적을 탱커에게 묶어 두고, 후열의 딜러·힐러를 지키는 것이 전열·후열 배치의 핵심입니다.</p>
+  </div>
+  <div class='gd-card'><h4>⚑ 사기 · 횃불 · 상태이상</h4>
+    <ul>
+      <li>출발 사기 = <b>50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12)</li>
+      <li>사기가 높을수록 상단 HUD의 <b>전투력 배율</b>과 출혈·화상 피해가 커집니다. 패배하면 연승 보너스 초기화.</li>
+      <li>라운드마다 <b>횃불 -5</b>. 횃불이 70을 넘으면 아군 <b>치명타 +5%</b>.</li>
+      <li>상태이상: <b>출혈 · 화상 · 역병(지속 피해) · 기절</b> — 스킬 카드의 확률·턴 수를 확인하세요.</li>
+    </ul>
+  </div>
+  <div class='gd-card'><h4>🤖 연속 자동전투 · 배속</h4>
+    <p>상단 <b>[자동]</b> 버튼 → <b>5 · 10 · 20 · 50회 · ∞ 무제한</b> 중 선택. 현재 스테이지를 반복하고, 진행 중 <b>[자동]</b>을 다시 누르면 즉시 중지됩니다.</p>
+    <p>상단 <b>1x</b> 버튼은 1x → 2x → 3x 배속 순환. 전투 중에도 언제든 바꿀 수 있습니다.</p>
+  </div>`;
+}
+function renderGuideUnion(){
+  const order = ['N', 'R', 'SR', 'SSR', 'MASTER', 'LEGENDARY'];
+  const gradeRows = order.map(g => {
+    const d = GRADE[g];
+    const note = g === 'MASTER' ? '사천왕' : g === 'LEGENDARY' ? '천상의 주신 아스텔' : '';
+    return `<div class='gd-row'><span><span class='gd-tag' style='background:${d.c}'>${g}</span> <span style='font-size:9px;color:var(--sub)'>${note}</span></span><b>×${d.mult.toFixed(2)} · Lv.${d.maxLv} · ★${d.maxStar}</b></div>`;
+  }).join('');
+  const rateRows = ['MASTER', 'SSR', 'SR', 'R', 'N'].map(g => {
+    const pct = Math.round(GACHA_RATE[g] * 1000) / 10;
+    return `<div class='gd-row'><span><span class='gd-tag' style='background:${GRADE[g].c}'>${g}</span></span><b>${pct}%</b></div>`;
+  }).join('');
+  const kingRows = UNION_IDS.map(id => {
+    const m = MERC[id], g = GRADE[m.grade];
+    return `<div class='gd-row'><span style='min-width:0'><b>${m.short}</b> · ${m.role} · ${m.weight.toFixed(1)}kg<br><span style='font-size:9px;color:var(--sub)'>${m.name}</span></span><span class='gd-tag' style='background:${g.c};flex:none'>${m.grade}</span></div>`;
+  }).join('');
+  const ast = MERC.astell;
+  const astCards = (CARDS.astell || []).map(c => `<div class='gd-card' style='margin-bottom:5px'><h4>${c.icon} ${c.name} <span style='margin-left:auto;font-size:9px;color:var(--sub);font-weight:400'>쿨다운 ${c.cd}턴</span></h4><p style='font-size:10px'>${c.desc.replace(/\n/g, ' · ')}</p></div>`).join('');
+  return `<div class='gd-hero'><span class='gd-ico'>👑</span><div><b>등급: N → R → SR → SSR → MASTER → LEGENDARY</b><span>같은 용병을 중복 획득하면 성급(★)이 오르고, 최대 성급 이후에는 명예 메달로 바뀝니다.</span></div></div>
+  <div class='gd-card'><h4>🎖️ 등급표 (능력치 배율 · 최대 Lv · 최대 ★)</h4>${gradeRows}</div>
+  <div class='gd-card'><h4>🎲 주점 모집 확률</h4>${rateRows}
+    <div class='gd-note'>10연 모집은 <b>SR 이상 1명 확정</b>. <b>SSR은 70회차부터 확률 상승, 80회 이내 확정</b>. <b>MASTER(사천왕) 0.3%</b>는 천장·확률 상승과 무관한 순수 확률입니다.</div>
+  </div>
+  <div class='gd-card acc'><h4>👑 사천왕 4인 (MASTER)</h4>${kingRows}
+    <div class='gd-note'>4명을 모두 보유하면 주점 맨 위 <b>[👑 사천왕 조합]</b>에서 <b>[✨ 레전더리 [아스텔] 조합 소환]</b>이 열립니다. 조합 시 사천왕 4명을 각 1명씩 소모(중복 보유분은 ★ 1개 차감). 첫 소환 이후에는 <b>${fmt(UNION_COST.gold)}G · 명예 메달 ${UNION_COST.medal}</b>을 내고 아스텔을 중복 돌파합니다.</div>
+  </div>
+  <div class='gd-card acc'><h4>✨ LEGENDARY 천상의 주신 아스텔</h4>
+    <p><b>${ast.name}</b> · ${ast.role} · ${ast.weight.toFixed(1)}kg. 같은 등급 대비 <b>기본 체력 ×3 · 공격력 ×2</b>. 전술 카드 3장이 모두 <b>전체공격</b>입니다.</p>
+    <div class='gd-note' style='margin:6px 0 7px'><b>고유 패시브(공격 적중 시)</b> — 1% 확률로 적 <b>즉사</b> · 10% 확률로 적 <b>현재 체력의 50%를 깎습니다(반감)</b>.</div>
+    ${astCards}
+  </div>`;
+}
+function renderGuideGear(){
+  const bossMeta = [
+    { key:'1-5', name:'가시나무 목동 그로스' },
+    { key:'2-5', name:'가시관 고행자 (참회자)' },
+    { key:'3-5', name:'사신왕 모르반' },
+    { key:'4-5', name:'대마법사 리치' },
+  ];
+  const bosses = BOSS_GEAR.map((pair, zi) => {
+    const b = bossMeta[zi], z = ZONES[zi];
+    const items = pair.map(id => {
+      const d = GEAR_DEFS[id], s = d.base, lv10 = gearStatAt(id, GEAR_MAX_LV);
+      const ic = GEAR_SLOT_INFO[d.slot].icon;
+      return `<div class='gd-gear'><span class='gd-gi'>${ic}</span><div class='gd-gm'><div class='gd-gn'>${d.name}</div><div class='gd-gs'>${GEAR_SLOT_INFO[d.slot].name} · +0 HP ${fmt(s.hp)} · ATK ${fmt(s.atk)} · DEF ${fmt(s.def)}${s.spd ? ' · SPD ' + s.spd : ''}<br>+${GEAR_MAX_LV} HP ${fmt(lv10.hp)} · ATK ${fmt(lv10.atk)} · DEF ${fmt(lv10.def)}${lv10.spd ? ' · SPD ' + lv10.spd : ''}</div></div></div>`;
+    }).join('');
+    return `<div class='gd-boss' data-boss='${b.key}'><div class='gd-bh'><b>${b.key} ${b.name}</b><span>${z.code} ${z.name}</span></div>${items}</div>`;
+  }).join('');
+  const gradeCost = ['R', 'SR', 'LEGENDARY'].map(g => {
+    const arr = GEAR_UPG_COST[g], total = arr.reduce((a, b) => a + b, 0);
+    const base = GEAR_SALVAGE_BASE[g];
+    return `<div class='gd-row'><span><span class='gd-tag' style='background:${GRADE[g].c}'>${g}</span></span><b>+1 ${fmt(arr[0])}G → +${GEAR_MAX_LV} ${fmt(arr[arr.length - 1])}G<br><span style='font-weight:400;color:var(--sub);font-size:9px'>총 ${fmt(total)}G · 분해 ${fmt(base)}G~${fmt(base * 4)}G</span></b></div>`;
+  }).join('');
+  return `<div class='gd-hero'><span class='gd-ico'>🎁</span><div><b>보스 전용 전설 장비 8종</b><span>구역 보스(1-5 · 2-5 · 3-5 · 4-5) 승리 시 <b style='color:var(--brass-hi)'>45%</b> 확률로 그 보스 전용 전설 2종 중 1종(무기·방어구 각 50%)이 드롭됩니다.</span></div></div>
+  ${bosses}
+  <div class='gd-card'><h4>⚒️ 강화(+10) · 분해</h4>
+    <p>장비는 편성·보급의 <b>⚔️ 장비함</b>에서 <b>골드로 확정 강화</b>합니다(실패·파괴 없음, 최대 <b>+${GEAR_MAX_LV}</b>). 강화 1단계마다 스탯이 오르고, 장착하면 용병 스탯에 바로 합산됩니다.</p>
+    ${gradeCost}
+    <div class='gd-note'><b>분해</b>는 <b>미장착 장비만</b> 가능하며 기본값 ×(1 + 0.3 × 강화 단계)의 골드를 돌려받습니다(장착 중 분해 불가).<br>
+    <b>일반 스테이지</b> 승리 시 35% 확률로 장비 드롭 — S1~S2는 공용 R 4종, S3~S4는 공용 SR 4종. 보스 전설 미당첨 시 40% 확률로 공용 SR이 드롭됩니다.<br>
+    <b>공용 R:</b> 철제 장검 · 사냥꾼 석궁 · 가죽 갑옷 · 철제 사슬갑옷 / <b>공용 SR:</b> 은빛 미늘창 · 비전 지팡이 · 미스릴 흉갑 · 순례자의 성광 로브</div>
+  </div>`;
+}
+function renderGuide(){
+  if(rt.guideTab === 'tour') return renderGuideTour();
+  const tab = GUIDE_TABS.some(t => t[0] === rt.guideTab) ? rt.guideTab : 'starter';
+  const tabs = `<nav class='gd-tabs' role='tablist' aria-label='게임 가이드'>${GUIDE_TABS.map(([k, label]) => `<button class='gd-tab${tab === k ? ' sel' : ''}' data-act='guide-tab' data-tab='${k}' role='tab' aria-selected='${tab === k}'>${label}</button>`).join('')}</nav>`;
+  let body = '';
+  if(tab === 'battle') body = renderGuideBattle();
+  else if(tab === 'union') body = renderGuideUnion();
+  else if(tab === 'gear') body = renderGuideGear();
+  else body = renderGuideStarter();
+  return `${tabs}<div class='gd-body' data-guide-tab='${tab}'>${body}</div>
+    <button class='gd-reopen' data-act='guide-tour-open'>🎬 3단계 시작 가이드 다시 보기</button>
+    <div class='gd-note' style='text-align:center'>언제든 상단 <b>❓ 가이드</b> 버튼으로 이 창을 다시 열 수 있습니다.</div>`;
+}
+function markTourSeen(){
+  if(state.tourDone) return;
+  state.tourDone = true;
+  saveState();
+  updateTourUi();
+}
+function closeGuideTour(){
+  markTourSeen();
+  closeModal();
+}
+function updateTourUi(){
+  const pending = !state.tourDone;
+  const banner = $('#tour-banner');
+  if(banner) banner.classList.toggle('hidden', !pending);
+  const gb = $('#btn-guide');
+  if(gb) gb.classList.toggle('pulse', pending);
+}
 function renderSettings(){
   const s = state.settings;
   const audioOk = hasAudio();
@@ -4758,6 +5012,20 @@ $('#modal-body').addEventListener('click', (e) => {
   const act = el.dataset.act;
   if(act === 'save-now'){ manualSave(); return; }
   if(act === 'share-game'){ sfx('click'); shareGame(); return; }
+  if(act === 'guide-tab'){
+    const t = el.dataset.tab;
+    if(GUIDE_TABS.some(x => x[0] === t)){ rt.guideTab = t; sfx('click'); refreshModal(); const mb = $('#modal-body'); if(mb) mb.scrollTop = 0; }
+    return;
+  }
+  if(act === 'guide-tour-open'){ rt.guideTab = 'tour'; rt.tourStep = 0; sfx('click'); refreshModal(); const mb = $('#modal-body'); if(mb) mb.scrollTop = 0; return; }
+  if(act === 'guide-tour-next'){
+    if((rt.tourStep || 0) >= TOUR_STEPS.length - 1){ sfx('up'); closeGuideTour(); return; }
+    rt.tourStep = (rt.tourStep || 0) + 1; sfx('click'); refreshModal(); const mb = $('#modal-body'); if(mb) mb.scrollTop = 0; return;
+  }
+  if(act === 'guide-tour-prev'){
+    rt.tourStep = Math.max(0, (rt.tourStep || 0) - 1); sfx('click'); refreshModal(); const mb = $('#modal-body'); if(mb) mb.scrollTop = 0; return;
+  }
+  if(act === 'guide-tour-skip'){ sfx('click'); closeGuideTour(); return; }
   if(act === 'zone-jump'){
     const blk = document.getElementById('zone-block-' + el.dataset.z);
     if(blk) blk.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -4987,6 +5255,7 @@ function resetAllData(){
   $('#viewport').classList.remove('battle');
   updateHud(); renderPartyCards();
   renderInfo();
+  updateTourUi();
   resizeCanvas();
   addLog('[시스템] 데이터를 초기화했다. 아스텔 영지에 새 배너를 세운다.', 'sys');  addLog('[안내] 주점에서 용병을 모집하고, 편성·보급에서 식량과 출전 인원을 정하라.', 'sys');
   addLog('[안내] S1 저주받은 숲 1-1부터 원정을 떠날 수 있다.', 'good');
@@ -5136,6 +5405,18 @@ $('#btn-speed').addEventListener('click', () => {
 $('#btn-settings').addEventListener('click', () => {
   sfx('click'); openModal('settings');
 });
+$('#btn-guide').addEventListener('click', () => {
+  sfx('click');
+  rt.guideTab = 'starter'; rt.tourStep = 0;
+  markTourSeen();
+  openModal('guide');
+});
+$('#tour-banner-open').addEventListener('click', () => {
+  sfx('click');
+  rt.guideTab = 'tour'; rt.tourStep = 0;
+  openModal('guide');
+});
+$('#tour-banner-close').addEventListener('click', () => { sfx('click'); markTourSeen(); });
 
 /* 앱 종료·백그라운드 전환 직전 자동 저장 — 게임을 꺼도 최신 상태가 남도록 */
 document.addEventListener('visibilitychange', () => { if(document.hidden) autoSaveOnExit(); });
@@ -5167,6 +5448,7 @@ setAuto(state.auto);
 updateHud();
 renderPartyCards();
 renderInfo();
+updateTourUi();
 addLog('[시스템] 아스텔 영지 — 배너를 세우고 원정 준비를 시작한다.', 'sys');
 addLog('[안내] 주점에서 용병을 모집하고, 편성·보급에서 식량과 출전 인원을 정하라.', 'sys');
 addLog('[안내] 전투에서는 아래 전술 카드를 눌러 직접 지휘한다.', 'good');
@@ -5183,6 +5465,7 @@ window.__BOA__ = {
   GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
   gearStatAt, gearBonus, gearById, gearEquippedBy, gearUpgradeCost, gearSalvageValue, rollGearDrop,
   drawErrors, imgStats, setAuto,
+  GUIDE_TABS, TOUR_STEPS, renderGuide, openModal, closeModal, markTourSeen, updateTourUi,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
