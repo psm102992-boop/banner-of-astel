@@ -380,6 +380,8 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .m-row .p-face-wrap.small .p-face{height:52px;}
 .m-info{flex:1;min-width:0;}
 .m-line1{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;}
+.m-line1 .dep-tag{margin-left:0;}
+.m-line1 .m-info-btn{margin-left:auto;}
 .m-line1 b{overflow:hidden;text-overflow:ellipsis;}
 .gbadge{font-size:8px;font-weight:700;color:#1a120e;padding:1px 4px;border-radius:2px;flex:none;}
 .m-role{font-size:9px;color:var(--sub);font-weight:400;flex:none;}
@@ -772,6 +774,75 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .gd-reopen{width:100%;min-height:42px;margin-top:6px;border-radius:7px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);font-size:11px;font-weight:700;}
 .gd-reopen:active{transform:translateY(1px);}
 @media (prefers-reduced-motion: reduce){#btn-guide.pulse{animation:none;}}
+
+/* ═══════════ 📜 용병 상세 모달 · 상세 열기 어포던스 ═══════════ */
+.pcard.tappable{cursor:pointer;}
+.pcard.tappable:active{transform:scale(.97);}
+.p-info{display:inline-block;margin-left:2px;font-size:8px;line-height:1;color:var(--brass-hi);opacity:.9;vertical-align:middle;}
+/* 편성·보급 용병 카드 — 초상화·이름 탭 = 상세 모달, 우측 버튼 = 출전 전환 */
+.m-face-btn{flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0;}
+.m-face-btn:active{transform:scale(.94);}
+.m-name-btn{display:flex;min-width:0;max-width:100%;align-items:center;text-align:left;padding:0;border-radius:4px;color:inherit;font:inherit;}
+.m-name-btn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.m-name-btn:active b{color:var(--brass-hi);}
+.m-info-btn{flex:none;width:22px;height:22px;border-radius:4px;border:1px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);
+  color:var(--brass-hi);font-size:10px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;}
+.m-info-btn:active{transform:scale(.92);}
+.m-dep-btn{flex:none;min-width:58px;min-height:42px;padding:4px 5px;border-radius:6px;border:1.5px solid #6b5230;font-size:9.5px;font-weight:700;line-height:1.25;
+  background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);white-space:nowrap;}
+.m-dep-btn.on{background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border-color:#6b4a17;color:#241a12;}
+.m-dep-btn:active{transform:translateY(1px);}
+button.cx-cell{font-family:inherit;padding:0;color:inherit;}
+.cx-cell.on{cursor:pointer;border-color:rgba(201,151,58,.55);}
+.cx-cell.on:active{transform:scale(.94);}
+
+.md-hero{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
+  background:radial-gradient(circle at 26% 30%, #3a2c46 0%, #1c1410 72%);border:1.5px solid var(--border);}
+.md-hero.g-N{border-color:var(--gN);} .md-hero.g-R{border-color:var(--gR);}
+.md-hero.g-SR{border-color:var(--gSR);} .md-hero.g-SSR{border-color:var(--gSSR);box-shadow:0 0 12px rgba(230,195,106,.25);}
+.md-hero.g-MASTER{border-color:var(--gMASTER);box-shadow:0 0 14px rgba(255,107,74,.32);}
+.md-hero.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:0 0 16px rgba(255,215,0,.4);}
+.md-face-wrap{flex:none;width:96px;height:104px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%, #3d2f52 0%, #120d10 78%);border:1px solid rgba(230,195,106,.35);}
+.md-face{height:132px;width:auto;max-width:none;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.85));}
+.md-id{flex:1;min-width:0;}
+.md-grade{display:inline-block;font-size:9px;font-weight:700;color:#1a120e;padding:1px 6px;border-radius:3px;line-height:1.4;}
+.md-name{font-family:Hahmlet,'Galmuri11',serif;font-size:15px;font-weight:700;color:var(--brass-hi);line-height:1.3;margin-top:4px;word-break:keep-all;}
+.md-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.md-tag{font-size:9px;padding:1px 6px;border-radius:4px;background:#150e0b;border:1px solid var(--border);color:var(--text);white-space:nowrap;}
+.md-lvbar{display:flex;align-items:center;gap:8px;margin-top:7px;padding:6px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border);font-size:10.5px;color:var(--sub);}
+.md-lvbar b{color:var(--brass-hi);}
+.md-owned{margin-left:auto;font-size:9px;font-weight:700;color:#241a12;background:var(--green-hi);padding:1px 6px;border-radius:3px;}
+.md-locked{margin-left:auto;font-size:9px;font-weight:700;color:var(--sub);border:1px solid var(--border);padding:1px 6px;border-radius:3px;}
+.md-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px;}
+.md-stats div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:7px;background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid var(--border);}
+.md-stats span{font-size:8.5px;color:var(--sub);font-weight:700;letter-spacing:.4px;}
+.md-stats b{font-size:13px;color:var(--brass-hi);}
+.md-lore,.md-trait{padding:8px 10px;border-radius:8px;font-size:10.5px;line-height:1.65;color:#d8ccb5;}
+.md-lore{background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid var(--border);}
+.md-trait{background:linear-gradient(180deg,#1f2a1c,#12180f);border:1.5px solid #4f7a45;color:#d6e6c4;}
+.md-skills{display:flex;flex-direction:column;gap:5px;}
+.md-skill{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:8px;background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid #6b5230;}
+.md-sico{flex:none;font-size:17px;line-height:1.2;filter:drop-shadow(0 1px 1px #000);}
+.md-sbody{flex:1;min-width:0;}
+.md-sname{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--brass-hi);}
+.md-scd{margin-left:auto;flex:none;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(94,140,97,.22);border:1px solid rgba(94,140,97,.6);color:#8FD496;}
+.md-sdesc{font-size:9.5px;color:#cfc2aa;line-height:1.5;margin-top:2px;}
+.md-gears{display:flex;flex-direction:column;gap:5px;}
+.md-gear{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:8px;background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid var(--border);}
+.md-gear .md-gslot{font-size:9px;color:var(--sub);font-weight:700;}
+.md-gear b{font-size:11px;color:var(--text);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.md-gear b em{font-style:normal;font-size:8px;font-weight:700;color:#1a120e;padding:1px 4px;border-radius:2px;}
+.md-gear b i{font-style:normal;color:var(--brass-hi);}
+.md-gear small{font-size:9px;color:#c9d8c0;}
+.md-gear.off{opacity:.78;}
+.md-gear.off b{color:var(--sub);font-weight:400;}
+.md-gear.on.g-R{border-color:var(--gR);} .md-gear.on.g-SR{border-color:var(--gSR);}
+.md-gear.on.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:0 0 8px rgba(255,215,0,.25);}
+.md-back{width:100%;min-height:44px;margin-top:10px;border-radius:7px;font-size:11.5px;font-weight:700;
+  border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);}
+.md-back:active{transform:translateY(1px);}
+.md-note{font-size:9px;color:var(--sub);line-height:1.5;margin-top:5px;}
 </style>
 </head>
 <body>
@@ -841,6 +912,9 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   </div>
 </div>
 <div id="toast" class="hidden"></div>
+<!-- 🎵 중세 판타지 BGM 루프 — 마을(대기) / 전투 모드에 맞춰 첫 터치 후 자동 재생·전환 -->
+<audio id="bgm-town" src="assets/bgm_town.mp3" loop preload="none" aria-hidden="true"></audio>
+<audio id="bgm-battle" src="assets/bgm_battle.mp3" loop preload="none" aria-hidden="true"></audio>
 
 <script>
 (function(){
@@ -893,19 +967,45 @@ const ROLE = {
 };
 
 const MERC = {
-  otto:    { name:'철갑 보병 오토',     short:'오토',   grade:'N',   role:'탱커', weight:52.2, sprite:'otto',     basic:'창 찌르기' },
-  gordon:  { name:'마차 짐꾼 고든',     short:'고든',   grade:'N',   role:'보급', weight:30.0, sprite:'gordon',   basic:'단검 찌르기' },
-  griff:   { name:'무법자 총잡이 그리프', short:'그리프', grade:'R',   role:'딜러', weight:28.2, sprite:'griff',    basic:'화약총 사격' },
-  hart:    { name:'쇠뇌병 하르트',      short:'하르트', grade:'R',   role:'딜러', weight:35.2, sprite:'hart',     basic:'쇠뇌 사격' },
-  moloch:  { name:'역병의사 몰록',      short:'몰록',   grade:'SR',  role:'힐러', weight:23.2, sprite:'moloch',   basic:'기도' },
-  leon:    { name:'화형집행관 레온',    short:'레온',   grade:'SR',  role:'딜러', weight:54.2, sprite:'leon',     basic:'화형 도끼' },
-  bella:   { name:'혈월의 암살자 벨라', short:'벨라',   grade:'SSR', role:'딜러', weight:23.8, sprite:'bella',    basic:'톱니 단검' },
-  cassian: { name:'타락성기사 카시안',  short:'카시안', grade:'SSR', role:'탱커', weight:61.2, sprite:'cassian',  basic:'타락한 대검' },
-  baldur:    { name:'동방의 창공 수호자 프레이야', short:'프레이야', grade:'MASTER',    role:'탱커', weight:56.0, sprite:'baldur',    basic:'창공의 창격' },
-  aria:      { name:'서방의 뇌신 아리아', short:'아리아',  grade:'MASTER',    role:'딜러', weight:34.0, sprite:'aria',      basic:'뇌전 베기' },
-  ignis:     { name:'남방의 화염마 이그니스', short:'이그니스', grade:'MASTER', role:'딜러', weight:29.0, sprite:'ignis',    basic:'화염탄' },
-  seraphina: { name:'북방의 성녀 세라피나', short:'세라피나', grade:'MASTER', role:'힐러', weight:28.0, sprite:'seraphina', basic:'성광탄' },
-  astell:    { name:'천상의 주신 아스텔', short:'아스텔',  grade:'LEGENDARY', role:'탱커', weight:52.0, sprite:'astell',    basic:'궁니르 천벌' },
+  otto:    { name:'철갑 보병 오토',     short:'오토',   grade:'N',   role:'탱커', weight:52.2, sprite:'otto',     basic:'창 찌르기',
+    lore:'국경 수비대 출신의 철갑 보병. 스스로 벼려 입은 낡은 철갑을 두르고, 마차가 멈추는 자리면 어디든 가장 앞에 선다.',
+    trait:'전열의 기본기 — 방패벽으로 2턴 피해 -25%를 두르고 적 전체를 도발해 후열을 지킨다. 창 찌르기에 붙은 25% 출혈로 꾸준히 압박한다.' },
+  gordon:  { name:'마차 짐꾼 고든',     short:'고든',   grade:'N',   role:'보급', weight:30.0, sprite:'gordon',   basic:'단검 찌르기',
+    lore:'시장 상단을 오가던 마차 몰이꾼. 짐을 싸는 솜씨가 기가 막혀, 그의 손을 거치면 마차에 두 배가 실린다고 한다.',
+    trait:'출전하는 것만으로 마차 적재 +15kg · 식량 무게 ×0.85(15% 경감). 빈틈없는 보급으로 아군 2명 회복·출혈 정화, 연막통으로 적 전체 공격 -25%까지 — 원정 물자 계산의 핵심.' },
+  griff:   { name:'무법자 총잡이 그리프', short:'그리프', grade:'R',   role:'딜러', weight:28.2, sprite:'griff',    basic:'화약총 사격',
+    lore:'국경 마을에서 쫓겨난 무법자. 그가 든 화약총은 불량품이지만, 한 번 방아쇠를 당기면 왜 그가 쫓겨났는지 알 수 있다.',
+    trait:'단일 저격형 사수 — 조준 사격 190%에 치명 +15%, 산탄 일제사격으로 적 전체 72%를 견제한다. 치명타 확률을 올린 장비와 궁합이 좋다.' },
+  hart:    { name:'쇠뇌병 하르트',      short:'하르트', grade:'R',   role:'딜러', weight:35.2, sprite:'hart',     basic:'쇠뇌 사격',
+    lore:'산성 수행단을 따라다니던 용병. 가늘고 긴 관통 화살 한 자루로 중갑의 이음새만 노린다.',
+    trait:'방어 무시가 무기 — 기본 공격 25%·철갑 관통 60% 무시에 180% 피해. 방어가 높은 보스에게 유효하며, 쇠뇌 재장전으로 2턴 공격 +30%.' },
+  moloch:  { name:'역병의사 몰록',      short:'몰록',   grade:'SR',  role:'힐러', weight:23.2, sprite:'moloch',   basic:'기도',
+    lore:'역병이 창궐하던 수도원에서 홀로 살아남은 의사. 약과 독의 경계를 아는 그는 적에게도 처방을 내린다.',
+    trait:'힐러 겸 디버퍼 — 기도·독한 처방으로 아군을 회복하고 출혈·역병을 정화한다. 역병 독안개는 적 전체에 3턴 역병(피해·공격 -25%)을 퍼뜨린다.' },
+  leon:    { name:'화형집행관 레온',    short:'레온',   grade:'SR',  role:'딜러', weight:54.2, sprite:'leon',     basic:'화형 도끼',
+    lore:'이단 심문소가 보낸 집행관. 화형대의 불꽃만큼은 한 번도 꺼지지 않았다고 전해진다.',
+    trait:'화상·출혈 특화 근접 딜러 — 화형 선고 220%에 화상 확정 2턴, 출혈 참격 115%에 출혈 확정 3턴. 지속 피해를 겹쳐 넣어 보스에게 강하다.' },
+  bella:   { name:'혈월의 암살자 벨라', short:'벨라',   grade:'SSR', role:'딜러', weight:23.8, sprite:'bella',    basic:'톱니 단검',
+    lore:'붉은 달이 뜨는 밤에만 모습을 드러내는 암살자. 표적의 그림자가 흔들리면 이미 늦었다.',
+    trait:'최고 단일 화력 — 혈월 일격 260%에 출혈 확정 2턴, 그림자 도약으로 2턴 피해 -45%(회피 태세). 얇은 체력은 회피 태세와 전열 도발로 버틴다.' },
+  cassian: { name:'타락성기사 카시안',  short:'카시안', grade:'SSR', role:'탱커', weight:61.2, sprite:'cassian',  basic:'타락한 대검',
+    lore:'한때 성기사단의 자랑이던 기사. 성광에 등을 돌린 뒤에도 그의 대검 끝에는 아직 빛이 남아 있다.',
+    trait:'보호형 탱커 — 타락한 서약으로 아군 전체 피해 -30%와 도발을 걸고, 성광 강타로 단일 135% 피해와 함께 아군을 치유한다. 무거운 몸값만큼 묵직하다.' },
+  baldur:    { name:'동방의 창공 수호자 프레이야', short:'프레이야', grade:'MASTER',    role:'탱커', weight:56.0, sprite:'baldur',    basic:'창공의 창격',
+    lore:'동방 신전의 창을 이어받은 수호자. 창끝이 하늘을 가리킬 때마다 무너진 성벽이 하나씩 다시 일어선다.',
+    trait:'전열 도발 수호 — 창공의 성역으로 아군 전체 피해 -35%(2턴)와 적 전체 도발을 걸고, 창공 관통은 방어 35% 무시 190% 피해에 출혈 확정 2턴. 사천왕 조합의 재료.' },
+  aria:      { name:'서방의 뇌신 아리아', short:'아리아',  grade:'MASTER',    role:'딜러', weight:34.0, sprite:'aria',      basic:'뇌전 베기',
+    lore:'서방 뇌운의 절벽에서 번개를 베어 익힌 검사. 번쩍임이 들리기 전에 이미 베이고 있다.',
+    trait:'번개 연격 딜러 — 질풍 연격 185%에 기절 50%·출혈 확정 3턴, 뇌신 강림은 적 전체 115%. 빠른 속도와 폭발력으로 판을 뒤집는다. 사천왕 조합의 재료.' },
+  ignis:     { name:'남방의 화염마 이그니스', short:'이그니스', grade:'MASTER', role:'딜러', weight:29.0, sprite:'ignis',    basic:'화염탄',
+    lore:'남방 화산의 마탑에서 스스로를 불꽃으로 다시 태어난 마법사. 웃을 때마다 숨결이 타오른다.',
+    trait:'광역 화상 마법사 — 업화의 비(적 전체 125% + 화상 확정 2턴), 태양 폭발(단일 210% + 화상 확정 3턴). 화염 피해를 겹겹이 쌓아 적을 녹인다. 사천왕 조합의 재료.' },
+  seraphina: { name:'북방의 성녀 세라피나', short:'세라피나', grade:'MASTER', role:'힐러', weight:28.0, sprite:'seraphina', basic:'성광탄',
+    lore:'북방 얼음 성당의 성녀. 얼어붙은 기도로도 사람을 살린다는 소문이 따라다닌다.',
+    trait:'최상급 힐러 — 천사의 축복으로 아군 전체 220% 회복 + 상태이상 정화, 심판의 빛은 적 전체 105% 피해와 함께 아군 전체를 50% 회복시킨다. 사천왕 조합의 재료.' },
+  astell:    { name:'천상의 주신 아스텔', short:'아스텔',  grade:'LEGENDARY', role:'탱커', weight:52.0, sprite:'astell',    basic:'궁니르 천벌',
+    lore:'사천왕이 하나의 배너 아래 모일 때 모습을 드러내는 천상의 주신. 그가 서면 전장의 천장이 열린다.',
+    trait:'패시브: 공격 적중 시 10% 확률로 적 현재 체력 50% 반감 · 1% 확률로 즉사. 궁니르 천벌·만물의 광배·발할라의 심판 3장 모두 전체공격이며 기본 체력 ×3·공격력 ×2.' },
 };
 const MERC_IDS = Object.keys(MERC);
 // LEGENDARY(아스텔)는 가챠 미출현 — 사천왕 4명 조합 전용
@@ -1311,7 +1411,8 @@ function codexBoxHtml(){
   const b = codexBonus(), c = codexData();
   const mercCells = MERC_IDS.map(id => {
     const m = MERC[id], on = c.mercs.includes(id);
-    return `<div class="cx-cell${on ? '' : ' off'}"><img src="assets/dot/${m.sprite}.png" alt=""><span>${on ? m.short : '???'}</span></div>`;
+    if(on) return `<button class="cx-cell on" data-act="merc-detail" data-id="${id}" aria-label="${m.short} 상세 보기"><img src="assets/dot/${m.sprite}.png" alt=""><span>${m.short}</span></button>`;
+    return `<div class="cx-cell off"><img src="assets/dot/${m.sprite}.png" alt=""><span>???</span></div>`;
   }).join('');
   const gearChips = GEAR_IDS.map(id => {
     const d = GEAR_DEFS[id], on = c.gear.includes(id);
@@ -1463,7 +1564,7 @@ function synthGear(grade){
   const got = grantGear(defId, 0);
   const gd = GEAR_DEFS[defId];
   saveState(); updateHud(); renderPartyCards(); renderInfo();
-  sfx('gachaSSR');
+  sfx('synth');
   const usedTxt = usedInfo.map(u => u.name + (u.lv ? ' +' + u.lv : '')).join(' + ');
   addLog(`[장비 합성] ${usedTxt} → ${gd.grade} ${gd.name} +0 획득!`, 'good');
   toast(`⚗️ [장비 합성] ${gd.grade} ${gd.name} +0 획득!`);
@@ -1502,9 +1603,11 @@ const STAGE_NAMES = [
   ['붉은 성문','박쥐의 성벽','재와 갑옷의 길','붉은 융단 회랑','사신왕의 옥좌'],
   ['마탑의 입구','비전 서고 회랑','룬의 열주로','망령의 예배당','대마법사 리치의 성소'],
 ];
+/* 스테이지 클리어 골드 보상 — S1 대폭 상향(1-1 500G … 1-5 2,200G), S2 소폭 상향(10연 2,700G·장비 강화 순환),
+   S3·S4는 기존 그대로 */
 const ZONE_GOLD = [
-  [300, 360, 430, 520, 700],
-  [650, 760, 880, 1050, 1350],
+  [500, 800, 1100, 1500, 2200],
+  [900, 1050, 1250, 1500, 1900],
   [1100, 1280, 1480, 1750, 2400],
   [9000, 11000, 13500, 17000, 26000],
 ];
@@ -1565,7 +1668,7 @@ function defaultState(){
     owned: { otto:{ lv:1, star:1, xp:0 }, gordon:{ lv:1, star:1, xp:0 } },
     pity: 0, pulls: 0, medals: 0,
     sound: true, speed: 1, auto: false,
-    settings: { vol: 100, res: 2, shake: true, speed: 1 },
+    settings: { vol: 100, res: 2, shake: true, speed: 1, bgm: true },
     stage: '1-1',
     cleared: {},
     fac: { stable:1, forge:1, tavern:1 },
@@ -1587,12 +1690,13 @@ function sanitize(raw){
   s.pulls = Math.max(0, Number(s.pulls) || 0);
   s.medals = Math.max(0, Number(s.medals) || 0);
   const rset = (s.settings && typeof s.settings === 'object') ? s.settings : {};
-  const set = { vol: 100, res: 2, shake: true, speed: 1 };
+  const set = { vol: 100, res: 2, shake: true, speed: 1, bgm: true };
   const rawVol = rset.vol != null ? Number(rset.vol) : (raw.sound === false ? 0 : 100);
   set.vol = clamp(isFinite(rawVol) ? Math.round(rawVol) : 100, 0, 100);
   set.res = [1, 2, 3].indexOf(Number(rset.res)) >= 0 ? Number(rset.res) : 2;
   set.shake = rset.shake !== false;
   set.speed = [1, 2, 3].indexOf(Number(rset.speed != null ? rset.speed : s.speed)) >= 0 ? Number(rset.speed != null ? rset.speed : s.speed) : 1;
+  set.bgm = rset.bgm !== false;      // BGM 토글 — 기존 세이브(bgm 필드 없음)는 기본 ON
   s.settings = set;
   s.speed = set.speed;
   s.sound = s.sound !== false;
@@ -1678,13 +1782,19 @@ let state = loadState();
 if(stateLoaded && state.savedAt){ try{ lastSaveAt = new Date(state.savedAt); }catch(e){} }
 
 /* 파생 계산 */
+/* 스테이지별 적 강도 배율 — 초반 S1(1-1~1-5)을 친화적으로 완화한 난이도 곡선.
+   S1 1.00→1.90 · S2 2.15→3.10 · S3 3.40→5.00(5배 유지) · S4 5.80→8.50(그대로 유지) */
+const STAGE_MULT = {
+  '1-1':1.00, '1-2':1.15, '1-3':1.35, '1-4':1.60, '1-5':1.90,
+  '2-1':2.15, '2-2':2.35, '2-3':2.55, '2-4':2.80, '2-5':3.10,
+  '3-1':3.40, '3-2':3.75, '3-3':4.15, '3-4':4.55, '3-5':5.00,
+  '4-1':5.80, '4-2':6.40, '4-3':7.00, '4-4':7.70, '4-5':8.50,
+};
 function stageInfo(key){
   const p = key.split('-').map(Number);
   const zone = p[0] - 1, idx = p[1];
-  // 1.5배(1-1)에서 시작해 3-5 5.0배, 최종 4-5 8.5배까지 상승하는 하드코어 난이도 곡선
-  const zoneBase = [1.5, 2.6, 3.8, 5.8];
-  const step = [0.25, 0.28, 0.30, 0.675];
-  return { key, zone, idx, label: key, name: STAGE_NAMES[zone][idx-1], mult: zoneBase[zone] + step[zone] * (idx - 1) };
+  const m = STAGE_MULT[key] != null ? STAGE_MULT[key] : 1 + zone * 0.5 + (idx - 1) * 0.15;
+  return { key, zone, idx, label: key, name: STAGE_NAMES[zone][idx-1], mult: m };
 }
 function stageUnlocked(key){
   const st = stageInfo(key);
@@ -1833,27 +1943,110 @@ function beep(freq, dur, type, vol, when, slideTo){
     o.start(t0); o.stop(t0 + dur + 0.02);
   }catch(e){ /* 소리 실패는 무시 */ }
 }
+/* 노이즈 버스트 — 금속·베기·천둥 같은 찰진 질감용 (Web Audio 노이즈 + 필터) */
+function noiseBurst(dur, vol, when, freq, type, slideTo){
+  if(!state.sound) return;
+  const volScale = clamp((state.settings && state.settings.vol != null ? state.settings.vol : 100) / 100, 0, 1);
+  const v = (vol || 0.05) * volScale;
+  if(v <= 0.0002) return;
+  const ac = ensureAudio(); if(!ac) return;
+  try{
+    const t0 = ac.currentTime + (when || 0);
+    const len = Math.max(1, Math.floor(ac.sampleRate * dur));
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for(let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; last = (last + 0.35 * w) / 1.35; d[i] = last * 2.0; }
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const flt = ac.createBiquadFilter();
+    flt.type = type || 'bandpass';
+    flt.frequency.setValueAtTime(freq || 1200, t0);
+    if(slideTo) flt.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
+    flt.Q.value = 1.1;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(Math.min(0.5, v), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt); flt.connect(g); g.connect(ac.destination);
+    src.start(t0); src.stop(t0 + dur + 0.02);
+  }catch(e){ /* 소리 실패는 무시 */ }
+}
 const SFX = {
   click: () => beep(520, 0.05, 'square', 0.03),
-  hit:   () => { beep(190, 0.07, 'square', 0.05, 0, 90); beep(95, 0.06, 'sawtooth', 0.04, 0.01); },
-  crit:  () => { beep(340, 0.06, 'square', 0.05, 0, 170); beep(140, 0.13, 'square', 0.05, 0.05, 60); },
+  /* ⚔️ 타격 — 묵직한 저음 임팩트 + 금속/베기 노이즈 버스트 */
+  hit:   () => { beep(120, 0.09, 'triangle', 0.07, 0, 52); beep(68, 0.12, 'sine', 0.06, 0.004, 40); noiseBurst(0.11, 0.075, 0, 2400, 'bandpass', 700); },
+  crit:  () => { beep(95, 0.14, 'triangle', 0.085, 0, 42); beep(52, 0.20, 'sine', 0.07, 0.008, 30); noiseBurst(0.20, 0.10, 0, 3400, 'bandpass', 480); beep(940, 0.08, 'square', 0.04, 0.02, 1480); },
+  /* ✨ 마법 시전 — 영롱한 아르페지오/화음 */
+  cast:  () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, 0.16, 'triangle', 0.05, i * 0.045)); beep(261.63, 0.30, 'sine', 0.035, 0, 392); noiseBurst(0.15, 0.028, 0, 5400, 'highpass'); },
+  /* 🎁 장비 드롭 — 화려한 3화음 팡파레 */
+  drop:  () => { [523.25, 659.25, 783.99].forEach((f, i) => beep(f, 0.16, 'square', 0.05, i * 0.09)); beep(1046.5, 0.30, 'triangle', 0.055, 0.27); beep(261.63, 0.36, 'sine', 0.05, 0.27); },
+  /* ⚗️ 장비 합성 — 반짝이는 상승 3화음 팡파레 */
+  synth: () => { [392, 493.88, 587.33].forEach((f, i) => beep(f, 0.13, 'triangle', 0.05, i * 0.065)); beep(783.99, 0.26, 'triangle', 0.05, 0.20); beep(1567.98, 0.22, 'sine', 0.04, 0.24); noiseBurst(0.20, 0.03, 0.20, 6200, 'highpass'); },
+  /* ⚡ 아스텔 궁니르 — 웅장한 천둥 우르릉 + 찌릿한 고음 */
+  thunder: () => { beep(52, 0.70, 'sawtooth', 0.085, 0, 26); beep(36, 0.90, 'sine', 0.09, 0.05, 20); noiseBurst(0.70, 0.09, 0, 260, 'lowpass', 60); noiseBurst(0.28, 0.075, 0.02, 4200, 'highpass'); [1760, 2349.3, 3135.96].forEach((f, i) => beep(f, 0.10, 'square', 0.032, 0.03 + i * 0.05, f * 0.6)); },
   hurt:  () => beep(120, 0.10, 'sawtooth', 0.05, 0, 70),
   heal:  () => { beep(523, 0.08, 'triangle', 0.05); beep(659, 0.08, 'triangle', 0.05, 0.07); beep(784, 0.12, 'triangle', 0.05, 0.14); },
-  fire:  () => { beep(220, 0.16, 'sawtooth', 0.045, 0, 80); beep(440, 0.1, 'square', 0.03, 0.02, 120); },
+  fire:  () => { beep(220, 0.16, 'sawtooth', 0.045, 0, 80); beep(440, 0.1, 'square', 0.03, 0.02, 120); noiseBurst(0.16, 0.04, 0, 900, 'bandpass', 300); },
   bleed: () => { beep(300, 0.10, 'sawtooth', 0.05, 0, 90); beep(160, 0.14, 'square', 0.035, 0.05, 70); },
   plague:() => { beep(140, 0.22, 'triangle', 0.05, 0, 90); beep(200, 0.16, 'sawtooth', 0.03, 0.05); },
-  guard: () => { beep(392, 0.10, 'triangle', 0.05); beep(587, 0.14, 'triangle', 0.045, 0.07); },
+  guard: () => { beep(392, 0.10, 'triangle', 0.05); beep(587, 0.14, 'triangle', 0.045, 0.07); noiseBurst(0.08, 0.03, 0, 3200, 'bandpass'); },
   coin:  () => { beep(988, 0.06, 'square', 0.04); beep(1319, 0.10, 'square', 0.04, 0.06); },
   gachaN:() => beep(392, 0.08, 'square', 0.04),
   gachaR:() => { [392, 494].forEach((f,i)=>beep(f, 0.09, 'square', 0.045, i*0.07)); },
   gachaSR:()=> { [523, 659, 784].forEach((f,i)=>beep(f, 0.10, 'square', 0.045, i*0.07)); },
-  gachaSSR:()=> { [523, 659, 784, 1047, 1319].forEach((f,i)=>beep(f, 0.14, 'square', 0.05, i*0.09)); beep(65, 0.5, 'sawtooth', 0.04); },
+  gachaSSR:()=> { [523, 659, 784, 1047, 1319].forEach((f,i)=>beep(f, 0.14, 'square', 0.05, i*0.09)); beep(65, 0.5, 'sawtooth', 0.04); noiseBurst(0.40, 0.045, 0.15, 5000, 'highpass'); },
   win:   () => { [523, 659, 784, 1047].forEach((f,i)=>beep(f, 0.12, 'square', 0.05, i*0.1)); },
   lose:  () => { [392, 330, 262, 196].forEach((f,i)=>beep(f, 0.16, 'square', 0.05, i*0.12)); },
   up:    () => { [659, 880].forEach((f,i)=>beep(f, 0.10, 'square', 0.045, i*0.08)); },
   test:  () => { beep(659, 0.10, 'triangle', 0.06); beep(880, 0.16, 'triangle', 0.06, 0.09); },
 };
 function sfx(name){ if(!state.sound) return; try{ if(SFX[name]) SFX[name](); }catch(e){} }
+
+/* ══ 🎵 BGM — 마을(대기·유휴) 테마 · 전투 테마 루프, 첫 터치 후 모드에 맞춰 자동 재생/전환 ══
+   · <audio id="bgm-town|bgm-battle" loop> 요소와 연결
+   · 브라우저/모바일 자동재생 정책상 첫 pointerdown/click/keydown 전에는 재생하지 않는다
+   · ⚙️ 설정의 효과음 음량 슬라이더(state.settings.vol)와 BGM ON/OFF(state.settings.bgm)에 연동 */
+const BGM_TRACKS = { town: 'bgm-town', battle: 'bgm-battle' };
+const BGM_VOL = 0.55;            // 효과음 대비 BGM 최대 음량(100% 기준)
+let bgmUnlocked = false;         // 첫 사용자 터치를 받았는지
+let bgmCurrent = null;           // 현재 재생 중인 모드('town' | 'battle' | null)
+function bgmEl(mode){ return document.getElementById(BGM_TRACKS[mode] || ''); }
+function bgmEnabled(){ return !!(state.settings && state.settings.bgm !== false); }
+function bgmMode(){ return (rt.battle || rt.mode === 'battle') ? 'battle' : 'town'; }
+function bgmApplyVolume(){
+  const volScale = clamp((state.settings && state.settings.vol != null ? state.settings.vol : 100) / 100, 0, 1);
+  for(const k in BGM_TRACKS){
+    const el = bgmEl(k);
+    if(el) el.volume = clamp(BGM_VOL * volScale, 0, 1);
+  }
+}
+function bgmSync(){
+  const mode = bgmMode();
+  const shouldPlay = bgmEnabled() && bgmUnlocked;
+  bgmApplyVolume();
+  for(const k in BGM_TRACKS){
+    const el = bgmEl(k);
+    if(!el) continue;
+    if(!shouldPlay || k !== mode){
+      if(!el.paused){ try{ el.pause(); }catch(e){} }
+      if(!shouldPlay){ try{ el.currentTime = 0; }catch(e){} }
+      continue;
+    }
+    if(el.paused){
+      try{ const p = el.play(); if(p && typeof p.catch === 'function') p.catch(() => {}); }catch(e){}
+    }
+  }
+  bgmCurrent = shouldPlay ? mode : null;
+}
+function bgmUnlock(){
+  if(bgmUnlocked) return;
+  bgmUnlocked = true;
+  ensureAudio();                 // 같은 첫 터치에서 효과음 AudioContext도 함께 깨운다
+  bgmSync();
+}
+window.addEventListener('pointerdown', bgmUnlock, { passive: true });
+window.addEventListener('click', bgmUnlock, { passive: true });
+window.addEventListener('touchstart', bgmUnlock, { passive: true });
+window.addEventListener('keydown', bgmUnlock);
 
 /* ══════════════════════════════════════════════════════════
    3. 런타임 · 에셋
@@ -1870,6 +2063,7 @@ const rt = {
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
   tavTab: 'recruit', gearSynth: null,
   guideTab: 'starter', tourStep: 0,
+  mercDetail: null, mercReturn: null,
 };
 let battleToken = 0;
 const drawErrors = [];
@@ -1967,13 +2161,31 @@ function resizeCanvas(){
 }
 
 /* 유닛 배치(아트 단위) */
-const ALLY_H = [40, 38, 36, 34];   // 아군 최대 4명 — 아담한 비율로 배경과 조화
+/* 🧍 아군 크기 통일 — 각 스프라이트(76px 캔버스)의 '머리 꼭대기~발바닥' 실제 몸집 픽셀을 측정해
+   모든 용병의 몸집이 화면에서 같아지도록 보정 배율을 적용한다.
+   · idle 배율 = 캔버스높이 / 몸집픽셀 (예: 발드르 76/63 → 1.206, 카시안 79/68 → 1.162)
+   · _atk 배율 = 캔버스높이 / 공격 프레임 몸집픽셀 — 공격 포즈로 바뀌어도 캐릭터가 커지거나 작아지지 않는다
+   · LEGENDARY 아스텔은 다른 용병 대비 1.08배(체감 1.05~1.12배) — 작지 않고 약간 묵직하고 위엄 있게
+   ※ 몸집 측정 기준: 머리(모자·투구·후드·머리카락 포함) 꼭대기 ~ 발바닥. 머리 위로 떠 있는 광배/불꽃 고리
+     (레온·세라피나·아스텔)와 무기(창·지팡이·검) 꼭대기는 제외, 카시안의 투구 깃촉은 제외하고 투구 돔을 기준으로 함. */
+const ALLY_H = [38, 38, 38, 38];   // 슬롯과 무관하게 아군 몸집 높이를 동일하게(통일성) — 깊이감은 x·y 배치로
+const SPRITE_SCALE = {
+  otto: 1.101, gordon: 1.134, griff: 1.000, hart: 1.000, leon: 1.188, moloch: 1.000, cassian: 1.162,
+  bella: 1.000, baldur: 1.206, aria: 1.013, ignis: 1.027, seraphina: 1.134, astell: 1.415,
+};
+const SPRITE_SCALE_ATK = {
+  otto_atk: 1.000, gordon_atk: 1.152, griff_atk: 1.000, hart_atk: 1.000, leon_atk: 1.169, moloch_atk: 1.041, cassian_atk: 1.169,
+  bella_atk: 1.000, baldur_atk: 1.086, aria_atk: 1.013, ignis_atk: 1.027, seraphina_atk: 1.134, astell_atk: 1.466,
+};
+function spriteScaleFor(spriteKey){
+  if(SPRITE_SCALE_ATK[spriteKey]) return SPRITE_SCALE_ATK[spriteKey];
+  return SPRITE_SCALE[spriteKey] || 1;
+}
 function layoutUnits(){
   const B = rt.battle;
   if(!B) return;
   B.allies.forEach((a, i) => {
-    const mul = a.id === 'baldur' ? 1.18 : 1;
-    a.h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K * mul);
+    a.h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
     a.x = Math.round(VW * (0.43 - 0.10 * i));
     a.y = GY - (i % 2) * 3;
     a.depth = i;
@@ -2297,7 +2509,8 @@ function drawUnit(u){
   const spriteKey = (atkIm && atkIm.complete && atkIm.naturalWidth) ? name + '_atk' : name;
   const im = IMG[spriteKey];
   if(!im || !im.complete || !im.naturalWidth) return;
-  const h = u.h, w = h * (im.naturalWidth / im.naturalHeight);
+  const scl = spriteScaleFor(spriteKey);            // 🧍 프레임별 몸집 통일 보정
+  const h = u.h * scl, w = h * (im.naturalWidth / im.naturalHeight);
   const cx = u.x + dx, x = cx - w / 2, y = u.y - h + dy + bob;
   // 무기 모션 잔상(1~2개) — 본체 뒤에 그린다
   if(ghosts && ghosts.length){
@@ -2422,12 +2635,13 @@ function drawIdleParty(t){
   state.party.forEach((id, i) => {
     const m = MERC[id];
     if(!m) return;
-    const mul = id === 'baldur' ? 1.18 : 1;
-    const h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K * mul);
+    const baseH = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
+    const scl = spriteScaleFor(m.sprite);           // 🧍 몸집 통일 보정
+    const h = Math.round(baseH * scl);
     const x = Math.round(VW * (0.48 - step * i));
     const y = GY - (i % 2) * 3;
     const im = IMG[m.sprite];
-    shadow(x, y, h * 0.62);
+    shadow(x, y, baseH * 0.62);
     if(!im || !im.complete || !im.naturalWidth) return;
     const w = h * (im.naturalWidth / im.naturalHeight);
     const s = Math.sin(t * 2.8 + i * 1.4);
@@ -3882,9 +4096,10 @@ function renderPartyCards(){
     const hp = a ? Math.round(a.hp) : s.hp, maxHp = a ? a.maxHp : s.hp;
     const pct = clamp(hp / maxHp * 100, 0, 100);
     const active = a && B.actor === a ? ' active' : '';
-    html += `<div class="pcard g-${m.grade}${a && !a.alive ? ' dead' : ''}${active}" data-slot="${i}">
+    const canTap = !B;            // 전투 중에는 타겟·스킬 조작을 방해하지 않도록 상세 열기 비활성
+    html += `<div class="pcard g-${m.grade}${a && !a.alive ? ' dead' : ''}${active}${canTap ? ' tappable' : ''}" data-slot="${i}"${canTap ? ` data-merc="${id}" role="button" tabindex="0" aria-label="${m.short} 상세 보기"` : ''}>
       <div class="p-face-wrap"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div>
-      <div class="p-name">${m.short}</div>
+      <div class="p-name">${m.short}${canTap ? '<span class="p-info">ⓘ</span>' : ''}</div>
       <div class="p-hpbar"><i style="width:${pct}%"></i></div>
       <div class="p-meta"><span class="p-hpwrap"><span class="p-hpval">${hp}</span>${a && stLabel(a) ? `<span class="p-st">${stLabel(a)}</span>` : ''}</span><span>${m.weight.toFixed(1)}kg</span></div>
       <span class="p-num">${i + 1}</span>
@@ -3896,6 +4111,16 @@ function renderPartyCards(){
     if(rt.busy){ toast('원정 중에는 편성을 바꿀 수 없습니다.'); return; }
     sfx('click'); openModal('roster');
   }));
+  /* 유휴 상태 파티 카드 — 초상화·이름(카드)을 누르면 용병 상세 모달 (전투 중엔 열지 않음) */
+  row.querySelectorAll('.pcard[data-merc]').forEach(el => {
+    const open = () => {
+      if(rt.battle || rt.busy) return;
+      sfx('click');
+      openMercDetail(el.dataset.merc, null);
+    };
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+  });
 }
 function syncPanelHp(){
   const B = rt.battle; if(!B) return;
@@ -4385,7 +4610,10 @@ async function performCard(actor, card, token){
     noteMotion(actor, prof);
     actor.anim = { type:'attack', t0: rt.clock, dur: prof.dur / (state.speed || 1), reach, style: prof.style, dist: prof.dist, elem: prof.elem, shieldBash: prof.shieldBash, tint1: prof.tint1, tint2: prof.tint2 };
     startAttackFx(actor, card, prof, targets[0]);
-    if(card.fx === 'gun') sfx('crit'); else if(card.fx === 'fire') sfx('fire'); else if(card.fx === 'bleed') sfx('bleed'); else if(card.fx === 'plague') sfx('plague');
+    /* ⚡ 아스텔 궁니르·발할라 → 천둥 우르릉 / ✨ 성광·뇌전 마법 → 영롱한 시전음 */
+    if(actor.id === 'astell' && (card.id === 'gungnir' || card.id === 'valhalla')) sfx('thunder');
+    else if(card.fx === 'gun') sfx('crit'); else if(card.fx === 'fire') sfx('fire'); else if(card.fx === 'bleed') sfx('bleed'); else if(card.fx === 'plague') sfx('plague');
+    else if(card.fx === 'holy' || card.fx === 'bolt') sfx('cast');
     if(prof.style === 'shot'){
       if(prof.launchMs){ await sleepGame(prof.launchMs); if(token !== battleToken) return; }
       for(const tgt of targets){
@@ -4839,7 +5067,7 @@ async function runEncounter(token){
     if(!actor){
       // 라운드 종료
       B.round++;
-      B.torch = Math.max(0, B.torch - 5);
+      B.torch = Math.max(0, B.torch - 2);   // 라운드마다 횟불(빛) -2
       updateGauges();
       // 사신왕 모르반 — 생명 절반 이하에서 죽음의 장막
       const morvan = B.enemies.find(e => e.alive && e.kind === 'morvan_boss');
@@ -4960,6 +5188,7 @@ async function runExpedition(){
     phase: 'idle', torch: 100, moraleMult: 0.85 + morale / 200, flashT: 0, stageKey: st.key, shroud: false, lichPhase: false,
   };
   rt.mode = 'battle';
+  bgmSync();                       // 🎵 전투 테마로 전환
   hideResult();
   $('#panel').classList.add('battle');
   $('#viewport').classList.add('battle');
@@ -5039,7 +5268,7 @@ async function finishExpedition(victory, st, token){
       const gd = GEAR_DEFS[dropDef];
       addLog(`[장비 획득] ${gd.grade} ${gd.name} +${got.lv} (${GEAR_SLOT_INFO[gd.slot].name})`, 'good');
       dropLine = `\n🎁 장비 획득: ${gd.name} +${got.lv}`;
-      sfx('coin');
+      sfx('drop');
     }
     if(wasNew && st.idx === 5){
       addLog(`🚩 ${zone.name}에 아스텔의 배너를 게양했다!`, 'sys');
@@ -5058,6 +5287,7 @@ async function finishExpedition(victory, st, token){
   await sleepGame(1800);
   if(token !== battleToken) return;
   rt.mode = 'idle'; rt.battle = null; rt.busy = false;
+  bgmSync();                       // 🎵 마을 테마로 복귀
   rt.floats = []; rt.parts = []; rt.fx = []; rt.selected = null; rt.projectiles = [];
   hideResult();
   $('#action-row').classList.remove('hidden');
@@ -5070,7 +5300,7 @@ async function finishExpedition(victory, st, token){
   renderInfo();
   updateChip(); updateGoButton(); renderPartyCards(); updateHud();
   renderTurnBar();
-  // 자동 모드: 횟수 도달 시 자동 종료 / 미도달 시 4초 카운트다운 후 현재 스테이지 반복
+  // 자동 모드: 횟수 도달 시 자동 종료 / 미도달 시 2초 카운트다운 후 현재 스테이지 반복
   if(victory && state.auto){
     state.autoDone = (state.autoDone || 0) + 1;
     state.autoGold = (state.autoGold || 0) + ZONE_GOLD[st.zone][st.idx - 1];
@@ -5081,7 +5311,7 @@ async function finishExpedition(victory, st, token){
       toast(`연속 원정 ${done}회 완료! (+${fmt(totG)}G)`);
     } else {
       cancelAutoNext();
-      rt.autoCountdown = 4;
+      rt.autoCountdown = 2;
       updateGoButton();
       setAuto(true);
       rt.autoCountInterval = setInterval(() => {
@@ -5092,7 +5322,7 @@ async function finishExpedition(victory, st, token){
       rt.autoNextTimer = setTimeout(() => {
         cancelAutoNext();
         if(state.auto && !rt.busy && rt.mode === 'idle' && !rt.modalKind) runExpedition();
-      }, 4000);
+      }, 2000);
     }
   } else if(!victory && state.auto){
     setAuto(false);
@@ -5253,6 +5483,74 @@ function showGachaFx(topGrade, onDone){
 /* ══════════════════════════════════════════════════════════
    9. 모달
    ══════════════════════════════════════════════════════════ */
+/* ══ 📜 용병 상세 모달 — 배경 스토리 · 고유 특성 · 스킬 3종 · 현재 장착 장비 ══ */
+function mercDetailGearHtml(mercId, slot){
+  const info = GEAR_SLOT_INFO[slot];
+  const uid = state.owned[mercId] ? equippedUid(mercId, slot) : null;
+  const it = uid ? gearById(uid) : null;
+  const def = it ? GEAR_DEFS[it.defId] : null;
+  if(!def) return `<div class="md-gear off"><span class="md-gslot">${info.icon} ${info.name}</span><b>장착 없음</b></div>`;
+  const st = gearStatAt(it.defId, it.lv);
+  return `<div class="md-gear on g-${def.grade}">
+    <span class="md-gslot">${info.icon} ${info.name} 장착 중</span>
+    <b><em style="background:${GRADE[def.grade].c}">${def.grade}</em>${def.name} <i>+${it.lv}</i></b>
+    <small>HP +${fmt(st.hp)} · ATK +${fmt(st.atk)} · DEF +${fmt(st.def)}${st.spd ? ' · SPD +' + st.spd : ''}</small>
+  </div>`;
+}
+function renderMercDetail(id){
+  const m = MERC[id];
+  if(!m) return '';
+  const g = GRADE[m.grade];
+  const owned = !!state.owned[id];
+  const o = state.owned[id] || { lv:1, star:1 };
+  const s = mercStats(id);
+  const cards = CARDS[id] || [];
+  const gearHtml = GEAR_SLOTS.map(slot => mercDetailGearHtml(id, slot)).join('');
+  const skillHtml = cards.map(c => `<div class="md-skill">
+      <span class="md-sico">${c.icon}</span>
+      <div class="md-sbody">
+        <div class="md-sname">${c.name}<span class="md-scd">${c.cd > 0 ? '쿨다운 ' + c.cd + '턴' : '기본 공격'}</span></div>
+        <div class="md-sdesc">${c.desc.replace(/\n/g, ' · ')}</div>
+      </div>
+    </div>`).join('');
+  return `<div class="md-hero g-${m.grade}">
+      <div class="md-face-wrap"><img class="md-face" src="assets/dot/${m.sprite}.png" alt="${m.short}"></div>
+      <div class="md-id">
+        <span class="md-grade" style="background:${g.c}">${m.grade}</span>
+        <div class="md-name">${m.name}</div>
+        <div class="md-tags"><span class="md-tag">${m.role}</span><span class="md-tag">⚖ ${m.weight.toFixed(1)}kg</span><span class="md-tag">기본기 · ${m.basic}</span></div>
+      </div>
+    </div>
+    <div class="md-lvbar"><span>Lv.<b>${o.lv}</b> / ${g.maxLv}</span><span>★ <b>${o.star}</b> / ${g.maxStar}</span>
+      ${owned ? '<span class="md-owned">보유 중</span>' : '<span class="md-locked">미보유 · 도감 정보</span>'}</div>
+    <div class="md-stats">
+      <div><span>HP</span><b>${fmt(s.hp)}</b></div>
+      <div><span>ATK</span><b>${fmt(s.atk)}</b></div>
+      <div><span>DEF</span><b>${fmt(s.def)}</b></div>
+      <div><span>SPD</span><b>${s.spd}</b></div>
+    </div>
+    <div class="md-note">현재 Lv·★와 영지 대장간·도감·장착 장비 보너스가 모두 반영된 능력치입니다.</div>
+    <div class="sec-title">📜 배경 스토리</div>
+    <div class="md-lore">${m.lore || ''}</div>
+    <div class="sec-title">✨ 고유 특성 · 운용 팁</div>
+    <div class="md-trait">${m.trait || ''}</div>
+    <div class="sec-title">⚔️ 전술 스킬 ${cards.length}종</div>
+    <div class="md-skills">${skillHtml}</div>
+    <div class="sec-title">🎒 현재 장착 장비</div>
+    <div class="md-gears">${gearHtml}</div>
+    <div class="md-note">${owned ? '편성·보급의 용병 카드에서 초상화·이름을 눌러 언제든 이 창을 열 수 있습니다.' : '아직 보유하지 않은 용병입니다. 주점 모집·조합으로 획득하면 성장과 장비 정보가 표시됩니다.'}</div>
+    ${rt.mercReturn ? `<button class="md-back" data-act="merc-detail-back">← ${rt.mercReturn === 'roster' ? '편성 · 보급' : (MODAL_TITLES[rt.mercReturn] || '이전 화면')}으로 돌아가기</button>` : ''}`;
+}
+function openMercDetail(id, fromKind){
+  if(!MERC[id]) return;
+  rt.mercDetail = id;
+  rt.mercReturn = fromKind || null;
+  rt.modalKind = 'merc';
+  $('#modal-title').textContent = '📜 용병 상세';
+  $('#modal-backdrop').classList.remove('hidden');
+  refreshModal();
+  const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
+}
 const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 연속 자동전투 설정' };
 function openModal(kind){
   rt.modalKind = kind;
@@ -5278,6 +5576,7 @@ function refreshModal(){
   else if(rt.modalKind === 'estate') body.innerHTML = renderEstate();
   else if(rt.modalKind === 'stages') body.innerHTML = renderStages();
   else if(rt.modalKind === 'settings') body.innerHTML = renderSettings();
+  else if(rt.modalKind === 'merc'){ $('#modal-title').textContent = '📜 용병 상세'; body.innerHTML = renderMercDetail(rt.mercDetail); }
   else if(rt.modalKind === 'autoRepeat') body.innerHTML = renderAutoRepeat();
   else if(rt.modalKind === 'guide'){ $('#modal-title').textContent = rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드'; body.innerHTML = renderGuide(); }
 }
@@ -5468,14 +5767,15 @@ function renderRoster(){
     const dep = state.party.includes(id);
     const skills = (CARDS[id] || []).map(c => c.name).join(' · ');
     list += `<div class="m-card${dep ? ' dep' : ''}">
-      <button class="m-row${dep ? ' dep' : ''}" data-act="deploy" data-id="${id}">
-        <div class="p-face-wrap small"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div>
+      <div class="m-row${dep ? ' dep' : ''}" data-id="${id}">
+        <button class="m-face-btn" data-act="merc-detail" data-id="${id}" aria-label="${m.short} 상세 보기"><div class="p-face-wrap small"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div></button>
         <div class="m-info">
-          <div class="m-line1"><b>${m.name}</b><span class="gbadge" style="background:${GRADE[m.grade].c}">${m.grade}</span><span class="m-role">${m.role}</span>${dep ? '<span class="dep-tag">출전</span>' : ''}</div>
+          <div class="m-line1"><button class="m-name-btn" data-act="merc-detail" data-id="${id}" aria-label="${m.short} 상세 보기"><b>${m.name}</b></button><span class="gbadge" style="background:${GRADE[m.grade].c}">${m.grade}</span><span class="m-role">${m.role}</span>${dep ? '<span class="dep-tag">출전</span>' : ''}<button class="m-info-btn" data-act="merc-detail" data-id="${id}" aria-label="${m.short} 상세 보기">ⓘ</button></div>
           <div class="m-line2">Lv.${o.lv} ★${o.star} · <b>${m.weight.toFixed(1)}kg</b> · HP <b>${s.hp}</b> · ATK <b>${s.atk}</b> · DEF <b>${s.def}</b></div>
           <div class="m-line2">전술 ${skills}</div>
         </div>
-      </button>
+        <button class="m-dep-btn${dep ? ' on' : ''}" data-act="deploy" data-id="${id}" aria-label="${dep ? m.short + ' 출전 해제' : m.short + ' 출전 편성'}">${dep ? '✔ 출전' : '＋ 편성'}</button>
+      </div>
       <div class="m-gear">${gearChipHtml(id, 'weapon')}${gearChipHtml(id, 'armor')}</div>
     </div>`;
   }
@@ -5763,12 +6063,13 @@ function renderGuideStarter(){
   const steps = [
     ['🍺', '주점에서 10연 모집', `시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>. 남는 300G로 단차 모집을 한 번 더 돌려도 좋습니다.`],
     ['🎒', '편성·보급에서 마차 적재 맞추기', `상단 <b>적재량(kg)</b> 안에 용병을 최대 <b>4명</b>까지 배치합니다. <b>왼쪽 슬롯이 전열 탱커</b>, 오른쪽이 후열 딜러·힐러. 식량 무게도 적재량에 포함됩니다.`],
-    ['⚔️', '원정 출발 → 전술 카드 지휘', `<b>🗺️ 스테이지</b>에서 도전할 단계를 고르고 <b>⚔️ 원정 출발</b>. 내 차례에 <b>전술 카드 3장</b> 중 하나를 눌러 지휘합니다(키보드 1~3 · 적 탭으로 표적 지정).`],
-    ['🏰', '골드로 영지·장비 강화', `<b>마구간</b>=적재량↑ · <b>대장간</b>=ATK·DEF↑ · <b>주점</b>=출발 사기↑. 보스가 떨군 <b>전설 장비</b>는 편성·보급의 <b>⚔️ 장비함</b>에서 <b>+10</b>까지 강화합니다.`],
+    ['⚔️', '원정 출발 → 전술 카드 지휘', `<b>🗺️ 스테이지</b>에서 도전할 단계를 고르고 <b>⚔️ 원정 출발</b>. 내 차례에 <b>전술 카드 3장</b> 중 하나를 눌러 지휘합니다(키보드 1~3 · 적 탭으로 표적 지정). <b>🔥 횃불</b>은 라운드마다 -2씩 줄어들고, 70을 넘는 동안 아군 <b>치명타 +5%</b>.`],
+    ['🏰', '골드로 영지·장비 강화', `<b>마구간</b>=적재량↑ · <b>대장간</b>=ATK·DEF↑ · <b>주점</b>=출발 사기↑(식량과 주점 Lv.로 <b>🚩 사기</b>를 올리면 전투력 배율·지속 피해가 커집니다). 보스가 떨군 <b>전설 장비</b>는 편성·보급의 <b>⚔️ 장비함</b>에서 <b>+10</b>까지 강화합니다.`],
   ];
   const path = ZONES.map(z => `${z.code} ${z.name}`).join(' → ');
   return `<div class='gd-hero'><span class='gd-ico'>🗺️</span><div><b>목표: 대마법사 리치의 마탑 정복</b><span>${path}</span></div></div>` +
     steps.map(([ic, t, d], i) => `<div class='gd-step'><span class='gd-num'>${i + 1}</span><span class='gd-sico'>${ic}</span><div class='gd-sb'><div class='gd-st'>${t}</div><div class='gd-sd'>${d}</div></div></div>`).join('') +
+    `<div class='gd-note'><b>🔥 횃불(빛):</b> 라운드마다 -2 감소 · 70을 넘는 동안 아군 치명타 +5%<br><b>🚩 사기:</b> 식량·주점 Lv.·연승으로 상승 → 상단 HUD 전투력 배율(×0.80~1.20)·출혈·화상 피해 증가</div>` +
     `<div class='gd-note'><b>첫 30초 순서:</b> 🍺 주점 → 10연 모집 → 🎒 편성·보급에서 출전 확인 → ⚔️ 원정 출발. 막히면 언제든 상단 <b>❓ 가이드</b>를 여세요.</div>`;
 }
 function renderGuideBattle(){
@@ -5789,11 +6090,11 @@ function renderGuideBattle(){
     <p>편성 슬롯 <b>왼쪽부터 전열</b> — 첫 번째 슬롯이 전장에서 가장 앞에 서는 탱커 자리입니다. 적은 기본적으로 생존한 아군 중 <b>무작위로 노립니다</b>.</p>
     <p>그래서 탱커의 <b>도발 스킬</b>(방패벽·창공의 성역 등)로 적의 표적을 탱커에게 묶어 두고, 후열의 딜러·힐러를 지키는 것이 전열·후열 배치의 핵심입니다.</p>
   </div>
-  <div class='gd-card'><h4>⚑ 사기 · 횃불 · 상태이상</h4>
+  <div class='gd-card'><h4>🔥 횃불(빛) · 🚩 사기 · 상태이상</h4>
     <ul>
-      <li>출발 사기 = <b>50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12)</li>
-      <li>사기가 높을수록 상단 HUD의 <b>전투력 배율</b>과 출혈·화상 피해가 커집니다. 패배하면 연승 보너스 초기화.</li>
-      <li>라운드마다 <b>횃불 -5</b>. 횃불이 70을 넘으면 아군 <b>치명타 +5%</b>.</li>
+      <li><b>🔥 횃불(빛)</b> — 전투 시작 시 <b>100</b>에서 시작해 <b>라운드마다 -2</b>씩 줄어듭니다(최소 0). <b>횃불이 70을 넘는 동안</b>(71 이상) 아군 전체 <b>치명타 +5%</b>. 상단 ↕ 게이지와 숫자로 확인하세요.</li>
+      <li><b>🚩 사기</b> — <b>출발 사기 = 50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12). <b>식량</b>(건빵 0 · 말린 고기 +8 · 꿀술 +15)과 <b>주점</b> Lv.로 올리며, 사기에 따라 상단 HUD <b>전투력 배율</b>(×0.80~1.20)이 보정됩니다.</li>
+      <li>사기가 높을수록 아군 <b>출혈·화상 지속 피해</b>가 커집니다(피해 배율 0.85 + 사기/200). 패배하면 연승 보너스 초기화.</li>
       <li>상태이상: <b>출혈 · 화상 · 역병(지속 피해) · 기절</b> — 스킬 카드의 확률·턴 수를 확인하세요.</li>
     </ul>
   </div>
@@ -5907,7 +6208,13 @@ function updateTourUi(){
 function renderSettings(){
   const s = state.settings;
   const audioOk = hasAudio();
-  const note = audioOk ? (s.vol === 0 ? '음량 0% — 무음 상태입니다.' : '슬라이더를 움직이면 다음 효과음부터 바로 반영됩니다.') : '이 기기에서는 효과음 재생(AudioContext)을 지원하지 않습니다.';
+  const note = audioOk ? (s.vol === 0 ? '음량 0% — 무음 상태입니다.' : '슬라이더를 움직이면 효과음·BGM 음량에 바로 반영됩니다.') : '이 기기에서는 효과음 재생(AudioContext)을 지원하지 않습니다.';
+  const bgmOn = s.bgm !== false;
+  const bgmNote = !bgmOn
+    ? 'BGM이 꺼져 있습니다. ON으로 바꾸면 현재 모드의 테마가 바로 재생됩니다.'
+    : (bgmUnlocked
+        ? '중세 판타지 BGM이 재생 중입니다 — 마을(대기)에서는 마을 테마, 전투에 들어가면 전투 테마로 자동 전환됩니다. 위 음량 슬라이더와 함께 조절됩니다.'
+        : '첫 터치(탭) 후 중세 판타지 BGM이 시작됩니다 — 마을(대기)에서는 마을 테마, 전투에 들어가면 전투 테마로 자동 전환됩니다. 위 음량 슬라이더와 함께 조절됩니다.');
   const resOpts = [
     [1, '레트로', '굵고 거친 도트'],
     [2, '표준', '기본 선명도'],
@@ -5928,12 +6235,23 @@ function renderSettings(){
   </div>
 
   <div class="set-card">
-    <div class="set-row"><span class="set-label">🔊 효과음 음량</span><span class="set-val" id="set-vol-val">${s.vol}%</span></div>
+    <div class="set-row"><span class="set-label">🔊 효과음 · BGM 음량</span><span class="set-val" id="set-vol-val">${s.vol}%</span></div>
     <div class="vol-row">
-      <input class="vol-range" id="set-vol" type="range" min="0" max="100" step="1" value="${s.vol}" style="--p:${s.vol}%" aria-label="효과음 음량">
+      <input class="vol-range" id="set-vol" type="range" min="0" max="100" step="1" value="${s.vol}" style="--p:${s.vol}%" aria-label="효과음·BGM 음량">
       <button class="set-test" data-act="set-test">▶ 테스트</button>
     </div>
     <div class="set-sub" id="set-vol-note">${note}</div>
+  </div>
+
+  <div class="set-card">
+    <div class="set-row">
+      <span class="set-label">🎵 배경음악 (BGM)</span>
+      <div class="set-seg two">
+        <button class="set-opt${bgmOn ? ' sel' : ''}" data-act="set-bgm" data-v="1" aria-pressed="${bgmOn}">ON</button>
+        <button class="set-opt${!bgmOn ? ' sel' : ''}" data-act="set-bgm" data-v="0" aria-pressed="${!bgmOn}">OFF</button>
+      </div>
+    </div>
+    <div class="set-sub" id="set-bgm-note">${bgmNote}</div>
   </div>
 
   <div class="set-card">
@@ -6019,6 +6337,18 @@ $('#modal-body').addEventListener('click', (e) => {
   const act = el.dataset.act;
   if(act === 'save-now'){ manualSave(); return; }
   if(act === 'share-game'){ sfx('click'); shareGame(); return; }
+  if(act === 'merc-detail'){
+    const id = el.dataset.id;
+    if(MERC[id]){ sfx('click'); openMercDetail(id, rt.modalKind === 'merc' ? (rt.mercReturn || null) : rt.modalKind); }
+    return;
+  }
+  if(act === 'merc-detail-back'){
+    const back = rt.mercReturn;
+    rt.mercReturn = null; rt.mercDetail = null;
+    if(back){ rt.modalKind = back; $('#modal-title').textContent = MODAL_TITLES[back] || '📜 용병 상세'; sfx('click'); refreshModal(); const mb = $('#modal-body'); if(mb) mb.scrollTop = 0; }
+    else { sfx('click'); closeModal(); }
+    return;
+  }
   if(act === 'guide-tab'){
     const t = el.dataset.tab;
     if(GUIDE_TABS.some(x => x[0] === t)){ rt.guideTab = t; sfx('click'); refreshModal(); const mb = $('#modal-body'); if(mb) mb.scrollTop = 0; }
@@ -6240,6 +6570,11 @@ $('#modal-body').addEventListener('click', (e) => {
     sfx('click'); saveState(); updateHud(); refreshModal();
     return;
   }
+  if(act === 'set-bgm'){
+    state.settings.bgm = el.dataset.v === '1';
+    sfx('click'); saveState(); bgmSync(); refreshModal();
+    return;
+  }
   if(act === 'set-test'){
     state.sound = true; ensureAudio();
     el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 160);
@@ -6263,13 +6598,14 @@ $('#modal-body').addEventListener('input', (e) => {
     e.target.style.setProperty('--p', v + '%');
     const val = $('#set-vol-val'); if(val) val.textContent = v + '%';
     const note = $('#set-vol-note');
-    if(note) note.textContent = hasAudio() ? (v === 0 ? '음량 0% — 무음 상태입니다.' : '슬라이더를 움직이면 다음 효과음부터 바로 반영됩니다.') : '이 기기에서는 효과음 재생(AudioContext)을 지원하지 않습니다.';
+    if(note) note.textContent = hasAudio() ? (v === 0 ? '음량 0% — 무음 상태입니다.' : '슬라이더를 움직이면 효과음·BGM 음량에 바로 반영됩니다.') : '이 기기에서는 효과음 재생(AudioContext)을 지원하지 않습니다.';
+    bgmApplyVolume();
     saveState();
   }
 });
 $('#modal-body').addEventListener('change', (e) => {
   if(e.target && e.target.id === 'set-vol'){
-    state.sound = true; sfx('click');
+    state.sound = true; sfx('click'); bgmApplyVolume();
   }
 });
 
@@ -6284,6 +6620,7 @@ function resetAllData(){
   rt.tavTab = 'recruit'; rt.gearSynth = null;
   rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
   state = sanitize(defaultState());
+  bgmApplyVolume(); bgmSync();
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
   saveState();
   hideModalSilent();
@@ -6486,6 +6823,7 @@ if(window.ResizeObserver){
 /* 시작 */
 loadImages();
 resizeCanvas();
+bgmApplyVolume();
 setAuto(state.auto);
 updateHud();
 renderPartyCards();
@@ -6503,7 +6841,7 @@ window.__BOA__ = {
   get state(){ return state; },
   rt, canDepart, totalWeight, capacity, foodWeight, departMorale, partyPower,
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
-  FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER,
+  FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER, STAGE_MULT, ZONE_GOLD,
   GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
   GEAR_SYNTH, GEAR_SYNTH_ORDER, COMBO_RECIPES, MERC_SYNTH, MERC_SYNTH_ORDER, CODEX_BONUS, ENEMY_BASIC_SKILL,
   gearStatAt, gearBonus, gearById, gearEquippedBy, gearUpgradeCost, gearSalvageValue, rollGearDrop,
@@ -6513,6 +6851,9 @@ window.__BOA__ = {
   pickEnemySkill, enemySkillTargets, enemySkillAct, enemyAct, drawIntentBadge, addFx, launchProjectile,
   renderTavern, renderTavernCombo, renderGearBag,
   drawErrors, imgStats, setAuto, saveState,
+  SFX, noiseBurst, renderMercDetail, openMercDetail, SPRITE_SCALE, SPRITE_SCALE_ATK, spriteScaleFor,
+  bgmSync, bgmApplyVolume, bgmEnabled, bgmMode,
+  get bgm(){ return { on: bgmEnabled(), unlocked: bgmUnlocked, mode: bgmMode(), current: bgmCurrent, maxVol: BGM_VOL, ctx: audioCtx ? audioCtx.state : null }; },
   GUIDE_TABS, TOUR_STEPS, renderGuide, openModal, closeModal, markTourSeen, updateTourUi,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
   makeAlly, makeEnemy, layoutUnits, buildQueue,
