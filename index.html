@@ -197,10 +197,32 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #card-hint.warn{color:var(--brass-hi);}
 
+/* ⚔ 실시간 전황 요약 바 — 로그 창 바로 위 1줄 (전투 중: 조우·라운드·남은 적·상태이상·보상 / 대기 중: 스테이지·전투력·반복) */
+#battle-summary{flex:none;margin:0 6px;min-height:22px;padding:2px 7px;display:flex;align-items:center;gap:4px;
+  background:#150e0b;border:1px solid var(--border);border-radius:5px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  scrollbar-width:none;font-size:9.5px;line-height:1.2;color:var(--sub);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);}
+#battle-summary::-webkit-scrollbar{display:none;}
+@media (max-width:420px){
+  #battle-summary{gap:2px;padding:2px 5px;font-size:8.5px;}
+  #battle-summary .bs-chip{font-size:8px;padding:0 3px;}
+}
+#battle-summary:empty{display:none;}
+#battle-summary.battle{border-color:rgba(224,54,63,.5);background:linear-gradient(180deg,#1b1111,#120d0b);}
+#battle-summary .bs-round{flex:none;font-weight:700;color:var(--text);letter-spacing:.1px;}
+.bs-chip{display:inline-flex;align-items:center;flex:none;padding:1px 5px;border-radius:3px;
+  background:rgba(201,151,58,.12);border:1px solid rgba(201,151,58,.35);color:var(--brass-hi);font-weight:700;font-size:9px;line-height:1.3;}
+.bs-chip.bs-muted{color:var(--sub);border-color:rgba(77,74,82,.8);background:rgba(20,14,11,.6);font-weight:400;}
+.bs-chip.bs-ok{color:var(--green-hi);border-color:rgba(94,140,97,.6);background:rgba(94,140,97,.14);}
+.bs-chip.bs-low{color:#F07A6A;border-color:rgba(210,72,58,.65);background:rgba(210,72,58,.14);}
+.bs-chip.bs-bleed{color:#FF9A94;border-color:rgba(224,54,63,.55);background:rgba(224,54,63,.14);}
+.bs-chip.bs-burn{color:#FFB067;border-color:rgba(242,140,40,.55);background:rgba(242,140,40,.12);}
+.bs-chip.bs-plague{color:#B4CF78;border-color:rgba(122,154,61,.6);background:rgba(122,154,61,.14);}
+.bs-chip.bs-buff{color:#FFE08A;border-color:rgba(230,195,106,.55);background:rgba(230,195,106,.12);}
 #log-box{flex:0 0 46px;min-height:36px;margin:0 6px;padding:3px 7px;display:flex;flex-direction:column;justify-content:flex-end;
-  background:#120d0b;border:1px solid var(--border);border-radius:6px;overflow:hidden;
+  background:#120d0b;border:1px solid var(--border);border-radius:6px;overflow-x:hidden;overflow-y:auto;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);}
-#panel.battle #log-box{flex:1 1 auto;max-height:120px;}
+/* 전투 중에는 전황 요약 바 + 로그 창이 남는 세로 공간을 채운다(하단 메뉴 위 빈 여백 0) */
+#panel.battle #log-box{flex:1 1 auto;min-height:76px;max-height:none;}
 #menu-row{margin-top:auto;}
 .log-line{font-size:10px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;}
 .log-line.sys{color:var(--brass-hi);} .log-line.good{color:var(--green-hi);} .log-line.bad{color:#F07A6A;}
@@ -509,8 +531,10 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   .btn{height:38px;font-size:12px;}
   #menu-row .menu-btn{height:38px;font-size:11px;}
   #menu-row{padding-bottom:4px;}
+  #battle-summary{min-height:18px;padding:1px 6px;font-size:8.5px;gap:3px;}
+  #battle-summary .bs-chip{font-size:8px;padding:0 4px;}
   #log-box{flex:0 0 36px;min-height:28px;padding:2px 7px;}
-  #panel.battle #log-box{max-height:84px;}
+  #panel.battle #log-box{min-height:48px;}
   #cards-row{min-height:70px;}
   .skill-card,.ghost-card{min-height:68px;padding:3px 3px 3px;}
   .skill-card .sc-icon{font-size:14px;line-height:1.05;}
@@ -904,6 +928,7 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
     </div>
     <div id="info-box"></div>
     <div id="auto-row" class="hidden"><button id="btn-battle-auto" aria-pressed="false">⚡ 자동 공격</button></div>
+    <div id="battle-summary" aria-live="off"></div>
     <div id="log-box"></div>
     <nav id="menu-row">
       <button class="menu-btn" data-modal="tavern">🍺 주점(가챠)</button>
@@ -2191,6 +2216,7 @@ function resizeCanvas(){
   CV.style.height = cssH + 'px';
   CV.style.imageRendering = res === 1 ? 'pixelated' : 'auto';
   GY = Math.round(VH - 13);
+  recomputeTopSafe();
   layoutUnits();
 }
 
@@ -2243,6 +2269,31 @@ function packFormation(widths, frontX, maxSpan, dir){
   }
   return xs;
 }
+/* 상단 UI(턴 순서 바 + 자동·반복 버튼)가 차지하는 세로 높이(아트 단위) — 적 배지·HP 바의 안전선 */
+let _topSafeArt = 0;
+function recomputeTopSafe(){
+  const tb = document.getElementById('turnbar');
+  const h = tb ? tb.getBoundingClientRect().height : 0;
+  _topSafeArt = Math.ceil((h || 68) / ART) + 5;
+  return _topSafeArt;
+}
+function topSafeArt(){
+  return _topSafeArt || recomputeTopSafe();
+}
+function enemyTagFont(cnt){ return (cnt >= 3 ? 6 : 7) + 'px Galmuri11, Pretendard, sans-serif'; }
+function enemyTagWidth(e){
+  const cnt = rt.battle ? rt.battle.enemies.length : 1;
+  ctx.save();
+  ctx.font = enemyTagFont(cnt);
+  const w = ctx.measureText(e.tag).width + 3;
+  ctx.restore();
+  return w;
+}
+function spriteAspect(name, fallback){
+  const im = IMG[name];
+  if(im && im.naturalWidth && im.naturalHeight) return im.naturalWidth / im.naturalHeight;
+  return fallback;
+}
 function layoutUnits(){
   const B = rt.battle;
   if(!B) return;
@@ -2268,10 +2319,22 @@ function layoutUnits(){
   });
   // 적: 오른쪽 절반, j=0이 전열(왼쪽). 맨 뒤(오른쪽 끝)에서부터 앞으로 채워 화면 밖으로 잘리지 않게 한다
   const enemyW = B.enemies.map(e => unitDrawnWidth(ENEMY[e.kind].sprite, e.h));
-  const rightMostX = VW - 2 - (m ? enemyW[m - 1] / 2 : 0);
+  // 🖼️ 오른쪽 잘림 방지 — 가장 오른쪽 적은 몸통(대기·공격 포즈 중 가장 넓은 폭)과 이름표까지 캔버스 안에 들어오게 오른쪽 여백을 확보한다
+  let rightNeed = 0;
+  if(m){
+    const last = B.enemies[m - 1];
+    const tagHalf = enemyTagWidth(last) / 2 + 1;
+    const idleHalf = enemyW[m - 1] / 2 + 3;            // 대기 자세 기본 여유
+    const atkAr = spriteAspect(last.sprite + '_atk', 0);
+    const atkStyle = (ENEMY_STYLE[last.kind] || {}).style;
+    const atkRecoil = atkStyle === 'shot' ? 5.5 : 0;   // 원거리 공격은 반동으로 오른쪽으로 5.5 밀린다
+    const atkHalf = atkAr ? (last.h * atkAr / 2 + atkRecoil + 1) : 0;
+    rightNeed = Math.max(tagHalf, idleHalf, atkHalf);
+  }
+  const rightMostX = VW - 2 - rightNeed;
   // 전열 적의 왼쪽 끝이 아군 전열의 오른쪽 끝과 맞닿지 않도록 최소 중심 위치를 잡는다
   const allyFrontHalf = nA ? allyW[0] / 2 : 0;
-  const frontLimit = allyFront + allyFrontHalf + (m ? enemyW[0] / 2 : 0) - 2;
+  const frontLimit = allyFront + allyFrontHalf + (m ? enemyW[0] / 2 : 0);
   const revW = enemyW.slice().reverse();
   const revXs = m ? packFormation(revW, rightMostX, rightMostX - frontLimit, -1) : [];
   B.enemies.forEach((e, j) => {
@@ -2590,7 +2653,14 @@ function drawUnit(u){
   if(!im || !im.complete || !im.naturalWidth) return;
   const scl = spriteScaleFor(spriteKey);            // 🧍 프레임별 몸집 통일 보정
   const h = u.h * scl, w = h * (im.naturalWidth / im.naturalHeight);
-  const cx = u.x + dx, x = cx - w / 2, y = u.y - h + dy + bob;
+  // 캔버스 좌우 밖으로 나가지 않게 공격 돌진·피격 넉백·사격 반동을 안쪽으로 제한한다
+  const maxCx = VW - 0.5 - w / 2, minCx = 0.5 + w / 2;
+  let cx = u.x + dx;
+  if(cx > maxCx && u.x <= maxCx) cx = maxCx;
+  else if(cx < minCx && u.x >= minCx) cx = minCx;
+  dx = cx - u.x;
+  u._dx = dx;
+  const x = cx - w / 2, y = u.y - h + dy + bob;
   // 무기 모션 잔상(1~2개) — 본체 뒤에 그린다
   if(ghosts && ghosts.length){
     for(const g of ghosts){
@@ -2631,23 +2701,32 @@ function drawUnit(u){
   ctx.restore();
 }
 
+/* 적 HP 바 · 스킬 예고 배지의 Y 좌표 — 상단 턴 순서 바·자동/반복 버튼 아래로 내려서 그린다(서로 겹치지 않게)
+   정상 배치면 기존처럼 머리 위에 붙고, 큰 적(보스)으로 머리가 상단 UI에 닿으면 배지 → HP 바 순으로 안전선 아래에 쌓는다. */
+function intentAnchors(u){
+  const bob = Math.sin(rt.clock * 1.9 + (u.depth || 0) * 1.3) * 0.7;
+  const byRaw = px(u.y - u.h - 6 + bob - (u.depth % 2) * 6);
+  const ts = topSafeArt();
+  const barY = byRaw < ts + 14 ? ts + 14 : byRaw;
+  const badgeY = Math.max(ts, barY - 10 - 7);
+  return { cx: u.x + (u._dx || 0), barY, badgeY };
+}
 /* 적 스킬 예고(Intent) 배지 — HP 바 위에 아이콘+라벨 */
 function drawIntentBadge(u){
   const sk = u.nextSkill;
   if(!sk || !sk.intent) return;
-  const dx = u._dx || 0, cx = u.x + dx;
+  const a = intentAnchors(u);
+  const cx = a.cx;
   const cnt = rt.battle ? rt.battle.enemies.length : 1;
-  const bob = Math.sin(rt.clock * 1.9 + (u.depth || 0) * 1.3) * 0.7;
-  const by = px(u.y - u.h - 6 + bob - (u.depth % 2) * 6);
   const basic = !!sk.basic;
   const label = sk.intent.icon + ' ' + sk.intent.label;
   ctx.save();
-  ctx.font = (cnt >= 3 ? '6px' : '7px') + ' Galmuri11, Pretendard, sans-serif';
+  ctx.font = enemyTagFont(cnt);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const tw = ctx.measureText(label).width + 6;
   const bw = Math.max(20, Math.round(tw)), bh = 10;
   const bx = px(clamp(cx - bw / 2, 2, VW - bw - 2));
-  const iy = Math.max(2, by - bh - 7);
+  const iy = a.badgeY;
   const pulse = 0.72 + 0.28 * Math.sin(rt.clock * 4 + (u.depth || 0));
   ctx.globalAlpha = basic ? 0.82 : 1;
   const fill = basic ? 'rgba(18,14,12,.84)' : 'rgba(38,14,22,.94)';
@@ -2687,8 +2766,8 @@ function drawUnitHud(u){
   if(u.side === 'enemy'){
     const cnt = rt.battle ? rt.battle.enemies.length : 1;
     const bw = u.boss ? 44 : cnt >= 3 ? 18 : 24;
-    const by = px(u.y - h - 6 + bob - (u.depth % 2) * 6);
-    bar(cx, by, u.hp / u.maxHp, u.boss ? '#A61E2A' : '#D2483A', bw, 3);
+    const a = intentAnchors(u);
+    bar(a.cx, a.barY, u.hp / u.maxHp, u.boss ? '#A61E2A' : '#D2483A', bw, 3);
     drawIntentBadge(u);
     if(u.showTag){
       ctx.save();
@@ -2696,12 +2775,15 @@ function drawUnitHud(u){
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const label = u.tag;
-      const tw = ctx.measureText(label).width + 3;
+      const tw = Math.round(ctx.measureText(label).width + 3);
       const ty = u.y + 2 + ((u.depth % 2) ? -11 : 0);
+      // 이름표가 캔버스 좌우 끝 밖으로 잘리지 않도록 박스 안으로 밀어 넣는다
+      const half = tw / 2;
+      const tx = (VW - 2 - half <= 2 + half) ? VW / 2 : clamp(cx, 2 + half, VW - 2 - half);
       ctx.fillStyle = 'rgba(10,7,6,.82)';
-      ctx.fillRect(px(cx - tw / 2), px(ty), Math.round(tw), 8);
+      ctx.fillRect(px(tx - half), px(ty), tw, 8);
       ctx.fillStyle = '#E3D6B8';
-      ctx.fillText(label, px(cx), px(ty + 4.5));
+      ctx.fillText(label, px(tx), px(ty + 4.5));
       ctx.restore();
     }
   }
@@ -4101,11 +4183,71 @@ function addLog(text, cls){
   if(rt.log.length > 3) rt.log.shift();
   if(rt.logLog) rt.logLog.push(text);
   renderLog();
+  renderBattleSummary();
 }
 function renderLog(){
   const box = $('#log-box');
   box.innerHTML = rt.log.map(l => `<div class="log-line ${l.cls}">${l.text}</div>`).join('');
   box.scrollTop = box.scrollHeight;
+}
+/* ⚔ 실시간 전황 요약 바(#battle-summary) — 전투 중에는 조우/라운드·남은 적·상태이상·보상,
+   대기 중에는 현재 스테이지(권장 전투력 vs 내 전투력·반복 설정)를 한 줄 배지로 보여 준다. */
+let _bsHtml = '';
+function battleStatusCounts(B){
+  const c = { bleed:0, burn:0, plague:0, stun:0, prot:0, atkUp:0, atkDown:0 };
+  for(const u of [...B.allies, ...B.enemies]){
+    if(!u.alive) continue;
+    const st = u.st || {}, bf = u.buff || {};
+    if(st.bleed && st.bleed.turns > 0) c.bleed++;
+    if(st.burn && st.burn.turns > 0) c.burn++;
+    if(st.plague && st.plague.turns > 0) c.plague++;
+    if(st.stun && st.stun.turns > 0) c.stun++;
+    if(bf.prot && bf.prot.turns > 0) c.prot++;
+    if(bf.atk && bf.atk.turns > 0){ if(bf.atk.val > 0) c.atkUp++; else c.atkDown++; }
+  }
+  return c;
+}
+function renderBattleSummary(){
+  const el = $('#battle-summary');
+  if(!el) return;
+  const B = rt.battle;
+  const inBattle = !!(B && rt.mode === 'battle');
+  let html = '';
+  if(inBattle){
+    const alive = B.enemies.filter(e => e.alive).length;
+    const encTxt = B.encTotal ? ` ${B.encIdx || 1}/${B.encTotal} 조우 · ` : ' ';
+    const c = battleStatusCounts(B);
+    const st = stageInfo(state.stage);
+    const gold = ZONE_GOLD[st.zone][st.idx - 1];
+    const goldTxt = (state.repeat && state.autoGold > 0)
+      ? `🪙 보상 ${fmt(gold)}G · 누적 +${fmt(state.autoGold)}G`
+      : `🪙 보상 ${fmt(gold)}G`;
+    const chips = [];
+    if(c.bleed) chips.push(`<span class="bs-chip bs-bleed">🩸 출혈 ${c.bleed}</span>`);
+    if(c.burn) chips.push(`<span class="bs-chip bs-burn">🔥 화상 ${c.burn}</span>`);
+    if(c.plague) chips.push(`<span class="bs-chip bs-plague">☠ 역병 ${c.plague}</span>`);
+    if(c.stun) chips.push(`<span class="bs-chip bs-buff">💫 기절 ${c.stun}</span>`);
+    if(c.prot) chips.push(`<span class="bs-chip bs-buff">🛡 보호 ${c.prot}</span>`);
+    if(c.atkUp) chips.push(`<span class="bs-chip bs-buff">⚔ 공↑ ${c.atkUp}</span>`);
+    if(c.atkDown) chips.push(`<span class="bs-chip bs-muted">⚔ 적공↓ ${c.atkDown}</span>`);
+    html = `<span class="bs-round">⚔${encTxt}${B.round || 1}라운드</span>`
+      + `<span class="bs-chip">적 ${alive}</span>`
+      + chips.join('')
+      + `<span class="bs-chip bs-muted">${goldTxt}</span>`;
+  } else {
+    const st = stageInfo(state.stage);
+    const rec = stagePower(st.key), mine = partyPower();
+    const rep = state.repeat
+      ? (state.autoTarget > 0 ? `🔁 반복 ${state.autoDone || 0}/${state.autoTarget}` : '🔁 반복 ∞')
+      : '🔁 반복 꺼짐';
+    html = `<span class="bs-round">🚩 ${st.label} ${st.name}</span>`
+      + `<span class="bs-chip bs-muted">권장 ${fmt(rec)}</span>`
+      + `<span class="bs-chip ${mine >= rec ? 'bs-ok' : 'bs-low'}">내 전투력 ${fmt(mine)}</span>`
+      + `<span class="bs-chip ${state.repeat ? 'bs-ok' : 'bs-muted'}">${rep}</span>`
+      + `<span class="bs-chip ${state.auto ? 'bs-ok' : 'bs-muted'}">⚡ 자동 ${state.auto ? 'ON' : 'OFF'}</span>`;
+  }
+  if(html !== _bsHtml){ el.innerHTML = html; _bsHtml = html; }
+  el.classList.toggle('battle', inBattle);
 }
 function updateHud(){
   const st = stageInfo(state.stage), zone = ZONES[st.zone];
@@ -4128,6 +4270,7 @@ function updateHud(){
   updateChip();
   updateGoButton();
   updateGauges();
+  renderBattleSummary();
 }
 function updateChip(){
   const chip = $('#vp-chip');
@@ -4140,6 +4283,7 @@ function updateChip(){
     chip.textContent = '🚩 원정 준비';
     chip.classList.remove('battle');
   }
+  renderBattleSummary();
 }
 function updateGoButton(){
   const btn = $('#btn-go');
@@ -4233,6 +4377,7 @@ function syncPanelHp(){
     } else if(label && st) st.textContent = label;
     else if(!label && st) st.remove();
   });
+  renderBattleSummary();
 }
 
 /* 스킬 카드 */
@@ -5279,8 +5424,10 @@ async function runExpedition(){
   const st = stageInfo(state.stage), zone = ZONES[st.zone];
   const morale = departMorale();
   const allies = state.party.map((id, i) => makeAlly(id, i));
+  const encs = encountersFor(st);
   rt.battle = {
     zone: st.zone, allies, enemies: [], round: 1, queue: [], qi: 0, actor: null,
+    encIdx: 1, encTotal: encs.length,
     phase: 'idle', torch: 100, moraleMult: 0.85 + morale / 200, flashT: 0, stageKey: st.key, shroud: false, lichPhase: false,
   };
   rt.mode = 'battle';
@@ -5300,9 +5447,9 @@ async function runExpedition(){
   await sleepGame(500);
   if(token !== battleToken) return;
 
-  const encs = encountersFor(st);
   let victory = true;
   for(let i = 0; i < encs.length; i++){
+    rt.battle.encIdx = i + 1;
     rt.battle.enemies = encs[i].map((sp, j) => makeEnemy(sp, j));
     rt.battle.enemies.forEach(e => { e.nextSkill = pickEnemySkill(e); e.acts = 0; });
     layoutUnits();
@@ -6840,6 +6987,7 @@ function updateAutoUi(){
     bb.setAttribute('aria-pressed', state.auto ? 'true' : 'false');
   }
   renderCards();
+  renderBattleSummary();
 }
 function setAuto(on){
   state.auto = !!on;
@@ -6869,6 +7017,7 @@ function updateRepeatUi(){
     b.setAttribute('aria-pressed', state.repeat ? 'true' : 'false');
   }
   updateGoButton();
+  renderBattleSummary();
 }
 function setRepeat(on, target){
   const was = state.repeat;
@@ -7020,7 +7169,7 @@ window.__BOA__ = {
   get bgm(){ return { on: bgmEnabled(), unlocked: bgmUnlocked, mode: bgmMode(), current: bgmCurrent, maxVol: BGM_VOL, ctx: audioCtx ? audioCtx.state : null, holdBattle: bgmHoldBattle }; },
   GUIDE_TABS, TOUR_STEPS, renderGuide, openModal, closeModal, markTourSeen, updateTourUi,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
-  makeAlly, makeEnemy, layoutUnits, buildQueue,
+  makeAlly, makeEnemy, layoutUnits, buildQueue, renderBattleSummary, topSafeArt,
   get battleToken(){ return battleToken; },
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
