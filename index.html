@@ -72,6 +72,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .hud-cell.stage b{color:var(--brass-hi);}
 .hud-sub{display:flex;align-items:center;justify-content:space-between;gap:6px;height:24px;}
 #hud-morale{font-size:10.5px;color:var(--sub);padding-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#hud-medal{flex:none;font-size:10.5px;color:var(--brass-hi);font-weight:700;white-space:nowrap;padding:0 2px;letter-spacing:.2px;}
 .hud-btns{display:flex;gap:5px;flex:none;}
 .chip-btn{height:28px;min-width:46px;padding:0 10px;font-size:11px;border-radius:5px;border:1px solid #6b5230;
   background:linear-gradient(180deg,#3a2a20,#241a15);color:var(--text);line-height:1;}
@@ -270,7 +271,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .log-line.dmg{color:#E8B4A0;} .log-line.heal{color:var(--green-hi);} .log-line.skill{color:var(--flame);}
 
 #action-row{display:grid;grid-template-columns:1fr 1.45fr;gap:6px;padding:0 6px;flex:none;}
-#save-status{flex:none;font-size:9.5px;color:var(--sub);white-space:nowrap;padding:0 2px;}
+#save-status{flex:none;margin-left:auto;font-size:9.5px;color:var(--sub);white-space:nowrap;padding:0 2px;}
 #save-status.flash{color:var(--green-hi);}
 .btn{height:46px;border-radius:7px;font-size:12.5px;font-weight:700;letter-spacing:.2px;
   background:linear-gradient(180deg,#3a2a20 0%,#231913 100%);border:1.5px solid #6b5230;color:var(--text);
@@ -427,6 +428,10 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .union-btn{width:100%;height:40px;border-radius:7px;font-size:12px;font-weight:700;line-height:1.2;
   background:linear-gradient(180deg,#3a2a20,#231913);border:1.5px solid #6b5230;color:#8a7d70;}
 .union-btn small{display:block;font-size:9px;font-weight:400;opacity:.85;}
+/* 💰 아스텔 중복 돌파 필요량 옆 현재 보유량 배지 — 부족하면 붉게 강조 */
+.union-have{display:inline-block;margin-left:2px;padding:0 5px;border-radius:6px;font-size:8.5px;font-weight:700;line-height:1.5;white-space:nowrap;
+  background:#10200f;border:1px solid #3f6a41;color:#A6E8A0;}
+.union-have.short{background:#2a0f0c;border-color:#a5443a;color:#FF8A72;}
 .union-btn:not(:disabled){background:linear-gradient(180deg,#fff0a8 0%,#FFD700 45%,#C9973A 100%);border-color:#7a5a12;color:#2a1c06;
   box-shadow:inset 0 1px 0 rgba(255,255,230,.7), 0 2px 0 #4d3710, 0 0 16px rgba(255,215,0,.45);}
 .union-btn:active{transform:translateY(1px);}
@@ -596,6 +601,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   .hud-cell.weight .mini-gauge{width:14px;}
   .hud-sub{gap:3px;}
   #hud-morale{font-size:8.5px;}
+  #hud-medal{font-size:8.5px;}
   #save-status{font-size:8px;}
   .hud-btns{gap:3px;}
   .chip-btn{height:25px;min-width:0;padding:0 5px;font-size:9px;}
@@ -607,13 +613,15 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   #btn-auto,#btn-repeat{height:21px;padding:0 4.5px;font-size:8.5px;}
 }
 @media (max-width:350px){
+  #hud{padding:5px 7px 4px;}
   .hud-row{gap:3px;}
   .hud-row .hud-cell{font-size:10px;padding:0 4px;}
-  .hud-sub{gap:3px;}
+  .hud-sub{gap:2px;}
   #hud-morale{font-size:8.5px;}
+  #hud-medal{font-size:8px;padding:0 1px;}
   #save-status{font-size:8.5px;}
   .hud-btns{gap:3px;}
-  .chip-btn{padding:0 3px;font-size:9px;}
+  .chip-btn{padding:0 2px;font-size:9px;}
   #btn-speed{min-width:28px;}
 }
 
@@ -1201,6 +1209,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
     </div>
     <div class="hud-sub">
       <div id="hud-morale">사기 53 · 전투력 ×1.01</div>
+      <div id="hud-medal" title="명예 메달" aria-label="명예 메달">🏅 0</div>
       <div id="save-status" aria-live="polite">💾 —</div>
       <div class="hud-btns">
         <button id="btn-speed" class="chip-btn" aria-label="배속">1x</button>
@@ -1313,6 +1322,8 @@ button.cx-cell{font-family:inherit;color:inherit;}
 const SAVE_KEY = 'banner_of_astel_v1';   // 기존 저장과 호환(v2 필드 자동 보정)
 const $ = (s, el) => (el || document).querySelector(s);
 const fmt = n => Math.round(n).toLocaleString('ko-KR');
+/* 🏅 HUD 명예 메달 — 320px 좁은 화면에서도 잘리지 않게 1만 이상만 '1.2만' 으로 간결 표기(사천왕 조합 칸은 정확한 수치) */
+const fmtMedalHud = n => { n = Math.max(0, Math.round(Number(n) || 0)); if(n < 10000) return fmt(n); return String(Math.floor(n / 1000) / 10).replace(/\.0$/, '') + '만'; };
 const r1 = n => Math.round(n * 10) / 10;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -2238,8 +2249,8 @@ const ENEMY = {
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
                     skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
                       prof:{ style:'slam', dur:0.55, hitMs:200, elem:'slash' } } },
-  /* ── 🪙 황금 보물 창고 — 황금 수호 골렘 (기존 모르반 스프라이트 재사용 · 체력·공격력은 입장 시 파티 전투력·난이도로 보정) ── */
-  vault_golem:    { name:'황금 수호 골렘', tag:'수호 골렘', sprite:'morvan_boss', hp:1200, atk:70, def:30, spd:8, h:104, boss:true, fx:'earthCrush',
+  /* ── 🪙 황금 보물 창고 — 황금 수호 골렘 (전용 스프라이트 golden_golem / golden_golem_atk · 체력·공격력은 입장 시 파티 전투력·난이도로 보정) ── */
+  vault_golem:    { name:'황금 수호 골렘', tag:'수호 골렘', sprite:'golden_golem', hp:1200, atk:70, def:30, spd:8, h:104, boss:true, fx:'earthCrush',
                     skill:{ id:'goldSlam', name:'황금 망치 강타', icon:'🪙', intent:{ icon:'🪙', label:'망치 강타' }, every:3, mult:1.20, target:'one', fx:'earthCrush',
                       prof:{ style:'slam', dur:0.60, hitMs:220, elem:'slash' } } },
 };
@@ -2717,12 +2728,12 @@ const drawErrors = [];
 const SPRITE_NAMES = ['otto','gordon','griff','hart','moloch','leon','bella','cassian','wagon',
   'baldur','aria','ignis','seraphina','astell',
   'wolf','gross_boss','cultist','penitent_boss','morvan_boss','skeleton_knight',
-  'death_knight','lich_wraith','lich_boss','xmas_goblin'];
+  'death_knight','lich_wraith','lich_boss','xmas_goblin','golden_golem'];
 // 용병 12종(사천왕 4인·레전더리 아스텔 포함) + 적 몬스터 9종 공격 포즈(*_atk) — IMG·SIL·RED 자동 생성 대상
 const ATK_NAMES = ['otto_atk','gordon_atk','griff_atk','hart_atk','moloch_atk','leon_atk','bella_atk','cassian_atk',
   'baldur_atk','aria_atk','ignis_atk','seraphina_atk','astell_atk',
   'wolf_atk','gross_boss_atk','cultist_atk','penitent_boss_atk','skeleton_knight_atk','morvan_boss_atk',
-  'death_knight_atk','lich_wraith_atk','lich_boss_atk','xmas_goblin_atk'];
+  'death_knight_atk','lich_wraith_atk','lich_boss_atk','xmas_goblin_atk','golden_golem_atk'];
 const BG_NAMES = ['bg_forest','bg_abbey','bg_citadel','bg_lich_tower','bg_xmas_square'];
 const IMG = {}, RED = {}, SIL = {};
 
@@ -5159,6 +5170,7 @@ function updateHud(){
   $('#hud-stage').textContent = zone.code + ' · ' + st.label;
   $('#vp-zone').textContent = zone.code + ' ' + zone.name;
   $('#hud-morale').textContent = '사기 ' + departMorale() + ' · 전투력 ×' + departMult().toFixed(2);
+  const hudMedal = $('#hud-medal'); if(hudMedal) hudMedal.textContent = '🏅 ' + fmtMedalHud(state.medals);
   $('#btn-speed').textContent = state.speed + 'x';
   updateChip();
   updateGoButton();
@@ -7009,7 +7021,7 @@ function renderTavern(){
   }).join('');
   const unionBtnLabel = firstAstell
     ? '✨ 레전더리 [아스텔] 조합 소환'
-    : `✨ 아스텔 중복 돌파<small>${fmt(UNION_COST.gold)}G · 메달 ${UNION_COST.medal}</small>`;
+    : `✨ 아스텔 중복 돌파<small>${fmt(UNION_COST.gold)}G · 메달 ${UNION_COST.medal} · <span class="union-have${state.medals >= UNION_COST.medal ? '' : ' short'}">보유 ${fmt(state.medals)} / ${UNION_COST.medal}</span></small>`;
   const unionHtml = `<div class="union-box${canUnion ? ' ready' : ''}">
     <div class="union-head"><b>👑 사천왕 조합</b><span>보유 ${haveUnion}/4</span></div>
     <div class="union-slots">${unionSlots}</div>
