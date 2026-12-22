@@ -508,6 +508,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--brass-hi);}
 .set-test:active,.set-test.on{transform:translateY(1px);background:linear-gradient(180deg,#f0cf7a,#C9973A);color:#241a12;}
 .set-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:7px;}
+.set-seg.four{grid-template-columns:repeat(4,minmax(0,1fr));}
 .set-seg.two{grid-template-columns:repeat(2,minmax(0,1fr));}
 .set-opt{min-height:48px;padding:6px 4px;border-radius:7px;border:1.5px solid var(--border);
   background:linear-gradient(180deg,#2c2019,#19120f);display:flex;flex-direction:column;align-items:center;
@@ -942,6 +943,109 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
   border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);}
 .md-back:active{transform:translateY(1px);}
 .md-note{font-size:9px;color:var(--sub);line-height:1.5;margin-top:5px;}
+
+/* 🎄 성야의 선물 대소동 — 기간 한정 이벤트 (2026-12-23 ~ 12-31 KST, 정식) */
+#btn-xmas{color:#FFF3C4;border-color:#E6C36A;font-weight:700;
+  background:linear-gradient(180deg,#B3262E,#1E6B45);box-shadow:0 0 9px rgba(255,215,0,.45);}
+#btn-xmas:active{transform:scale(.95);}
+@media (max-width:370px){ #btn-xmas .xmas-txt{display:none;} }
+.xmas-banner{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 10px;margin-bottom:8px;
+  border-radius:9px;border:1.5px solid #E6C36A;
+  background:linear-gradient(135deg,#5a1620 0%,#1d4a33 55%,#123726 100%);
+  box-shadow:0 0 12px rgba(230,195,106,.28), inset 0 1px 0 rgba(255,240,200,.18);}
+.xmas-banner:active{transform:translateY(1px);}
+.xmas-banner .xb-ico{font-size:24px;flex:none;filter:drop-shadow(0 0 5px rgba(255,220,120,.6));}
+.xmas-banner .xb-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.xmas-banner .xb-mid b{font-size:13px;color:#FFE9A8;letter-spacing:.2px;}
+.xmas-banner .xb-mid small{font-size:9.5px;color:#D8E8DC;line-height:1.35;}
+.xmas-banner .xb-go{flex:none;font-size:11px;font-weight:700;color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A);
+  padding:5px 8px;border-radius:6px;border:1px solid #6b4a17;}
+.xmas-hero{padding:11px 12px;border-radius:10px;border:1.5px solid #E6C36A;margin-bottom:9px;
+  background:radial-gradient(circle at 18% 0%, rgba(255,235,170,.20), transparent 55%), linear-gradient(135deg,#4a1420,#173f2d 70%,#0f2c20);
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.15);}
+.xmas-hero .xh-title{font-size:17px;font-weight:700;color:#FFE9A8;letter-spacing:.4px;margin-bottom:3px;}
+.xmas-hero .xh-sub{font-size:10px;color:#D8E8DC;line-height:1.45;margin-bottom:7px;}
+.xmas-hero .xh-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.xmas-hero .xh-tag{font-size:9.5px;padding:3px 7px;border-radius:5px;background:rgba(12,20,16,.55);
+  border:1px solid rgba(230,195,106,.45);color:#F2E6C8;}
+.xmas-hero .xh-tag.on{border-color:#8FD496;color:#BFEFC8;}
+.xmas-hero .xh-tag b{color:#FFE9A8;}
+.xmas-rule{padding:9px 10px;border-radius:8px;background:#150e0b;border:1px solid var(--border);
+  font-size:10.5px;color:var(--text);line-height:1.75;margin-bottom:8px;}
+.xmas-rule b{color:var(--brass-hi);}
+.xmas-gears{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+.xmas-gears .xg-item{padding:7px 8px;border-radius:7px;border:1px solid rgba(255,215,0,.5);
+  background:linear-gradient(180deg,#2c2410,#191408);display:flex;flex-direction:column;gap:2px;}
+.xmas-gears .xg-item b{font-size:10.5px;color:#FFE9A8;}
+.xmas-gears .xg-item span{font-size:9px;color:var(--sub);line-height:1.35;}
+.xmas-last{margin-bottom:8px;padding:6px 9px;border-radius:7px;background:#150e0b;border:1px dashed #6b5230;
+  font-size:9.5px;color:var(--sub);line-height:1.45;}
+.xmas-enter-btn{width:100%;height:50px;font-size:13.5px;margin-top:2px;}
+.xmas-enter-btn:disabled{opacity:.55;filter:saturate(.6);}
+.xmas-tag{display:inline-block;margin-left:4px;font-size:8px;font-weight:700;padding:1px 4px;border-radius:3px;
+  background:#3a2c10;color:#FFD700;border:1px solid #8a6a20;vertical-align:middle;}
+
+/* ⚔ 난이도 선택 (하/중/상) — 카드 3장 + 선택 상세 */
+.xmas-diff{margin-bottom:8px;}
+.xmas-diff .xd-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:5px;}
+.xmas-diff .xd-head b{font-size:11.5px;color:#FFE9A8;}
+.xmas-diff .xd-head small{font-size:9.5px;color:var(--sub);}
+.xmas-diff .xd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.xmas-diff .xd-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;
+  border-radius:8px;border:1.5px solid rgba(120,105,85,.7);background:linear-gradient(180deg,#221912,#15100c);
+  color:var(--text);text-align:center;}
+.xmas-diff .xd-card .xd-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  font-size:14px;font-weight:700;background:#2f2418;border:1.5px solid #6b5a3c;color:#C9BEA8;}
+.xmas-diff .xd-card .xd-name{font-size:10px;font-weight:700;color:#D9CDB6;letter-spacing:.2px;}
+.xmas-diff .xd-card .xd-l{font-size:8.5px;line-height:1.32;color:var(--sub);white-space:normal;word-break:keep-all;}
+.xmas-diff .xd-card .xd-l b{color:#E3D6B8;}
+.xmas-diff .xd-card.easy.on{border-color:#8FD496;background:linear-gradient(180deg,#173726,#0e1f16);box-shadow:0 0 10px rgba(120,200,140,.35);}
+.xmas-diff .xd-card.easy.on .xd-badge{background:#1E6B45;border-color:#8FD496;color:#D6F5DD;}
+.xmas-diff .xd-card.normal.on{border-color:#E6C36A;background:linear-gradient(180deg,#3b2c12,#1f170a);box-shadow:0 0 10px rgba(230,195,106,.4);}
+.xmas-diff .xd-card.normal.on .xd-badge{background:#8a6a20;border-color:#E6C36A;color:#FFF3C4;}
+.xmas-diff .xd-card.hard.on{border-color:#E0363F;background:linear-gradient(180deg,#3f1418,#1f0b0d);box-shadow:0 0 10px rgba(224,54,63,.42);}
+.xmas-diff .xd-card.hard.on .xd-badge{background:#A61E2A;border-color:#E0363F;color:#FFD9D2;}
+.xmas-diff .xd-card:active{transform:translateY(1px);}
+.xmas-diff .xd-detail{margin-top:5px;padding:6px 8px;border-radius:6px;background:#150e0b;border:1px dashed #6b5230;
+  font-size:9.5px;color:var(--sub);line-height:1.5;text-align:left;word-break:keep-all;}
+.xmas-diff .xd-detail b{color:#FFE9A8;}
+.xmas-enter-btn small{display:block;font-size:10px;font-weight:400;opacity:.85;margin-top:1px;}
+
+/* 🎄 성야 결과 — 자동으로 닫히지 않고 OK(확인) 버튼으로만 닫힌다 */
+#xmas-result{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(5,6,11,.8);}
+.xr-card{width:min(100%,420px);max-height:94dvh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;
+  padding:14px 13px calc(13px + env(safe-area-inset-bottom,0px));border-radius:14px;text-align:center;
+  background:linear-gradient(180deg,#33221a 0%,#1c1410 48%,#120e0c 100%);
+  border:2px solid #E6C36A;box-shadow:0 0 30px rgba(230,195,106,.38),0 12px 40px rgba(0,0,0,.75);}
+.xr-head{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;font-weight:700;color:#FFE9A8;letter-spacing:.3px;}
+.xr-head .xr-ico{font-size:20px;}
+.xr-diff{align-self:center;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid #6b5a3c;background:#221912;color:#E3D6B8;}
+.xr-diff.easy{border-color:#8FD496;color:#BFEFC8;}
+.xr-diff.normal{border-color:#E6C36A;color:#FFE9A8;}
+.xr-diff.hard{border-color:#E0363F;color:#FFD0CB;}
+.xr-result{font-size:19px;font-weight:700;letter-spacing:.4px;color:#FFE9A8;text-shadow:0 2px 0 #000;line-height:1.3;}
+.xr-result.win{color:#9FE8A8;} .xr-result.timeup{color:#F0D68A;} .xr-result.lose{color:#F07A6A;}
+.xr-rows{display:flex;flex-direction:column;gap:4px;text-align:left;}
+.xr-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;background:#150e0b;border:1px solid rgba(77,74,82,.65);}
+.xr-row span{font-size:10px;color:var(--sub);flex:none;}
+.xr-row b{font-size:11.5px;color:var(--text);text-align:right;min-width:0;word-break:keep-all;}
+.xr-row b small{font-size:9.5px;color:var(--sub);font-weight:400;}
+.xr-row.total{border-color:#8a6a20;background:linear-gradient(180deg,#33260c,#1e1708);}
+.xr-row.total b{color:#FFD27A;font-size:14px;}
+.xr-row.leg b{color:#FFE066;}
+.xr-tag{display:inline-block;margin-left:4px;font-size:8.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#2e4a2f;color:#BFEFC8;border:1px solid #5f8c4a;vertical-align:middle;}
+.xr-ok{width:100%;min-height:54px;margin-top:5px;font-size:18px;font-weight:700;letter-spacing:1px;color:#241a12;
+  background:linear-gradient(180deg,#f6d987 0%,#C9973A 100%);border:2px solid #6b4a17;border-radius:10px;
+  box-shadow:0 3px 0 #4a3210,0 0 14px rgba(230,195,106,.45);}
+.xr-ok small{font-size:12px;font-weight:700;opacity:.8;letter-spacing:0;}
+.xr-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #4a3210;}
+.xr-help{font-size:9px;color:var(--sub);line-height:1.4;}
+
+/* 🎄 약점 턴(🎁 열린 틈) · 선물 자루 가드(🛡️) — 전황 요약 바 배지 색 */
+.bs-chip.bs-xm-open{color:#FFE9A8;border-color:rgba(255,196,84,.8);background:rgba(255,196,84,.18);}
+.bs-chip.bs-xm-guard{color:#CFE3FF;border-color:rgba(130,180,255,.75);background:rgba(120,170,255,.16);}
+.bs-chip.bs-xm-counter{color:#FFD0CB;border-color:rgba(224,54,63,.75);background:rgba(224,54,63,.2);}
 </style>
 </head>
 <body>
@@ -960,6 +1064,7 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
         <button id="btn-speed" class="chip-btn" aria-label="배속">1x</button>
         <button id="btn-guide" class="chip-btn" aria-label="게임 가이드">❓ 가이드</button>
         <button id="btn-settings" class="chip-btn" aria-label="설정">⚙️ 설정</button>
+        <button id="btn-xmas" class="chip-btn" aria-label="🎄 성야 이벤트" title="🎄 성야의 선물 대소동">🎄 <span class="xmas-txt">성야</span></button>
       </div>
     </div>
   </header>
@@ -1006,6 +1111,18 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
   </section>
 </div>
 
+<!-- 🎄 성야 이벤트 결과 — 자동 닫힘 없음 · OK(확인) 버튼을 눌러야만 닫힌다 (정식 — 기간 한정 이벤트) -->
+<div id="xmas-result" class="hidden" role="dialog" aria-modal="true" aria-labelledby="xr-title">
+  <div class="xr-card">
+    <div class="xr-head"><span class="xr-ico">🎄</span><b id="xr-title">성야의 선물 대소동</b></div>
+    <div class="xr-diff" id="xr-diff"></div>
+    <div class="xr-result" id="xr-result"></div>
+    <div class="xr-rows" id="xr-rows"></div>
+    <button type="button" class="xr-ok" id="xr-ok">OK <small>(확인)</small></button>
+    <div class="xr-help">OK를 눌러야 마을로 돌아갑니다 — 이 결과 화면은 자동으로 닫히지 않습니다.</div>
+  </div>
+</div>
+
 <div id="modal-backdrop" class="hidden">
   <div id="modal" role="dialog" aria-modal="true">
     <div id="modal-head"><h2 id="modal-title"></h2><button id="modal-close" aria-label="닫기">✕</button></div>
@@ -1029,6 +1146,69 @@ const $ = (s, el) => (el || document).querySelector(s);
 const fmt = n => Math.round(n).toLocaleString('ko-KR');
 const r1 = n => Math.round(n * 10) / 10;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ══════════════════════════════════════════════════════════
+   🎄 성야의 선물 대소동 — 기간 한정 이벤트 상수 (2026-12-23 ~ 12-31 KST)
+   ══════════════════════════════════════════════════════════ */
+const XMAS = Object.freeze({
+  id: 'xmas2026', name: '성야의 선물 대소동',
+  startDate: '2026-12-23', endDate: '2026-12-31',          // KST 날짜 기준 (양끝 포함)
+  daily: 3, turns: 5, pity: 5, gear: ['xmas_staff', 'xmas_shield'], mob: 'xmas_goblin',
+  defaultDiff: 'normal',
+});
+/* ⚔ 난이도 하/중/상 — 고블린 HP·ATK 배율 · 보상 배율 · 한정 전설 기본 확률 (5회 확정 pity 는 공통) */
+const XMAS_DIFFS = Object.freeze({
+  easy:   Object.freeze({ key:'easy',   label:'하', name:'쉬움',   hpMult:0.60, atkMult:0.65, perDmg:0.3, minGold:1500, killBonus:2000,  dropRate:0.01, recPower:2100,  killGear:'RS', extraLegend:0,    bashMaxHp:0.10, counterMaxHp:0.06 }),
+  normal: Object.freeze({ key:'normal', label:'중', name:'보통',   hpMult:1.00, atkMult:1.00, perDmg:0.4, minGold:2000, killBonus:6000,  dropRate:0.03, recPower:2800,  killGear:'SR', extraLegend:0,    bashMaxHp:0.16, counterMaxHp:0.10 }),
+  /* 🎄 상(어려움) 밸런스 — 사천왕 4인 표준(아리아·이그니스·세라피나·프레이야 Lv.50 ★5 · 보스 전설 +5 · 영지 Lv.15, 실측 전투력 47,442) 기준
+     · 3대 개선(2026-12-22): ① ATK 420 상한 해제(파티 전투력 연동) + 3번째 행동 「선물 자루 강타」에 최대 HP 비례 타격(하 10% · 중 16% · 상 24%, 방어력 무시)
+       ② 골드 재조정 — 딜×0.3/0.4/0.5G · 최소 1,500/2,000/3,000G · 처치 +2,000/6,000/15,000G (실패 대비 처치 보너스 체감 ↑, S4-5 26,000G 경제 보호)
+       ③ 약점 턴 기믹 — 🎁 열린 틈(받는 피해 +40% · 아군 치명타 +20%, 2~4턴 중 최소 1회 보장) / 🛡️ 선물 자루 가드(받는 피해 -30% · 다음 턴 아군 전체에 강한 반격 = 공격력 ×1.5 + 최대 HP 비례 6/10/15%)
+     · 과도한 1턴 전멸 방지 — 공격력 기반 타격은 대상 최대 HP 25% 상한 (enemyHitOnce) · 최대 HP 비례분은 활당 24% 이하라 만전에서 한 방에 쓰러지지 않는다
+     · hpMult 1.63 → 1.80: 예전 1.63 은 약점 턴 보장 이전 기준(승률 62.5%)이라, 🎁 열린 틈 보장으로 오르는 딜을 보정해 사천왕 4인(B) 상 난이도 실전 50판 승률 58% · 전멸 0% · 최저 HP 중앙값 64% 로 다시 맞춤 */
+  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.90, perDmg:0.5, minGold:3000, killBonus:15000, dropRate:0.08, recPower:47000, killGear:'SR', extraLegend:0.20, bashMaxHp:0.24, counterMaxHp:0.15 }),
+});
+/* 🎁🛡️ 약점 턴 · 선물 자루 가드 — 고블린이 라운드마다 상태 전환 (받는 피해 배율 · 아군 치명타 보너스 · 머리 위 배지·전황 칩 문구) */
+const XMAS_GIMMICK = Object.freeze({
+  open:  Object.freeze({ key:'open',  icon:'🎁', name:'열린 틈',        dmgTaken:1.40, critBonus:0.20, badge:'🎁 열린 틈 · 피해 +40%', chip:'🎁 열린 틈 (피해 +40% · 치명 +20%)' }),
+  guard: Object.freeze({ key:'guard', icon:'🛡️', name:'선물 자루 가드', dmgTaken:0.70, critBonus:0,    counterMult:1.5, badge:'🛡️ 가드 · 반격 예고', chip:'🛡️ 가드 (피해 -30% · 반격 예고)' }),
+});
+/* 라운드별 상태 확률 — 🎁 열린 틈은 2~4턴 사이 최소 1회 등장을 보장한다 (runXmasEvent 의 xmasOpenNeed) */
+const XMAS_GIMMICK_ODDS = Object.freeze({
+  1: Object.freeze({ open:0.10, guard:0.25 }),
+  2: Object.freeze({ open:0.25, guard:0.40 }),
+  3: Object.freeze({ open:0.25, guard:0.40 }),
+  4: Object.freeze({ open:0.25, guard:0.40 }),
+  5: Object.freeze({ open:0.25, guard:0 }),   // 5턴 가드는 다음 턴 반격이 오지 않으므로 굴리지 않는다
+});
+/* 🛡️ 선물 자루 가드가 예고하는 '강한 반격' — 다음 턴 고블린이 자루를 크게 휘둘러 아군 전원을 후려친다 (enemySkillAct 'all' + 공격력 ×1.5 + 최대 HP 비례) */
+const XMAS_COUNTER_SKILL = Object.freeze({ id:'xmasCounter', name:'강한 반격', icon:'💥', intent:{ icon:'💥', label:'반격 예고' }, mult:1, target:'all', fx:'slash', noProjectile:true,
+  prof:Object.freeze({ style:'slam', dur:0.60, hitMs:250 }) });
+const XMAS_DIFF_ORDER = Object.freeze(['easy', 'normal', 'hard']);
+function xmasDiff(key){ return (key && XMAS_DIFFS[key]) || XMAS_DIFFS[XMAS.defaultDiff]; }
+function kstDateKey(ms){
+  const t = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
+  const p = n => String(n).padStart(2, '0');
+  return t.getUTCFullYear() + '-' + p(t.getUTCMonth() + 1) + '-' + p(t.getUTCDate());
+}
+function xmasDateShort(d){ return String(d || '').slice(5).replace('-', '/'); }
+function xmasPhase(ms){
+  const k = kstDateKey(ms);
+  if(k < XMAS.startDate) return 'before';
+  if(k > XMAS.endDate) return 'after';
+  return 'open';
+}
+function xmasDefault(){ return { day:'', used:0, pity:0, totalPlays:0, totalGold:0, totalDmg:0, kills:0, diff: XMAS.defaultDiff }; }
+/* 한정 전설 드롭 판정 — 난이도별 기본 확률(하 1% · 중 3% · 상 6%) · 누적 5회 확정 (pity = 마지막 전설 이후 미획득 횟수) */
+function xmasLegendaryHit(pity, rnd, rate){
+  const p = clamp(Math.floor(Number(pity) || 0), 0, XMAS.pity - 1);
+  rnd = rnd || Math.random;
+  const rr = (rate == null ? XMAS_DIFFS[XMAS.defaultDiff].dropRate : Number(rate));
+  const guarantee = (p + 1) >= XMAS.pity;
+  const hit = guarantee || rnd() < rr;
+  return { hit, guarantee, rate: rr, nextPity: hit ? 0 : Math.min(XMAS.pity - 1, p + 1) };
+}
+
 
 const GRADE = {
   N:  { c:'#8A7B66', mult:1.00, maxStar:3, medal:2,  maxLv:20 },
@@ -1271,6 +1451,9 @@ const GEAR_DEFS = {
   morvan_plate:    { name:'성채 흑철 중갑',         slot:'armor',  grade:'LEGENDARY', base:{hp:880, atk:8,  def:52, spd:0},   perLv:{hp:186, atk:1.8,  def:12,  spd:0.10} },
   lich_staff:      { name:'말라카르의 비전 지팡이', slot:'weapon', grade:'LEGENDARY', base:{hp:420, atk:52, def:16, spd:1},   perLv:{hp:94,  atk:11.8, def:3.8, spd:0.35} },
   lich_robe:       { name:'영생자의 빙옥 로브',     slot:'armor',  grade:'LEGENDARY', base:{hp:920, atk:12, def:56, spd:0.5}, perLv:{hp:196, atk:2.6,  def:13,  spd:0.15} },
+  /* ── 🎄 성야 이벤트 한정 전설 (기본 1/3/8% · 누적 5회 확정 드롭 · 상 처치 시 20% 추가 판정) ── */
+  xmas_staff:      { name:'성야의 지팡이',         slot:'weapon', grade:'LEGENDARY', limited:true, base:{hp:400, atk:50, def:15, spd:1},   perLv:{hp:90,  atk:11.2, def:3.6,  spd:0.30} },
+  xmas_shield:     { name:'눈꽃 방패',             slot:'armor',  grade:'LEGENDARY', limited:true, base:{hp:900, atk:10, def:54, spd:0.5}, perLv:{hp:190, atk:2.4,  def:12.6, spd:0.15} },
 };
 const GEAR_IDS = Object.keys(GEAR_DEFS);
 const GEAR_POOLS = {
@@ -1734,6 +1917,12 @@ const ZONE_GOLD = [
    skill.chance: 확률 발동 / skill.every: 매 N번째 행동마다 확정 발동
 target: one | all | front(count) | multi(count) */
 const ENEMY_BASIC_SKILL = { id:'basic', name:'일반 공격', basic:true, intent:{ icon:'⚔️', label:'공격' } };
+/* ⚡ 전투 배속 순환 (2026-12-22 — 5배속 추가) */
+const SPEED_CYCLE = [1, 2, 3, 5];
+/* ⚖ 본편 밸런스 상수 (2026-12-22 패치) */
+const MAX_ROUNDS = 28;              // 원정 최대 라운드 — 넘기면 시간 초과(철수)
+const PLAGUE_ATK_MULT = 0.75;       // ☠ 역병 — 걸린 유닛의 공격력 -25%
+const LICH_ENRAGE_HP = 0.35;        // ② 대마법사 리치 격노 임계 (체력 35% 이하)
 const ENEMY = {
   wolf:           { name:'가시덩굴 늑대', tag:'늑대', sprite:'wolf', hp:300, atk:55, def:20, spd:10, h:66, fx:'slash',
                     stat:{ bleed:{ chance:0.3, turns:2, ratio:0.05 } },
@@ -1757,7 +1946,7 @@ const ENEMY = {
                       stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.60, hitMs:215, elem:'slash' } } },
   morvan_boss:    { name:'사신왕 모르반', tag:'모르반', sprite:'morvan_boss', hp:3300, atk:150, def:70, spd:11, h:106, boss:true, fx:'fire',
                     stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } },
-                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'🛡️', label:'방어 파동' }, every:2, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
+                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'🛡️', label:'방어 파동' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
                       stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
   /* ── S4 망자의 마탑 — 대마법사 리치와 수하들 ── */
   death_knight:   { name:'데스 나이트', tag:'데스 나이트', sprite:'death_knight', hp:780, atk:108, def:56, spd:10, h:92, fx:'frost',
@@ -1770,8 +1959,12 @@ const ENEMY = {
                       stat:{ plague:{ chance:0.4, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'frostorb', flightMs:250, launchMs:80, dur:0.46, tint:'110,225,250', fx:'staffGlow' } } },
   lich_boss:      { name:'대마법사 리치', tag:'대마법사 리치', sprite:'lich_boss', hp:4600, atk:178, def:84, spd:12, h:112, boss:true, fx:'soul',
                     stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
-                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
+                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:3, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
                       stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
+  /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
+  xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
+                    skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
+                      prof:{ style:'slam', dur:0.55, hitMs:200, elem:'slash' } } },
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -1796,6 +1989,7 @@ function defaultState(){
     equipped: {},
     codex: { mercs: [], gear: [] },
     tourDone: false,
+    xmas: { day:'', used:0, pity:0, totalPlays:0, totalGold:0, totalDmg:0, kills:0, diff:'normal' },
   };
 }
 function sanitize(raw){
@@ -1814,7 +2008,7 @@ function sanitize(raw){
   set.vol = clamp(isFinite(rawVol) ? Math.round(rawVol) : 100, 0, 100);
   set.res = [1, 2, 3].indexOf(Number(rset.res)) >= 0 ? Number(rset.res) : 2;
   set.shake = rset.shake !== false;
-  set.speed = [1, 2, 3].indexOf(Number(rset.speed != null ? rset.speed : s.speed)) >= 0 ? Number(rset.speed != null ? rset.speed : s.speed) : 1;
+  set.speed = SPEED_CYCLE.indexOf(Number(rset.speed != null ? rset.speed : s.speed)) >= 0 ? Number(rset.speed != null ? rset.speed : s.speed) : 1;
   set.bgm = rset.bgm !== false;      // BGM 토글 — 기존 세이브(bgm 필드 없음)는 기본 ON
   s.settings = set;
   s.speed = set.speed;
@@ -1844,6 +2038,20 @@ function sanitize(raw){
   if(!s.stage || !/^[1-4]-[1-5]$/.test(s.stage)) s.stage = '1-1';
   sanitizeGear(s);
   sanitizeCodex(s);
+  /* 🎄 성야 이벤트 신규 필드 — 기존 세이브(필드 없음)는 기본값 보충, 일일 입장은 KST 날짜로 자정 리셋 */
+  const xmRaw = (raw.xmas && typeof raw.xmas === 'object') ? raw.xmas : {};
+  const xmToday = kstDateKey();
+  const xmSameDay = (typeof xmRaw.day === 'string' && xmRaw.day === xmToday);
+  s.xmas = {
+    day: xmToday,
+    used: xmSameDay ? clamp(Math.floor(Number(xmRaw.used) || 0), 0, 999) : 0,
+    pity: clamp(Math.floor(Number(xmRaw.pity) || 0), 0, XMAS.pity - 1),
+    totalPlays: Math.max(0, Math.floor(Number(xmRaw.totalPlays) || 0)),
+    totalGold: Math.max(0, Math.floor(Number(xmRaw.totalGold) || 0)),
+    totalDmg: Math.max(0, Math.floor(Number(xmRaw.totalDmg) || 0)),
+    kills: Math.max(0, Math.floor(Number(xmRaw.kills) || 0)),
+    diff: (xmRaw.diff === 'easy' || xmRaw.diff === 'normal' || xmRaw.diff === 'hard') ? xmRaw.diff : XMAS.defaultDiff,
+  };
   return s;
 }
 let stateLoaded = false;   // 시작 시 기존 저장 데이터를 실제로 불러왔는지
@@ -2022,6 +2230,8 @@ function encountersFor(st){
     });
   });
 }
+/* ⑥ 보스 권장 전투력 계수 — 3-5·4-5 는 실제 클리어 임계 파티 전투력에 맞춘 실측 계수 */
+const STAGE_POWER_FACTOR = { '3-5': 0.95, '4-5': 1.4 };
 function stagePower(key){
   const st = stageInfo(key);
   let best = 0;
@@ -2033,7 +2243,8 @@ function stagePower(key){
     }
     best = Math.max(best, p);
   }
-  return Math.round(best * (st.idx === 5 ? 1.05 : 0.72) / 10) * 10;
+  const factor = STAGE_POWER_FACTOR[key] != null ? STAGE_POWER_FACTOR[key] : (st.idx === 5 ? 1.05 : 0.72);
+  return Math.round(best * factor / 10) * 10;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -2198,13 +2409,13 @@ const drawErrors = [];
 const SPRITE_NAMES = ['otto','gordon','griff','hart','moloch','leon','bella','cassian','wagon',
   'baldur','aria','ignis','seraphina','astell',
   'wolf','gross_boss','cultist','penitent_boss','morvan_boss','skeleton_knight',
-  'death_knight','lich_wraith','lich_boss'];
+  'death_knight','lich_wraith','lich_boss','xmas_goblin'];
 // 용병 12종(사천왕 4인·레전더리 아스텔 포함) + 적 몬스터 9종 공격 포즈(*_atk) — IMG·SIL·RED 자동 생성 대상
 const ATK_NAMES = ['otto_atk','gordon_atk','griff_atk','hart_atk','moloch_atk','leon_atk','bella_atk','cassian_atk',
   'baldur_atk','aria_atk','ignis_atk','seraphina_atk','astell_atk',
   'wolf_atk','gross_boss_atk','cultist_atk','penitent_boss_atk','skeleton_knight_atk','morvan_boss_atk',
-  'death_knight_atk','lich_wraith_atk','lich_boss_atk'];
-const BG_NAMES = ['bg_forest','bg_abbey','bg_citadel','bg_lich_tower'];
+  'death_knight_atk','lich_wraith_atk','lich_boss_atk','xmas_goblin_atk'];
+const BG_NAMES = ['bg_forest','bg_abbey','bg_citadel','bg_lich_tower','bg_xmas_square'];
 const IMG = {}, RED = {}, SIL = {};
 
 function loadImages(){
@@ -2492,7 +2703,8 @@ function bar(cx, y, ratio, color, w, h){
 /* 배경 */
 function drawBackground(zoneIdx, t){
   const zone = ZONES[clamp(zoneIdx, 0, ZONES.length - 1)];
-  const im = IMG[zone.bg];
+  const xmasOn = !!(rt.battle && rt.battle.xmas);
+  const im = IMG[xmasOn ? 'bg_xmas_square' : zone.bg];
   ctx.fillStyle = '#0a0910';
   ctx.fillRect(-2, -2, VW + 4, VH + 4);
   if(im && im.complete && im.naturalWidth){
@@ -2503,7 +2715,7 @@ function drawBackground(zoneIdx, t){
     drawImg(im, Math.floor((VW - dw) / 2) - 1, Math.floor((VH - dh) * 0.85) - 1, Math.ceil(dw) + 2, Math.ceil(dh) + 2);
   }
   // 배경 위 미세한 은은한 광(지역별 횃불·비전 마력 색)
-  const glow = zone.glow || [255,190,110];
+  const glow = xmasOn ? [170,215,255] : (zone.glow || [255,190,110]);
   const flick = 0.06 + 0.03 * Math.sin(t * 7.3) + 0.02 * Math.sin(t * 13.1);
   const g = ctx.createRadialGradient(VW * 0.5, VH * 0.62, 8, VW * 0.5, VH * 0.62, VW * 0.85);
   g.addColorStop(0, 'rgba(' + glow[0] + ',' + glow[1] + ',' + glow[2] + ',' + flick.toFixed(3) + ')');
@@ -2517,6 +2729,7 @@ function drawBackground(zoneIdx, t){
   const bg2 = ctx.createLinearGradient(0, VH - 30, 0, VH);
   bg2.addColorStop(0, 'rgba(30,22,28,0)'); bg2.addColorStop(1, 'rgba(30,22,28,.20)');
   ctx.fillStyle = bg2; ctx.fillRect(0, VH - 30, VW, 30);
+  if(xmasOn) drawXmasSnow(t);   // 🎄 실시간 눈발 — 배경 레이어(캐릭터 뒤)라 캐릭터를 가리지 않는다
 }
 
 /* 그림자 */
@@ -3092,6 +3305,7 @@ function drawUnitHud(u){
     const a = intentAnchors(u);
     bar(a.cx, a.barY, u.hp / u.maxHp, u.boss ? '#A61E2A' : '#D2483A', bw, 3);
     drawIntentBadge(u);
+    if(rt.battle && rt.battle.xmas && u.kind === 'xmas_goblin') drawXmasGimmickBadge(u);   // 🎄🎁🛡️ 머리 위 약점/가드 배지
     if(u.showTag){
       ctx.save();
       ctx.font = (cnt >= 3 ? '6px' : '7px') + ' Galmuri11, Pretendard, sans-serif';
@@ -4562,7 +4776,18 @@ function renderBattleSummary(){
   const B = rt.battle;
   const inBattle = !!(B && rt.mode === 'battle');
   let html = '';
-  if(inBattle){
+  if(inBattle && B.xmas){
+    const gob = B.enemies[0];
+    const dealt = gob ? Math.max(0, gob.maxHp - Math.max(0, gob.hp)) : 0;
+    const xd = xmasDiff(B.xmasDiff);
+    const est = Math.max(xd.minGold, Math.round(dealt * xd.perDmg));
+    html = `<span class="bs-round">🎄 성야 ${Math.min(B.round || 1, XMAS.turns)}/${XMAS.turns}턴</span>`
+      + `<span class="bs-chip xmas-diff-tag">난이도 ${xd.label}·${xd.name}</span>`
+      + `<span class="bs-chip">${gob && gob.alive ? '🎁 산타 고블린' : '💥 처치!'}</span>`
+      + xmasGimmickChipHtml(gob)
+      + `<span class="bs-chip bs-ok">누적 딜 ${fmt(dealt)}</span>`
+      + `<span class="bs-chip bs-muted">🪙 +${fmt(est)}G</span>`;
+  } else if(inBattle){
     const alive = B.enemies.filter(e => e.alive).length;
     const encTxt = B.encTotal ? ` ${B.encIdx || 1}/${B.encTotal} 조우 · ` : ' ';
     const c = battleStatusCounts(B);
@@ -4625,8 +4850,15 @@ function updateChip(){
   const chip = $('#vp-chip');
   const B = rt.battle;
   if(B && rt.mode === 'battle'){
-    const alive = B.enemies.filter(e => e.alive).length;
-    chip.textContent = '⚔ ' + (B.round || 1) + '라운드 · 적 ' + alive;
+    if(B.xmas){
+      const gob = B.enemies[0];
+      const dealt = gob ? Math.max(0, gob.maxHp - Math.max(0, gob.hp)) : 0;
+      const xd = xmasDiff(B.xmasDiff);
+      chip.textContent = '🎄 성야 [' + xd.label + '] ' + Math.min(B.round || 1, XMAS.turns) + '/' + XMAS.turns + '턴 · 누적 딜 ' + fmt(dealt);
+    } else {
+      const alive = B.enemies.filter(e => e.alive).length;
+      chip.textContent = '⚔ ' + (B.round || 1) + '라운드 · 적 ' + alive;
+    }
     chip.classList.add('battle');
   } else {
     chip.textContent = '🚩 원정 준비';
@@ -4868,6 +5100,14 @@ function autoTargetEnemy(){
   // 가장 약한 적 우선
   return alive.reduce((a, b) => (b.hp / b.maxHp < a.hp / a.maxHp) ? b : a);
 }
+/* ☠ effAtk — 버프·역병을 반영한 실제 공격력. 역병에 걸린 유닛은 공격력 -25% (PLAGUE_ATK_MULT) */
+function effAtk(u){
+  if(!u) return 0;
+  let a = u.atk;
+  if(u.buff && u.buff.atk && u.buff.atk.turns > 0) a *= 1 + u.buff.atk.val;
+  if(u.st && u.st.plague && u.st.plague.turns > 0) a *= PLAGUE_ATK_MULT;
+  return a;
+}
 function calcDmg(atk, mult, def, critChance){
   const rand = 0.94 + Math.random() * 0.12;
   const crit = Math.random() < (critChance == null ? 0.12 : critChance);
@@ -4896,8 +5136,11 @@ async function dealDamage(src, tgt, amount, opt){
   // 보호(방어 태세)
   let dmg = amount;
   if(tgt.buff.prot && tgt.buff.prot.turns > 0) dmg = Math.max(1, Math.round(dmg * (1 - tgt.buff.prot.val)));
-  if(tgt.st.plague) dmg = Math.max(1, Math.round(dmg * 1.0)); // 역병은 피해 증폭 없음(공격력 감소만)
+  if(tgt.st.plague) dmg = Math.max(1, Math.round(dmg * 1.0)); // ☠ 역병은 받는 피해 증폭 없음 — 공격력 -25%는 공격 측 계산(effAtk)에서 적용
+  /* 🎄 성야 이벤트 — 🎁 열린 틈(받는 피해 +40%) · 🛡️ 선물 자루 가드(받는 피해 -30%) 배율을 여기서 한 번만 적용 */
+  if(B && B.xmas && tgt.side === 'enemy' && tgt.kind === 'xmas_goblin') dmg = Math.max(1, Math.round(dmg * xmasEnemyTakenMult(tgt)));
   tgt.hp = Math.max(0, tgt.hp - dmg);
+  if(B && B.xmas && tgt.side === 'ally') xmasTrackLowHp(B, tgt);   // 아군 최저 HP% 기록 (검증·시뮬레이션용)
   tgt.anim = { type:'hit', t0: rt.clock, dur: 0.3 };
   tgt.flashT = 1;
   B.flashT = Math.max(B.flashT || 0, 0.55);
@@ -4945,6 +5188,7 @@ const ENEMY_STYLE = {
   death_knight:    { style:'slam', dist:20, dur:0.52, hitMs:190, elem:'frost' },                                     // 룬 검 빙결 참격
   lich_wraith:     { style:'shot', dur:0.40, proj:'arcane', flightMs:230, fx:'staffGlow', tint:'90,225,215', launchMs:70 },  // 비전 화살
   lich_boss:       { style:'shot', dur:0.46, proj:'soul', flightMs:260, fx:'staffGlow', tint:'185,120,255', launchMs:90 },  // 소울 블래스트
+  xmas_goblin:     { style:'slam', dist:20, dur:0.50, hitMs:180, elem:'slash' },                                    // 선물 자루 휘두르기
 };
 function attackProfile(u, card, tgt){
   let p;
@@ -5122,8 +5366,8 @@ async function applyCardHit(actor, tgt, card, prof, mm, token){
   if(token !== battleToken) return false;
   if(!tgt.alive) return true;
   const defEff = tgt.def * (1 - (card.pierce || 0));
-  const critC = 0.12 + (card.critBonus || 0) + (B.torch > 70 ? 0.05 : 0);
-  const r = calcDmg(actor.atk * (actor.buff.atk && actor.buff.atk.turns > 0 ? 1 + actor.buff.atk.val : 1), card.mult, defEff, critC);
+  const critC = 0.12 + (card.critBonus || 0) + (B.torch > 70 ? 0.05 : 0) + (B.xmas ? xmasCritBonusVs(tgt) : 0);   // 🎁 열린 틈 치명타 +20%
+  const r = calcDmg(effAtk(actor), card.mult, defEff, critC);   // ☠ 역병(-25%) 반영
   addHitFx(actor, tgt, card.fx || 'slash', prof);
   addHitParts(tgt, card.fx, prof);
   addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}`, 'dmg');
@@ -5168,6 +5412,7 @@ async function performCard(actor, card, token){
   const B = rt.battle;
   if(!actor || !card) return;
   if(card.cd > 0) actor.cd[card.id] = card.cd;
+  actor.lastCardId = card.id;   // ③ AI 단일 힐 연속 반복 방지용 기록
   actor.anim = { type:'cast', t0: rt.clock, dur: 0.3 };
   const mm = B.moraleMult;
   const reach = card.target === 'enemy' ? 1 : 0.6;
@@ -5270,7 +5515,8 @@ async function performCard(actor, card, token){
   }
   // 회복형
   if(card.heal && (card.target === 'ally' || card.target === 'allies' || card.target === 'self')){
-    const hs = targets.slice(0, card.heal.count || 1);
+    /* ③ 아군 2명 회복(독한 처방·빈틈없는 보급 등)은 HP 비율이 가장 낮은 아군부터 적용 */
+    const hs = (card.target === 'allies' ? targets.slice().sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp)) : targets).slice(0, card.heal.count || 1);
     if(!hs.length) return;
     actor.anim = { type:'cast', t0: rt.clock, dur: 0.36 };
     sfx('heal');
@@ -5366,7 +5612,7 @@ function pickEnemySkill(e){
   if(!sk) return ENEMY_BASIC_SKILL;
   const nextAct = (e.acts || 0) + 1;
   if(sk.every){
-    const enraged = e.kind === 'lich_boss' && e.hp <= e.maxHp * 0.5;
+    const enraged = e.kind === 'lich_boss' && e.hp <= e.maxHp * LICH_ENRAGE_HP;
     const period = (enraged && sk.enrageEvery) ? sk.enrageEvery : sk.every;
     return (nextAct % period === 0) ? sk : ENEMY_BASIC_SKILL;
   }
@@ -5392,8 +5638,18 @@ function enemySkillTargets(e, sk){
 /* 적 1회 타격 피해·이펙트 적용 (단일 평타와 모든 고유 스킬이 공유) */
 async function enemyHitOnce(e, tgt, prof, opt, token){
   opt = opt || {};
-  const atk = e.atk * (e.buff.atk && e.buff.atk.turns > 0 ? 1 + e.buff.atk.val : 1);
-  const r = calcDmg(atk, opt.mult || 1, tgt.def, opt.critChance != null ? opt.critChance : 0.06);
+  const atk = effAtk(e);   // ☠ 역병(-25%)·공격 버프 반영
+  /* 🎄 성야 이벤트 — 🛡️ 선물 자루 가드로 예고된 '강한 반격'은 공격력 ×1.5 로 평타·강타 모두에 실린다 */
+  const xmCounterOn = !!(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin' && e.xmasCounter);
+  const r = calcDmg(atk, (opt.mult || 1) * (xmCounterOn ? XMAS_GIMMICK.guard.counterMult : 1), tgt.def, opt.critChance != null ? opt.critChance : 0.06);
+  /* 🎄 성야 이벤트 — 공격력 기반 피해는 대상 최대 HP 25% 상한(1턴 즉사 방지) · 최대 HP 비례 강타/반격은 방어력 무시로 별도 합산 */
+  let xmParts = null;
+  if(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin'){
+    const xmCap = xmasAtkHitCap(tgt);
+    if(r.dmg > xmCap) r.dmg = xmCap;
+    xmParts = xmasGoblinExtraParts(e, tgt, opt);
+  }
+  const xmExtra = xmParts ? xmParts.extra : 0;
   const fx = opt.fx || 'slash';
   addHitFx(e, tgt, fx, prof);
   addHitParts(tgt, fx, prof);
@@ -5415,8 +5671,9 @@ async function enemyHitOnce(e, tgt, prof, opt, token){
   else if(prof.elem === 'frost' || fx === 'frost' || fx === 'frostBurst') addParts(6, cx, cy, '#A8F2FF', 20, 0.55, 2);
   else addParts(3, cx, cy, '#FFB4A0', 14, 0.35, 1);
   sfx('hurt');
-  addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}`, 'dmg');
-  await dealDamage(e, tgt, r.dmg, { crit: r.crit });
+  if(xmExtra > 0) xmasExtraHitFx(e, tgt, xmParts);
+  addLog(`　→ ${tgt.name} -${r.dmg + xmExtra}${r.crit ? ' (치명타)' : ''}`, 'dmg');
+  await dealDamage(e, tgt, r.dmg + xmExtra, { crit: r.crit });
   if(token !== battleToken) return false;
   if(opt.stat && tgt.alive){
     for(const kind of ['bleed','burn','plague']){
@@ -5556,16 +5813,30 @@ async function enemyAct(e, token){
   if(e.nextSkill == null) e.nextSkill = pickEnemySkill(e);
   const sk = (e.nextSkill && !e.nextSkill.basic) ? e.nextSkill : null;
   e.acts = (e.acts || 0) + 1;
+  /* 🎄 성야 이벤트 — 🛡️ 선물 자루 가드 반격 예고 */
+  const xmGuardNow = !!(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin' && e.xmasCounter);
+  if(xmGuardNow && sk) addLog(`[🛡️ 선물 자루 가드] ${e.name}의 강한 반격이 「${sk.name}」에 실린다!`, 'skill');
   if(sk){
     await enemySkillAct(e, sk, token);
     if(token !== battleToken) return;
   } else {
+    if(xmGuardNow){
+      /* 🎄🛡️ 성야 이벤트 — 예고한 '강한 반격': 자루를 크게 휘둘러 아군 전원을 후려친다 (공격력 ×1.5 + 최대 HP 비례) */
+      await enemySkillAct(e, XMAS_COUNTER_SKILL, token);
+      if(token !== battleToken) return;
+    } else {
     const taunters = pool.filter(a => a.st.taunt && a.st.taunt.turns > 0);
     const tgt = taunters.length ? taunters[Math.floor(Math.random() * taunters.length)]
                                 : pool[Math.floor(Math.random() * pool.length)];
     addLog(`${e.name} → ${tgt.name}`, 'dmg');
     await enemyStrike(e, tgt, attackProfile(e, null, tgt), { mult: 1, fx: d.fx || 'slash', stat: d.stat }, token);
     if(token !== battleToken) return;
+    }
+  }
+  /* 🎄 성야 이벤트 — 예고한 반격을 한 행동이 끝나면 소비 (기절로 건너뛰면 다음 행동으로 이월) */
+  if(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin' && e.xmasCounter){
+    e.xmasCounter = Math.max(0, (e.xmasCounter || 0) - 1);
+    renderBattleSummary();
   }
   // 발동 후 다음 턴 예고를 새로 뽑는다
   e.nextSkill = pickEnemySkill(e);
@@ -5616,25 +5887,46 @@ function resolveChoice(payload){
   if(r) r(payload);
 }
 
-/* AI 선택 */
+/* AI 선택 — ③ 힐러 AI 개선: 광역 힐 우선 · 단일 힐 연속 반복 방지 · 디버프/공격 혼합 */
 function aiChoose(actor){
   const B = rt.battle;
   const cards = CARDS[actor.id] || [];
   const ready = cards.filter(c => !(actor.cd[c.id] > 0));
   const hpRatio = actor.hp / actor.maxHp;
-  const lowAlly = aliveList(B.allies).sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp))[0];
-  // 힐러: 아군이 60% 이하
-  const healer = ready.find(c => c.heal && lowAlly && lowAlly.hp / lowAlly.maxHp < 0.65);
-  if(healer) return { card: healer, target: lowAlly };
-  // 탱커: 체력 60% 이상 & 도발 없으면 보호
+  const allies = aliveList(B.allies).slice().sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp));
+  const enemies = aliveList(B.enemies);
+  const lowAlly = allies[0];
+  const lowPct = lowAlly ? lowAlly.hp / lowAlly.maxHp : 1;
+  const hurt = allies.filter(a => a.hp / a.maxHp < 0.65);            // 아군 HP 65% 미만
+  const isHealCard = c => c.heal && (c.target === 'ally' || c.target === 'allies' || c.target === 'self');
+  const healCards = ready.filter(isHealCard);
+  const healScore = c => (c.heal.ratio || 0) * Math.min(c.heal.count || 1, Math.max(1, hurt.length));
+  const aoeHeal = healCards.filter(c => c.target === 'allies').sort((a, b) => healScore(b) - healScore(a))[0];
+  const bestHeal = healCards.slice().sort((a, b) => healScore(b) - healScore(a))[0];
+  const lastWasHeal = !!(actor.lastCardId && cards.some(c => c.id === actor.lastCardId && isHealCard(c)));
+  // ① 아군 2명 이상이 HP 65% 미만 → 광역 힐 우선
+  if(hurt.length >= 2 && aoeHeal) return { card: aoeHeal, target: null };
+  // ② 위험한 아군(HP 35% 미만)은 연속 여부와 무관하게 즉시 회복
+  if(hurt.length >= 1 && lowPct < 0.35 && bestHeal) return { card: bestHeal, target: lowAlly };
+  // ③ 1명만 65% 미만 → 직전 턴에도 힐을 썼으면 이번 턴은 디버프·보호·공격으로 전환 (단일 힐 연속 반복 방지)
+  if(hurt.length >= 1 && !lastWasHeal && bestHeal) return { card: bestHeal, target: lowAlly };
+  // ④ 디버프 스킬(몰록 「역병 독안개」·고든 「연막통」 등) — 아직 걸리지 않은 적이 있으면 먼저 사용
+  const debuff = ready.find(c => !c.mult && c.stat && (c.target === 'enemies' || c.target === 'enemy')
+    && enemies.some(e => !(e.st && e.st.plague && e.st.plague.turns > 0)));
+  if(debuff && enemies.length) return { card: debuff, target: debuff.target === 'enemy' ? autoTargetEnemy() : null };
+  const atkDown = ready.find(c => c.debuffAtk && enemies.some(e => !(e.buff && e.buff.atk && e.buff.atk.turns > 0)));
+  if(atkDown && enemies.length) return { card: atkDown, target: null };
+  // ⑤ 탱커: 체력 50% 이상 & 도발 없으면 보호
   const guard = ready.find(c => (c.guard || c.allProt) && hpRatio > 0.5 && !(actor.st.taunt && actor.st.taunt.turns > 0));
   if(guard) return { card: guard, target: null };
-  // 공격: 가장 강한 스킬
+  // ⑥ 공격: 가장 강한 스킬
   const atkCards = ready.filter(c => c.mult && (c.target === 'enemy' || c.target === 'enemies'));
   if(atkCards.length){
-    atkCards.sort((a, b) => (b.mult * (b.target === 'enemies' ? aliveList(B.enemies).length * 0.8 : 1)) - (a.mult * (a.target === 'enemies' ? aliveList(B.enemies).length * 0.8 : 1)));
+    atkCards.sort((a, b) => (b.mult * (b.target === 'enemies' ? enemies.length * 0.8 : 1)) - (a.mult * (a.target === 'enemies' ? enemies.length * 0.8 : 1)));
     return { card: atkCards[0], target: autoTargetEnemy() };
   }
+  // ⑦ 남은 카드가 힐뿐이면 가장 필요한 아군에게 회복
+  if(bestHeal) return { card: bestHeal, target: lowAlly };
   return { card: ready[0] || cards[0], target: autoTargetEnemy() };
 }
 
@@ -5643,6 +5935,7 @@ async function runEncounter(token){
   const B = rt.battle;
   B.round = 1;
   B.enemies.forEach(e => { if(e.nextSkill == null) e.nextSkill = pickEnemySkill(e); });   // 턴 시작 시 예고(Intent) 확정
+  if(B.xmas) xmasRoundBegin(B);   // 🎄 성야 이벤트 — 1턴 약점/가드 상태 결정
   B.queue = buildQueue();
   B.qi = 0;
   B.phase = 'idle';
@@ -5657,8 +5950,10 @@ async function runEncounter(token){
     }
     if(!actor){
       // 라운드 종료
+      if(B.xmas && B.round >= XMAS.turns) return { result:'timeup', rounds: B.round };   // 🎄 성야 이벤트 — 5턴 제한 종료
       B.round++;
-      B.torch = Math.max(0, B.torch - 2);   // 라운드마다 횟불(빛) -2
+      if(B.xmas) xmasRoundBegin(B);   // 🎄 성야 이벤트 — 새 라운드 약점/가드 상태 결정
+      if(!B.xmas) B.torch = Math.max(0, B.torch - 2);   // 라운드마다 횟불(빛) -2 (🎄 성야 이벤트는 횃불 소모 0)
       updateGauges();
       // 사신왕 모르반 — 생명 절반 이하에서 죽음의 장막
       const morvan = B.enemies.find(e => e.alive && e.kind === 'morvan_boss');
@@ -5670,11 +5965,11 @@ async function runEncounter(token){
         await sleepGame(500);
         if(token !== battleToken) return { aborted: true };
       }
-      // 대마법사 리치 — 생명 절반 이하에서 「죽음의 고리」 격노(스킬 주기가 짧아진다)
+      // 대마법사 리치 — 생명 35% 이하에서 격노 (enrageEvery 3 = every 3, 주기 단축 없음)
       const lich = B.enemies.find(e => e.alive && e.kind === 'lich_boss');
-      if(lich && !B.lichPhase && lich.hp <= lich.maxHp * 0.5){
+      if(lich && !B.lichPhase && lich.hp <= lich.maxHp * LICH_ENRAGE_HP){
         B.lichPhase = true;
-        addLog('[대마법사 리치] 「절대 영도의 마법진」 격노 — 냉기가 마탑을 얼려 온다! (스킬 주기 단축)', 'sys');
+        addLog('[대마법사 리치] 「절대 영도의 마법진」 격노 — 냉기가 마탑을 얼려 온다!', 'sys');
         sfx('lose');
         addFx('soulRing', lich, { life: 1.0, w: 150 });
         await sleepGame(500);
@@ -5693,7 +5988,7 @@ async function runEncounter(token){
         if(token !== battleToken) return { aborted: true };
       }
       [...B.allies, ...B.enemies].forEach(decayBuffs);
-      if(B.round > 20) return { result:'draw', rounds: B.round };
+      if(B.round > MAX_ROUNDS) return { result:'draw', rounds: B.round };
       B.queue = buildQueue(); B.qi = 0;
       addLog(`— ${B.round} 라운드 — 횃불 ${Math.round(B.torch)}`, 'sys');
       renderTurnBar();
@@ -5798,7 +6093,7 @@ async function runExpedition(){
   await sleepGame(500);
   if(token !== battleToken) return;
 
-  let victory = true;
+  let victory = true, failKind = 'lose';
   for(let i = 0; i < encs.length; i++){
     rt.battle.encIdx = i + 1;
     rt.battle.enemies = encs[i].map((sp, j) => makeEnemy(sp, j));
@@ -5819,15 +6114,16 @@ async function runExpedition(){
       if(token !== battleToken) return;
     } else {
       victory = false;
-      if(res.result === 'draw') addLog('[무승부] 20라운드 안에 결판을 내지 못해 철수한다…', 'bad');
+      failKind = res.result === 'draw' ? 'draw' : 'lose';
+      if(res.result === 'draw') addLog(`[시간 초과] 전투가 길어져 철수했다 (시간 초과 — ${MAX_ROUNDS}라운드)`, 'bad');
       break;
     }
   }
   if(token !== battleToken) return;
-  await finishExpedition(victory, st, token);
+  await finishExpedition(victory, st, token, failKind);
 }
 
-async function finishExpedition(victory, st, token){
+async function finishExpedition(victory, st, token, failKind){
   const zone = ZONES[st.zone];
   if(victory){
     const gold = ZONE_GOLD[st.zone][st.idx - 1];
@@ -5876,8 +6172,14 @@ async function finishExpedition(victory, st, token){
   } else {
     state.winStreak = 0; state.defeats++;
     sfx('lose');
-    addLog('[원정 실패] 전열이 무너져 패퇴했다… 연속 승리 초기화', 'bad');
-    showResult('원정 실패…', false);
+    if(failKind === 'draw'){
+      /* ④ 시간 초과(무승부) — 전멸 패배와 문구를 분리한다 */
+      addLog(`[원정 중단] 전투가 길어져 철수했다 (시간 초과 — ${MAX_ROUNDS}라운드) · 연속 승리 초기화`, 'bad');
+      showResult(`전투가 길어져 철수했다\n(시간 초과 — ${MAX_ROUNDS}라운드)`, false);
+    } else {
+      addLog('[원정 실패] 전열이 무너져 패퇴했다… 연속 승리 초기화', 'bad');
+      showResult('원정 실패…', false);
+    }
   }
   saveState();
   updateHud(); renderPartyCards();
@@ -6160,7 +6462,7 @@ function openMercDetail(id, fromKind){
   refreshModal();
   const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
 }
-const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 스테이지 반복 설정' };
+const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 스테이지 반복 설정', xmas:'🎄 성야의 선물 대소동' };
 function openModal(kind){
   rt.modalKind = kind;
   if(kind === 'tavern'){ rt.tavTab = 'recruit'; }
@@ -6185,6 +6487,7 @@ function refreshModal(){
   else if(rt.modalKind === 'estate') body.innerHTML = renderEstate();
   else if(rt.modalKind === 'stages') body.innerHTML = renderStages();
   else if(rt.modalKind === 'settings') body.innerHTML = renderSettings();
+  else if(rt.modalKind === 'xmas') body.innerHTML = renderXmas();
   else if(rt.modalKind === 'merc'){ $('#modal-title').textContent = '📜 용병 상세'; body.innerHTML = renderMercDetail(rt.mercDetail); }
   else if(rt.modalKind === 'autoRepeat') body.innerHTML = renderAutoRepeat();
   else if(rt.modalKind === 'guide'){ $('#modal-title').textContent = rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드'; body.innerHTML = renderGuide(); }
@@ -6599,7 +6902,7 @@ function renderEstate(){
       <button class="fac-btn" data-act="upgrade" data-fac="${key}" ${can ? '' : 'disabled'}>${maxed ? '최고<br>등급' : `업그레이드<small>${fmt(cost)}G</small>`}</button>
     </div>`;
   }
-  return `
+  return xmasBannerHtml() + `
   <div class="load-box" style="display:flex;justify-content:space-between;align-items:center">
     <span style="font-size:11.5px">보유 골드</span><b style="font-size:17px;color:var(--brass-hi)">🪙 ${fmt(state.gold)}G</b>
   </div>
@@ -6657,7 +6960,7 @@ const GUIDE_TABS = [
 ];
 const TOUR_STEPS = [
   { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점(가챠)</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
-  { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 아래 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 3배속까지 올라갑니다.` },
+  { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 아래 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 5배속(1x → 2x → 3x → 5x)까지 올라갑니다.` },
   { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 가챠에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며, 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
 ];
 function renderGuideTour(){
@@ -6718,7 +7021,7 @@ function renderGuideBattle(){
   <div class='gd-card'><h4>⚡ 자동 공격 · 🔁 스테이지 반복 · 배속</h4>
     <p><b>[자동]</b> 버튼(전투 중에는 아래 <b>[⚡ 자동 공격]</b> 버튼도 같은 역할)은 <b>던전 안에서 아군이 스킬을 스스로 골라 공격</b>하는 토글입니다 — 켜짐 <b>자동 ON</b>, 꺼짐 <b>자동</b>. 전투 카드를 누르면 즉시 해제됩니다.</p>
     <p><b>[🔁 반복]</b> 버튼(별개 설정) → <b>5 · 10 · 20 · 50회 · ∞ 무제한</b> 중 선택. 클리어 후 같은 스테이지를 자동으로 다시 도전하며, 반복 중에는 클리어해도 <b>현재 스테이지가 고정</b>됩니다. 2초 재도전 대기 중에는 <b>[⏹ 반복 중지]</b>(원정 출발 버튼 자리)를 누르거나 <b>[🔁 반복]</b>에서 <b>반복 끄기</b>를 고르세요. <b>반복을 꺼도 자동 공격은 꺼지지 않습니다.</b></p>
-    <p>상단 <b>1x</b> 버튼은 1x → 2x → 3x 배속 순환. 전투 중에도 언제든 바꿀 수 있습니다.</p>
+    <p>상단 <b>1x</b> 버튼은 1x → 2x → 3x → 5x 배속 순환. 전투 중에도 언제든 바꿀 수 있습니다.</p>
   </div>`;
 }
 function renderGuideUnion(){
@@ -6895,13 +7198,14 @@ function renderSettings(){
   <div class="set-card">
     <div class="set-row">
       <span class="set-label">⚡ 기본 전투 배속</span>
-      <div class="set-seg">
+      <div class="set-seg four">
         <button class="set-opt${state.speed === 1 ? ' sel' : ''}" data-act="set-speed" data-v="1">1x<small>보통</small></button>
         <button class="set-opt${state.speed === 2 ? ' sel' : ''}" data-act="set-speed" data-v="2">2x<small>빠르게</small></button>
-        <button class="set-opt${state.speed === 3 ? ' sel' : ''}" data-act="set-speed" data-v="3">3x<small>최고 속도</small></button>
+        <button class="set-opt${state.speed === 3 ? ' sel' : ''}" data-act="set-speed" data-v="3">3x<small>고속</small></button>
+        <button class="set-opt${state.speed === 5 ? ' sel' : ''}" data-act="set-speed" data-v="5">5x<small>쾌속 (사냥)</small></button>
       </div>
     </div>
-    <div class="set-sub">원정 전투 연출·턴 진행 속도입니다. <b>1x → 2x → 3x</b> 순환. 상단 HUD의 배속 버튼과 연동됩니다.</div>
+    <div class="set-sub">원정 전투 연출·턴 진행 속도입니다. <b>1x → 2x → 3x → 5x</b> 순환. 상단 HUD의 배속 버튼과 연동됩니다.</div>
   </div>
 
   <div class="reset-zone" id="reset-zone">
@@ -6955,6 +7259,9 @@ $('#modal-body').addEventListener('click', (e) => {
   if(!el) return;
   const act = el.dataset.act;
   if(act === 'save-now'){ manualSave(); return; }
+  if(act === 'xmas-open'){ sfx('click'); openModal('xmas'); return; }
+  if(act === 'xmas-diff'){ const k = el.dataset.diff; if(XMAS_DIFFS[k]){ xmasSelectDiff(k); sfx('click'); refreshModal(); } return; }
+  if(act === 'xmas-enter'){ sfx('click'); closeModal(); runXmasEvent(); return; }
   if(act === 'share-game'){ sfx('click'); shareGame(); return; }
   if(act === 'merc-detail'){
     const id = el.dataset.id;
@@ -7184,7 +7491,7 @@ $('#modal-body').addEventListener('click', (e) => {
     return;
   }
   if(act === 'set-speed'){
-    const v = clamp(Math.round(Number(el.dataset.v)) || 1, 1, 3);
+    const v = [1, 2, 3, 5].indexOf(Number(el.dataset.v)) >= 0 ? Number(el.dataset.v) : 1;
     state.speed = v; state.settings.speed = v;
     sfx('click'); saveState(); updateHud(); refreshModal();
     return;
@@ -7244,6 +7551,7 @@ function resetAllData(){
   saveState();
   hideModalSilent();
   hideResult();
+  xmasCancelResult();
   $('#action-row').classList.remove('hidden');
   $('#auto-row').classList.add('hidden');
   $('#cards-row').classList.add('hidden');
@@ -7440,12 +7748,16 @@ $('#btn-go').addEventListener('click', () => {
   runExpedition();
 });
 $('#btn-speed').addEventListener('click', () => {
-  state.speed = state.speed >= 3 ? 1 : state.speed + 1;
+  state.speed = SPEED_CYCLE[(SPEED_CYCLE.indexOf(state.speed) + 1) % SPEED_CYCLE.length] || 1;
   state.settings.speed = state.speed;
   sfx('click'); saveState(); updateHud();
 });
 $('#btn-settings').addEventListener('click', () => {
   sfx('click'); openModal('settings');
+});
+$('#btn-xmas').addEventListener('click', () => {
+  if(rt.busy){ toast('진행 중인 전투가 끝난 뒤 성야 이벤트를 열 수 있습니다.'); return; }
+  sfx('click'); openModal('xmas');
 });
 $('#btn-guide').addEventListener('click', () => {
   sfx('click');
@@ -7500,6 +7812,527 @@ if(stateLoaded) addLog('[시스템] 저장 데이터를 불러왔다.', 'sys');
 updateSaveStatus();
 requestAnimationFrame(frame);
 
+
+/* ══════════════════════════════════════════════════════════
+   🎄 성야의 선물 대소동 — 이벤트 로직
+   ══════════════════════════════════════════════════════════ */
+rt.xmasLastResult = null;       // 마지막 성야 이벤트 결과 (결과 UI·검증용)
+rt.xmasGimmickPlan = null;      // 검증용 — 라운드별 상태 강제 계획 ['open','guard',null,...] (null 이면 확률 전환)
+
+/* ── 부드러운 눈발 (배경 레이어 — 캐릭터 뒤라 가리지 않음, 프레임당 할당 0) ── */
+const SNOW_STATE = { flakes: null, draws: 0 };
+function snowFlakes(){
+  if(SNOW_STATE.flakes) return SNOW_STATE.flakes;
+  let seed = 20261225;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const arr = [];
+  for(let i = 0; i < 42; i++){
+    const far = i < 26;          // 26개 먼 눈(작고 느림) + 16개 가까운 눈(조금 크고 빠름)
+    arr.push({
+      x: rnd(), y0: rnd(),
+      sp: far ? 0.050 + rnd() * 0.035 : 0.10 + rnd() * 0.06,   // 화면 높이 / 초
+      r: far ? (rnd() < 0.5 ? 0.7 : 0.95) : (rnd() < 0.5 ? 1.35 : 1.8),
+      sway: far ? 2.0 + rnd() * 3.0 : 4.0 + rnd() * 5.0,
+      ph: rnd() * 6.283,
+      a: far ? 0.42 + rnd() * 0.22 : 0.26 + rnd() * 0.16,
+      far,
+    });
+  }
+  SNOW_STATE.flakes = arr;
+  return arr;
+}
+function drawXmasSnow(t){
+  const flakes = snowFlakes();
+  ctx.save();
+  for(const f of flakes){
+    const yy = ((f.y0 + t * f.sp) % 1) * (VH + 6) - 3;
+    let xx = (f.x * VW + Math.sin(t * 0.8 + f.ph) * f.sway) % VW;
+    if(xx < 0) xx += VW;
+    ctx.globalAlpha = f.a;
+    ctx.fillStyle = f.far ? '#EAF4FF' : '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(xx, yy, f.r, 0, 6.283);
+    ctx.fill();
+  }
+  ctx.restore();
+  SNOW_STATE.draws++;
+}
+
+/* ── ⚔ 난이도 하/중/상 선택 · 고블린 스탯 스케일링 ── */
+function xmasSelectedDiff(){
+  const x = state.xmas;
+  return (x && XMAS_DIFFS[x.diff]) ? x.diff : XMAS.defaultDiff;
+}
+function xmasSelectDiff(key){
+  const x = xmasSyncDay();
+  x.diff = XMAS_DIFFS[key] ? key : XMAS.defaultDiff;
+  saveState();
+  return x.diff;
+}
+function xmasGoblinBaseHp(){ return Math.max(2500, Math.round(partyPower() * 0.95)); }
+/* 🎄 ① 보스 긴장감 — 420 고정 상한을 해제해 파티 전투력에 비례해 계속 오른다.
+   과도한 1턴 전멸은 enemyHitOnce 의 '공격력 기반 타격 ≤ 대상 최대 HP 25%' 상한으로 따로 막는다 (강타·반격의 최대 HP 비례분은 별도). */
+function xmasGoblinBaseAtk(){ return Math.round(45 + partyPower() * 0.012); }
+function xmasGoblinHp(key){
+  const d = xmasDiff(key == null ? xmasSelectedDiff() : key);
+  return Math.max(1, Math.round(xmasGoblinBaseHp() * d.hpMult));
+}
+function xmasGoblinAtk(key){
+  const d = xmasDiff(key == null ? xmasSelectedDiff() : key);
+  return Math.max(1, Math.round(xmasGoblinBaseAtk() * d.atkMult));
+}
+
+/* ── 🎁🛡️ 약점 턴 · 선물 자루 가드 (③ 딜 편차·손맛 기믹) ──
+   라운드마다 고블린 상태가 바뀐다.
+     🎁 열린 틈        — 아군이 주는 피해 ×1.40 · 아군 치명타율 +20% (2~4턴 사이 최소 1회 보장)
+     🛡️ 선물 자루 가드 — 아군이 주는 피해 ×0.70 · 다음 턴 고블린의 행동이 '강한 반격'(공격력 ×1.5 + 최대 HP 비례 5/8/12%)
+   상태 표시: 머리 위 배지(drawXmasGimmickBadge) · 전황 요약 바 칩(xmasGimmickChipHtml) · 로그(xmasRoundBegin) */
+function xmasGimmickOf(state){ return (state && XMAS_GIMMICK[state]) || null; }
+function xmasEnemyTakenMult(u){
+  if(!u || u.kind !== 'xmas_goblin') return 1;
+  const g = xmasGimmickOf(u.xmasState);
+  return g ? g.dmgTaken : 1;
+}
+function xmasCritBonusVs(u){
+  if(!u || u.kind !== 'xmas_goblin') return 0;
+  const g = xmasGimmickOf(u.xmasState);
+  return g ? g.critBonus : 0;
+}
+/* 공격력 기반 타격 상한 — 대상 최대 HP의 25% (1턴 즉사 방지). 최대 HP 비례 강타·반격은 이 상한과 별도로 더해진다. */
+function xmasAtkHitCap(tgt){
+  return (tgt && tgt.maxHp) ? Math.max(1, Math.round(tgt.maxHp * 0.25)) : Infinity;
+}
+/* 최대 HP 비례 추가 타격 — 방어력 무시(평탄 피해). 착용한 보호(피해 -x%)는 dealDamage 에서 그대로 적용된다. */
+function xmasGoblinExtraParts(e, tgt, opt){
+  const B = rt.battle;
+  const out = { bash: 0, counter: 0, extra: 0 };
+  if(!tgt || !tgt.maxHp) return out;
+  const d = xmasDiff((B && B.xmas) ? B.xmasDiff : xmasSelectedDiff());
+  const sk = opt && opt.skill;
+  if(sk && sk.id === 'sackBash') out.bash = Math.max(1, Math.round(tgt.maxHp * (d.bashMaxHp || 0)));
+  if(e && e.xmasCounter) out.counter = Math.max(1, Math.round(tgt.maxHp * (d.counterMaxHp || 0)));
+  out.extra = out.bash + out.counter;
+  return out;
+}
+function xmasExtraHitFx(e, tgt, m){
+  const B = rt.battle;
+  if(!B || !m || !m.extra) return;
+  const d = xmasDiff(B.xmasDiff);
+  if(m.bash > 0){
+    B.xmasBashHits = (B.xmasBashHits || 0) + 1;
+    addLog(`　🎁 「선물 자루 강타」 최대 HP ${Math.round(d.bashMaxHp * 100)}% 관통 타격 -${fmt(m.bash)} (방어력 무시)`,
+      'skill');
+  }
+  if(m.counter > 0){
+    B.xmasCounterHits = (B.xmasCounterHits || 0) + 1;
+    addLog(`　💥 강한 반격(가드 예고) 최대 HP ${Math.round(d.counterMaxHp * 100)}% 관통 타격 -${fmt(m.counter)} (방어력 무시)`,
+      'skill');
+  }
+  const label = (m.bash > 0 ? '🎁 자루 강타' : '💥 강한 반격') + ' -' + fmt(m.extra) + (m.bash > 0 && m.counter > 0 ? ' (강타+반격)' : '');
+  if(tgt && tgt.x != null){ rt.floats.push({ x: tgt.x + (tgt._dx || 0), y: tgt.y - tgt.h * 0.98, text: label, color: '#FFB27A', big: true, t0: rt.clock, life: 1.05 }); }
+  if(state.settings.shake) rt.shake = Math.max(rt.shake, m.bash > 0 ? 5 : 3.6);
+}
+/* 아군 최저 HP% 기록 — 전투가 끝날 때 rt.xmasLastResult.minHpPct 로 확인한다 (검증·시뮬레이션용) */
+function xmasTrackLowHp(B, u){
+  if(!B || !B.xmas || !u || !u.maxHp) return;
+  const pct = Math.round(u.hp / u.maxHp * 1000) / 10;
+  if(B.xmasMinHp == null || pct < B.xmasMinHp){
+    B.xmasMinHp = pct; B.xmasMinAlly = u.id || u.kind || null; B.xmasMinRound = B.round || null;
+  }
+  if(!B.xmasMinByAlly) B.xmasMinByAlly = {};
+  const k = u.id || u.kind || '?';
+  if(B.xmasMinByAlly[k] == null || pct < B.xmasMinByAlly[k]) B.xmasMinByAlly[k] = pct;
+}
+/* 라운드 상태 추첨 — 2~4턴 사이 🎁 열린 틈 최소 1회 보장(B.xmasOpenNeed 라운드에 아직 없었으면 확정) */
+function xmasRollGimmick(B){
+  const r = B.round | 0;
+  if(B.xmasPlan && r >= 1 && r <= B.xmasPlan.length){
+    const p = B.xmasPlan[r - 1];
+    return (p === 'open' || p === 'guard') ? p : null;
+  }
+  const odds = XMAS_GIMMICK_ODDS[r] || XMAS_GIMMICK_ODDS[5];
+  if(r >= 2 && r <= 4 && r === B.xmasOpenNeed && !B.xmasOpenMid) return 'open';
+  const roll = Math.random();
+  if(roll < odds.open) return 'open';
+  if(roll < odds.open + odds.guard) return 'guard';
+  return null;
+}
+/* 라운드 시작 — 고블린 상태를 정하고 로그·전황 바에 알린다 */
+function xmasRoundBegin(B){
+  if(!B || !B.xmas) return;
+  const gob = B.enemies && B.enemies[0];
+  if(!gob || gob.kind !== 'xmas_goblin' || !gob.alive) return;
+  const r = B.round | 0;
+  if(r < 1 || r > XMAS.turns) return;
+  const st = xmasRollGimmick(B);
+  gob.xmasState = st; gob.xmasStateRound = r;
+  if(st === 'guard') gob.xmasCounter = (gob.xmasCounter || 0) + 1;   // 🛡️ 다음 턴 강한 반격 예고
+  if(st === 'open' && r >= 2 && r <= 4) B.xmasOpenMid = true;
+  B.xmasGimmickLog = B.xmasGimmickLog || [];
+  B.xmasGimmickLog.push({ round: r, state: st });
+  if(st === 'open'){
+    addLog(`[🎁 열린 틈] ${r}턴 — 선물 자루가 벌어졌다! 고블린이 받는 피해 +40% · 아군 치명타율 +20% (이번 턴)`, 'good');
+  } else if(st === 'guard'){
+    addLog(`[🛡️ 선물 자루 가드] ${r}턴 — 고블린이 자루를 방패처럼 세웠다! 받는 피해 -30% · 다음 턴 강한 반격 예고`, 'sys');
+  }
+  renderBattleSummary(); updateChip();
+}
+function xmasGimmickChipHtml(gob){
+  if(!gob || !gob.alive) return '';
+  const g = xmasGimmickOf(gob.xmasState);
+  let out = '';
+  if(g) out += `<span class="bs-chip ${g.key === 'open' ? 'bs-xm-open' : 'bs-xm-guard'}">${g.chip}</span>`;
+  if(gob.xmasCounter) out += `<span class="bs-chip bs-xm-counter">💥 강한 반격 예고</span>`;
+  return out;
+}
+/* 머리 위 약점/가드 배지 — 적 예고(Intent) 배지 바로 위에 그린다 */
+function drawXmasGimmickBadge(u){
+  const B = rt.battle;
+  if(!B || !B.xmas || !u || u.kind !== 'xmas_goblin' || !u.alive) return;
+  const g = xmasGimmickOf(u.xmasState);
+  const pending = !!u.xmasCounter;
+  let label = '', col = '#FFE3C0', edge = 'rgba(230,195,106,';
+  if(g && g.key === 'open'){ label = g.badge; col = '#FFE9A8'; edge = 'rgba(255,206,96,'; }
+  else if(g && g.key === 'guard'){ label = pending ? g.badge : '🛡️ 가드 · 피해 -30%'; col = '#CFE3FF'; edge = 'rgba(130,180,255,'; }
+  else if(pending){ label = '💥 강한 반격 예고'; col = '#FFD0CB'; edge = 'rgba(255,110,90,'; }
+  if(!label) return;
+  const a = intentAnchors(u);
+  const cnt = B.enemies.length;
+  ctx.save();
+  ctx.font = enemyTagFont(cnt);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(label).width + 8;
+  const bw = Math.max(intentMinW() + 10, Math.round(tw)), bh = 11;
+  const bx = px(clamp((a.badgeX != null ? a.badgeX : a.cx - bw / 2), 2, Math.max(2, VW - bw - 2)));   // 화면 오른쪽 밖으로 잘리지 않게 폭 기준으로 다시 클램프
+  const iy = Math.max(topSafeArt() + 1, a.badgeY - bh - 2);
+  const tailX = px(clamp(a.cx, bx + 4, bx + bw - 4));
+  const pulse = 0.72 + 0.28 * Math.sin(rt.clock * 5 + (u.depth || 0));
+  ctx.fillStyle = 'rgba(20,14,10,.92)';
+  ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx, iy, bw, bh, 2.5); else ctx.rect(bx, iy, bw, bh); ctx.fill();
+  ctx.strokeStyle = edge + (0.62 + 0.38 * pulse).toFixed(2) + ')';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx + 0.5, iy + 0.5, bw - 1, bh - 1, 2.5); else ctx.rect(bx + 0.5, iy + 0.5, bw - 1, bh - 1); ctx.stroke();
+  // 머리 위(예고 배지 쪽)를 가리키는 꼬리
+  ctx.fillStyle = 'rgba(20,14,10,.92)';
+  ctx.beginPath(); ctx.moveTo(tailX - 2.5, iy + bh); ctx.lineTo(tailX + 2.5, iy + bh); ctx.lineTo(tailX, iy + bh + 3); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = col;
+  ctx.fillText(label, bx + bw / 2, iy + bh / 2 + 0.5);
+  ctx.restore();
+}
+function xmasKillGearText(d){ return (d.killGear === 'RS' ? 'R/SR' : 'SR') + ' 장비 1개 100%'; }
+function xmasDropPct(d){ return Math.round(d.dropRate * 100) + '%'; }
+/* 한정 전설 드롭 판정(난이도 반영) — 기본 확률 →(미당첨 시) 상 난이도 '처치 시 20%' 보너스 → 미당첨 시 pity +1 */
+function xmasLegendaryRoll(diffKey, killed, pity, rnd){
+  const d = xmasDiff(diffKey);
+  const p = clamp(Math.floor(Number(pity) || 0), 0, XMAS.pity - 1);
+  rnd = rnd || Math.random;
+  const base = xmasLegendaryHit(p, rnd, d.dropRate);
+  if(base.hit) return { hit:true, guarantee:!!base.guarantee, extra:false, source: base.guarantee ? 'guarantee' : 'drop', nextPity:0 };
+  if(killed && d.extraLegend > 0 && rnd() < d.extraLegend) return { hit:true, guarantee:false, extra:true, source:'kill', nextPity:0 };
+  return { hit:false, guarantee:false, extra:false, source:'none', nextPity: base.nextPity };
+}
+
+/* ── 일일 입장 (KST 자정 리셋) ── */
+function xmasSyncDay(){
+  if(!state.xmas || typeof state.xmas !== 'object') state.xmas = xmasDefault();
+  const today = kstDateKey();
+  if(state.xmas.day !== today){ state.xmas.day = today; state.xmas.used = 0; }
+  return state.xmas;
+}
+function xmasUsedToday(){ return xmasSyncDay().used || 0; }
+function xmasRemaining(){ return Math.max(0, XMAS.daily - xmasUsedToday()); }
+function xmasResetDaily(){
+  const x = xmasSyncDay();
+  x.day = kstDateKey(); x.used = 0;
+  saveState();
+  return x;
+}
+function xmasCanEnter(){
+  if(rt.busy) return { ok:false, short:'전투 진행 중', msg:'진행 중인 전투가 있습니다.' };
+  if(!state.party.length) return { ok:false, short:'출전 용병 편성 필요', msg:'출전 용병을 먼저 편성하세요.' };
+  const phase = xmasPhase();
+  if(phase === 'before') return { ok:false, phase, short:`${xmasDateShort(XMAS.startDate)} 오픈 예정`, msg:`성야 이벤트는 ${xmasDateShort(XMAS.startDate)} 00:00에 오픈 예정입니다.` };
+  if(phase === 'after')  return { ok:false, phase, short:'이벤트 종료', msg:'성야 이벤트가 종료되었습니다.' };
+  if(xmasUsedToday() >= XMAS.daily) return { ok:false, phase, short:'오늘 입장 3/3회 완료 · 자정 리셋', msg:'오늘의 입장 횟수(3회)를 모두 사용했습니다. 자정에 초기화됩니다.' };
+  return { ok:true, phase };
+}
+
+/* ── 입구 배너(영지 모달) · 이벤트 모달 ── */
+function xmasBannerHtml(){
+  const phase = xmasPhase();
+  const left = xmasRemaining();
+  const phaseTxt = phase === 'open' ? `진행 중 · 오늘 남은 입장 ${left}/${XMAS.daily}회`
+    : phase === 'before' ? `${xmasDateShort(XMAS.startDate)} 오픈 예정` : '이벤트 종료';
+  return `<button class="xmas-banner" data-act="xmas-open" aria-label="🎄 성야의 선물 대소동 열기">
+    <span class="xb-ico">🎄</span>
+    <span class="xb-mid"><b>성야의 선물 대소동</b><small>${XMAS.startDate.slice(5)} ~ ${XMAS.endDate.slice(5)} · ${phaseTxt}</small></span>
+    <span class="xb-go">입장 ›</span>
+  </button>`;
+}
+function renderXmas(){
+  const phase = xmasPhase();
+  const left = xmasRemaining();
+  const chk = xmasCanEnter();
+  const pp = partyPower();
+  const selKey = xmasSelectedDiff();
+  const sd = xmasDiff(selKey);
+  const phaseTxt = phase === 'open' ? '진행 중' : phase === 'before' ? `${xmasDateShort(XMAS.startDate)} 오픈 예정` : '종료됨';
+  const pityLeft = Math.max(1, XMAS.pity - ((state.xmas && state.xmas.pity) || 0));
+  const last = rt.xmasLastResult;
+  const lastTxt = last ? `지난 결과 [${xmasDiff(last.diff).label}·${xmasDiff(last.diff).name}]: 누적 딜 ${fmt(last.dealt)} → +${fmt(last.totalGold)}G${last.killed ? ' · 처치 보너스' : ''}${last.legendary ? ' · ✨ ' + last.legendary.name : ''}` : '';
+  const cards = XMAS_DIFF_ORDER.map(k => {
+    const d = xmasDiff(k);
+    const hp = xmasGoblinHp(k), atk = xmasGoblinAtk(k);
+    const on = k === selKey;
+    return `<button type="button" class="xd-card ${d.key}${on ? ' on' : ''}" data-act="xmas-diff" data-diff="${d.key}" aria-pressed="${on}" aria-label="난이도 ${d.label} ${d.name}">
+      <span class="xd-badge">${d.label}</span>
+      <span class="xd-name">${d.name}</span>
+      <span class="xd-l">권장 전투력 <b>${fmt(d.recPower)}</b></span>
+      <span class="xd-l">고블린 HP <b>${fmt(hp)}</b> · ATK <b>${fmt(atk)}</b></span>
+      <span class="xd-l">딜×<b>${d.perDmg}G</b> · 최소 <b>${fmt(d.minGold)}G</b></span>
+      <span class="xd-l">처치 <b>+${fmt(d.killBonus)}G</b></span>
+      <span class="xd-l">✨ 한정 전설 <b>${xmasDropPct(d)}</b></span>
+    </button>`;
+  }).join('');
+  const sdDetail = `<b>${sd.label} (${sd.name})</b> 선택 — 고블린 HP ×${sd.hpMult.toFixed(2)} · ATK ×${sd.atkMult.toFixed(2)} · 누적 딜 ×${sd.perDmg}G (최소 보장 ${fmt(sd.minGold)}G) · 처치 보너스 +${fmt(sd.killBonus)}G + ${xmasKillGearText(sd)} · 한정 전설 ${xmasDropPct(sd)}${sd.extraLegend ? ` · 처치 시 ${Math.round(sd.extraLegend * 100)}%로 보스 전설 대신 한정 전설 추가 판정` : ''} (누적 5회 확정은 전 난이도 공통) · 🎁 강타 최대 HP ${Math.round(sd.bashMaxHp * 100)}% · 🛡️ 반격 최대 HP ${Math.round(sd.counterMaxHp * 100)}% + 공격력 ×${XMAS_GIMMICK.guard.counterMult}`;
+  return `
+  <div class="xmas-hero">
+    <div class="xh-title">🎄 성야의 선물 대소동</div>
+    <div class="xh-sub">눈 내리는 아스텔 광장 — 선물 자루 산타 고블린을 5턴 안에 최대한 때려 골드와 한정 전설 장비를 챙기세요!</div>
+    <div class="xh-tags">
+      <span class="xh-tag${phase === 'open' ? ' on' : ''}">📅 ${XMAS.startDate} ~ ${XMAS.endDate} · ${phaseTxt}</span>
+      <span class="xh-tag">🎟️ 오늘 남은 입장 <b>${left}/${XMAS.daily}</b></span>
+      <span class="xh-tag">✨ 한정 전설 확정까지 <b>${pityLeft}회</b></span>
+      <span class="xh-tag">⚔ 난이도 <b>${sd.label} (${sd.name})</b></span>
+    </div>
+  </div>
+  <div class="xmas-diff" role="group" aria-label="성야 이벤트 난이도 선택">
+    <div class="xd-head"><b>⚔ 난이도 선택 (하 · 중 · 상)</b><small>내 파티 전투력 ${fmt(pp)}</small></div>
+    <div class="xd-grid">${cards}</div>
+    <div class="xd-detail" id="xmas-diff-detail">${sdDetail}</div>
+  </div>
+  <div class="xmas-rule">
+    <div><b>⏳ 5턴 제한</b> · 식량·횃불 소모 0 · 하루 3회(자정 리셋)</div>
+    <div><b>🪙 기본 보상</b> 때린 누적 딜량 × ${sd.perDmg}G (최소 ${fmt(sd.minGold)}G 보장)</div>
+    <div><b>💥 처치 보너스</b> +${fmt(sd.killBonus)}G + ${xmasKillGearText(sd)}</div>
+    <div><b>🎁🛡️ 약점 턴</b> 라운드마다 고블린 상태 전환 — 🎁 열린 틈(받는 피해 +40% · 아군 치명타 +20%, 2~4턴 중 최소 1회) / 🛡️ 선물 자루 가드(받는 피해 -30% · 다음 턴 아군 전체에 강한 반격: 최대 HP ${Math.round(sd.counterMaxHp * 100)}% + 공격력 ×${XMAS_GIMMICK.guard.counterMult})</div>
+    <div><b>🎁 선물 자루 강타</b> 3번째 행동마다 — 공격력 115% + 최대 HP <b>${Math.round(sd.bashMaxHp * 100)}%</b> 추가 타격(방어력 무시)</div>
+    <div><b>✨ 한정 전설</b> 성야의 지팡이 ⚔ · 눈꽃 방패 🛡 — 기본 ${xmasDropPct(sd)}, <b>누적 5회 확정</b> (전 난이도 공통)</div>
+    <div><b>✅ 결과 확인</b> 보상 화면은 <b>OK</b> 버튼을 눌러야 닫힙니다 (자동으로 넘어가지 않음)</div>
+  </div>
+  <div class="xmas-gears">
+    <div class="xg-item"><b>⚔ 성야의 지팡이</b><span>전설 무기 · ATK 50 · DEF 15 · HP 400</span></div>
+    <div class="xg-item"><b>🛡 눈꽃 방패</b><span>전설 방어구 · HP 900 · DEF 54 · ATK 10</span></div>
+  </div>
+  ${lastTxt ? `<div class="xmas-last">${lastTxt}</div>` : ''}
+  <button class="btn primary xmas-enter-btn" data-act="xmas-enter" ${chk.ok ? '' : 'disabled'}>${chk.ok ? `🎄 성야 이벤트 입장 [${sd.label}·${sd.name}]<small>오늘 남은 입장 ${left}/${XMAS.daily}회 · 고블린 HP ${fmt(xmasGoblinHp(selKey))} · ATK ${fmt(xmasGoblinAtk(selKey))}</small>` : `🚫 ${chk.short || chk.msg}`}</button>
+  ${chk.ok ? '' : `<div class="load-note" style="margin-top:6px;color:#F0B8A8">${chk.msg}</div>`}
+  <div class="load-note" style="margin-top:8px">입장하면 바로 전투가 시작됩니다. 5턴이 지나거나 고블린을 처치하면(또는 전멸하면) 결과 화면이 뜨고, <b>OK</b>를 눌러야 마을로 돌아갑니다. 한정 전설 2종은 이벤트가 끝나도 영구 보유·도감에 등록됩니다.</div>
+  `;
+}
+
+/* ── 🎄 성야 결과 화면 — 자동으로 닫히지 않는다. OK(확인) 버튼을 눌러야만 닫힌다 ── */
+let xmasConfirmResolve = null;
+function xmasShowResult(res){
+  const el = document.getElementById('xmas-result');
+  if(!el || !res) return;
+  const d = xmasDiff(res.diff);
+  const diffEl = document.getElementById('xr-diff');
+  diffEl.textContent = `난이도 ${d.label} (${d.name})`;
+  diffEl.className = 'xr-diff ' + d.key;
+  const resEl = document.getElementById('xr-result');
+  const kind = res.killed ? 'win' : (res.result === 'lose' ? 'lose' : 'timeup');
+  resEl.className = 'xr-result ' + kind;
+  resEl.textContent = res.killed ? '💥 산타 고블린 처치!' : (res.result === 'lose' ? '💀 전멸 — 파티가 쓰러졌다' : '⏳ 5턴 종료');
+  const hpPct = res.hp ? Math.round((res.dealt / res.hp) * 100) : 0;
+  const killGearTxt = res.killGear ? `${res.killGearGrade || 'SR'} [${GEAR_DEFS[res.killGear].name}] +0` : '—';
+  const legTxt = res.legendary
+    ? `[${res.legendary.name}] +0<span class="xr-tag">${res.legendary.guarantee ? '누적 5회 확정' : (res.legendary.extra ? '처치 보너스 ' + Math.round(d.extraLegend * 100) + '%' : '기본 ' + xmasDropPct(d))}</span>`
+    : `미획득 · 확정까지 ${Math.max(0, XMAS.pity - res.pityAfter)}회`;
+  document.getElementById('xr-rows').innerHTML = `
+    <div class="xr-row"><span>누적 딜</span><b>${fmt(res.dealt)} <small>(고블린 HP의 ${hpPct}%)</small></b></div>
+    <div class="xr-row"><span>기본 골드</span><b>+${fmt(res.baseGold)}G${res.minApplied ? '<span class="xr-tag">최소 보장</span>' : ''}</b></div>
+    <div class="xr-row"><span>처치 보너스</span><b>${res.killBonus ? '+' + fmt(res.killBonus) + 'G' : '—'}</b></div>
+    <div class="xr-row total"><span>획득 골드</span><b>+${fmt(res.totalGold)}G</b></div>
+    <div class="xr-row"><span>처치 보너스 장비</span><b>${killGearTxt}</b></div>
+    <div class="xr-row${res.legendary ? ' leg' : ''}"><span>한정 전설</span><b>${legTxt}</b></div>`;
+  el.classList.remove('hidden');
+}
+function xmasHideResult(){
+  const el = document.getElementById('xmas-result');
+  if(el) el.classList.add('hidden');
+}
+function xmasCancelResult(){
+  xmasHideResult();
+  const r = xmasConfirmResolve; xmasConfirmResolve = null;
+  if(r) r(false);
+}
+function waitXmasOk(){
+  return new Promise(res => { xmasConfirmResolve = res; });
+}
+function xmasConfirmResult(){
+  const el = document.getElementById('xmas-result');
+  if(!el || el.classList.contains('hidden')) return false;
+  sfx('up');
+  if(rt.xmasLastResult) rt.xmasLastResult.confirmedAt = Date.now();
+  xmasHideResult();
+  const r = xmasConfirmResolve; xmasConfirmResolve = null;
+  if(r) r(true);
+  return true;
+}
+
+/* ── 🎄 성야 이벤트 입장 → 5턴 전투 → 보상 ── */
+async function runXmasEvent(){
+  if(rt.busy) return { ok:false, msg:'진행 중인 전투가 있습니다.' };
+  const chk = xmasCanEnter();
+  if(!chk.ok){ sfx('click'); toast(chk.msg); return { ok:false, msg: chk.msg }; }
+  cancelAutoNext();
+  const token = ++battleToken;
+  rt.busy = true;
+  rt.expeditionRepeat = false;
+  rt.floats = []; rt.parts = []; rt.fx = []; rt.selected = null;
+  rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
+  const xs = xmasSyncDay();
+  xs.used = (xs.used || 0) + 1;              // 입장 1회 차감 (KST 자정 리셋)
+  saveState();
+  const diffKey = xmasSelectedDiff();
+  const diff = xmasDiff(diffKey);
+  const morale = departMorale();
+  const allies = state.party.map((id, i) => makeAlly(id, i));
+  const hp = xmasGoblinHp(diffKey);
+  const gob = makeEnemy({ kind: XMAS.mob, mult: 1, suffix: '' }, 0);
+  gob.maxHp = gob.hp = hp;
+  gob.atk = xmasGoblinAtk(diffKey);
+  gob.def = 20;
+  gob.spd = 8;
+  gob.xmasState = null; gob.xmasStateRound = 0; gob.xmasCounter = 0;   // 🎁🛡️ 약점 턴·가드 상태 (xmasCounter = 예고된 강한 반격 횟수)
+  rt.battle = {
+    zone: 0, xmas: true, xmasDiff: diffKey, bgName: 'bg_xmas_square', allies, enemies: [gob], round: 1, queue: [], qi: 0, actor: null,
+    encIdx: 1, encTotal: 1, phase: 'idle', torch: 100, moraleMult: 0.85 + morale / 200,
+    flashT: 0, stageKey: '', shroud: false, lichPhase: false, xmasHp: hp,
+    xmasOpenNeed: 2 + Math.floor(Math.random() * 3), xmasOpenMid: false, xmasPlan: (rt.xmasGimmickPlan ? rt.xmasGimmickPlan.slice() : null),
+    xmasGimmickLog: [], xmasMinHp: null, xmasMinAlly: null, xmasMinRound: null, xmasMinByAlly: null, xmasBashHits: 0, xmasCounterHits: 0,
+  };
+  rt.mode = 'battle';
+  bgmHoldBattle = false;
+  bgmSync();
+  hideResult();
+  xmasHideResult();
+  $('#panel').classList.add('battle');
+  $('#viewport').classList.add('battle');
+  renderInfo();
+  layoutUnits();
+  updateGoButton(); updateChip(); renderPartyCards(); updateGauges();
+  hideModalSilent();
+  sfx('click');
+  $('#action-row').classList.add('hidden');
+  $('#auto-row').classList.remove('hidden');
+  addLog(`[🎄 성야 이벤트 · 난이도 ${diff.label}(${diff.name})] 눈 내리는 아스텔 광장 — 선물 자루 산타 고블린(HP ${fmt(hp)} · ATK ${gob.atk}) 출현! (5턴 제한 · 오늘 남은 입장 ${Math.max(0, XMAS.daily - xs.used)}/${XMAS.daily}회)`, 'sys');
+  await sleepGame(520);
+  if(token !== battleToken) return { ok:false, aborted:true };
+  const res = await runEncounter(token);
+  if(token !== battleToken || !rt.battle) return { ok:false, aborted:true };
+  const dealt = clamp(hp - Math.max(0, gob.hp), 0, hp);
+  const killed = (res && res.result === 'win') || !gob.alive;
+  await finishXmasEvent(dealt, killed, res ? res.result : 'timeup', res ? res.rounds : null, token);
+  return rt.xmasLastResult;
+}
+
+async function finishXmasEvent(dealt, killed, result, rounds, token){
+  const x = xmasSyncDay();
+  const diffKey = (rt.battle && rt.battle.xmasDiff) || xmasSelectedDiff();
+  const d = xmasDiff(diffKey);
+  const rawGold = Math.round(dealt * d.perDmg);
+  const baseGold = Math.max(d.minGold, rawGold);
+  const minApplied = baseGold > rawGold;
+  const killBonus = killed ? d.killBonus : 0;
+  const totalGold = baseGold + killBonus;
+  state.gold += totalGold;
+  x.totalPlays = (x.totalPlays || 0) + 1;
+  x.totalDmg = (x.totalDmg || 0) + dealt;
+  x.totalGold = (x.totalGold || 0) + totalGold;
+  const resWord = killed ? '처치 성공!' : (result === 'lose' ? '전멸' : '5턴 종료');
+  addLog(`[🎄 성야 이벤트 · ${d.label}] ${resWord} 누적 딜량 ${fmt(dealt)} → +${fmt(baseGold)}G${minApplied ? ` (최소 보장 ${fmt(d.minGold)}G)` : ''}${killed ? ` + 처치 보너스 ${fmt(killBonus)}G` : ''}`, killed ? 'good' : 'sys');
+  let killGear = null, killGearGrade = null;
+  if(killed){
+    x.kills = (x.kills || 0) + 1;
+    if(killBonus) addLog(`[처치 보너스] +${fmt(killBonus)}G`, 'good');
+    let pool, grade;
+    if(d.killGear === 'RS'){
+      grade = Math.random() < 0.5 ? 'SR' : 'R';
+      pool = GEAR_POOLS[grade];
+    } else {
+      grade = 'SR'; pool = GEAR_POOLS.SR;
+    }
+    const defId = pool[Math.floor(Math.random() * pool.length)];
+    killGear = grantGear(defId, 0);
+    killGearGrade = grade;
+    const kd = GEAR_DEFS[defId];
+    addLog(`[처치 보너스] 장비 100% — ${kd.grade} [${kd.name}] +0 획득`, 'good');
+  } else if(result === 'lose'){
+    addLog('[🎄 성야 이벤트] 아군이 쓰러져 전투가 끝났다… 누적 딜량만큼은 보상으로 지급!', 'sys');
+  }
+  const beforePity = x.pity || 0;
+  const roll = xmasLegendaryRoll(diffKey, killed, beforePity, Math.random);
+  let legend = null;
+  if(roll.hit){
+    const defId = XMAS.gear[Math.floor(Math.random() * XMAS.gear.length)];
+    const item = grantGear(defId, 0);
+    x.pity = 0;
+    const ld = GEAR_DEFS[defId];
+    legend = { defId, name: ld.name, item, guarantee: !!roll.guarantee, extra: !!roll.extra };
+    addLog(`✨ [한정 전설] ${ld.name} +0 획득!${roll.guarantee ? ' (누적 5회 확정!)' : (roll.extra ? ` (상 처치 보너스 ${Math.round(d.extraLegend * 100)}% — 보스 전설 대신)` : ` (기본 ${xmasDropPct(d)} 당첨)`)}`, 'good');
+  } else {
+    x.pity = roll.nextPity;
+    addLog(`[🎄 성야 이벤트] 한정 전설 미획득 — 누적 ${x.pity}/${XMAS.pity}회 (다음 입장 시 ${XMAS.pity - x.pity}회 남음)`, 'sys');
+  }
+  rt.xmasLastResult = {
+    at: Date.now(), diff: diffKey, diffLabel: d.label, diffName: d.name,
+    dealt, killed, result, rounds, baseGold, minApplied, killBonus, totalGold,
+    killGear: killGear ? killGear.defId : null, killGearGrade,
+    legendary: legend, guarantee: !!(legend && legend.guarantee), extraLegendary: !!(legend && legend.extra),
+    pityBefore: beforePity, pityAfter: x.pity, hp: rt.battle ? rt.battle.xmasHp : null,
+    gobAtk: rt.battle && rt.battle.enemies && rt.battle.enemies[0] ? rt.battle.enemies[0].atk : null,
+    dropRate: d.dropRate,
+    minHpPct: (rt.battle && rt.battle.xmasMinHp != null) ? rt.battle.xmasMinHp : null,
+    minHpAlly: rt.battle ? rt.battle.xmasMinAlly : null,
+    minHpRound: rt.battle ? rt.battle.xmasMinRound : null,
+    minHpByAlly: (rt.battle && rt.battle.xmasMinByAlly) ? Object.assign({}, rt.battle.xmasMinByAlly) : null,
+    gimmickLog: (rt.battle && rt.battle.xmasGimmickLog) ? rt.battle.xmasGimmickLog.map(g => ({ round: g.round, state: g.state })) : null,
+    bashHits: rt.battle ? (rt.battle.xmasBashHits || 0) : 0,
+    counterHits: rt.battle ? (rt.battle.xmasCounterHits || 0) : 0,
+  };
+  saveState();
+  updateHud(); renderPartyCards();
+  sfx('coin');
+  if(killed) sfx('win');
+  if(legend) sfx('drop');
+  /* ✅ 결과 화면은 자동으로 닫히지 않는다 — OK(확인) 버튼을 눌러야만 마을/대기로 복귀 (자동 반복도 여기서 멈춤) */
+  cancelAutoNext();
+  xmasShowResult(rt.xmasLastResult);
+  await waitXmasOk();
+  if(token !== battleToken) return rt.xmasLastResult;
+  xmasHideResult();
+  rt.mode = 'idle'; rt.battle = null; rt.busy = false;
+  rt.floats = []; rt.parts = []; rt.fx = []; rt.selected = null; rt.projectiles = [];
+  hideResult();
+  $('#action-row').classList.remove('hidden');
+  $('#auto-row').classList.add('hidden');
+  $('#cards-row').classList.add('hidden');
+  $('#card-hint').textContent = '';
+  $('#tb-order').innerHTML = '';
+  $('#panel').classList.remove('battle');
+  $('#viewport').classList.remove('battle');
+  renderInfo(); updateChip(); updateGoButton(); renderPartyCards(); updateHud(); renderTurnBar();
+  bgmHoldBattle = false; bgmSync();
+}
+
+/* OK(확인) 버튼 클릭 — 결과 화면이 열려 있을 때만 동작 */
+(function(){
+  const ok = document.getElementById('xr-ok');
+  if(ok) ok.addEventListener('click', (e) => { e.preventDefault(); xmasConfirmResult(); });
+})();
+
 /* 검증용 읽기 전용 핸들 */
 window.__BOA__ = {
   get state(){ return state; },
@@ -7524,6 +8357,17 @@ window.__BOA__ = {
   get battleToken(){ return battleToken; },
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
+  MAX_ROUNDS, PLAGUE_ATK_MULT, LICH_ENRAGE_HP, STAGE_POWER_FACTOR, stagePower, aiChoose, effAtk, calcDmg, dealDamage, applyStatus, tickStatus, finishExpedition, SPEED_CYCLE, performCard, sleepGame,
+  XMAS, kstDateKey, xmasDateShort, xmasPhase, xmasCanEnter, xmasUsedToday, xmasRemaining, xmasSyncDay, xmasResetDaily, xmasLegendaryHit, xmasGoblinHp, runXmasEvent, renderXmas, xmasBannerHtml,
+  XMAS_GIMMICK, XMAS_GIMMICK_ODDS, XMAS_COUNTER_SKILL, xmasGimmickOf, xmasEnemyTakenMult, xmasCritBonusVs, xmasAtkHitCap, xmasGoblinExtraParts, xmasRollGimmick, xmasGimmickChipHtml, xmasRoundBegin, drawXmasGimmickBadge,
+  get xmasGimmickPlan(){ return rt.xmasGimmickPlan ? rt.xmasGimmickPlan.slice() : null; }, set xmasGimmickPlan(v){ rt.xmasGimmickPlan = Array.isArray(v) ? v.slice() : null; },
+  grantGear, equipGearTo, upgradeGear, salvageGear, unequipUid, gearById,
+  get xmasLastResult(){ return rt.xmasLastResult; },
+  get snowInfo(){ return { flakes: snowFlakes().length, draws: SNOW_STATE.draws }; },
+  get xmasState(){ return state.xmas; },
+  XMAS_DIFFS, XMAS_DIFF_ORDER, xmasDiff, xmasSelectedDiff, xmasSelectDiff, xmasGoblinAtk, xmasGoblinBaseHp, xmasGoblinBaseAtk, xmasLegendaryRoll,
+  xmasShowResult, xmasConfirmResult, xmasCancelResult,
+  get xmasResultOpen(){ const el = document.getElementById('xmas-result'); return !!el && !el.classList.contains('hidden'); },
   /* 검수용: 지정한 이펙트를 적 하나에 재생 (게임 상태에는 영향 없음) */
   fxDemo(type){
     const B = rt.battle;
