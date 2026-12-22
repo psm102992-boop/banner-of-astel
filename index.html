@@ -783,12 +783,23 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .codex-box summary b{color:#FFE9A0;}
 .codex-line{font-size:9.5px;color:var(--sub);line-height:1.55;margin-top:5px;}
 .codex-line b{color:var(--brass-hi);}
-.cx-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:5px;}
-.cx-cell{position:relative;height:42px;border-radius:5px;border:1px solid #4d4a52;background:radial-gradient(circle at 50% 28%, #3a2c46 0%, #171210 78%);display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.cx-cell img{height:38px;width:auto;margin-top:-2px;image-rendering:pixelated;pointer-events:none;}
-.cx-cell.off img{filter:grayscale(1) brightness(.35);opacity:.5;}
-.cx-cell span{position:absolute;bottom:0;left:0;right:0;font-size:7px;text-align:center;background:rgba(10,7,6,.72);color:#cfc4e6;line-height:1.35;white-space:nowrap;overflow:hidden;}
-.cx-cell.off span{color:#7d7368;}
+.cx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px;}
+.cx-cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:0 2px 4px;border-radius:7px;border:1.5px solid #4d4a52;
+  background:radial-gradient(circle at 50% 24%, #34283f 0%, #171210 80%);overflow:hidden;text-align:center;cursor:pointer;font-family:inherit;color:inherit;}
+.cx-cell.on{border-color:rgba(201,151,58,.6);background:radial-gradient(circle at 50% 24%, #443050 0%, #191210 80%);}
+.cx-cell:active{transform:scale(.96);}
+.cx-pic{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:52px;overflow:hidden;pointer-events:none;}
+.cx-pic img{height:54px;width:auto;max-width:none;image-rendering:pixelated;}
+.cx-cell.off .cx-pic img{filter:saturate(.55) brightness(.84);opacity:.88;}
+.cx-grade{position:absolute;top:3px;left:3px;font-style:normal;font-size:7px;font-weight:700;line-height:1.35;padding:0 3px;border-radius:2px;color:#1a120e;letter-spacing:-.2px;}
+.cx-nm{max-width:100%;font-size:10px;font-weight:700;line-height:1.3;color:var(--brass-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cx-cell.off .cx-nm{color:#d6cbe8;}
+.cx-own{display:inline-block;font-style:normal;font-size:7.5px;font-weight:700;line-height:1.4;padding:0 4px;border-radius:3px;white-space:nowrap;}
+.cx-cell.on .cx-own{background:var(--green-hi);color:#241a12;}
+.cx-cell.off .cx-own{border:1px solid #7a6e60;color:#b3a696;background:#1c1511;}
+.cx-obtain{max-width:100%;font-size:7.5px;line-height:1.35;color:#b7a98f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.25px;}
+.cx-cell.off .cx-obtain{color:#a2967f;}
+.cx-hint{margin-top:5px;font-size:8.5px;color:var(--sub);line-height:1.45;}
 .cx-gear{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
 .cx-gchip{font-size:8.5px;padding:1.5px 5px;border-radius:3px;border:1px solid #4d4a52;background:#150e0b;color:#6f645a;}
 .cx-gchip.on{color:#FFE9A0;border-color:rgba(230,195,106,.6);}
@@ -888,9 +899,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);white-space:nowrap;}
 .m-dep-btn.on{background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border-color:#6b4a17;color:#241a12;}
 .m-dep-btn:active{transform:translateY(1px);}
-button.cx-cell{font-family:inherit;padding:0;color:inherit;}
-.cx-cell.on{cursor:pointer;border-color:rgba(201,151,58,.55);}
-.cx-cell.on:active{transform:scale(.94);}
+button.cx-cell{font-family:inherit;color:inherit;}
 
 .md-hero{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
   background:radial-gradient(circle at 26% 30%, #3a2c46 0%, #1c1410 72%);border:1.5px solid var(--border);}
@@ -917,6 +926,11 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
 .md-lore,.md-trait{padding:8px 10px;border-radius:8px;font-size:10.5px;line-height:1.65;color:#d8ccb5;}
 .md-lore{background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid var(--border);}
 .md-trait{background:linear-gradient(180deg,#1f2a1c,#12180f);border:1.5px solid #4f7a45;color:#d6e6c4;}
+.md-quote{padding:8px 10px 8px 12px;border-radius:8px;font-family:Hahmlet,'Galmuri11',serif;font-size:11.5px;line-height:1.65;color:#f4e6c2;
+  background:linear-gradient(180deg,#241b13,#17110d);border:1px solid #6b5230;border-left:3px solid var(--brass-hi);box-shadow:inset 0 1px 0 rgba(255,225,160,.08);}
+.md-obtain{padding:8px 10px;border-radius:8px;background:linear-gradient(180deg,#1b2233,#12131c);border:1.5px solid #4a5f8a;font-size:11px;line-height:1.5;color:#d6dff2;}
+.md-obtain b{display:block;font-size:12px;color:#FFE9A0;}
+.md-obtain small{display:block;margin-top:2px;font-size:9px;color:#9fb0cf;line-height:1.5;}
 .md-skills{display:flex;flex-direction:column;gap:5px;}
 .md-skill{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:8px;background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid #6b5230;}
 .md-sico{flex:none;font-size:17px;line-height:1.2;filter:drop-shadow(0 1px 1px #000);}
@@ -1481,43 +1495,56 @@ const ROLE = {
 
 const MERC = {
   otto:    { name:'철갑 보병 오토',     short:'오토',   grade:'N',   role:'탱커', weight:52.2, sprite:'otto',     basic:'창 찌르기',
-    lore:'국경 수비대 출신의 철갑 보병. 스스로 벼려 입은 낡은 철갑을 두르고, 마차가 멈추는 자리면 어디든 가장 앞에 선다.',
+    lore:'국경 수비대 출신. 고향 마을이 불탄 뒤에도 매일 아침 방패를 닦는다. 큰 꿈은 없고, 다만 뒤에 선 사람들이 무사히 집으로 돌아가길 바랄 뿐이다.',
+    quote:'뒤에 있는 애들 밥부터 챙겨. 내 건 남으면 먹지.', obtain:'주점 모집',
     trait:'전열의 기본기 — 방패벽으로 2턴 피해 -25%를 두르고 적 전체를 도발해 후열을 지킨다. 창 찌르기에 붙은 25% 출혈로 꾸준히 압박한다.' },
   gordon:  { name:'마차 짐꾼 고든',     short:'고든',   grade:'N',   role:'보급', weight:30.0, sprite:'gordon',   basic:'단검 찌르기',
-    lore:'시장 상단을 오가던 마차 몰이꾼. 짐을 싸는 솜씨가 기가 막혀, 그의 손을 거치면 마차에 두 배가 실린다고 한다.',
+    lore:'시장 상단을 오가던 짐꾼. 무거운 건빵 자루를 지고도 투덜거릴 힘은 남아 있는 이 원정대의 진짜 버팀목이다.',
+    quote:'건빵 반쪽 남았습니다. 아껴 드십쇼… 아, 몰래 드시진 말고요.', obtain:'주점 모집',
     trait:'출전하는 것만으로 마차 적재 +15kg · 식량 무게 ×0.85(15% 경감). 빈틈없는 보급으로 아군 2명 회복·출혈 정화, 연막통으로 적 전체 공격 -25%까지 — 원정 물자 계산의 핵심.' },
   griff:   { name:'무법자 총잡이 그리프', short:'그리프', grade:'R',   role:'딜러', weight:28.2, sprite:'griff',    basic:'화약총 사격',
-    lore:'국경 마을에서 쫓겨난 무법자. 그가 든 화약총은 불량품이지만, 한 번 방아쇠를 당기면 왜 그가 쫓겨났는지 알 수 있다.',
+    lore:'국경에서 쫓겨난 말썽꾸러기. 고장 난 화약총을 보물처럼 품고 다니며, 위험할 때일수록 더 씩 웃는다.',
+    quote:'방아쇠만 당기면 돼. 빗나가면? 뭐, 소리라도 크잖아.', obtain:'주점 모집 (R)',
     trait:'단일 저격형 사수 — 조준 사격 190%에 치명 +15%, 산탄 일제사격으로 적 전체 72%를 견제한다. 치명타 확률을 올린 장비와 궁합이 좋다.' },
   hart:    { name:'쇠뇌병 하르트',      short:'하르트', grade:'R',   role:'딜러', weight:35.2, sprite:'hart',     basic:'쇠뇌 사격',
-    lore:'산성 수행단을 따라다니던 용병. 가늘고 긴 관통 화살 한 자루로 중갑의 이음새만 노린다.',
+    lore:'말수 적은 떠돌이 궁수. 갑옷의 이음새만 정확히 노리며, 헛된 싸움보다 확실한 한 발을 믿는다.',
+    quote:'바람이 바뀌었군. 오늘 밤은 불을 낮춰.', obtain:'주점 모집 (R)',
     trait:'방어 무시가 무기 — 기본 공격 25%·철갑 관통 60% 무시에 180% 피해. 방어가 높은 보스에게 유효하며, 쇠뇌 재장전으로 2턴 공격 +30%.' },
   moloch:  { name:'역병의사 몰록',      short:'몰록',   grade:'SR',  role:'힐러', weight:23.2, sprite:'moloch',   basic:'기도',
-    lore:'역병이 창궐하던 수도원에서 홀로 살아남은 의사. 약과 독의 경계를 아는 그는 적에게도 처방을 내린다.',
+    lore:'역병이 휩쓴 수도원에서 홀로 살아남은 의사. 약과 독의 경계를 알기에 누구보다 생명을 아낀다.',
+    quote:'열이 내렸군. 살아남는 것도… 실력이야.', obtain:'주점 모집 (SR)',
     trait:'힐러 겸 디버퍼 — 기도·독한 처방으로 아군을 회복하고 출혈·역병을 정화한다. 역병 독안개는 적 전체에 3턴 역병(피해·공격 -25%)을 퍼뜨린다.' },
   leon:    { name:'화형집행관 레온',    short:'레온',   grade:'SR',  role:'딜러', weight:54.2, sprite:'leon',     basic:'화형 도끼',
-    lore:'이단 심문소가 보낸 집행관. 화형대의 불꽃만큼은 한 번도 꺼지지 않았다고 전해진다.',
+    lore:'꺼지지 않는 불꽃을 들고 잿빛 세상을 걸어온 남자. 차가운 눈매 뒤로, 죄 없는 이를 더는 잃지 않겠다는 다짐이 남아 있다.',
+    quote:'불을 가까이 대라. 어둠은 방심한 틈을 사랑한다.', obtain:'주점 모집 (SR)',
     trait:'화상·출혈 특화 근접 딜러 — 화형 선고 220%에 화상 확정 2턴, 출혈 참격 115%에 출혈 확정 3턴. 지속 피해를 겹쳐 넣어 보스에게 강하다.' },
   bella:   { name:'혈월의 암살자 벨라', short:'벨라',   grade:'SSR', role:'딜러', weight:23.8, sprite:'bella',    basic:'톱니 단검',
-    lore:'붉은 달이 뜨는 밤에만 모습을 드러내는 암살자. 표적의 그림자가 흔들리면 이미 늦었다.',
+    lore:'달이 붉게 물드는 밤에만 나타나는 그림자. 정작 동료들에게는 따뜻한 차 한 잔을 말없이 건넨다.',
+    quote:'보초는 내가 설게. 넌 눈 좀 붙여.', obtain:'주점 모집 (SSR)',
     trait:'최고 단일 화력 — 혈월 일격 260%에 출혈 확정 2턴, 그림자 도약으로 2턴 피해 -45%(회피 태세). 얇은 체력은 회피 태세와 전열 도발로 버틴다.' },
   cassian: { name:'타락성기사 카시안',  short:'카시안', grade:'SSR', role:'탱커', weight:61.2, sprite:'cassian',  basic:'타락한 대검',
-    lore:'한때 성기사단의 자랑이던 기사. 성광에 등을 돌린 뒤에도 그의 대검 끝에는 아직 빛이 남아 있다.',
+    lore:'성광에 등을 돌린 뒤에도 그의 대검 끝에는 희미한 빛이 남았다. 과거의 맹세를 지키지 못한 죄책감이, 지금 그를 가장 단단한 방패로 만든다.',
+    quote:'나는 성기사가 아니다. 하지만 네 앞의 적은 내가 막는다.', obtain:'주점 모집 (SSR)',
     trait:'보호형 탱커 — 타락한 서약으로 아군 전체 피해 -30%와 도발을 걸고, 성광 강타로 단일 135% 피해와 함께 아군을 치유한다. 무거운 몸값만큼 묵직하다.' },
   baldur:    { name:'동방의 창공 수호자 프레이야', short:'프레이야', grade:'MASTER',    role:'탱커', weight:56.0, sprite:'baldur',    basic:'창공의 창격',
-    lore:'동방 신전의 창을 이어받은 수호자. 창끝이 하늘을 가리킬 때마다 무너진 성벽이 하나씩 다시 일어선다.',
+    lore:'동방 신전의 창을 이어받은 수호자. 무너진 성벽 앞에서 끝까지 창을 내려놓지 않은 마지막 방벽이다.',
+    quote:'하늘이 무너져도, 내 창끝이 닿는 곳은 안전하다.', obtain:'사천왕 조합 전용',
     trait:'전열 도발 수호 — 창공의 성역으로 아군 전체 피해 -35%(2턴)와 적 전체 도발을 걸고, 창공 관통은 방어 35% 무시 190% 피해에 출혈 확정 2턴. 사천왕 조합의 재료.' },
   aria:      { name:'서방의 뇌신 아리아', short:'아리아',  grade:'MASTER',    role:'딜러', weight:34.0, sprite:'aria',      basic:'뇌전 베기',
-    lore:'서방 뇌운의 절벽에서 번개를 베어 익힌 검사. 번쩍임이 들리기 전에 이미 베이고 있다.',
+    lore:'번개의 절벽에서 검을 익힌 이. 말이 끝나기 전에 이미 적을 베고 돌아와, 피곤한 미소로 머리를 털어낸다.',
+    quote:'망설이지 마. 천둥보다 먼저 움직여야 이겨.', obtain:'사천왕 조합 전용',
     trait:'번개 연격 딜러 — 질풍 연격 185%에 기절 50%·출혈 확정 3턴, 뇌신 강림은 적 전체 115%. 빠른 속도와 폭발력으로 판을 뒤집는다. 사천왕 조합의 재료.' },
   ignis:     { name:'남방의 화염마 이그니스', short:'이그니스', grade:'MASTER', role:'딜러', weight:29.0, sprite:'ignis',    basic:'화염탄',
-    lore:'남방 화산의 마탑에서 스스로를 불꽃으로 다시 태어난 마법사. 웃을 때마다 숨결이 타오른다.',
+    lore:'스스로를 불꽃으로 다시 태워낸 마법사. 거친 웃음 뒤에 동료들의 추위를 걱정하는 다정한 마음이 숨어 있다.',
+    quote:'춥지? 내 옆으로 와. 횃불 대신 녹여 줄게.', obtain:'사천왕 조합 전용',
     trait:'광역 화상 마법사 — 업화의 비(적 전체 125% + 화상 확정 2턴), 태양 폭발(단일 210% + 화상 확정 3턴). 화염 피해를 겹겹이 쌓아 적을 녹인다. 사천왕 조합의 재료.' },
   seraphina: { name:'북방의 성녀 세라피나', short:'세라피나', grade:'MASTER', role:'힐러', weight:28.0, sprite:'seraphina', basic:'성광탄',
-    lore:'북방 얼음 성당의 성녀. 얼어붙은 기도로도 사람을 살린다는 소문이 따라다닌다.',
+    lore:'얼어붙은 땅에서도 기도로 생명을 살려낸 성녀. 가장 조용한 목소리로, 지친 원정대의 마음을 다시 일으켜 세운다.',
+    quote:'상처는 아물 거예요. 우리가 함께 있는 동안은.', obtain:'사천왕 조합 전용',
     trait:'최상급 힐러 — 천사의 축복으로 아군 전체 220% 회복 + 상태이상 정화, 심판의 빛은 적 전체 105% 피해와 함께 아군 전체를 50% 회복시킨다. 사천왕 조합의 재료.' },
   astell:    { name:'천상의 주신 아스텔', short:'아스텔',  grade:'LEGENDARY', role:'탱커', weight:52.0, sprite:'astell',    basic:'궁니르 천벌',
-    lore:'사천왕이 하나의 배너 아래 모일 때 모습을 드러내는 천상의 주신. 그가 서면 전장의 천장이 열린다.',
+    lore:'네 명의 수호자가 하나의 깃발 아래 모일 때, 비로소 모습을 드러내는 별의 주인. 그의 귀환은 끝이 아니라, 더 큰 하늘을 마주하는 시작이다.',
+    quote:'작은 횃불들이 끝내 나를 다시 불러냈군. 이제 앞으로 나아가자.', obtain:'사천왕 4인 합체',
     trait:'패시브: 공격 적중 시 10% 확률로 적 현재 체력 50% 반감 · 1% 확률로 즉사. 궁니르 천벌·만물의 광배·발할라의 심판 3장 모두 전체공격이며 기본 체력 ×3·공격력 ×2.' },
 };
 const MERC_IDS = Object.keys(MERC);
@@ -1924,22 +1951,39 @@ function codexSummaryLine(){
   const b = codexBonus();
   return `📖 도감 <b>용병 ${b.mercs}/${MERC_IDS.length} · 장비 ${b.gear}/${GEAR_IDS.length}</b> · 영구 <b>HP+${b.hpPct}% ATK+${b.atkPct}% DEF+${b.defPct}%</b>`;
 }
+function obtainHint(id){
+  const m = MERC[id];
+  if(!m) return '';
+  if(id === 'astell') return '프레이야 · 아리아 · 이그니스 · 세라피나 4명을 모두 모은 뒤 주점 [👑 사천왕 조합]에서 소환';
+  const rec = COMBO_RECIPES.find(r => r.result === id);
+  if(rec) return `조합 레시피 — ${rec.mats.map(x => `${MERC[x.id].short} ★${x.star || 1}`).join(' + ')} · ${fmt(rec.gold)}G (주점 [⚗️ 용병 조합] 탭)`;
+  const rate = Math.round((GACHA_RATE[m.grade] || 0) * 1000) / 10;
+  return `주점 모집 등장 확률 ${rate}% (${m.grade} 등급 · 10연 모집마다 SR 이상 1명 확정)`;
+}
+function codexMercCellHtml(id){
+  const m = MERC[id], c = codexData(), on = c.mercs.includes(id), g = GRADE[m.grade];
+  const o = state.owned[id];
+  const sub = on ? `Lv.${o ? o.lv : 1} · ★${o ? o.star : 1}` : m.obtain;
+  return `<button class="cx-cell ${on ? 'on' : 'off'}" data-act="merc-detail" data-id="${id}" data-owned="${on ? 1 : 0}" data-grade="${m.grade}" aria-label="${m.short}${on ? ' 상세 보기' : ' 미보유 미리보기'}">
+      <span class="cx-pic"><img src="assets/dot/${m.sprite}.png" alt=""><em class="cx-grade" style="background:${g.c}">${m.grade}</em></span>
+      <span class="cx-nm">${m.short}</span>
+      <span class="cx-own">${on ? '보유' : '미보유'}</span>
+      <span class="cx-obtain">${sub}</span>
+    </button>`;
+}
 function codexBoxHtml(){
   const b = codexBonus(), c = codexData();
-  const mercCells = MERC_IDS.map(id => {
-    const m = MERC[id], on = c.mercs.includes(id);
-    if(on) return `<button class="cx-cell on" data-act="merc-detail" data-id="${id}" aria-label="${m.short} 상세 보기"><img src="assets/dot/${m.sprite}.png" alt=""><span>${m.short}</span></button>`;
-    return `<div class="cx-cell off"><img src="assets/dot/${m.sprite}.png" alt=""><span>???</span></div>`;
-  }).join('');
+  const mercCells = MERC_IDS.map(codexMercCellHtml).join('');
   const gearChips = GEAR_IDS.map(id => {
     const d = GEAR_DEFS[id], on = c.gear.includes(id);
     return `<span class="cx-gchip${on ? ' on' : ''}">${on ? d.name : '???'}</span>`;
   }).join('');
-  return `<details class="codex-box">
+  return `<details class="codex-box"${rt.codexOpen ? ' open' : ''}>
     <summary>📖 도감 수집 — 용병 <b>${b.mercs}/${MERC_IDS.length}</b> · 장비 <b>${b.gear}/${GEAR_IDS.length}</b> · 영구 보너스 ATK <b>+${b.atkPct}%</b></summary>
     <div class="codex-line">영구 보너스 <b>HP +${b.hpPct}%</b> (용병) · <b>ATK +${b.atkPct}%</b> · <b>DEF +${b.defPct}%</b> (장비) — 새 용병 1종 최초 획득마다 전체 HP +2%·ATK +1%, 새 장비 1종 최초 획득마다 전체 DEF +2%·ATK +1%가 영구히 쌓입니다.</div>
     <div class="sec-title" style="margin-top:8px">용병 도감 ${b.mercs}/${MERC_IDS.length}</div>
     <div class="cx-grid">${mercCells}</div>
+    <div class="cx-hint">💡 미보유 용병을 눌러 배경 스토리·캠프 대사를 미리 볼 수 있습니다. 수집률과 영구 보너스는 실제로 획득한 용병만 반영됩니다.</div>
     <div class="sec-title" style="margin-top:8px">장비 도감 ${b.gear}/${GEAR_IDS.length}</div>
     <div class="cx-gear">${gearChips}</div>
   </details>`;
@@ -2665,7 +2709,7 @@ const rt = {
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
   tavTab: 'recruit', gearSynth: null,
   guideTab: 'starter', tourStep: 0,
-  mercDetail: null, mercReturn: null,
+  mercDetail: null, mercReturn: null, codexOpen: false,
 };
 let battleToken = 0;
 const drawErrors = [];
@@ -6822,6 +6866,10 @@ function renderMercDetail(id){
   const s = mercStats(id);
   const cards = CARDS[id] || [];
   const gearHtml = GEAR_SLOTS.map(slot => mercDetailGearHtml(id, slot)).join('');
+  const obtainHtml = (!owned && m.obtain) ? `<div class="sec-title">🎯 획득처</div>
+    <div class="md-obtain"><b>${m.obtain}</b><small>${obtainHint(id)}</small></div>` : '';
+  const quoteHtml = m.quote ? `<div class="sec-title">🔥 캠프 대사</div>
+    <div class="md-quote">“${m.quote}”</div>` : '';
   const skillHtml = cards.map(c => `<div class="md-skill">
       <span class="md-sico">${c.icon}</span>
       <div class="md-sbody">
@@ -6838,7 +6886,7 @@ function renderMercDetail(id){
       </div>
     </div>
     <div class="md-lvbar"><span>Lv.<b>${o.lv}</b> / ${g.maxLv}</span><span>★ <b>${o.star}</b> / ${g.maxStar}</span>
-      ${owned ? '<span class="md-owned">보유 중</span>' : '<span class="md-locked">미보유 · 도감 정보</span>'}</div>
+      ${owned ? '<span class="md-owned">보유 중</span>' : '<span class="md-locked">미보유 · 미리보기</span>'}</div>
     <div class="md-stats">
       <div><span>HP</span><b>${fmt(s.hp)}</b></div>
       <div><span>ATK</span><b>${fmt(s.atk)}</b></div>
@@ -6846,15 +6894,17 @@ function renderMercDetail(id){
       <div><span>SPD</span><b>${s.spd}</b></div>
     </div>
     <div class="md-note">현재 Lv·★와 영지 대장간·도감·장착 장비 보너스가 모두 반영된 능력치입니다.</div>
+    ${obtainHtml}
     <div class="sec-title">📜 배경 스토리</div>
     <div class="md-lore">${m.lore || ''}</div>
+    ${quoteHtml}
     <div class="sec-title">✨ 고유 특성 · 운용 팁</div>
     <div class="md-trait">${m.trait || ''}</div>
     <div class="sec-title">⚔️ 전술 스킬 ${cards.length}종</div>
     <div class="md-skills">${skillHtml}</div>
     <div class="sec-title">🎒 현재 장착 장비</div>
     <div class="md-gears">${gearHtml}</div>
-    <div class="md-note">${owned ? '편성·보급의 용병 카드에서 초상화·이름을 눌러 언제든 이 창을 열 수 있습니다.' : '아직 보유하지 않은 용병입니다. 주점 용병 조합·모집으로 획득하면 성장과 장비 정보가 표시됩니다.'}</div>
+    <div class="md-note">${owned ? '편성·보급의 용병 카드에서 초상화·이름을 눌러 언제든 이 창을 열 수 있습니다.' : `아직 보유하지 않은 용병입니다(도감 미리보기). 획득처: <b>${m.obtain}</b> — 획득하면 성장·장비 정보가 열립니다.`}</div>
     ${rt.mercReturn ? `<button class="md-back" data-act="merc-detail-back">← ${rt.mercReturn === 'roster' ? '편성 · 보급' : (MODAL_TITLES[rt.mercReturn] || '이전 화면')}으로 돌아가기</button>` : ''}`;
 }
 function openMercDetail(id, fromKind){
@@ -7663,6 +7713,11 @@ async function shareGame(){
   else toast('게임 링크: ' + SHARE_URL);
 }
 
+/* 📖 도감 접이식 열림 상태 유지 — 미보유 용병 미리보기에서 돌아와도 펼쳐진 상태를 유지 */
+$('#modal-body').addEventListener('toggle', (e) => {
+  const t = e.target;
+  if(t && t.classList && t.classList.contains('codex-box')) rt.codexOpen = !!t.open;
+}, true);
 $('#modal-body').addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if(!el) return;
@@ -9163,7 +9218,7 @@ window.__BOA__ = {
   gearStatAt, gearBonus, gearById, gearEquippedBy, gearUpgradeCost, gearSalvageValue, rollGearDrop,
   gearSynthCandidates, gearSynthInfo, synthGear,
   comboRecipe, comboGrade, gradeCopyCount, gradeCopyList, comboReady, consumeMercOne, ensurePartyAfterConsume,
-  codexData, codexBonus, registerCodexMerc, registerCodexGear, codexSummaryLine, codexBoxHtml,
+  codexData, codexBonus, registerCodexMerc, registerCodexGear, codexSummaryLine, codexBoxHtml, obtainHint, codexMercCellHtml,
   pickEnemySkill, enemySkillTargets, enemySkillAct, enemyAct, drawIntentBadge, addFx, launchProjectile,
   renderTavern, renderTavernCombo, renderGearBag,
   updateHud, updateChip, renderInfo, updateGoButton, renderPartyCards, updateGauges, refreshModal, hideClearResult,
