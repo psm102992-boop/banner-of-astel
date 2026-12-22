@@ -49,7 +49,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 }
 
 /* ───────── HUD ───────── */
-#hud{flex:none;padding:6px 7px 5px;display:flex;flex-direction:column;gap:4px;
+#hud{flex:none;padding:6px 10px 5px;display:flex;flex-direction:column;gap:4px;
   background:linear-gradient(180deg,#2c1f17 0%,#1b130f 100%);border-bottom:2px solid var(--border);
   box-shadow:0 2px 0 rgba(0,0,0,.6);z-index:3;}
 .hud-row{display:flex;gap:5px;align-items:center;min-width:0;}
@@ -91,7 +91,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 #viewport.battle #vp-zone{display:none;}
 
 /* 턴 순서 바 · 횃불/사기 게이지 (단일 상단 행으로 올려 적 머리·예고 배지 겹침 방지) */
-#turnbar{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px 5px;
+#turnbar{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px 5px;
   background:linear-gradient(180deg,rgba(10,8,8,.56) 0%,rgba(10,8,8,.22) 72%,rgba(10,8,8,0) 100%);
   pointer-events:none;z-index:4;}
 #tb-order{display:flex;gap:3px;align-items:center;height:30px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;}
@@ -117,10 +117,29 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 #btn-auto,#btn-repeat{pointer-events:auto;height:22px;padding:0 7px;font-size:10px;font-weight:700;border-radius:4px;
   border:1px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#241a15);color:var(--sub);white-space:nowrap;}
 @media (max-width:460px){
-  #turnbar{gap:4px;padding:3px 5px 4px;}
+  #turnbar{gap:4px;padding:3px 9px 4px;}
   #tb-gauges{gap:4px;}
   .gauge .g-bar{width:24px;}
   #btn-auto,#btn-repeat{height:21px;padding:0 5px;font-size:9.5px;}
+  /* 턴 순서 초상화를 살짝 줄여 좁은 화면에서도 7칸(아군 4+적 3)이 가로 스크롤 없이 한 줄에 들어오게 */
+  #tb-order{gap:1px;height:28px;}
+  .tb-slot{width:20px;height:24px;}
+  .tb-slot.now{width:25px;height:26px;}
+  .tb-slot img{height:31px;}
+  .tb-arrow{font-size:7px;}
+}
+@media (max-width:350px){
+  #tb-gauges{gap:3px;}
+  .gauge{font-size:8px;gap:1px;}
+  .gauge .g-ico{font-size:8.5px;}
+  .gauge .g-bar{width:14px;}
+  .gauge b{font-size:8px;}
+  #btn-auto,#btn-repeat{padding:0 4px;font-size:9px;}
+  #tb-order{gap:1px;height:26px;}
+  .tb-slot{width:17px;height:22px;}
+  .tb-slot.now{width:21px;height:24px;}
+  .tb-slot img{height:28px;}
+  .tb-arrow{display:none;}
 }
 #btn-auto.on{color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A);border-color:#6b4a17;
   box-shadow:0 0 8px rgba(230,195,106,.5);}
@@ -150,6 +169,18 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .pcard.g-SR{border-color:var(--gSR);} .pcard.g-SSR{border-color:var(--gSSR);box-shadow:0 0 8px rgba(230,195,106,.28), inset 0 0 8px rgba(230,195,106,.1);}
 .pcard.g-MASTER{border-color:var(--gMASTER);box-shadow:0 0 9px rgba(255,107,74,.42), inset 0 0 8px rgba(255,107,74,.14);}
 .pcard.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:0 0 12px rgba(255,215,0,.6), inset 0 0 10px rgba(255,215,0,.2);}
+/* ★ 강화 성급별 카드 미세 광택 — ★1~2 기본 · ★3 은빛 실선 · ★4 금빛 잔광 · ★5+ 황금 테두리 + 조용한 쉬머 */
+.pcard.st3{border-color:#8ea1b8;box-shadow:inset 0 1px 0 rgba(226,237,250,.45), 0 0 4px rgba(143,163,184,.20);}
+.pcard.st3 .p-star{color:#cfdff0;}
+.pcard.st4{border-color:#b89a58;box-shadow:inset 0 1px 0 rgba(255,236,180,.45), 0 0 5px rgba(230,195,106,.22);}
+.pcard.st4 .p-star{color:#f0d488;}
+.pcard.st5{border-color:#d2ae5c;box-shadow:inset 0 1px 0 rgba(255,240,190,.5), 0 0 6px rgba(230,195,106,.30);}
+.pcard.st5 .p-star{color:#ffe9a0;}
+.pcard.st5::after{content:'';position:absolute;inset:0;border-radius:5px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,236,170,.14) 50%,transparent 58%);
+  background-size:260% 100%;animation:pcardShimmer 6.8s ease-in-out infinite;}
+@keyframes pcardShimmer{0%,74%{background-position:130% 0}100%{background-position:-30% 0}}
+.p-star{font-size:8px;font-weight:700;margin-left:2px;color:#b9a98a;letter-spacing:0;}
 .pcard.empty{border-style:dashed;border-color:#5a5048;justify-content:center;gap:2px;background:rgba(20,14,11,.5);height:62px;}
 .p-empty{font-size:17px;color:#6f645a;line-height:1;}
 .pcard.dead{opacity:.45;filter:grayscale(.7);}
@@ -524,7 +555,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 
 /* 📱 짧은 화면(폴드 펼침·가로태블릿 등 580~740px) — 스크롤 없이 한 화면에 들어오도록 컴팩트 조정 */
 @media (max-height:740px){
-  #hud{padding:4px 7px 3px;gap:2px;}
+  #hud{padding:4px 10px 3px;gap:2px;}
   .hud-row .hud-cell{height:24px;}
   .hud-sub{height:20px;}
   #viewport{min-height:130px;max-height:40dvh;}
@@ -557,6 +588,30 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 /* 💻 아주 넓은 화면(태블릿·PC)에서는 캔버스도 넓게 */
 @media (min-width:560px) and (min-height:741px){
   #viewport{max-height:46dvh;}
+}
+/* 📱 좁은 화면(≤430px) — 상단 두 줄(자원칩 · 사기/전투력 · 저장시각 · 버튼 4개)이 한 줄에 들어오고
+   우측에 안쪽 여백을 남기도록 폰트·패딩·간격을 살짝만 축소 (운영자 🛠️ 버튼 포함 기준) */
+@media (max-width:430px){
+  .hud-row{gap:4px;}
+  .hud-row .hud-cell{padding:0 5px;gap:2px;font-size:10.5px;}
+  .hud-cell .ico{font-size:11px;}
+  .hud-cell.weight .mini-gauge{width:18px;}
+  .hud-sub{gap:4px;}
+  #hud-morale{font-size:9.5px;}
+  #save-status{font-size:9px;}
+  .hud-btns{gap:4px;}
+  .chip-btn{height:26px;min-width:0;padding:0 6px;font-size:10px;}
+  #btn-speed{min-width:34px;}
+}
+@media (max-width:350px){
+  .hud-row{gap:3px;}
+  .hud-row .hud-cell{font-size:10px;padding:0 4px;}
+  .hud-sub{gap:3px;}
+  #hud-morale{font-size:8.5px;}
+  #save-status{font-size:8.5px;}
+  .hud-btns{gap:3px;}
+  .chip-btn{padding:0 3px;font-size:9px;}
+  #btn-speed{min-width:28px;}
 }
 
 /* ⚔️ 장비함 · 장비 칸 */
@@ -2259,6 +2314,7 @@ function unitDrawnWidth(spriteKey, baseH){
 function packFormation(widths, frontX, maxSpan, dir){
   const n = widths.length;
   const xs = new Array(n);
+  xs.k = 1;
   if(!n) return xs;
   xs[0] = frontX;
   if(n === 1) return xs;
@@ -2268,7 +2324,7 @@ function packFormation(widths, frontX, maxSpan, dir){
   }
   let span = gaps.reduce((s, g) => s + g, 0);
   const room = Math.max(0, maxSpan);
-  if(span > room && span > 0){ const k = room / span; gaps = gaps.map(g => g * k); span = room; }
+  if(span > room && span > 0){ const k = room / span; xs.k = k; gaps = gaps.map(g => g * k); span = room; }
   let x = frontX;
   for(let i = 1; i < n; i++){
     x += dir * gaps[i-1];
@@ -2301,53 +2357,89 @@ function spriteAspect(name, fallback){
   if(im && im.naturalWidth && im.naturalHeight) return im.naturalWidth / im.naturalHeight;
   return fallback;
 }
+/* 상단(턴 순서 바) 안전선 아래로 머리 꼭대기가 들어오도록 유닛 높이 상한을 계산 — 좁고 낮은 화면에서도 머리·이펙트가 잘리지 않게 */
+function allyDrawCap(baseH, scl, y){
+  const ts = topSafeArt() + 1.5;                    // 안전선(아트 단위)
+  const maxBase = Math.floor((y - ts - 1.7) / (1.04 * scl));   // 숨쉬기(×1.036)·상하 흔들림 여유
+  return Math.max(12, Math.min(baseH, maxBase));
+}
 function layoutUnits(){
   const B = rt.battle;
   if(!B) return;
   const nA = B.allies.length;
   // 🧍 아군: 왼쪽 절반, 전열(i=0)이 더 앞(오른쪽). 4인 파티도 몸집이 과하게 겹치지 않게 간격을 확보한다
-  const allyBaseH = Math.round(ALLY_H[0] * UNIT_K);
-  const allyW = B.allies.map(a => { const m = MERC[a.id]; return m ? unitDrawnWidth(m.sprite, allyBaseH) : 28; });
+  let allyBase = B.allies.map((a, i) => {
+    const m = MERC[a.id]; const spr = m ? m.sprite : 'otto';
+    const base = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
+    return allyDrawCap(base, spriteScaleFor(spr), GY - (i % 2) * 4);
+  });
+  const allyWidths = () => B.allies.map((a, i) => { const m = MERC[a.id]; return m ? unitDrawnWidth(m.sprite, allyBase[i]) : 28; });
   const allyFront = VW * (nA >= 4 ? 0.47 : nA >= 2 ? 0.48 : 0.42);
-  const allyRoom = Math.max(0, allyFront - 2 - (nA ? allyW[nA-1] / 2 : 0));
-  const allyXs = packFormation(allyW, allyFront, allyRoom, -1);
+  let allyW = allyWidths();
+  let allyRoom = Math.max(0, allyFront - 2 - (nA ? allyW[nA-1] / 2 : 0));
+  let allyXs = packFormation(allyW, allyFront, allyRoom, -1);
+  // 4인 파티가 좁은 화면에서 크게 막히면(압축률 k<1) 몸집을 √k 만큼만 살짝 줄여 이펙트 링·몸집의 여유를 확보한다
+  if(allyXs.k < 1){
+    const f = Math.max(0.76, Math.sqrt(allyXs.k));
+    for(let i = 0; i < allyBase.length; i++) allyBase[i] = Math.max(12, Math.round(allyBase[i] * f));
+    allyW = allyWidths();
+    allyRoom = Math.max(0, allyFront - 2 - (nA ? allyW[nA-1] / 2 : 0));
+    allyXs = packFormation(allyW, allyFront, allyRoom, -1);
+  }
   B.allies.forEach((a, i) => {
-    a.h = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
+    a.h = allyBase[i];
     a.x = Math.round(allyXs[i]);
     a.y = GY - (i % 2) * 4;
     a.depth = i;
   });
   const m = B.enemies.length;
-  B.enemies.forEach((e, j) => {
+  const enemyBase = B.enemies.map((e, j) => {
     const base = ENEMY[e.kind].h;
     // 보스는 단독이면 크게, 다수 조우에서도 일반 몬스터보다 크게 배치
     const k = e.boss ? (m === 1 ? 0.85 : 0.44) : (m === 1 ? 0.56 : m === 2 ? 0.43 : m === 3 ? 0.34 : 0.31);
-    e.h = Math.round(base * k * UNIT_K);
+    return allyDrawCap(Math.round(base * k * UNIT_K), 1, GY - (j % 2) * 4);
   });
   // 적: 오른쪽 절반, j=0이 전열(왼쪽). 맨 뒤(오른쪽 끝)에서부터 앞으로 채워 화면 밖으로 잘리지 않게 한다
-  const enemyW = B.enemies.map(e => unitDrawnWidth(ENEMY[e.kind].sprite, e.h));
-  // 🖼️ 오른쪽 잘림 방지 — 가장 오른쪽 적은 몸통(대기·공격 포즈 중 가장 넓은 폭)과 이름표까지 캔버스 안에 들어오게 오른쪽 여백을 확보한다
-  let rightNeed = 0;
-  if(m){
-    const last = B.enemies[m - 1];
-    const tagHalf = enemyTagWidth(last) / 2 + 1;
-    const idleHalf = enemyW[m - 1] / 2 + 3;            // 대기 자세 기본 여유
-    const atkAr = spriteAspect(last.sprite + '_atk', 0);
-    const atkStyle = (ENEMY_STYLE[last.kind] || {}).style;
-    const atkRecoil = atkStyle === 'shot' ? 5.5 : 0;   // 원거리 공격은 반동으로 오른쪽으로 5.5 밀린다
-    const atkHalf = atkAr ? (last.h * atkAr / 2 + atkRecoil + 1) : 0;
-    rightNeed = Math.max(tagHalf, idleHalf, atkHalf);
-  }
-  const rightMostX = VW - 2 - rightNeed;
-  // 전열 적의 왼쪽 끝이 아군 전열의 오른쪽 끝과 맞닿지 않도록 최소 중심 위치를 잡는다
   const allyFrontHalf = nA ? allyW[0] / 2 : 0;
-  const frontLimit = allyFront + allyFrontHalf + (m ? enemyW[0] / 2 : 0);
-  const revW = enemyW.slice().reverse();
-  const revXs = m ? packFormation(revW, rightMostX, rightMostX - frontLimit, -1) : [];
+  const layoutEnemies = (hs) => {
+    const ws = B.enemies.map((e, j) => unitDrawnWidth(ENEMY[e.kind].sprite, hs[j]));
+    // 🖼️ 오른쪽 잘림 방지 — 가장 오른쪽 적은 몸통(대기·공격 포즈 중 가장 넓은 폭)과 이름표까지 캔버스 안에 들어오게 오른쪽 여백을 확보한다
+    let rightNeed = 0;
+    if(m){
+      const last = B.enemies[m - 1];
+      const tagHalf = enemyTagWidth(last) / 2 + 1;
+      const idleHalf = ws[m - 1] / 2 + 3;            // 대기 자세 기본 여유
+      const atkAr = spriteAspect(last.sprite + '_atk', 0);
+      const atkStyle = (ENEMY_STYLE[last.kind] || {}).style;
+      const atkRecoil = atkStyle === 'shot' ? 5.5 : 0;   // 원거리 공격은 반동으로 오른쪽으로 5.5 밀린다
+      const atkHalf = atkAr ? (hs[m - 1] * atkAr / 2 + atkRecoil + 1) : 0;
+      rightNeed = Math.max(tagHalf, idleHalf, atkHalf);
+    }
+    const rightMostX = VW - 2 - rightNeed;
+    // 전열 적의 왼쪽 끝이 아군 전열의 오른쪽 끝과 맞닿지 않도록 최소 중심 위치를 잡는다
+    const frontLimit = allyFront + allyFrontHalf + (m ? ws[0] / 2 : 0);
+    const revW = ws.slice().reverse();
+    const revXs = m ? packFormation(revW, rightMostX, rightMostX - frontLimit, -1) : [];
+    return { ws, revXs };
+  };
+  let eh = enemyBase, lay = layoutEnemies(eh);
+  if(m && lay.revXs.k < 1){
+    const f = Math.max(0.76, Math.sqrt(lay.revXs.k));
+    eh = enemyBase.map(h => Math.max(12, Math.round(h * f)));
+    lay = layoutEnemies(eh);
+  }
   B.enemies.forEach((e, j) => {
-    e.x = Math.round(revXs[m - 1 - j]);
+    e.h = eh[j];
+    e.x = Math.round(lay.revXs[m - 1 - j]);
     e.y = GY - (j % 2) * 4;
     e.depth = j;
+  });
+  // ✨ 성급 오라 반지름 — 실제 몸폭의 42% 이내 & 옆 유닛(아군·적) 중심 간격의 절반보다 작게 → 이펙트 링 겹침 0
+  B.allies.forEach((a, i) => {
+    let r = Math.min(allyW[i] * 0.42, a.x - 2, VW - 2 - a.x);
+    for(const b of B.allies) if(b !== a) r = Math.min(r, Math.abs(b.x - a.x) / 2 - 1.2);
+    for(const e of B.enemies) r = Math.min(r, Math.abs(e.x - a.x) / 2 - 1.2);
+    a.auraR = Math.max(0, Math.round(r * 10) / 10);
   });
 }
 
@@ -2455,6 +2547,109 @@ function spotlight(u){
   ctx.restore();
 }
 
+/* ══════════════════════════════════════════════════════════
+   ✨ 성급(★) 오라 — 캐릭터 뒤·발밑에만 그려 본체를 가리지 않는다 (에셋 추가 0)
+   ★1~2 기본 · ★3 은빛 타원 링 · ★4 금빛 링 + 빛가루 2~3 · ★5+ 느리게 회전하는 금빛 룬 원 + 빛가루 3~4
+   전설 장비 착용 시 무기·어깨 근처 작은 성광 반짝임 1~2점 (은은하게) — 과한 플래시·후광·무지개 금지
+   ══════════════════════════════════════════════════════════ */
+const AURA = {
+  r3: [0.28, 0.38],     // ★3 은빛 링 alpha 범위
+  r4: [0.35, 0.48],     // ★4 금빛 링 alpha 범위
+  r5: [0.42, 0.55],     // ★5+ 룬 원 alpha 범위
+  ringW: 1,             // 선 굵기(1px)
+  widthK: 0.42,         // 반지름 ≤ 몸폭 × 0.42 (지름 0.84 × 몸폭 이내)
+  moteA: 0.36,          // 빛가루 최대 alpha
+  glintA: 0.60,         // 전설 장비 성광 반짝임 최대 alpha
+  rot: 0.35,            // ★5+ 룬 원 회전 속도(rad/s) — 느리게
+};
+function allyStarOf(id){
+  const o = state.owned && state.owned[id];
+  return o ? Math.max(1, Math.round(o.star || 1)) : 1;
+}
+function hasLegendaryGear(mercId){
+  const e = state.equipped && state.equipped[mercId];
+  if(!e) return false;
+  for(const s of GEAR_SLOTS){
+    const it = gearById(e[s]);
+    const d = it ? GEAR_DEFS[it.defId] : null;
+    if(d && d.grade === 'LEGENDARY') return true;
+  }
+  return false;
+}
+/* 작은 빛가루 — 몸폭 안쪽(±0.42×반지름)에서만 천천히 상승 */
+function drawAuraMotes(cx, baseY, h, rx, t, seed, n){
+  for(let i = 0; i < n; i++){
+    const cyc = 3.6 + i * 0.7;
+    const ph = ((t + seed * 1.3 + i * 1.17) % cyc) / cyc;
+    const x = cx + Math.sin(seed * 2.1 + i * 2.3 + ph * 1.2) * rx * (0.30 + 0.12 * (i % 2));
+    const y = baseY - 2 - ph * Math.min(h * 0.62, 30);
+    const a = Math.sin(Math.PI * ph) * AURA.moteA;
+    if(a <= 0.01) continue;
+    ctx.fillStyle = 'rgba(255,232,168,' + a.toFixed(3) + ')';
+    ctx.fillRect(px(x), px(y), 1, 1);
+  }
+}
+/* 유닛 발밑 성급 오라 — cx·baseY·h·w(아트 단위), star 1~5+, R 반지름(layoutUnits가 옆 유닛과 안 겹치게 계산) */
+function drawAllyAura(cx, baseY, h, w, star, t, seed, R, leg){
+  if(!(star >= 3) && !leg) return;
+  const rx = Math.max(0, (R == null ? w * AURA.widthK : R));
+  const ry = rx * 0.34;
+  ctx.save();
+  if(star >= 3 && rx >= 3){
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.1 + seed * 1.7);
+    if(star === 3){
+      const a = AURA.r3[0] + (AURA.r3[1] - AURA.r3[0]) * pulse;
+      ctx.strokeStyle = 'rgba(206,220,238,' + a.toFixed(3) + ')';
+      ctx.lineWidth = AURA.ringW;
+      ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
+    } else if(star === 4){
+      const a = AURA.r4[0] + (AURA.r4[1] - AURA.r4[0]) * pulse;
+      ctx.strokeStyle = 'rgba(236,200,120,' + a.toFixed(3) + ')';
+      ctx.lineWidth = AURA.ringW;
+      ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
+      drawAuraMotes(cx, baseY, h, rx, t, seed, 2 + (seed % 2));
+    } else {
+      const a = AURA.r5[0] + (AURA.r5[1] - AURA.r5[0]) * pulse;
+      ctx.strokeStyle = 'rgba(244,212,134,' + a.toFixed(3) + ')';
+      ctx.lineWidth = AURA.ringW;
+      ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
+      // 느리게 회전하는 룬 눈금 — 밝은 호 3조각 + 작은 룬 점 6개
+      const rot = t * AURA.rot + seed * 0.9;
+      ctx.strokeStyle = 'rgba(255,230,160,' + Math.min(AURA.r5[1], a + 0.08).toFixed(3) + ')';
+      ctx.lineWidth = AURA.ringW;
+      for(let k = 0; k < 3; k++){
+        const a0 = rot + k * 2.094;
+        ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, a0, a0 + 0.62); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255,226,150,' + (0.28 + 0.14 * pulse).toFixed(3) + ')';
+      for(let k = 0; k < 6; k++){
+        const an = -rot * 0.8 + k * 1.047;
+        ctx.fillRect(px(cx + Math.cos(an) * rx), px(baseY + Math.sin(an) * ry), 1, 1);
+      }
+      drawAuraMotes(cx, baseY, h, rx, t, seed, 3 + (seed % 2));
+    }
+  }
+  // 전설 장비 — 무기·어깨 근처 작은 성광 반짝임 1~2점 (은은하게 깜빡임)
+  if(leg){
+    const spots = [[cx + w * 0.26, baseY - h * 0.74, seed * 1.3 + 0.6], [cx - w * 0.24, baseY - h * 0.56, seed * 1.3 + 2.4]];
+    for(const sp of spots){
+      const s = Math.sin(t * 1.25 + sp[2]);
+      const k = s > 0.55 ? Math.pow((s - 0.55) / 0.45, 2) : 0;
+      if(k <= 0.02) continue;
+      const a = 0.18 + (AURA.glintA - 0.18) * k;
+      ctx.strokeStyle = 'rgba(255,236,176,' + a.toFixed(3) + ')';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(px(sp[0]) - 1.6, px(sp[1])); ctx.lineTo(px(sp[0]) + 1.6, px(sp[1]));
+      ctx.moveTo(px(sp[0]), px(sp[1]) - 1.6); ctx.lineTo(px(sp[0]), px(sp[1]) + 1.6);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,248,220,' + Math.min(0.62, a + 0.1).toFixed(3) + ')';
+      ctx.fillRect(px(sp[0]), px(sp[1]) - 0.5, 1, 1);
+    }
+  }
+  ctx.restore();
+}
+
 function statusBadges(u){
   const list = [];
   if(u.st.bleed) list.push(['#E0363F', u.st.bleed.turns]);
@@ -2464,7 +2659,7 @@ function statusBadges(u){
   if(u.st.stun && u.st.stun.turns > 0) list.push(['#FFE46A', u.st.stun.turns]);
   if(!list.length) return;
   let x = px(u.x + (u._dx || 0) - (list.length * 5) / 2);
-  const y = px(u.y - u.h - 8);
+  const y = px(Math.max(u.y - u.h - 8, topSafeArt() + 18 + ((u.depth || 0) % 2) * 10));
   for(const [c, turns] of list){
     ctx.fillStyle = c;
     ctx.fillRect(x, y, 4, 4);
@@ -2660,19 +2855,54 @@ function drawUnit(u){
   if(!im || !im.complete || !im.naturalWidth) return;
   const scl = spriteScaleFor(spriteKey);            // 🧍 프레임별 몸집 통일 보정
   const h = u.h * scl, w = h * (im.naturalWidth / im.naturalHeight);
-  // 캔버스 좌우 밖으로 나가지 않게 공격 돌진·피격 넉백·사격 반동을 안쪽으로 제한한다
-  const maxCx = VW - 0.5 - w / 2, minCx = 0.5 + w / 2;
+  // 🛡 상단 안전선 클램프 — 도약·부상(dy)·기울기(tilt)로 머리 꼭대기가 턴 순서 바·화면 위로 넘쳐 잘리지 않게 모션만 줄인다
+  let dyCut = 0;
+  if(dy < 0 || tilt){
+    const lim = topSafeArt() + 1.5;
+    const syT = (u.alive ? 1 + s * 0.036 : 1) * sy, sxT = (u.alive ? 1 - s * 0.02 : 1) * sx;
+    const topAt = (d, tl) => u.y + d - h * syT * Math.cos(Math.abs(tl)) - (w / 2) * sxT * Math.abs(Math.sin(tl)) + Math.min(0, bob) * syT;
+    if(topAt(dy, tilt) < lim){
+      let d2 = dy + (lim - topAt(dy, tilt));
+      if(d2 > 0) d2 = 0;
+      dyCut = d2 - dy; dy = d2;
+      if(topAt(dy, tilt) < lim && tilt){
+        const sg = tilt < 0 ? -1 : 1; let lo = 0, hi = Math.abs(tilt);
+        for(let it = 0; it < 12; it++){ const mid = (lo + hi) / 2; if(topAt(dy, sg * mid) >= lim) lo = mid; else hi = mid; }
+        tilt = sg * lo;
+      }
+    }
+  }
+  // 캔버스 좌우 밖으로 나가지 않게 공격 돌진·피격 넉백·사격 반동을 안쪽으로 제한한다 (기울어진 꼭대기 모서리 여유 포함)
+  const tiltExt = h * Math.abs(Math.sin(tilt));
+  const maxCx = VW - 0.5 - w / 2 - tiltExt, minCx = 0.5 + w / 2 + tiltExt;
   let cx = u.x + dx;
-  if(cx > maxCx && u.x <= maxCx) cx = maxCx;
-  else if(cx < minCx && u.x >= minCx) cx = minCx;
+  if(minCx <= maxCx) cx = clamp(cx, minCx, maxCx);
+  // 그래도 가장자리에서 기울어진 꼭대기 모서리가 밖으로 넘치면 그 방향의 기울기만 줄인다
+  if(tilt){
+    const roomTot = tilt > 0 ? (VW - 0.5 - cx) : (cx - 0.5);
+    const ext = (t) => (w / 2) * Math.cos(t) + h * Math.sin(t);
+    if(ext(Math.abs(tilt)) > roomTot){
+      const sg = tilt < 0 ? -1 : 1;
+      if(ext(0) > roomTot) tilt = 0;
+      else {
+        let lo = 0, hi = Math.abs(tilt);
+        for(let it = 0; it < 14; it++){ const mid = (lo + hi) / 2; if(ext(mid) <= roomTot) lo = mid; else hi = mid; }
+        tilt = sg * lo;
+      }
+    }
+  }
   dx = cx - u.x;
   u._dx = dx;
   const x = cx - w / 2, y = u.y - h + dy + bob;
+  // ✨ 성급(★) 오라 — 캐릭터 뒤·발밑에만(본체 가리지 않음). 전설 장비 착용 시 무기·어깨 근처 성광 반짝임
+  if(u.side === 'ally'){
+    drawAllyAura(cx, u.y, h, w, allyStarOf(u.id), t, (u.idx || 0) + 1, u.auraR, hasLegendaryGear(u.id));
+  }
   // 무기 모션 잔상(1~2개) — 본체 뒤에 그린다
   if(ghosts && ghosts.length){
     for(const g of ghosts){
       if(!g || g.alpha <= 0.02) continue;
-      const gcx = u.x + g.dx, gcy = u.y + (g.dy || 0);
+      const gcx = u.x + g.dx, gcy = u.y + (g.dy || 0) + dyCut;
       const gx = px(gcx - w / 2), gy = px(gcy - h + bob);
       ctx.save();
       ctx.translate(px(gcx), px(gcy));
@@ -2710,13 +2940,72 @@ function drawUnit(u){
 
 /* 적 HP 바 · 스킬 예고 배지의 Y 좌표 — 상단 턴 순서 바·자동/반복 버튼 아래로 내려서 그린다(서로 겹치지 않게)
    정상 배치면 기존처럼 머리 위에 붙고, 큰 적(보스)으로 머리가 상단 UI에 닿으면 배지 → HP 바 순으로 안전선 아래에 쌓는다. */
-function intentAnchors(u){
-  const bob = Math.sin(rt.clock * 1.9 + (u.depth || 0) * 1.3) * 0.7;
-  const byRaw = px(u.y - u.h - 6 + bob - (u.depth % 2) * 6);
+/* 예고 배지 라벨 — 아주 좁은 캔버스(VW<175: 320px 폰)에서는 아이콘만으로 줄여 이웃 배지와 겹치지 않게 한다 */
+function intentLabelOf(sk){
+  const it = sk && sk.intent;
+  if(!it) return '';
+  return VW < 175 ? it.icon : (it.icon + ' ' + it.label);
+}
+function intentMinW(){ return VW < 175 ? 14 : 20; }
+/* 🎯 적 예고 배지 · HP 바 배치 계획 — 좁은 화면에서 이웃의 배지·HP 바와 겹치면 위·아래 빈 칸으로 비켜 놓는다 (좌→우 순서, 매 프레임 캐시) */
+let _hudPlan = { key: '' };
+function planEnemyHud(){
+  const B = rt.battle;
+  if(!B){ _hudPlan.key = ''; return; }
   const ts = topSafeArt();
-  const barY = byRaw < ts + 14 ? ts + 14 : byRaw;
+  const cnt = B.enemies.length;
+  const key = B.enemies.map(e => (e.alive ? 1 : 0) + e.kind + e.x + '|' + e.y + '|' + e.h + '|' + (e.nextSkill && e.nextSkill.intent ? e.nextSkill.intent.label : '') + '|' + (e.boss ? 1 : 0)).join(';') + '#' + VW + '#' + VH + '#' + ts;
+  if(_hudPlan.key === key) return;
+  _hudPlan.key = key;
+  ctx.save();
+  ctx.font = enemyTagFont(cnt);
+  const items = [];
+  B.enemies.forEach(e => {
+    e._hudBarY = null; e._hudBadgeY = null; e._hudBadgeX = null;
+    if(!e.alive) return;
+    let bw = 0;
+    const sk = e.nextSkill;
+    if(sk && sk.intent) bw = Math.max(intentMinW(), Math.round(ctx.measureText(intentLabelOf(sk)).width + 6));
+    items.push({ e, bw, barW: e.boss ? 44 : cnt >= 3 ? 18 : 24, natural: e.y - e.h - 6, cx: e.x });
+  });
+  ctx.restore();
+  items.sort((a, b) => a.cx - b.cx);
+  const placed = [];
+  const hit = (a, b) => !(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0);
+  const offs = [0, -16, -32, -48, 16, 32, 48, -64, 64];
+  const yTop = ts + 1, yBot = VH - 26;
+  const xOf = (it) => it.bw ? clamp(Math.round(it.cx - it.bw / 2), 2, Math.max(2, VW - it.bw - 2)) : 0;
+  for(const it of items){
+    const barBoxAt = (y) => ({ x0: it.cx - it.barW / 2 - 1, x1: it.cx + it.barW / 2 + 1, y0: y - 1, y1: y + 4 });
+    let chosen = null;
+    for(const off of offs){
+      const barY = Math.max(ts + 14, Math.round(it.natural + off));
+      const by = barY - 17;
+      if(by < yTop || barY + 4 > yBot) continue;
+      const bx = xOf(it);
+      const barBox = barBoxAt(barY);
+      const bdgBox = it.bw ? { x0: bx, x1: bx + it.bw, y0: by, y1: by + 10 } : null;
+      if(placed.some(p => hit(barBox, p) || (bdgBox && hit(bdgBox, p)))) continue;
+      chosen = { barY, by, bx, barBox, bdgBox };
+      break;
+    }
+    if(!chosen){
+      const barY = Math.max(ts + 14, Math.round(it.natural));
+      chosen = { barY, by: Math.max(ts, barY - 17), bx: xOf(it), barBox: barBoxAt(barY), bdgBox: null };
+    }
+    it.e._hudBarY = chosen.barY; it.e._hudBadgeY = chosen.by; it.e._hudBadgeX = chosen.bx;
+    placed.push(chosen.barBox);
+    if(chosen.bdgBox) placed.push(chosen.bdgBox);
+  }
+}
+function intentAnchors(u){
+  if(u._hudBarY != null) return { cx: u.x + (u._dx || 0), barY: u._hudBarY, badgeY: u._hudBadgeY, badgeX: u._hudBadgeX };
+  const bob = Math.sin(rt.clock * 1.9 + (u.depth || 0) * 1.3) * 0.7;
+  const byRaw = px(u.y - u.h - 6 + bob);
+  const ts = topSafeArt();
+  const barY = Math.max(byRaw, ts + 14);
   const badgeY = Math.max(ts, barY - 10 - 7);
-  return { cx: u.x + (u._dx || 0), barY, badgeY };
+  return { cx: u.x + (u._dx || 0), barY, badgeY, badgeX: null };
 }
 /* 적 스킬 예고(Intent) 배지 — HP 바 위에 아이콘+라벨 */
 function drawIntentBadge(u){
@@ -2726,13 +3015,13 @@ function drawIntentBadge(u){
   const cx = a.cx;
   const cnt = rt.battle ? rt.battle.enemies.length : 1;
   const basic = !!sk.basic;
-  const label = sk.intent.icon + ' ' + sk.intent.label;
+  const label = intentLabelOf(sk);
   ctx.save();
   ctx.font = enemyTagFont(cnt);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const tw = ctx.measureText(label).width + 6;
-  const bw = Math.max(20, Math.round(tw)), bh = 10;
-  const bx = px(clamp(cx - bw / 2, 2, VW - bw - 2));
+  const bw = Math.max(intentMinW(), Math.round(tw)), bh = 10;
+  const bx = (a.badgeX != null) ? a.badgeX : px(clamp(cx - bw / 2, 2, VW - bw - 2));
   const iy = a.badgeY;
   const pulse = 0.72 + 0.28 * Math.sin(rt.clock * 4 + (u.depth || 0));
   ctx.globalAlpha = basic ? 0.82 : 1;
@@ -2783,7 +3072,10 @@ function drawUnitHud(u){
       ctx.textBaseline = 'middle';
       const label = u.tag;
       const tw = Math.round(ctx.measureText(label).width + 3);
-      const ty = u.y + 2 + ((u.depth % 2) ? -11 : 0);
+      let ty = u.y + 2 + ((u.depth % 2) ? -11 : 0);
+      const tyMin = topSafeArt() + 28;
+      if(ty < tyMin) ty = tyMin;
+      if(ty > VH - 9) ty = VH - 9;
       // 이름표가 캔버스 좌우 끝 밖으로 잘리지 않도록 박스 안으로 밀어 넣는다
       const half = tw / 2;
       const tx = (VW - 2 - half <= 2 + half) ? VW / 2 : clamp(cx, 2 + half, VW - 2 - half);
@@ -2800,7 +3092,13 @@ function drawUnitHud(u){
 function idlePartyPositions(){
   const n = state.party.length;
   const idleBaseH = Math.round(ALLY_H[0] * UNIT_K);
-  const idleW = state.party.map(id => { const m = MERC[id]; return m ? unitDrawnWidth(m.sprite, idleBaseH) : 28; });
+  // 상단 안전선(턴 순서 바) 아래로 들어오도록 높이 상한을 적용한 실제 그려질 높이
+  const idleHs = state.party.map((id, i) => {
+    const m = MERC[id]; const spr = m ? m.sprite : 'otto';
+    const base = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
+    return Math.round(allyDrawCap(base, spriteScaleFor(spr), GY - (i % 2) * 4) * spriteScaleFor(spr));
+  });
+  const idleW = state.party.map((id, i) => { const m = MERC[id]; return m ? idleHs[i] * spriteAspect(m.sprite, 1) : 28; });
   let gaps = [];
   for(let i = 1; i < n; i++) gaps.push(clamp((idleW[i-1] + idleW[i]) * 0.52, 18, VW * 0.24));
   let span = gaps.reduce((s, g) => s + g, 0);
@@ -2810,7 +3108,13 @@ function idlePartyPositions(){
   const xs = [];
   let xi = VW * 0.5 + span / 2;   // i=0(전열)이 오른쪽
   for(let i = 0; i < n; i++){ if(i > 0) xi -= gaps[i-1]; xs.push(xi); }
-  return { xs, widths: idleW, baseH: idleBaseH };
+  // ✨ 성급 오라 반지름 — 몸폭 42% 이내 & 옆 유닛과 안 겹치게
+  const auraR = xs.map((x, i) => {
+    let r = Math.min(idleW[i] * AURA.widthK, x - 2, VW - 2 - x);
+    for(let j = 0; j < xs.length; j++) if(j !== i) r = Math.min(r, Math.abs(xs[j] - x) / 2 - 1.2);
+    return Math.max(0, Math.round(r * 10) / 10);
+  });
+  return { xs, widths: idleW, hs: idleHs, baseH: idleBaseH, auraR };
 }
 /* 유휴 — 편성 진형 */
 function drawIdleParty(t){
@@ -2818,15 +3122,15 @@ function drawIdleParty(t){
   state.party.forEach((id, i) => {
     const m = MERC[id];
     if(!m) return;
-    const baseH = Math.round((ALLY_H[i] || ALLY_H[3]) * UNIT_K);
-    const scl = spriteScaleFor(m.sprite);           // 🧍 몸집 통일 보정
-    const h = Math.round(baseH * scl);
+    const h = lay.hs[i];
     const x = Math.round(lay.xs[i]);
     const y = GY - (i % 2) * 4;
     const im = IMG[m.sprite];
-    shadow(x, y, baseH * 0.62);
+    shadow(x, y, h * 0.62);
     if(!im || !im.complete || !im.naturalWidth) return;
     const w = h * (im.naturalWidth / im.naturalHeight);
+    // ✨ 성급 오라(발밑·본체 뒤) + 전설 장비 성광 반짝임
+    drawAllyAura(x, y, h, w, allyStarOf(id), t, i + 1, lay.auraR[i], hasLegendaryGear(id));
     const s = Math.sin(t * 2.8 + i * 1.4);
     const bob = s * 1.0;
     ctx.save();
@@ -2850,7 +3154,7 @@ function drawTargetMark(u){
   ctx.beginPath(); ctx.ellipse(cx, baseY, r * pulse, r * 0.34 * pulse, 0, 0, 6.283); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(cx, baseY, r * 0.55, r * 0.18, 0, 0, 6.283); ctx.stroke();
   // 상단 ▼
-  const yy = px(baseY - u.h - 14 + Math.sin(t * 5) * 1.5);
+  const yy = px(Math.max(baseY - u.h - 14 + Math.sin(t * 5) * 1.5, topSafeArt() + 24));
   ctx.fillStyle = '#E0363F';
   ctx.beginPath();
   ctx.moveTo(cx - 4, yy); ctx.lineTo(cx + 4, yy); ctx.lineTo(cx, yy + 5); ctx.closePath(); ctx.fill();
@@ -4076,22 +4380,32 @@ function drawProjectiles(){
 function drawFloats(){
   const t = rt.clock;
   rt.floats = rt.floats.filter(f => t - f.t0 < f.life);
+  if(!rt.floats.length) return;
+  const ts = topSafeArt();
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(6,5,5,.95)';
   for(const f of rt.floats){
     const p = clamp((t - f.t0) / f.life, 0, 1);
-    const y = f.y - 16 * Math.pow(p, 0.65);
+    const fs = f.big ? 12 : 9;
+    ctx.font = 'bold ' + fs + 'px Galmuri11, Pretendard, sans-serif';
+    const halfW = ctx.measureText(f.text).width / 2 + 1.5;
+    const halfH = fs * 0.55;
+    // 상단: 턴 순서 바·적 HP 바·예고 배지 띠(ts+~31) 아래로 / 하단: 화면 밖으로 나가지 않게 클램프 — 좌우도 글자 폭만큼 안쪽으로
+    let y = f.y - 16 * Math.pow(p, 0.65);
+    const minY = ts + 31 + halfH, maxY = VH - halfH - 1;
+    if(y < minY) y = minY;
+    if(y > maxY) y = maxY;
+    const x = clamp(f.x, Math.min(halfW + 1, VW / 2), Math.max(VW / 2, VW - halfW - 1));
     const a = p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) / 0.3);
-    ctx.save();
     ctx.globalAlpha = a;
-    ctx.font = 'bold ' + (f.big ? 12 : 9) + 'px Galmuri11, Pretendard, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = 'rgba(6,5,5,.95)';
-    ctx.strokeText(f.text, px(f.x), px(y));
+    ctx.strokeText(f.text, px(x), px(y));
     ctx.fillStyle = f.color;
-    ctx.fillText(f.text, px(f.x), px(y));
-    ctx.restore();
+    ctx.fillText(f.text, px(x), px(y));
   }
+  ctx.restore();
 }
 
 /* 비네트 */
@@ -4121,6 +4435,7 @@ function drawScene(t){
   B.enemies.slice().reverse().forEach(u => order.push(u));
   B.allies.slice().reverse().forEach(u => order.push(u));
   order.forEach(drawUnit);
+  planEnemyHud();
   order.forEach(drawUnitHud);
   drawProjectiles();
   // 선택 표적
@@ -4342,9 +4657,11 @@ function renderPartyCards(){
     const pct = clamp(hp / maxHp * 100, 0, 100);
     const active = a && B.actor === a ? ' active' : '';
     const canTap = !B;            // 전투 중에는 타겟·스킬 조작을 방해하지 않도록 상세 열기 비활성
-    html += `<div class="pcard g-${m.grade}${a && !a.alive ? ' dead' : ''}${active}${canTap ? ' tappable' : ''}" data-slot="${i}"${canTap ? ` data-merc="${id}" role="button" tabindex="0" aria-label="${m.short} 상세 보기"` : ''}>
+    const star = allyStarOf(id);
+    const stCls = star >= 5 ? ' st5' : star === 4 ? ' st4' : star === 3 ? ' st3' : '';
+    html += `<div class="pcard g-${m.grade}${stCls}${a && !a.alive ? ' dead' : ''}${active}${canTap ? ' tappable' : ''}" data-slot="${i}"${canTap ? ` data-merc="${id}" role="button" tabindex="0" aria-label="${m.short} 상세 보기"` : ''}>
       <div class="p-face-wrap"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div>
-      <div class="p-name">${m.short}${canTap ? '<span class="p-info">ⓘ</span>' : ''}</div>
+      <div class="p-name">${m.short}${canTap ? '<span class="p-info">ⓘ</span>' : ''}<span class="p-star" aria-label="성급 ${star}">★${star}</span></div>
       <div class="p-hpbar"><i style="width:${pct}%"></i></div>
       <div class="p-meta"><span class="p-hpwrap"><span class="p-hpval">${hp}</span>${a && stLabel(a) ? `<span class="p-st">${stLabel(a)}</span>` : ''}</span><span>${m.weight.toFixed(1)}kg</span></div>
       <span class="p-num">${i + 1}</span>
@@ -7176,7 +7493,7 @@ window.__BOA__ = {
   get bgm(){ return { on: bgmEnabled(), unlocked: bgmUnlocked, mode: bgmMode(), current: bgmCurrent, maxVol: BGM_VOL, ctx: audioCtx ? audioCtx.state : null, holdBattle: bgmHoldBattle }; },
   GUIDE_TABS, TOUR_STEPS, renderGuide, openModal, closeModal, markTourSeen, updateTourUi,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
-  makeAlly, makeEnemy, layoutUnits, buildQueue, renderBattleSummary, topSafeArt,
+  makeAlly, makeEnemy, layoutUnits, buildQueue, renderBattleSummary, topSafeArt, AURA, allyStarOf, hasLegendaryGear, allyDrawCap, intentAnchors, ALLY_H,
   get battleToken(){ return battleToken; },
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
