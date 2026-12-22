@@ -1194,6 +1194,57 @@ button.cx-cell{font-family:inherit;color:inherit;}
 .ms-btn:disabled{opacity:.55;filter:saturate(.4);}
 .ms-btn:active{transform:translateY(1px);}
 .ms-done{flex:none;font-size:9.5px;font-weight:700;color:var(--green-hi);white-space:nowrap;}
+
+/* ───────── 🏕️ 타이틀 · 원정대 대기 화면 (정식 — 시작 화면 · 원정대 대기) ───────── */
+#title-screen{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;background:#07080d;opacity:1;transition:opacity .42s ease;isolation:isolate;}
+#title-screen.closing{opacity:0;pointer-events:none;}
+#title-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;}
+/* 상·하단 글자 가독용 어두운 그라데이션 + 가장자리 비네팅 (캔버스 위·DOM 글자 아래) */
+#title-screen::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,6,12,.55) 0%,rgba(5,6,12,.18) 18%,rgba(5,6,12,0) 36%,
+    rgba(5,6,12,0) 54%,rgba(5,6,12,.45) 76%,rgba(4,5,9,.90) 100%);}
+#title-screen::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 48%,rgba(3,4,8,.55) 100%);}
+.title-top{position:relative;z-index:2;text-align:center;
+  padding:max(20px, env(safe-area-inset-top, 0px) + 14px) 12px 0;}
+.title-logo{font-family:Hahmlet,'Nanum Myeongjo','Noto Serif KR',Georgia,'Times New Roman',serif;
+  font-size:clamp(26px, 9.2vw, 42px);font-weight:700;letter-spacing:clamp(1.5px, .9vw, 4px);
+  line-height:1.14;margin:0;color:#F6DA8E;white-space:nowrap;
+  text-shadow:0 2px 0 #2a1a06, 0 0 14px rgba(246,190,84,.55), 0 0 34px rgba(244,170,60,.30);}
+.title-sub{font-family:Hahmlet,Georgia,'Times New Roman',serif;
+  font-size:clamp(11px, 3vw, 14px);letter-spacing:clamp(1.8px, 1.1vw, 4px);
+  color:#E6C36A;margin-top:5px;line-height:1.2;text-shadow:0 1px 0 #000;}
+.title-rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px auto 0;width:min(230px, 66%);}
+.title-rule::before,.title-rule::after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(230,195,106,0),rgba(230,195,106,.72));}
+.title-rule::after{background:linear-gradient(90deg,rgba(230,195,106,.72),rgba(230,195,106,0));}
+.title-rule span{font-size:8.5px;line-height:1;color:var(--brass-hi);text-shadow:0 0 6px rgba(230,195,106,.6);}
+.title-tagline{font-size:clamp(10.5px, 2.9vw, 12.5px);color:#DCD0B6;margin:8px 0 0;line-height:1.5;
+  letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.9);word-break:keep-all;}
+.title-bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:0 18px max(12px, env(safe-area-inset-bottom, 0px) + 10px);}
+.title-main-btn{width:min(320px, 100%);height:54px;border-radius:10px;font-size:16px;font-weight:700;letter-spacing:.5px;
+  font-family:Hahmlet,'Galmuri11',serif;color:#241a08;white-space:nowrap;
+  background:linear-gradient(180deg,#F6DC94 0%,#D9A94B 52%,#A8782A 100%);border:1.5px solid #6b4a17;
+  box-shadow:inset 0 1px 0 rgba(255,248,220,.7), 0 3px 0 #3a2a0f, 0 0 22px rgba(230,180,80,.35);}
+.title-main-btn:active{transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,248,220,.6), 0 1px 0 #3a2a0f, 0 0 14px rgba(230,180,80,.3);}
+.title-sub-row{display:flex;gap:8px;justify-content:center;width:min(320px, 100%);}
+.title-sub-btn{flex:1 1 0;min-width:0;height:40px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(58,42,32,.93),rgba(32,23,18,.95));border:1.5px solid #6b5230;color:var(--text);
+  box-shadow:inset 0 1px 0 rgba(230,195,106,.16), 0 2px 0 rgba(0,0,0,.55);}
+.title-sub-btn:active{transform:translateY(1px);}
+.title-sub-btn.off{color:#b3a696;border-color:#4d4a52;}
+.title-note{font-size:9.5px;color:#9c9184;line-height:1.4;text-align:center;text-shadow:0 1px 1px #000;
+  word-break:keep-all;}
+@media (max-height:600px){
+  .title-top{padding-top:max(12px, env(safe-area-inset-top, 0px) + 8px);}
+  .title-tagline{margin-top:5px;}
+  .title-bottom{gap:8px;padding-bottom:max(9px, env(safe-area-inset-bottom, 0px) + 6px);}
+  .title-main-btn{height:48px;font-size:15px;}
+  .title-sub-btn{height:36px;font-size:11.5px;}
+}
 </style>
 </head>
 <body>
@@ -1259,6 +1310,25 @@ button.cx-cell{font-family:inherit;color:inherit;}
       <button class="menu-btn" data-modal="estate">🏰 영지</button>
     </nav>
   </section>
+
+  <!-- 🏕️ 타이틀 · 원정대 대기 화면 (정식 — 시작 화면 · 원정대 대기 오버레이) -->
+  <div id="title-screen" role="dialog" aria-modal="true" aria-label="배너 오브 아스텔 — 타이틀">
+    <canvas id="title-canvas" aria-hidden="true"></canvas>
+    <div class="title-top">
+      <h1 class="title-logo">배너 오브 아스텔</h1>
+      <div class="title-sub">Banner of Astel</div>
+      <div class="title-rule" aria-hidden="true"><span>✦</span></div>
+      <p class="title-tagline">별이 떨어진 밤, 봉인된 깃발이 찢어졌다.</p>
+    </div>
+    <div class="title-bottom">
+      <button type="button" id="title-start" class="title-main-btn" data-title-act="start">▶ 모험 시작</button>
+      <div class="title-sub-row">
+        <button type="button" id="title-codex" class="title-sub-btn" data-title-act="codex">📖 용병 도감</button>
+        <button type="button" id="title-sound" class="title-sub-btn" data-title-act="sound" aria-pressed="true">🔊 소리 ON</button>
+      </div>
+      <div class="title-note">브라우저 데이터 삭제 시 진행도가 초기화됩니다.</div>
+    </div>
+  </div>
 </div>
 
 <!-- 🎄 성야 이벤트 결과 — 자동 닫힘 없음 · OK(확인) 버튼을 눌러야만 닫힌다 (정식 — 기간 한정 이벤트) -->
@@ -7628,6 +7698,12 @@ function renderSettings(){
   </div>
 
   <div class="set-card">
+    <div class="set-row"><span class="set-label">🏠 타이틀 화면</span></div>
+    <button class="set-save-btn" data-act="open-title">🏠 타이틀 화면으로 돌아가기</button>
+    <div class="set-sub">진행 데이터는 그대로 유지한 채 캠프 타이틀 대기 화면으로 돌아갑니다.</div>
+  </div>
+
+  <div class="set-card">
     <div class="set-row"><span class="set-label">🔊 효과음 · BGM 음량</span><span class="set-val" id="set-vol-val">${s.vol}%</span></div>
     <div class="vol-row">
       <input class="vol-range" id="set-vol" type="range" min="0" max="100" step="1" value="${s.vol}" style="--p:${s.vol}%" aria-label="효과음·BGM 음량">
@@ -7749,6 +7825,7 @@ $('#modal-body').addEventListener('click', (e) => {
   if(act === 'xmas-diff'){ const k = el.dataset.diff; if(XMAS_DIFFS[k]){ xmasSelectDiff(k); sfx('click'); refreshModal(); } return; }
   if(act === 'xmas-enter'){ sfx('click'); closeModal(); runXmasEvent(); return; }
   if(act === 'share-game'){ sfx('click'); shareGame(); return; }
+  if(act === 'open-title'){ sfx('click'); closeModal(); showTitle(); return; }
   if(act === 'merc-detail'){
     const id = el.dataset.id;
     if(MERC[id]){ sfx('click'); openMercDetail(id, rt.modalKind === 'merc' ? (rt.mercReturn || null) : rt.modalKind); }
@@ -9219,9 +9296,363 @@ async function finishVaultEvent(dealt, killed, result, rounds, token){
   if(ok) ok.addEventListener('click', (e) => { e.preventDefault(); vaultConfirmResult(); });
 })();
 
+
+/* ══════════════════════════════════════════════════════════
+   🏕️ 타이틀 · 원정대 대기 화면 (정식 — 시작 화면 · 원정대 대기)
+   · 기존 세이브(banner_of_astel_v1)를 그대로 읽어 신규/기존 진행을 판별한다 (새 저장 키·필드 없음)
+   · 캔버스(#title-canvas): 현재 구역 배경 + 밤빛 그라데이션·비네팅 + 불티 + 대기 원정대(최대 4명, breathing)
+   · DOM: 상단 타이틀 · 하단 버튼(모험 시작/이어하기 · 용병 도감 · 소리 ON/OFF) · 안내 1줄
+   ══════════════════════════════════════════════════════════ */
+const TITLE = {
+  cv: null, ctx: null, w: 0, h: 0, dpr: 1, t: 0, last: 0,
+  layout: null, drawn: 0, parts: [], frame: 0, errors: [], hideTimer: null,
+};
+const TITLE_EMBERS = { arr: null };
+function titleEl(){ return document.getElementById('title-screen'); }
+function titleSoundOn(){ return !!(state.sound && bgmEnabled()); }
+function titleHasProgress(){
+  const s = state || {};
+  if(s.stage && s.stage !== '1-1') return true;
+  if(s.cleared && Object.keys(s.cleared).length) return true;
+  if((s.pulls || 0) > 0 || (s.wins || 0) > 0) return true;
+  if(Array.isArray(s.gearInv) && s.gearInv.length) return true;
+  if(s.owned){
+    for(const id in s.owned){ if(s.owned[id] && id !== 'otto' && id !== 'gordon') return true; }
+  }
+  if(s.xmas && (s.xmas.totalPlays || 0) > 0) return true;
+  if(s.vault && (s.vault.used || 0) > 0) return true;
+  if(s.fac && (s.fac.stable > 1 || s.fac.forge > 1 || s.fac.tavern > 1)) return true;
+  return false;
+}
+function titleMainLabel(){
+  if(!titleHasProgress()) return '▶ 모험 시작';
+  const st = stageInfo(state.stage);
+  const zone = ZONES[st.zone];
+  return `▶ 이어하기 (${zone.code} · ${st.label})`;
+}
+function titleUpdateUi(){
+  const main = document.getElementById('title-start');
+  if(main) main.textContent = titleMainLabel();
+  const snd = document.getElementById('title-sound');
+  if(snd){
+    const on = titleSoundOn();
+    snd.textContent = on ? '🔊 소리 ON' : '🔇 소리 OFF';
+    snd.classList.toggle('off', !on);
+    snd.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+/* 불티 — 캔버스 위를 천천히 떠오르는 작은 빛 입자 (26개, 먼 입자 17 + 가까운 입자 9) */
+function titleEmbers(){
+  if(TITLE_EMBERS.arr) return TITLE_EMBERS.arr;
+  let seed = 20261222;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const arr = [];
+  for(let i = 0; i < 26; i++){
+    const far = i < 17;
+    arr.push({
+      x: rnd(), y0: rnd(),
+      sp: far ? 0.020 + rnd() * 0.028 : 0.040 + rnd() * 0.040,   // 화면 높이 / 초
+      sway: far ? 4 + rnd() * 8 : 8 + rnd() * 14,
+      ph: rnd() * 6.283,
+      r: far ? (rnd() < 0.5 ? 0.9 : 1.2) : (rnd() < 0.5 ? 1.5 : 1.9),
+      a: far ? 0.20 + rnd() * 0.24 : 0.26 + rnd() * 0.30,
+      warm: rnd(),
+    });
+  }
+  TITLE_EMBERS.arr = arr;
+  return arr;
+}
+function drawTitleEmbers(t){
+  const g = TITLE.ctx;
+  if(!g) return;
+  const W = TITLE.w, H = TITLE.h;
+  g.save();
+  for(const e of titleEmbers()){
+    const ph = (e.y0 + t * e.sp) % 1;
+    const yy = H * (0.99 - ph * 0.86);
+    let xx = (e.x * W + Math.sin(t * 0.7 + e.ph) * e.sway) % W;
+    if(xx < 0) xx += W;
+    const fade = Math.sin(Math.PI * ph);
+    const a = e.a * (0.22 + 0.78 * fade) * 0.85;
+    if(a <= 0.01) continue;
+    const ax = Math.round(xx * 10) / 10, ay = Math.round(yy * 10) / 10;
+    if(e.r >= 1.5){                       // 가까운 불티는 아주 옅은 둥근 광을 두르고
+      g.fillStyle = `rgba(255,170,80,${(a * 0.26).toFixed(3)})`;
+      g.beginPath(); g.arc(ax, ay, e.r * 2.3, 0, 6.283); g.fill();
+    }
+    g.fillStyle = e.warm < 0.55 ? `rgba(255,186,102,${a.toFixed(3)})` : `rgba(255,222,158,${a.toFixed(3)})`;
+    g.beginPath();
+    g.arc(ax, ay, e.r, 0, 6.283);
+    g.fill();
+  }
+  g.restore();
+}
+/* 대기 원정대 배치 — 타이틀 블록 아래·버튼 블록 위 땅(groundY)에 최대 4명이 겹치지 않게 서는 좌표 */
+function titleComputeLayout(){
+  const W = TITLE.w, H = TITLE.h;
+  const scr = titleEl();
+  let topB = H * 0.20, botT = H * 0.80;
+  if(scr){
+    const sr = scr.getBoundingClientRect();
+    const topEl = scr.querySelector('.title-top');
+    const botEl = scr.querySelector('.title-bottom');
+    if(topEl) topB = topEl.getBoundingClientRect().bottom - sr.top;
+    if(botEl) botT = botEl.getBoundingClientRect().top - sr.top;
+  }
+  const groundY = Math.round(Math.max(topB + 58, Math.min(H * 0.70, botT - 8)));
+  const band = Math.max(46, groundY - topB - 6);
+  const baseH = Math.round(clamp(Math.min(band * 0.54, W * 0.19), 38, 94));
+  const ids = (state.party || []).filter(id => MERC[id]).slice(0, 4);
+  const hs = ids.map(id => Math.round(baseH * (SPRITE_SCALE[MERC[id].sprite] || 1)));
+  const ws = ids.map((id, i) => {
+    const im = IMG[MERC[id].sprite];
+    const ar = (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 0.8;
+    return Math.round(hs[i] * ar);
+  });
+  const n = ids.length;
+  let gaps = [];
+  for(let i = 1; i < n; i++) gaps.push(clamp((ws[i - 1] + ws[i]) * 0.50, 10, W * 0.20));
+  let span = gaps.reduce((a, b) => a + b, 0);
+  const edge = n ? Math.max(ws[0], ws[n - 1]) : 0;
+  const room = Math.max(0, W - 12 - edge);
+  if(span > room && span > 0){ const k = room / span; gaps = gaps.map(g => g * k); span = room; }
+  const xs = new Array(n);
+  let x = W / 2 - span / 2;
+  for(let i = 0; i < n; i++){ if(i > 0) x += gaps[i - 1]; xs[i] = Math.round(x); }
+  return {
+    ids, xs, hs, ws,
+    gaps: gaps.map(g => Math.round(g * 10) / 10),
+    groundY, charH: baseH, span: Math.round(span * 10) / 10, cx: Math.round(W / 2),
+    topB: Math.round(topB), botT: Math.round(botT), W, H,
+  };
+}
+function resizeTitle(){
+  const scr = titleEl();
+  const cv = document.getElementById('title-canvas');
+  if(!scr || !cv) return;
+  const r = scr.getBoundingClientRect();
+  if(r.width < 2 || r.height < 2) return;          // 숨김 상태(display:none)면 건너뜀
+  TITLE.cv = cv;
+  TITLE.ctx = cv.getContext('2d');
+  const w = Math.round(r.width), h = Math.round(r.height);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  TITLE.w = w; TITLE.h = h; TITLE.dpr = dpr;
+  if(cv.width !== Math.round(w * dpr)) cv.width = Math.round(w * dpr);
+  if(cv.height !== Math.round(h * dpr)) cv.height = Math.round(h * dpr);
+  TITLE.layout = titleComputeLayout();
+}
+function drawTitle(t){
+  const cv = TITLE.cv, g = TITLE.ctx;
+  if(!cv || !g || !TITLE.w || !TITLE.h) return;
+  const W = TITLE.w, H = TITLE.h, dpr = TITLE.dpr;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.globalAlpha = 1;
+  g.clearRect(0, 0, W, H);
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = '#07080d';
+  g.fillRect(0, 0, W, H);
+  /* 배경 — 현재 진행 구역 배경 cover (신규 유저 S1 → assets/bg_forest.png) */
+  const st = stageInfo(state.stage);
+  const zone = ZONES[clamp(st.zone, 0, ZONES.length - 1)];
+  const bg = IMG[zone && zone.bg ? zone.bg : 'bg_forest'];
+  if(bg && bg.complete && bg.naturalWidth){
+    const k = Math.max(W / bg.naturalWidth, H / bg.naturalHeight);
+    const dw = bg.naturalWidth * k, dh = bg.naturalHeight * k;
+    g.drawImage(bg, Math.round((W - dw) / 2), Math.round((H - dh) * 0.62), Math.round(dw), Math.round(dh));
+  }
+  /* 밤빛 그라데이션 — 가운데 캐릭터 자리는 덜 어둡게, 상·하단 글자 주변은 어둡게 */
+  const veil = g.createLinearGradient(0, 0, 0, H);
+  veil.addColorStop(0, 'rgba(4,6,14,.80)');
+  veil.addColorStop(0.19, 'rgba(5,8,18,.44)');
+  veil.addColorStop(0.46, 'rgba(5,8,18,.28)');
+  veil.addColorStop(0.68, 'rgba(4,6,12,.44)');
+  veil.addColorStop(1, 'rgba(3,5,10,.90)');
+  g.fillStyle = veil;
+  g.fillRect(0, 0, W, H);
+  /* 옅은 밤빛(푸른 기) — 낮 배경을 저녁 캠프 분위기로 가라앉힌다 */
+  g.fillStyle = 'rgba(16,22,52,.20)';
+  g.fillRect(0, 0, W, H);
+  const vig = g.createRadialGradient(W / 2, H * 0.5, Math.min(W, H) * 0.32, W / 2, H * 0.5, Math.max(W, H) * 0.72);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(2,3,8,.64)');
+  g.fillStyle = vig;
+  g.fillRect(0, 0, W, H);
+  /* 불티 — 캐릭터 뒤 레이어 */
+  drawTitleEmbers(t);
+  const lay = TITLE.layout;
+  TITLE.parts = [];
+  if(!lay || !lay.ids.length){ TITLE.drawn = 0; TITLE.frame++; return; }
+  /* 모닥불처럼 은은한 따뜻한 바닥 광 */
+  const gr = Math.max(lay.span * 0.62, lay.charH * 2.2);
+  const wg = g.createRadialGradient(lay.cx, lay.groundY, 2, lay.cx, lay.groundY, gr);
+  wg.addColorStop(0, 'rgba(255,178,86,.16)');
+  wg.addColorStop(0.55, 'rgba(255,150,60,.07)');
+  wg.addColorStop(1, 'rgba(255,150,60,0)');
+  g.fillStyle = wg;
+  g.fillRect(0, Math.max(0, lay.groundY - gr * 0.9), W, Math.min(H, gr * 1.6));
+  /* 발밑 그림자 */
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,.44)';
+  for(let i = 0; i < lay.ids.length; i++){
+    g.beginPath();
+    g.ellipse(lay.xs[i], lay.groundY + 1, lay.ws[i] * 0.36, Math.max(2.5, lay.hs[i] * 0.075), 0, 0, 6.283);
+    g.fill();
+  }
+  g.restore();
+  /* 원정대 대기 — 가볍게 숨 쉬는(breathing) 애니메이션. 발 위치(groundY)는 고정, 몸통만 미세하게 오르내림 */
+  let drawn = 0;
+  for(let i = 0; i < lay.ids.length; i++){
+    const id = lay.ids[i];
+    const m = MERC[id];
+    const im = m ? IMG[m.sprite] : null;
+    if(!im || !im.complete || !im.naturalWidth) continue;
+    const w = lay.ws[i], h = lay.hs[i], x = lay.xs[i], y = lay.groundY;
+    const s = Math.sin(t * 2.35 + i * 1.35);
+    const bob = s * Math.max(0.6, h * 0.013);
+    g.save();
+    g.translate(x, y);
+    g.scale(1 - s * 0.018, 1 + s * 0.032);
+    g.translate(-x, -y);
+    g.drawImage(im, Math.round(x - w / 2), Math.round(y - h + bob), w, h);
+    g.restore();
+    TITLE.parts.push({ id, cx: x, w, h, footY: y, top: Math.round((y - h + bob) * 10) / 10 });
+    drawn++;
+  }
+  TITLE.drawn = drawn;
+  TITLE.frame++;
+}
+function titleFrameLoop(ts){
+  const scr = titleEl();
+  if(rt.titleOpen && scr){
+    if(scr.clientWidth !== TITLE.w || scr.clientHeight !== TITLE.h) resizeTitle();
+    const dt = Math.min(0.06, Math.max(0, ts - (TITLE.last || ts)) / 1000);
+    TITLE.last = ts;
+    TITLE.t += dt;
+    try{ drawTitle(TITLE.t); }catch(e){ if(TITLE.errors.length < 20) TITLE.errors.push(String(e && e.message || e)); }
+  } else {
+    TITLE.last = ts;
+  }
+  requestAnimationFrame(titleFrameLoop);
+}
+function showTitle(){
+  const scr = titleEl();
+  if(!scr) return false;
+  if(TITLE.hideTimer){ clearTimeout(TITLE.hideTimer); TITLE.hideTimer = null; }
+  rt.titleOpen = true; rt.titleClosing = false;
+  if(rt.modalKind === 'dev') closeModal();
+  scr.classList.remove('hidden', 'closing');
+  scr.removeAttribute('aria-hidden');
+  titleUpdateUi();
+  resizeTitle();
+  TITLE.last = 0;
+  return true;
+}
+function hideTitle(after){
+  const scr = titleEl();
+  if(!scr){ if(typeof after === 'function') after(); return false; }
+  if(TITLE.hideTimer){ clearTimeout(TITLE.hideTimer); TITLE.hideTimer = null; }
+  rt.titleOpen = false; rt.titleClosing = true;
+  scr.classList.add('closing');
+  scr.setAttribute('aria-hidden', 'true');
+  TITLE.hideTimer = setTimeout(() => {
+    scr.classList.add('hidden');
+    scr.classList.remove('closing');
+    rt.titleClosing = false;
+    TITLE.hideTimer = null;
+    if(typeof after === 'function') after();
+  }, 440);
+  return true;
+}
+function titleAct(act){
+  if(!rt.titleOpen) return;
+  if(act === 'start'){
+    sfx('click');
+    bgmUnlock();                     // 첫 클릭에서 BGM 잠금 해제 → 마을 테마가 자연스럽게 시작
+    hideTitle();
+    return;
+  }
+  if(act === 'codex'){
+    sfx('click');
+    hideTitle(() => {
+      rt.codexOpen = true;           // 편성·보급 모달의 📖 도감 수집을 펼친 상태로 연다
+      openModal('roster');
+      const mb = document.getElementById('modal-body');
+      const box = mb && mb.querySelector('.codex-box');
+      if(mb && box){
+        const top = box.getBoundingClientRect().top - mb.getBoundingClientRect().top + mb.scrollTop;
+        mb.scrollTop = Math.max(0, Math.round(top - 6));
+      }
+    });
+    return;
+  }
+  if(act === 'sound'){
+    const on = !titleSoundOn();
+    if(!on) sfx('click');            // 끄기 직전 클릭음 재생
+    state.sound = on;
+    if(state.settings) state.settings.bgm = on;
+    saveState();
+    if(on){ ensureAudio(); bgmUnlock(); }
+    bgmApplyVolume();
+    bgmSync();
+    titleUpdateUi();
+    if(on) sfx('up');
+    toast(on ? '🔊 소리 ON' : '🔇 소리 OFF');
+    return;
+  }
+}
+function titleInfo(){
+  const f = titleEl();
+  let frameEl = null, canvas = null;
+  if(f){
+    const r = f.getBoundingClientRect();
+    frameEl = {
+      left: Math.round(r.left * 10) / 10, top: Math.round(r.top * 10) / 10,
+      right: Math.round(r.right * 10) / 10, bottom: Math.round(r.bottom * 10) / 10,
+      scrollW: f.scrollWidth, clientW: f.clientWidth, scrollH: f.scrollHeight, clientH: f.clientHeight,
+    };
+    const c = document.getElementById('title-canvas');
+    if(c){
+      const cr = c.getBoundingClientRect();
+      canvas = { w: c.width, h: c.height, cssW: Math.round(cr.width), cssH: Math.round(cr.height) };
+    }
+  }
+  return {
+    open: !!rt.titleOpen, closing: !!rt.titleClosing,
+    w: TITLE.w, h: TITLE.h, dpr: TITLE.dpr, t: Math.round(TITLE.t * 1000) / 1000,
+    drawn: TITLE.drawn, frames: TITLE.frame, errors: TITLE.errors.slice(),
+    parts: JSON.parse(JSON.stringify(TITLE.parts)),
+    layout: TITLE.layout ? JSON.parse(JSON.stringify(TITLE.layout)) : null,
+    hasProgress: titleHasProgress(), mainLabel: titleMainLabel(), soundOn: titleSoundOn(),
+    frameEl, canvas,
+  };
+}
+(function initTitle(){
+  const scr = titleEl();
+  if(!scr) return;
+  TITLE.cv = document.getElementById('title-canvas');
+  if(TITLE.cv) TITLE.ctx = TITLE.cv.getContext('2d');
+  scr.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-title-act]');
+    if(!b) return;
+    titleAct(b.dataset.titleAct);
+  });
+  if(window.ResizeObserver){
+    try{ new ResizeObserver(() => { if(rt.titleOpen) resizeTitle(); }).observe(scr); }catch(e){}
+  }
+  window.addEventListener('resize', () => { if(rt.titleOpen) resizeTitle(); });
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+    try{ document.fonts.ready.then(() => { if(rt.titleOpen) resizeTitle(); }); }catch(e){}
+  }
+  showTitle();
+  requestAnimationFrame(titleFrameLoop);
+})();
+
 /* 검증용 읽기 전용 핸들 */
 window.__BOA__ = {
   get state(){ return state; },
+  get titleOpen(){ return !!rt.titleOpen; }, get titleInfo(){ return titleInfo(); },
+  get titleLayout(){ return TITLE.layout ? JSON.parse(JSON.stringify(TITLE.layout)) : null; },
+  titleHasProgress, titleMainLabel, titleSoundOn, showTitle, hideTitle, titleAct,
   rt, canDepart, totalWeight, capacity, foodWeight, departMorale, partyPower,
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, GACHA_RATE_ORDER, GACHA_SOFT_STEP, GACHA_SOFT_CAP, GACHA_HARD_FROM, GACHA_PITY_MAX, gachaSoftBonus, gachaSsrChance, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER, STAGE_MULT, ZONE_GOLD,
