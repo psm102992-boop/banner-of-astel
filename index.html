@@ -49,20 +49,21 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 }
 
 /* ───────── HUD ───────── */
-#hud{flex:none;padding:6px 10px 5px;display:flex;flex-direction:column;gap:4px;
+#hud{flex:none;width:100%;max-width:100%;overflow:hidden;padding:6px 10px 5px;display:flex;flex-direction:column;gap:4px;
   background:linear-gradient(180deg,#2c1f17 0%,#1b130f 100%);border-bottom:2px solid var(--border);
   box-shadow:0 2px 0 rgba(0,0,0,.6);z-index:3;}
-.hud-row{display:flex;gap:5px;align-items:center;min-width:0;}
+.hud-row{display:flex;gap:4px;align-items:center;min-width:0;width:100%;overflow:hidden;}
 .hud-cell{display:flex;align-items:center;gap:3px;height:26px;padding:0 7px;font-size:11px;line-height:1;
   background:#150e0a;border:1px solid var(--border);border-radius:5px;white-space:nowrap;min-width:0;}
-.hud-cell .ico{font-size:12px;}
+.hud-cell .ico{font-size:12px;flex:none;}
+.hud-cell.gold{flex:none;}
 .hud-cell.gold b{color:var(--brass-hi);font-weight:700;}
 .hud-cell.gold small{color:var(--sub);font-size:9px;}
-.hud-cell.food{flex:1 1 auto;min-width:0;overflow:hidden;}
-.hud-cell.food #hud-food{overflow:hidden;text-overflow:ellipsis;}
+.hud-cell.food{flex:1 1 0;min-width:0;overflow:hidden;}
+.hud-cell.food #hud-food{overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .hud-cell.weight{gap:4px;flex:none;}
 #hud-weight{font-weight:700;}
-.hud-cell.weight .mini-gauge{width:26px;height:6px;background:#0a0706;border-radius:3px;overflow:hidden;border:1px solid #000;}
+.hud-cell.weight .mini-gauge{width:24px;height:6px;background:#0a0706;border-radius:3px;overflow:hidden;border:1px solid #000;flex:none;}
 .hud-cell.weight .mini-gauge i{display:block;height:100%;width:0%;background:var(--green);transition:width .2s,background .2s;}
 .hud-cell.weight.warn #hud-weight{color:var(--brass-hi);}
 .hud-cell.weight.over #hud-weight{color:#F07A6A;}
@@ -589,19 +590,24 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 @media (min-width:560px) and (min-height:741px){
   #viewport{max-height:46dvh;}
 }
-/* 📱 좁은 화면(≤430px) — 상단 두 줄(자원칩 · 사기/전투력 · 저장시각 · 버튼 4개)이 한 줄에 들어오고
-   우측에 안쪽 여백을 남기도록 폰트·패딩·간격을 살짝만 축소 (운영자 🛠️ 버튼 포함 기준) */
-@media (max-width:430px){
-  .hud-row{gap:4px;}
-  .hud-row .hud-cell{padding:0 5px;gap:2px;font-size:10.5px;}
-  .hud-cell .ico{font-size:11px;}
-  .hud-cell.weight .mini-gauge{width:18px;}
-  .hud-sub{gap:4px;}
-  #hud-morale{font-size:9.5px;}
-  #save-status{font-size:9px;}
-  .hud-btns{gap:4px;}
-  .chip-btn{height:26px;min-width:0;padding:0 6px;font-size:10px;}
-  #btn-speed{min-width:34px;}
+/* 📱 Galmuri11 픽셀 폰트 실기기 폭까지 여유 확보 (≤520px — 폴드 접음·일반 폰 전부 포함) */
+@media (max-width:520px){
+  #hud{padding:5px 8px 4px;}
+  .hud-row{gap:3px;}
+  .hud-row .hud-cell{padding:0 5px;gap:2px;font-size:9.5px;}
+  .hud-cell .ico{font-size:10.5px;}
+  .hud-cell.weight .mini-gauge{width:14px;}
+  .hud-sub{gap:3px;}
+  #hud-morale{font-size:8.5px;}
+  #save-status{font-size:8px;}
+  .hud-btns{gap:3px;}
+  .chip-btn{height:25px;min-width:0;padding:0 5px;font-size:9px;}
+  #btn-speed{min-width:30px;}
+  #turnbar{gap:3px;padding:3px 8px 4px;}
+  #tb-gauges{gap:3px;}
+  .gauge .g-bar{width:18px;}
+  .gauge b{font-size:8.5px;}
+  #btn-auto,#btn-repeat{height:21px;padding:0 4.5px;font-size:8.5px;}
 }
 @media (max-width:350px){
   .hud-row{gap:3px;}
