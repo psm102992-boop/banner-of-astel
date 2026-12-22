@@ -2603,18 +2603,50 @@ function drawAllyAura(cx, baseY, h, w, star, t, seed, R, leg){
       ctx.lineWidth = AURA.ringW;
       ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
     } else if(star === 4){
+      // ★4: 은은한 금빛 등 뒤 후광 (몸통 안쪽 반경으로 제한해 겹침 방지)
+      const gr = Math.max(4, Math.min(rx * 1.1, h * 0.48));
+      const gy = baseY - h * 0.46;
+      const g = ctx.createRadialGradient(px(cx), px(gy), 1, px(cx), px(gy), gr);
+      const ga = 0.12 + 0.06 * pulse;
+      g.addColorStop(0, 'rgba(255,222,128,' + ga.toFixed(3) + ')');
+      g.addColorStop(0.55, 'rgba(238,192,92,' + (ga * 0.45).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(238,192,92,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(px(cx), px(gy), gr * 0.88, gr * 1.12, 0, 0, 6.283); ctx.fill();
       const a = AURA.r4[0] + (AURA.r4[1] - AURA.r4[0]) * pulse;
       ctx.strokeStyle = 'rgba(236,200,120,' + a.toFixed(3) + ')';
       ctx.lineWidth = AURA.ringW;
       ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
       drawAuraMotes(cx, baseY, h, rx, t, seed, 2 + (seed % 2));
     } else {
+      // ★5+: 디아2풍 희미한 황금 후광 + 잔잔한 기류 + 양옆 작은 청백 구체 2개 (옆 동료 침범 0)
+      const gr = Math.max(5, Math.min(rx * 1.12, h * 0.54));
+      const gy = baseY - h * 0.46;
+      const g = ctx.createRadialGradient(px(cx), px(gy), 1, px(cx), px(gy), gr * 1.15);
+      const ga = 0.17 + 0.07 * pulse;
+      g.addColorStop(0, 'rgba(255,232,150,' + ga.toFixed(3) + ')');
+      g.addColorStop(0.45, 'rgba(244,198,96,' + (ga * 0.58).toFixed(3) + ')');
+      g.addColorStop(0.82, 'rgba(220,164,66,' + (ga * 0.22).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(220,164,66,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(px(cx), px(gy), gr * 0.92, gr * 1.22, 0, 0, 6.283); ctx.fill();
+      // 잔잔하게 감도는 금빛 빛줄기 2가닥 (rx 안쪽 제한)
+      const rot = t * AURA.rot + seed * 0.9;
+      ctx.strokeStyle = 'rgba(255,236,178,' + (0.20 + 0.12 * pulse).toFixed(3) + ')';
+      ctx.lineWidth = 0.75;
+      for(let k = 0; k < 2; k++){
+        const ph = t * 0.9 + k * 3.1415 + seed;
+        const wx = rx * 0.74;
+        const wy = baseY - h * (0.26 + 0.22 * (k === 0 ? 1 : 0.75)) + Math.sin(ph) * 1.8;
+        ctx.beginPath();
+        ctx.ellipse(px(cx), px(wy), wx, wx * 0.32, (k === 0 ? -0.18 : 0.18), ph * 0.4, ph * 0.4 + 2.0);
+        ctx.stroke();
+      }
+      // 발밑 금빛 룬 원
       const a = AURA.r5[0] + (AURA.r5[1] - AURA.r5[0]) * pulse;
       ctx.strokeStyle = 'rgba(244,212,134,' + a.toFixed(3) + ')';
       ctx.lineWidth = AURA.ringW;
       ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
-      // 느리게 회전하는 룬 눈금 — 밝은 호 3조각 + 작은 룬 점 6개
-      const rot = t * AURA.rot + seed * 0.9;
       ctx.strokeStyle = 'rgba(255,230,160,' + Math.min(AURA.r5[1], a + 0.08).toFixed(3) + ')';
       ctx.lineWidth = AURA.ringW;
       for(let k = 0; k < 3; k++){
@@ -2625,6 +2657,22 @@ function drawAllyAura(cx, baseY, h, w, star, t, seed, R, leg){
       for(let k = 0; k < 6; k++){
         const an = -rot * 0.8 + k * 1.047;
         ctx.fillRect(px(cx + Math.cos(an) * rx), px(baseY + Math.sin(an) * ry), 1, 1);
+      }
+      // 양옆 희미한 청백 구체 2개 (반경 ±rx*0.84 이내로 제한, 겹침 0)
+      if(rx >= 5.5){
+        for(let side = 0; side < 2; side++){
+          const ph = t * 1.05 + side * 3.1415 + seed * 0.7;
+          const ox = cx + Math.cos(ph) * rx * 0.82;
+          const oy = baseY - h * 0.32 + Math.sin(ph) * 2.4;
+          const og = ctx.createRadialGradient(px(ox), px(oy), 0.2, px(ox), px(oy), 2.8);
+          og.addColorStop(0, 'rgba(210,238,255,0.52)');
+          og.addColorStop(0.5, 'rgba(110,186,255,0.22)');
+          og.addColorStop(1, 'rgba(110,186,255,0)');
+          ctx.fillStyle = og;
+          ctx.beginPath(); ctx.arc(px(ox), px(oy), 2.8, 0, 6.283); ctx.fill();
+          ctx.fillStyle = 'rgba(232,248,255,0.68)';
+          ctx.fillRect(px(ox) - 0.5, px(oy) - 0.5, 1, 1);
+        }
       }
       drawAuraMotes(cx, baseY, h, rx, t, seed, 3 + (seed % 2));
     }
