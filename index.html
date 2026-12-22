@@ -90,31 +90,38 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   background:rgba(16,12,10,.6);border:1px solid rgba(77,74,82,.7);color:var(--brass-hi);pointer-events:none;}
 #viewport.battle #vp-zone{display:none;}
 
-/* 턴 순서 바 · 횃불/사기 게이지 */
-#turnbar{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:3px;padding:5px 6px 6px;
-  background:linear-gradient(180deg,rgba(10,8,8,.46) 0%,rgba(10,8,8,.24) 62%,rgba(10,8,8,0) 100%);
+/* 턴 순서 바 · 횃불/사기 게이지 (단일 상단 행으로 올려 적 머리·예고 배지 겹침 방지) */
+#turnbar{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px 5px;
+  background:linear-gradient(180deg,rgba(10,8,8,.56) 0%,rgba(10,8,8,.22) 72%,rgba(10,8,8,0) 100%);
   pointer-events:none;z-index:4;}
-#tb-order{display:flex;gap:3px;align-items:center;height:32px;}
-.tb-slot{position:relative;width:27px;height:30px;flex:none;border-radius:4px;overflow:hidden;
+#tb-order{display:flex;gap:3px;align-items:center;height:30px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;}
+#tb-order::-webkit-scrollbar{display:none;}
+.tb-slot{position:relative;width:24px;height:27px;flex:none;border-radius:4px;overflow:hidden;
   background:linear-gradient(180deg,#33251d,#161010);border:1.5px solid #4d4a52;opacity:.72;}
-.tb-slot img{position:absolute;left:50%;top:1px;height:40px;width:auto;max-width:none;transform:translateX(-50%);
+.tb-slot img{position:absolute;left:50%;top:1px;height:36px;width:auto;max-width:none;transform:translateX(-50%);
   image-rendering:pixelated;}
 .tb-slot.enemy{border-color:#7d3a34;background:linear-gradient(180deg,#3a1c1a,#170e0e);}
-.tb-slot.now{width:34px;height:34px;opacity:1;border-color:var(--brass-hi);
+.tb-slot.now{width:29px;height:29px;opacity:1;border-color:var(--brass-hi);
   box-shadow:0 0 10px rgba(230,195,106,.65), inset 0 0 6px rgba(230,195,106,.35);}
 .tb-slot.now.enemy{border-color:#E0363F;box-shadow:0 0 10px rgba(224,54,63,.7), inset 0 0 6px rgba(224,54,63,.4);}
 .tb-slot.dead{opacity:.25;filter:grayscale(1);}
 .tb-arrow{font-size:8px;color:#6b5a48;flex:none;}
-#tb-gauges{display:flex;gap:6px;align-items:center;justify-content:flex-end;}
-.gauge{display:flex;align-items:center;gap:3px;font-size:9px;color:var(--sub);}
-.gauge .g-ico{font-size:10px;line-height:1;}
-.gauge .g-bar{width:44px;height:5px;background:#0a0706;border:1px solid #000;border-radius:3px;overflow:hidden;}
+#tb-gauges{display:flex;gap:5px;align-items:center;justify-content:flex-end;flex:none;}
+.gauge{display:flex;align-items:center;gap:2px;font-size:9px;color:var(--sub);}
+.gauge .g-ico{font-size:9.5px;line-height:1;}
+.gauge .g-bar{width:34px;height:5px;background:#0a0706;border:1px solid #000;border-radius:3px;overflow:hidden;}
 .gauge .g-bar i{display:block;height:100%;width:100%;transition:width .3s,background .3s;}
 .gauge.torch .g-bar i{background:linear-gradient(90deg,#8a3d12,#F28C28,#FFD27A);}
 .gauge.morale .g-bar i{background:linear-gradient(90deg,#3f7a45,#8FD496);}
-.gauge b{font-size:9.5px;color:var(--brass-hi);font-weight:700;}
-#btn-auto,#btn-repeat{pointer-events:auto;height:22px;padding:0 8px;font-size:10px;font-weight:700;border-radius:4px;
+.gauge b{font-size:9px;color:var(--brass-hi);font-weight:700;}
+#btn-auto,#btn-repeat{pointer-events:auto;height:22px;padding:0 7px;font-size:10px;font-weight:700;border-radius:4px;
   border:1px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#241a15);color:var(--sub);white-space:nowrap;}
+@media (max-width:460px){
+  #turnbar{gap:4px;padding:3px 5px 4px;}
+  #tb-gauges{gap:4px;}
+  .gauge .g-bar{width:24px;}
+  #btn-auto,#btn-repeat{height:21px;padding:0 5px;font-size:9.5px;}
+}
 #btn-auto.on{color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A);border-color:#6b4a17;
   box-shadow:0 0 8px rgba(230,195,106,.5);}
 /* 🔁 스테이지 반복 — ⚡ 자동 공격(#btn-auto)과 역할이 다른 별도 버튼. 클리어 후 같은 스테이지 재도전 설정 */
