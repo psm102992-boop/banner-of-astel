@@ -78,7 +78,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 #btn-speed{min-width:46px;font-weight:700;color:var(--brass-hi);}
 
 /* ───────── Viewport ───────── */
-#viewport{position:relative;flex:2 1 0;min-height:140px;max-height:44dvh;overflow:hidden;background:#0b0a10;cursor:default;}
+#viewport{position:relative;flex:1 1 auto;min-height:220px;max-height:none;overflow:hidden;background:#0b0a10;cursor:default;}
 #viewport.selecting{cursor:crosshair;}
 #stage-canvas{position:absolute;left:0;top:0;display:block;}
 
@@ -139,7 +139,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 @keyframes ribbonIn{0%{transform:scale(.65);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
 
 /* ───────── Bottom panel ───────── */
-#panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;
+#panel{flex:0 0 auto;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;
   padding:4px 0 max(6px, env(safe-area-inset-bottom, 6px));
   background:linear-gradient(180deg,#1e1612 0%,#120e0c 100%);border-top:2px solid rgba(201,151,58,.35);}
 #party-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 6px;flex:none;}
@@ -225,11 +225,11 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .bs-chip.bs-burn{color:#FFB067;border-color:rgba(242,140,40,.55);background:rgba(242,140,40,.12);}
 .bs-chip.bs-plague{color:#B4CF78;border-color:rgba(122,154,61,.6);background:rgba(122,154,61,.14);}
 .bs-chip.bs-buff{color:#FFE08A;border-color:rgba(230,195,106,.55);background:rgba(230,195,106,.12);}
-#log-box{flex:0 0 46px;min-height:36px;margin:0 6px;padding:3px 7px;display:flex;flex-direction:column;justify-content:flex-end;
+#log-box{flex:0 0 54px;min-height:44px;margin:0 6px;padding:3px 7px;display:flex;flex-direction:column;justify-content:flex-end;
   background:#120d0b;border:1px solid var(--border);border-radius:6px;overflow-x:hidden;overflow-y:auto;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);}
-/* 전투 중에는 전황 요약 바 + 로그 창이 남는 세로 공간을 채운다(하단 메뉴 위 빈 여백 0) */
-#panel.battle #log-box{flex:1 1 auto;min-height:76px;max-height:none;display:block;}
+/* 전투 중에도 로그 창을 컴팩트한 4줄(20줄 스크롤)로 유지해 게임 화면(#viewport)을 크게 확보 */
+#panel.battle #log-box{flex:0 0 68px;min-height:58px;max-height:76px;display:block;}
 #menu-row{margin-top:auto;}
 .log-line{font-size:10px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;}
 .log-line.sys{color:var(--brass-hi);} .log-line.good{color:var(--green-hi);} .log-line.bad{color:#F07A6A;}
