@@ -2630,49 +2630,22 @@ function drawAllyAura(cx, baseY, h, w, star, t, seed, R, leg){
       g.addColorStop(1, 'rgba(214,136,28,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.ellipse(px(cx), px(gy), gr * 0.94, gr * 1.24, 0, 0, 6.283); ctx.fill();
-      // 잔잔하게 감도는 금빛 빛줄기 2가닥 (rx 안쪽 제한)
-      const rot = t * AURA.rot + seed * 0.9;
-      ctx.strokeStyle = 'rgba(255,244,188,' + (0.46 + 0.20 * pulse).toFixed(3) + ')';
-      ctx.lineWidth = 1.05;
-      for(let k = 0; k < 2; k++){
-        const ph = t * 0.9 + k * 3.1415 + seed;
-        const wx = rx * 0.78;
-        const wy = baseY - h * (0.26 + 0.22 * (k === 0 ? 1 : 0.75)) + Math.sin(ph) * 1.8;
-        ctx.beginPath();
-        ctx.ellipse(px(cx), px(wy), wx, wx * 0.34, (k === 0 ? -0.18 : 0.18), ph * 0.4, ph * 0.4 + 2.2);
-        ctx.stroke();
-      }
-      // 발밑 금빛 룬 원
+      // 발밑 금빛 룬 원 (과한 청백 구체·빛줄기 제거 → 깔끔하고 담백한 황금 후광 + 룬 링)
       const a = AURA.r5[0] + (AURA.r5[1] - AURA.r5[0]) * pulse;
-      ctx.strokeStyle = 'rgba(248,214,120,' + Math.min(0.82, a + 0.2).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(248,214,120,' + Math.min(0.82, a + 0.18).toFixed(3) + ')';
       ctx.lineWidth = AURA.ringW + 0.2;
       ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, 0, 6.283); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,238,168,' + Math.min(0.9, a + 0.28).toFixed(3) + ')';
-      ctx.lineWidth = AURA.ringW + 0.2;
+      const rot = t * AURA.rot + seed * 0.9;
+      ctx.strokeStyle = 'rgba(255,238,168,' + Math.min(0.88, a + 0.24).toFixed(3) + ')';
+      ctx.lineWidth = AURA.ringW + 0.15;
       for(let k = 0; k < 3; k++){
         const a0 = rot + k * 2.094;
         ctx.beginPath(); ctx.ellipse(px(cx), px(baseY), rx, ry, 0, a0, a0 + 0.62); ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(255,232,150,' + (0.50 + 0.20 * pulse).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(255,232,150,' + (0.48 + 0.18 * pulse).toFixed(3) + ')';
       for(let k = 0; k < 6; k++){
         const an = -rot * 0.8 + k * 1.047;
         ctx.fillRect(px(cx + Math.cos(an) * rx), px(baseY + Math.sin(an) * ry), 1.2, 1.2);
-      }
-      // 양옆 청백 구체 2개 (반경 ±rx*0.84 이내로 제한, 겹침 0)
-      if(rx >= 5){
-        for(let side = 0; side < 2; side++){
-          const ph = t * 1.05 + side * 3.1415 + seed * 0.7;
-          const ox = cx + Math.cos(ph) * rx * 0.82;
-          const oy = baseY - h * 0.32 + Math.sin(ph) * 2.4;
-          const og = ctx.createRadialGradient(px(ox), px(oy), 0.3, px(ox), px(oy), 3.6);
-          og.addColorStop(0, 'rgba(220,244,255,0.88)');
-          og.addColorStop(0.5, 'rgba(92,178,255,0.44)');
-          og.addColorStop(1, 'rgba(92,178,255,0)');
-          ctx.fillStyle = og;
-          ctx.beginPath(); ctx.arc(px(ox), px(oy), 3.6, 0, 6.283); ctx.fill();
-          ctx.fillStyle = 'rgba(240,252,255,0.95)';
-          ctx.fillRect(px(ox) - 0.7, px(oy) - 0.7, 1.4, 1.4);
-        }
       }
       drawAuraMotes(cx, baseY, h, rx, t, seed, 3 + (seed % 2));
     }
