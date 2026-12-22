@@ -1046,10 +1046,118 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
 .bs-chip.bs-xm-open{color:#FFE9A8;border-color:rgba(255,196,84,.8);background:rgba(255,196,84,.18);}
 .bs-chip.bs-xm-guard{color:#CFE3FF;border-color:rgba(130,180,255,.75);background:rgba(120,170,255,.16);}
 .bs-chip.bs-xm-counter{color:#FFD0CB;border-color:rgba(224,54,63,.75);background:rgba(224,54,63,.2);}
+
+/* ⚠ 보스 출현 경고 — 붉은 비네팅·번쩍임 + WARNING · 보스 이름 중앙 배너 (스크롤/넘침 0 · pointer-events 0) */
+#boss-warning{position:absolute;inset:0;z-index:24;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;}
+#boss-warning .bw-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 42%, rgba(190,20,30,.58) 100%);animation:bwVig var(--bw-dur,500ms) ease-out forwards;}
+#boss-warning .bw-flash{position:absolute;inset:0;background:rgba(224,40,50,.30);animation:bwFlash var(--bw-dur,500ms) ease-out forwards;}
+#boss-warning .bw-banner{position:relative;display:block;max-width:96%;padding:9px 18px;white-space:nowrap;
+  font-family:Hahmlet,'Galmuri11',serif;color:#FFE6D8;text-align:center;line-height:1.25;
+  background:linear-gradient(90deg,rgba(70,10,14,0),rgba(70,10,14,.92) 14%,rgba(40,6,8,.95) 50%,rgba(70,10,14,.92) 86%,rgba(70,10,14,0));
+  border-top:2px solid #E0363F;border-bottom:2px solid #E0363F;text-shadow:0 2px 0 #000, 0 0 14px rgba(224,54,63,.85);
+  animation:bwIn var(--bw-dur,500ms) ease-out forwards;}
+#boss-warning .bw-warn{display:inline;font-size:15px;font-weight:700;letter-spacing:2px;color:#FF7A6E;}
+#boss-warning .bw-sep{display:inline;margin:0 6px;font-size:13px;color:#FF9A8E;}
+#boss-warning .bw-name{display:inline;font-size:19px;font-weight:700;letter-spacing:.4px;}
+#boss-warning.shake-off .bw-vignette,#boss-warning.shake-off .bw-flash{display:none;}
+#boss-warning.shake-off .bw-banner{background:rgba(40,10,12,.72);border-radius:6px;text-shadow:0 1px 0 #000;}
+@keyframes bwIn{0%{transform:scaleX(.25) scaleY(.8);opacity:0}16%{transform:scale(1.04);opacity:1}76%{opacity:1}100%{opacity:0;transform:scale(1.04)}}
+@keyframes bwVig{0%{opacity:0}18%{opacity:1}62%{opacity:.85}100%{opacity:0}}
+@keyframes bwFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@media (max-width:350px){ #boss-warning .bw-warn{font-size:13px;letter-spacing:1.4px;} #boss-warning .bw-name{font-size:16px;} }
+
+/* 🪙 황금 보물 창고 — 하루 3회 골드 던전 (영지·스테이지 모달 상단 배너 + 모달) */
+.vault-banner{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 10px;margin-bottom:8px;
+  border-radius:9px;border:1.5px solid #E6C36A;
+  background:linear-gradient(135deg,#4a3410 0%,#2e2410 55%,#171208 100%);
+  box-shadow:0 0 12px rgba(230,195,106,.28), inset 0 1px 0 rgba(255,240,200,.18);}
+.vault-banner:active{transform:translateY(1px);}
+.vault-banner .xb-ico{font-size:24px;flex:none;filter:drop-shadow(0 0 5px rgba(255,220,120,.6));}
+.vault-banner .xb-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.vault-banner .xb-mid b{font-size:13px;color:#FFE9A8;letter-spacing:.2px;}
+.vault-banner .xb-mid small{font-size:9.5px;color:#E8DCC0;line-height:1.35;}
+.vault-banner .xb-go{flex:none;font-size:11px;font-weight:700;color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A);
+  padding:5px 8px;border-radius:6px;border:1px solid #6b4a17;}
+.vault-hero{padding:11px 12px;border-radius:10px;border:1.5px solid #E6C36A;margin-bottom:9px;
+  background:radial-gradient(circle at 18% 0%, rgba(255,235,170,.22), transparent 55%), linear-gradient(135deg,#4a3410,#2a200e 70%,#120e08);
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.15);}
+.vault-hero .xh-title{font-size:17px;font-weight:700;color:#FFE9A8;letter-spacing:.4px;margin-bottom:3px;}
+.vault-hero .xh-sub{font-size:10px;color:#E8DCC0;line-height:1.45;margin-bottom:7px;}
+.vault-hero .xh-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.vault-hero .xh-tag{font-size:9.5px;padding:3px 7px;border-radius:5px;background:rgba(20,14,6,.55);
+  border:1px solid rgba(230,195,106,.45);color:#F2E6C8;}
+.vault-hero .xh-tag b{color:#FFE9A8;}
+.vault-rule{padding:9px 10px;border-radius:8px;background:#150e0b;border:1px solid var(--border);
+  font-size:10.5px;color:var(--text);line-height:1.75;margin-bottom:8px;}
+.vault-rule b{color:var(--brass-hi);}
+.vault-last{margin-bottom:8px;padding:6px 9px;border-radius:7px;background:#150e0b;border:1px dashed #6b5230;
+  font-size:9.5px;color:var(--sub);line-height:1.45;}
+.vault-enter-btn{width:100%;height:50px;font-size:13.5px;margin-top:2px;}
+.vault-enter-btn:disabled{opacity:.55;filter:saturate(.6);}
+.vault-enter-btn small{display:block;font-size:10px;font-weight:400;opacity:.85;margin-top:1px;}
+/* 🪙 황금 보물 창고 결과 — 자동으로 닫히지 않고 OK(확인) 버튼으로만 닫힌다 */
+#vault-result{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(5,6,11,.8);}
+#vault-result .xr-card{background:linear-gradient(180deg,#3a2c12 0%,#1e160c 48%,#120e08 100%);}
+
+/* 🏆 원정 클리어 결과 — 다시 도전 / ▶ 다음 스테이지 / 마을 직접 선택 (자동으로 넘어가지 않음) */
+#clear-result{position:fixed;inset:0;z-index:66;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(5,6,11,.78);}
+.cr-card{width:min(100%,420px);max-height:94dvh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;
+  padding:14px 13px calc(13px + env(safe-area-inset-bottom,0px));border-radius:14px;text-align:center;
+  background:linear-gradient(180deg,#33221a 0%,#1c1410 48%,#120e0c 100%);
+  border:2px solid var(--brass);box-shadow:0 0 30px rgba(230,195,106,.38),0 12px 40px rgba(0,0,0,.75);}
+.cr-head{display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:700;color:#FFE9A8;letter-spacing:.3px;}
+.cr-head .cr-ico{font-size:20px;}
+.cr-stage{align-self:center;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid #6b5a3c;background:#221912;color:#E3D6B8;}
+.cr-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:3px;}
+.cr-btn{min-height:48px;padding:4px 6px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.25;
+  border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);}
+.cr-btn.next{grid-column:1 / -1;min-height:52px;font-size:13.5px;color:#241a12;
+  background:linear-gradient(180deg,#f0cf7a 0%,#C9973A 55%,#9a6f22 100%);border-color:#6b4a17;
+  box-shadow:inset 0 1px 0 rgba(255,245,210,.6), 0 2px 0 #3d2a0c, 0 0 12px rgba(201,151,58,.25);}
+.cr-btn:disabled{opacity:.45;filter:saturate(.4);}
+.cr-btn:active{transform:translateY(1px);}
+.cr-help{font-size:9px;color:var(--sub);line-height:1.4;}
+
+/* 🎯 초반 미니 미션 — 홈(info-box) 상단 스트립 + 모달 */
+.mission-strip{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:5px 7px;margin:0 0 5px;
+  border-radius:7px;border:1.5px solid rgba(230,195,106,.65);background:linear-gradient(180deg,#3a2c14,#211809);
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.14);white-space:nowrap;overflow:hidden;}
+.mission-strip:active{transform:translateY(1px);}
+.mission-strip .ms-ico{font-size:14px;flex:none;line-height:1;}
+.mission-strip .ms-mid{flex:1;min-width:0;display:flex;align-items:baseline;gap:5px;overflow:hidden;}
+.mission-strip .ms-mid b{font-size:10.5px;color:var(--brass-hi);flex:none;}
+.mission-strip .ms-mid span{font-size:8.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;}
+.mission-strip .ms-go{flex:none;font-size:9px;font-weight:700;color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A);
+  padding:2px 5px;border-radius:4px;border:1px solid #6b4a17;}
+.ms-head-note{font-size:10px;color:var(--sub);line-height:1.5;margin-bottom:6px;padding:7px 9px;border-radius:7px;
+  background:#150e0b;border:1px solid var(--border);}
+.ms-head-note b{color:var(--brass-hi);}
+.ms-progress{font-size:11px;font-weight:700;color:var(--brass-hi);margin-bottom:6px;}
+.ms-progress b{color:#FFE9A8;}
+.ms-list{display:flex;flex-direction:column;gap:5px;}
+.ms-row{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:8px;min-height:50px;
+  border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);}
+.ms-row.ready{border-color:var(--brass-hi);box-shadow:0 0 10px rgba(230,195,106,.24), inset 0 0 8px rgba(230,195,106,.06);}
+.ms-row.claimed{opacity:.62;}
+.ms-row .ms-ico{font-size:18px;flex:none;line-height:1;}
+.ms-row .ms-mid{flex:1;min-width:0;}
+.ms-row .ms-name{font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ms-row .ms-sub{font-size:9.5px;color:var(--sub);margin-top:2px;line-height:1.4;}
+.ms-row .ms-sub b{color:var(--brass-hi);}
+.ms-btn{flex:none;min-width:64px;min-height:40px;padding:3px 7px;border-radius:6px;font-size:10.5px;font-weight:700;
+  background:linear-gradient(180deg,#3a2a20,#231913);border:1.5px solid #6b5230;color:#8a7d70;}
+.ms-btn:not(:disabled){background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border-color:#6b4a17;color:#241a12;}
+.ms-btn:disabled{opacity:.55;filter:saturate(.4);}
+.ms-btn:active{transform:translateY(1px);}
+.ms-done{flex:none;font-size:9.5px;font-weight:700;color:var(--green-hi);white-space:nowrap;}
 </style>
 </head>
 <body>
 <div id="app">
+  <!-- ⚠ 보스 출현 경고 — 첫 조우 순간 붉은 비네팅·번쩍임 + WARNING · 보스 이름 중앙 배너 -->
+  <div id="boss-warning" class="hidden" role="alert" aria-live="assertive"></div>
   <header id="hud">
     <div class="hud-row">
       <div class="hud-cell gold"><span class="ico">🪙</span><b id="hud-gold">3,000</b><small>G</small></div>
@@ -1120,6 +1228,33 @@ button.cx-cell{font-family:inherit;padding:0;color:inherit;}
     <div class="xr-rows" id="xr-rows"></div>
     <button type="button" class="xr-ok" id="xr-ok">OK <small>(확인)</small></button>
     <div class="xr-help">OK를 눌러야 마을로 돌아갑니다 — 이 결과 화면은 자동으로 닫히지 않습니다.</div>
+  </div>
+</div>
+
+<!-- 🪙 황금 보물 창고 결과 — OK(확인) 버튼을 눌러야만 닫힌다 -->
+<div id="vault-result" class="hidden" role="dialog" aria-modal="true" aria-labelledby="vr-title">
+  <div class="xr-card">
+    <div class="xr-head"><span class="xr-ico">🪙</span><b id="vr-title">황금 보물 창고</b></div>
+    <div class="xr-diff" id="vr-diff"></div>
+    <div class="xr-result" id="vr-result"></div>
+    <div class="xr-rows" id="vr-rows"></div>
+    <button type="button" class="xr-ok" id="vr-ok">OK <small>(확인)</small></button>
+    <div class="xr-help">OK를 눌러야 마을로 돌아갑니다 — 이 결과 화면은 자동으로 닫히지 않습니다.</div>
+  </div>
+</div>
+
+<!-- 🏆 원정 클리어 결과 — 다시 도전 / ▶ 다음 스테이지 / 마을 직접 선택 (자동으로 넘어가지 않음) -->
+<div id="clear-result" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cr-title">
+  <div class="cr-card">
+    <div class="cr-head"><span class="cr-ico" id="cr-ico">🏆</span><b id="cr-title">원정 성공!</b></div>
+    <div class="cr-stage" id="cr-stage"></div>
+    <div class="xr-rows" id="cr-rows"></div>
+    <div class="cr-btns">
+      <button type="button" class="cr-btn next" id="cr-next" data-clear-act="next">▶ 다음 스테이지</button>
+      <button type="button" class="cr-btn" id="cr-retry" data-clear-act="retry">🔁 다시 도전</button>
+      <button type="button" class="cr-btn" id="cr-village" data-clear-act="village">🏠 마을</button>
+    </div>
+    <div class="cr-help">이 화면은 자동으로 넘어가지 않습니다 — 다음 행동을 직접 고르세요.</div>
   </div>
 </div>
 
@@ -1209,6 +1344,51 @@ function xmasLegendaryHit(pity, rnd, rate){
   return { hit, guarantee, rate: rr, nextPity: hit ? 0 : Math.min(XMAS.pity - 1, p + 1) };
 }
 
+/* ══════════════════════════════════════════════════════════
+   🪙 황금 보물 창고 — 하루 3회 골드 던전 (KST 자정 리셋 · 식량·횟불 소모 0)
+   · 1회 최대 지급 상한 <= 24,000G (인플레 방지): 하 2,500~4,000G · 중 6,000~10,000G · 상 14,000~22,000G
+   · 보스 전설 장비 직접 지급 금지 — 순수 골드 + 처치 시 일반 R/SR 장비 1개만
+   ══════════════════════════════════════════════════════════ */
+const VAULT = Object.freeze({
+  id: 'goldVault', name: '황금 보물 창고', daily: 3, turns: 5, mob: 'vault_golem',
+  maxGold: 24000, defaultDiff: 'normal',
+});
+/* 보상 구조: 기본 골드 = clamp(누적 딜 × perDmg, minGold~baseCap) · 처치 보너스 = killBonus · 1회 총액은 cap(<= maxGold) */
+const VAULT_DIFFS = Object.freeze({
+  easy:   Object.freeze({ key:'easy',   label:'하', name:'쉬움',   hpMult:0.55, atkMult:0.60, defMult:0.60, perDmg:0.5, minGold:2500,  baseCap:2800,  killBonus:1200, cap:4000,  recPower:1200,  killGear:'R'  }),
+  normal: Object.freeze({ key:'normal', label:'중', name:'보통',   hpMult:1.00, atkMult:1.00, defMult:1.00, perDmg:0.9, minGold:6000,  baseCap:7000,  killBonus:3000, cap:10000, recPower:9000,  killGear:'RS' }),
+  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.80, defMult:1.50, perDmg:1.5, minGold:14000, baseCap:14000, killBonus:8000, cap:22000, recPower:32000, killGear:'SR' }),
+});
+const VAULT_DIFF_ORDER = Object.freeze(['easy', 'normal', 'hard']);
+function vaultDiff(key){ return (key && VAULT_DIFFS[key]) || VAULT_DIFFS[VAULT.defaultDiff]; }
+function vaultDefault(){ return { date:'', used:0, diff: VAULT.defaultDiff }; }
+/* 보상 계산 (순수 함수 — 최대 상한 검증용) */
+function vaultReward(diffKey, dealt, killed){
+  const d = vaultDiff(diffKey);
+  const rawBase = Math.round(Math.max(0, Number(dealt) || 0) * d.perDmg);
+  const baseGold = Math.max(d.minGold, Math.min(d.baseCap, rawBase));
+  const minApplied = rawBase < d.minGold;
+  const capApplied = rawBase > d.baseCap;
+  const killBonus = killed ? d.killBonus : 0;
+  const totalGold = Math.min(VAULT.maxGold, Math.min(d.cap, baseGold + killBonus));
+  return { rawBase, baseGold, minApplied, capApplied, killBonus, totalGold, cap: d.cap };
+}
+function vaultRewardCapCheck(){
+  let worst = 0;
+  for(const k of VAULT_DIFF_ORDER){ worst = Math.max(worst, vaultReward(k, 1e12, true).totalGold); }
+  return worst;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ⚡ 초반 텐션 — 첫 출정 보너스 + 초반 미니 미션 4개 (수동 [받기])
+   ══════════════════════════════════════════════════════════ */
+const FIRST_CLEAR_BONUS_1_1 = 1800;   // 1-1 최초 1회 한정 — 뽑기 4회분 이상 추가 골드
+const MISSIONS = Object.freeze([
+  Object.freeze({ id:'pull',    icon:'🎲', name:'첫 뽑기',      desc:'주점에서 용병 1회 모집',    gold:600 }),
+  Object.freeze({ id:'clear12', icon:'🗺️', name:'1-2 클리어',    desc:'스테이지 1-2 클리어',       gold:400 }),
+  Object.freeze({ id:'upgrade', icon:'⚒️', name:'장비 +1 강화', desc:'장비 1개를 +1 이상 강화',    gold:400 }),
+  Object.freeze({ id:'synth',   icon:'⚗️', name:'첫 합성',      desc:'용병 또는 장비 1회 합성',    gold:500 }),
+]);
 
 const GRADE = {
   N:  { c:'#8A7B66', mult:1.00, maxStar:3, medal:2,  maxLv:20 },
@@ -1241,12 +1421,16 @@ function gachaSsrChance(pity){
 const UNION_IDS = ['baldur','aria','ignis','seraphina'];
 const UNION_COST = { gold:5000, medal:50 };   // 아스텔 중복 돌파 비용
 
-/* ⚗️ 세븐나이츠식 용병 조합 — ① 확정 사천왕 레시피 4종 / ② 등급 합성(진화) */
+/* ⚗️ 세븐나이츠식 용병 조합 — ① 확정 사천왕 레시피 4종 / ② 등급 합성(진화)
+   · 🪙 황금 보물 창고 골드 유입을 감안한 사천왕 조합 난이도 상향 (2026-12-22):
+     골드 ×3 (프레이야·세라피나 9,000G · 아리아·이그니스 15,000G) + 재료 최소 성급 조건
+     (공용 재료 오토·고든·그리프·하르트 ★3 · SR/SSR 재료 레온·몰록·벨라·카시안 ★2) — S3~S4 파밍으로 도달 가능한 목표감 선 */
+const COMBO_STAR_RULE = '재료 최소 성급 — 공용 재료(오토·고든·그리프·하르트) ★3 · SR/SSR 재료(레온·몰록·벨라·카시안) ★2';
 const COMBO_RECIPES = [
-  { result:'baldur',    mats:['otto','leon'],    gold:3000 },
-  { result:'aria',      mats:['griff','bella'],  gold:5000 },
-  { result:'ignis',     mats:['hart','cassian'], gold:5000 },
-  { result:'seraphina', mats:['gordon','moloch'], gold:3000 },
+  { result:'baldur',    mats:[{ id:'otto',   star:3 }, { id:'leon',    star:2 }], gold:9000  },
+  { result:'aria',      mats:[{ id:'griff',  star:3 }, { id:'bella',   star:2 }], gold:15000 },
+  { result:'ignis',     mats:[{ id:'hart',   star:3 }, { id:'cassian', star:2 }], gold:15000 },
+  { result:'seraphina', mats:[{ id:'gordon', star:3 }, { id:'moloch',  star:2 }], gold:9000  },
 ];
 const MERC_SYNTH = {
   N:  { next:'R',   gold:500  },
@@ -1582,6 +1766,7 @@ function upgradeGear(uid){
   const cost = gearUpgradeCost(it);
   if(state.gold < cost) return { ok:false, msg:'골드가 부족합니다. (' + fmt(cost) + 'G 필요)' };
   state.gold -= cost; it.lv++;
+  missionMark('upgrade');
   return { ok:true, cost, lv: it.lv };
 }
 function salvageGear(uid){
@@ -1755,35 +1940,45 @@ function ensurePartyAfterConsume(preferId){
   }
   return state.party.length > 0;
 }
-function comboReady(r){
-  return r.mats.every(id => !!state.owned[id]) && state.gold >= r.gold;
+/* 재료 최소 성급 조건 — 보유 중인 재료 용병의 ★가 요구 성급 이상인지 */
+function comboMatOk(m){
+  if(!m || !MERC[m.id]) return false;
+  const o = state.owned[m.id];
+  return !!o && (Number(o.star) || 1) >= (m.star || 1);
 }
-/* 확정 사천왕 조합 */
+function comboReady(r){
+  return r.mats.every(comboMatOk) && state.gold >= r.gold;
+}
+/* 확정 사천왕 조합 — 재료 최소 성급(★) + 골드 소요 · 재료는 각 1명(중복 보유분은 ★ 1개) 소모 */
 function comboRecipe(resultId){
   const rc = COMBO_RECIPES.find(r => r.result === resultId);
   if(!rc) return { ok:false, msg:'알 수 없는 조합입니다.' };
   if(rt.busy) return { ok:false, msg:'원정 중에는 조합할 수 없습니다.' };
   if(rt.pendingReveal) return { ok:false, msg:'모집 연출이 끝난 뒤 다시 시도하세요.' };
-  for(const id of rc.mats){
-    if(!state.owned[id]) return { ok:false, msg:`재료 용병 ${MERC[id].short}이(가) 부족합니다.` };
+  for(const mm of rc.mats){
+    const need = mm.star || 1;
+    const short = MERC[mm.id].short;
+    if(!state.owned[mm.id]) return { ok:false, msg:`재료 용병 ${short}이(가) 부족합니다. (★${need} 이상 필요)` };
+    if((Number(state.owned[mm.id].star) || 1) < need) return { ok:false, msg:`재료 용병 ${short}이(가) ★${need} 이상이어야 합니다. (현재 ★${state.owned[mm.id].star || 1})` };
   }
   if(state.gold < rc.gold) return { ok:false, msg:`골드가 부족합니다. (${fmt(rc.gold)}G 필요)` };
   state.gold -= rc.gold;
-  for(const id of rc.mats) consumeMercOne(id);
+  for(const mm of rc.mats) consumeMercOne(mm.id);
   const res = grantMerc(rc.result);
   res.uid = 'c' + Date.now().toString(36);
   ensurePartyAfterConsume(rc.result);
   rt.lastPull = { results: [res], revealed: true };
+  missionMark('synth');
   saveState(); updateHud(); renderPartyCards(); renderInfo();
   sfx('gachaSSR');
   const m = MERC[rc.result];
   const tag = res.isNew ? 'NEW' : res.starUp ? `★${res.starUp}` : `메달 +${res.medals}`;
-  const matsTxt = rc.mats.map(id => MERC[id].short).join(' + ');
+  const matsTxt = rc.mats.map(mm => MERC[mm.id].short + ' ★' + (mm.star || 1)).join(' + ');
   addLog(`[용병 조합] ${matsTxt} → ${m.name} (${tag})`, 'good');
   toast(`⚗️ [용병 조합] ${m.name} 획득! (${tag})`);
   refreshModal();
   showGachaFx('MASTER', () => { if(rt.modalKind === 'tavern') refreshModal(); });
-  return { ok:true, result: rc.result, res, used: rc.mats.slice(), cost: rc.gold };
+  return { ok:true, result: rc.result, res, used: rc.mats.map(mm => mm.id), cost: rc.gold };
 }
 /* 등급 합성 — 미출전(또는 여유) 같은 등급 2명 + 골드 → 상위 등급 랜덤 1명 */
 function gradeCopyList(grade){
@@ -1822,6 +2017,7 @@ function comboGrade(grade){
   res.uid = 's' + Date.now().toString(36);
   ensurePartyAfterConsume(outId);
   rt.lastPull = { results: [res], revealed: true };
+  missionMark('synth');
   saveState(); updateHud(); renderPartyCards(); renderInfo();
   sfx('gachaSR');
   const m = MERC[outId];
@@ -1864,6 +2060,7 @@ function synthGear(grade){
   const defId = pool[Math.floor(Math.random() * pool.length)];
   const got = grantGear(defId, 0);
   const gd = GEAR_DEFS[defId];
+  missionMark('synth');
   saveState(); updateHud(); renderPartyCards(); renderInfo();
   sfx('synth');
   const usedTxt = usedInfo.map(u => u.name + (u.lv ? ' +' + u.lv : '')).join(' + ');
@@ -1959,12 +2156,17 @@ const ENEMY = {
                       stat:{ plague:{ chance:0.4, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'frostorb', flightMs:250, launchMs:80, dur:0.46, tint:'110,225,250', fx:'staffGlow' } } },
   lich_boss:      { name:'대마법사 리치', tag:'대마법사 리치', sprite:'lich_boss', hp:4600, atk:178, def:84, spd:12, h:112, boss:true, fx:'soul',
                     stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
-                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:3, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
+                    /* 💀 4-5 대마법사 리치 — every 3 · 격노(체력 35% 이하) 시 enrageEvery 2 로 실제 스킬 주기 3턴 → 2턴 단축 (2026-12-22 복구) */
+                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
                       stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
   /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
                     skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
                       prof:{ style:'slam', dur:0.55, hitMs:200, elem:'slash' } } },
+  /* ── 🪙 황금 보물 창고 — 황금 수호 골렘 (기존 모르반 스프라이트 재사용 · 체력·공격력은 입장 시 파티 전투력·난이도로 보정) ── */
+  vault_golem:    { name:'황금 수호 골렘', tag:'수호 골렘', sprite:'morvan_boss', hp:1200, atk:70, def:30, spd:8, h:104, boss:true, fx:'earthCrush',
+                    skill:{ id:'goldSlam', name:'황금 망치 강타', icon:'🪙', intent:{ icon:'🪙', label:'망치 강타' }, every:3, mult:1.20, target:'one', fx:'earthCrush',
+                      prof:{ style:'slam', dur:0.60, hitMs:220, elem:'slash' } } },
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -1978,9 +2180,9 @@ function defaultState(){
     party: ['otto', 'gordon'],
     owned: { otto:{ lv:1, star:1, xp:0 }, gordon:{ lv:1, star:1, xp:0 } },
     pity: 0, pulls: 0, medals: 0,
-    sound: true, speed: 1, auto: false,          // auto: ⚡ 던전 안 전투 자동 공격 토글
+    sound: true, speed: 2, auto: false,          // ⚡ 신규 유저 기본 배속 2x (기존 저장된 배속 값은 sanitize에서 그대로 유지)
     repeat: false, autoTarget: 0, autoDone: 0, autoGold: 0,   // repeat: 🔁 클리어 후 같은 스테이지 연속 반복(별개 개념)
-    settings: { vol: 100, res: 2, shake: true, speed: 1, bgm: true },
+    settings: { vol: 100, res: 2, shake: true, speed: 2, bgm: true },
     stage: '1-1',
     cleared: {},
     fac: { stable:1, forge:1, tavern:1 },
@@ -1990,6 +2192,9 @@ function defaultState(){
     codex: { mercs: [], gear: [] },
     tourDone: false,
     xmas: { day:'', used:0, pity:0, totalPlays:0, totalGold:0, totalDmg:0, kills:0, diff:'normal' },
+    vault: { date:'', used:0, diff:'normal' },
+    missions: { done:{}, claimed:{} },
+    firstClear: {},
   };
 }
 function sanitize(raw){
@@ -2052,6 +2257,29 @@ function sanitize(raw){
     kills: Math.max(0, Math.floor(Number(xmRaw.kills) || 0)),
     diff: (xmRaw.diff === 'easy' || xmRaw.diff === 'normal' || xmRaw.diff === 'hard') ? xmRaw.diff : XMAS.defaultDiff,
   };
+  /* 🪙 황금 보물 창고 신규 필드 — 기존 세이브(필드 없음)는 기본값 보충, 일일 입장은 KST 날짜로 자정 리셋 */
+  const vRaw = (raw.vault && typeof raw.vault === 'object') ? raw.vault : {};
+  const vToday = kstDateKey();
+  const vSameDay = (typeof vRaw.date === 'string' && vRaw.date === vToday);
+  s.vault = {
+    date: vToday,
+    used: vSameDay ? clamp(Math.floor(Number(vRaw.used) || 0), 0, 999) : 0,
+    diff: (vRaw.diff === 'easy' || vRaw.diff === 'normal' || vRaw.diff === 'hard') ? vRaw.diff : VAULT.defaultDiff,
+  };
+  /* 🎯 초반 미니 미션 4개 — 기존 세이브 호환(필드 없음 → 기본값) + 이미 달성한 기록 소급 */
+  const mRaw = (raw.missions && typeof raw.missions === 'object') ? raw.missions : {};
+  const mDoneRaw = (mRaw.done && typeof mRaw.done === 'object') ? mRaw.done : {};
+  const mClaimedRaw = (mRaw.claimed && typeof mRaw.claimed === 'object') ? mRaw.claimed : {};
+  const mDone = {}, mClaimed = {};
+  MISSIONS.forEach(m => { mDone[m.id] = mDoneRaw[m.id] === true; mClaimed[m.id] = mClaimedRaw[m.id] === true; });
+  if(s.pulls > 0) mDone.pull = true;
+  if(s.cleared && s.cleared['1-2']) mDone.clear12 = true;
+  if((s.gearInv || []).some(g => g && g.lv >= 1)) mDone.upgrade = true;
+  s.missions = { done: mDone, claimed: mClaimed };
+  /* 🎁 1-1 최초 클리어 보너스 지급 여부 (기존 세이브 호환) */
+  const fcRaw = (raw.firstClear && typeof raw.firstClear === 'object') ? raw.firstClear : {};
+  s.firstClear = {};
+  Object.keys(fcRaw).forEach(k => { if(fcRaw[k] === true) s.firstClear[k] = true; });
   return s;
 }
 let stateLoaded = false;   // 시작 시 기존 저장 데이터를 실제로 불러왔는지
@@ -2335,6 +2563,8 @@ const SFX = {
   lose:  () => { [392, 330, 262, 196].forEach((f,i)=>beep(f, 0.16, 'square', 0.05, i*0.12)); },
   up:    () => { [659, 880].forEach((f,i)=>beep(f, 0.10, 'square', 0.045, i*0.08)); },
   test:  () => { beep(659, 0.10, 'triangle', 0.06); beep(880, 0.16, 'triangle', 0.06, 0.09); },
+  /* ⚠ 보스 출현 경고 — 웅장한 저음 브라스 스웰 + 낮은 우르릉 노이즈 */
+  boss_warn: () => { beep(73.42, 0.46, 'sawtooth', 0.075, 0, 98); beep(110, 0.44, 'sawtooth', 0.055, 0.03, 146.83); beep(146.83, 0.40, 'triangle', 0.05, 0.06, 196); beep(36.7, 0.52, 'sine', 0.08, 0, 30); noiseBurst(0.40, 0.055, 0, 340, 'lowpass', 140); },
 };
 function sfx(name){ if(!state.sound) return; try{ if(SFX[name]) SFX[name](); }catch(e){} }
 
@@ -2704,6 +2934,7 @@ function bar(cx, y, ratio, color, w, h){
 function drawBackground(zoneIdx, t){
   const zone = ZONES[clamp(zoneIdx, 0, ZONES.length - 1)];
   const xmasOn = !!(rt.battle && rt.battle.xmas);
+  const vaultOn = !!(rt.battle && rt.battle.vault);
   const im = IMG[xmasOn ? 'bg_xmas_square' : zone.bg];
   ctx.fillStyle = '#0a0910';
   ctx.fillRect(-2, -2, VW + 4, VH + 4);
@@ -2715,7 +2946,7 @@ function drawBackground(zoneIdx, t){
     drawImg(im, Math.floor((VW - dw) / 2) - 1, Math.floor((VH - dh) * 0.85) - 1, Math.ceil(dw) + 2, Math.ceil(dh) + 2);
   }
   // 배경 위 미세한 은은한 광(지역별 횃불·비전 마력 색)
-  const glow = xmasOn ? [170,215,255] : (zone.glow || [255,190,110]);
+  const glow = xmasOn ? [170,215,255] : vaultOn ? [255,210,110] : (zone.glow || [255,190,110]);
   const flick = 0.06 + 0.03 * Math.sin(t * 7.3) + 0.02 * Math.sin(t * 13.1);
   const g = ctx.createRadialGradient(VW * 0.5, VH * 0.62, 8, VW * 0.5, VH * 0.62, VW * 0.85);
   g.addColorStop(0, 'rgba(' + glow[0] + ',' + glow[1] + ',' + glow[2] + ',' + flick.toFixed(3) + ')');
@@ -4776,7 +5007,17 @@ function renderBattleSummary(){
   const B = rt.battle;
   const inBattle = !!(B && rt.mode === 'battle');
   let html = '';
-  if(inBattle && B.xmas){
+  if(inBattle && B.vault){
+    const gol = B.enemies[0];
+    const dealt = gol ? Math.max(0, gol.maxHp - Math.max(0, gol.hp)) : 0;
+    const vd = vaultDiff(B.vaultDiff);
+    const est = vaultReward(B.vaultDiff, dealt, !gol || !gol.alive).totalGold;
+    html = `<span class="bs-round">🪙 황금 창고 ${Math.min(B.round || 1, VAULT.turns)}/${VAULT.turns}턴</span>`
+      + `<span class="bs-chip xmas-diff-tag">난이도 ${vd.label}·${vd.name}</span>`
+      + `<span class="bs-chip">${gol && gol.alive ? '🪙 황금 골렘' : '💥 처치!'}</span>`
+      + `<span class="bs-chip bs-ok">누적 딜 ${fmt(dealt)}</span>`
+      + `<span class="bs-chip bs-muted">🪙 +${fmt(est)}G</span>`;
+  } else if(inBattle && B.xmas){
     const gob = B.enemies[0];
     const dealt = gob ? Math.max(0, gob.maxHp - Math.max(0, gob.hp)) : 0;
     const xd = xmasDiff(B.xmasDiff);
@@ -4850,7 +5091,12 @@ function updateChip(){
   const chip = $('#vp-chip');
   const B = rt.battle;
   if(B && rt.mode === 'battle'){
-    if(B.xmas){
+    if(B.vault){
+      const gol = B.enemies[0];
+      const dealt = gol ? Math.max(0, gol.maxHp - Math.max(0, gol.hp)) : 0;
+      const vd = vaultDiff(B.vaultDiff);
+      chip.textContent = '🪙 황금 창고 [' + vd.label + '] ' + Math.min(B.round || 1, VAULT.turns) + '/' + VAULT.turns + '턴 · 누적 딜 ' + fmt(dealt);
+    } else if(B.xmas){
       const gob = B.enemies[0];
       const dealt = gob ? Math.max(0, gob.maxHp - Math.max(0, gob.hp)) : 0;
       const xd = xmasDiff(B.xmasDiff);
@@ -5059,12 +5305,82 @@ function renderInfo(){
   const enemyName = uniqKinds.map(k => ENEMY[k].boss ? ENEMY[k].name + '(정예)' : ENEMY[k].tag).join(' · ');
   const comp = state.party.map(id => MERC[id].short + '(' + MERC[id].role + ')').join(' · ');
   const encDesc = encs.map(e => e.length === 1 ? '정예 1' : e.length + '마리').join(' → ');
-  box.innerHTML = `
+  box.innerHTML = missionStripHtml() + `
     <div class="info-head"><b>${zone.code} ${st.label} ${st.name}</b><span class="tag">${zone.days}일 일정</span></div>
     <div class="info-line">조우 <b>${encs.length}회</b> · 적 <b>${enemyName}</b> · 보상 <b>${fmt(ZONE_GOLD[st.zone][st.idx-1])}G</b></div>
     <div class="info-line">적 구성 <b>${encDesc}</b> · 권장 전투력 <span class="info-pw${mine < rec ? ' low' : ''}">${fmt(rec)}</span> / 내 <span class="info-pw">${fmt(mine)}</span></div>
     <div class="info-line">편성 <b>${comp}</b></div>
     <div class="info-line">${codexSummaryLine()}</div>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   🎯 초반 미니 미션 4개 — 짧은 달성 루프 · 수동 [받기] · 4개 완료 시 스트립이 사라진다
+   ══════════════════════════════════════════════════════════ */
+function missionState(){
+  if(!state.missions || typeof state.missions !== 'object') state.missions = { done:{}, claimed:{} };
+  if(!state.missions.done || typeof state.missions.done !== 'object') state.missions.done = {};
+  if(!state.missions.claimed || typeof state.missions.claimed !== 'object') state.missions.claimed = {};
+  return state.missions;
+}
+function missionMark(id){
+  if(!MISSIONS.some(m => m.id === id)) return false;
+  const ms = missionState();
+  if(ms.done[id]) return false;
+  ms.done[id] = true;
+  updateMissionUi();
+  return true;
+}
+function missionCanClaim(m){ const ms = missionState(); return !!(m && ms.done[m.id] && !ms.claimed[m.id]); }
+function missionClaim(id){
+  const m = MISSIONS.find(x => x.id === id);
+  if(!m) return { ok:false, msg:'알 수 없는 미션입니다.' };
+  const ms = missionState();
+  if(!ms.done[id]) return { ok:false, msg:'아직 달성하지 않은 미션입니다.' };
+  if(ms.claimed[id]) return { ok:false, msg:'이미 받은 보상입니다.' };
+  ms.claimed[id] = true;
+  state.gold += m.gold;
+  addLog(`[🎯 미션] ${m.name} 완료 — +${fmt(m.gold)}G 수령!`, 'good');
+  return { ok:true, gold: m.gold, mission: m };
+}
+function missionsClaimedCount(){ const ms = missionState(); return MISSIONS.filter(m => ms.claimed[m.id]).length; }
+function missionsAllClaimed(){ return missionsClaimedCount() >= MISSIONS.length; }
+function missionsPendingCount(){ return MISSIONS.filter(missionCanClaim).length; }
+function missionStripHtml(){
+  if(missionsAllClaimed()) return '';
+  const ms = missionState();
+  const claimedN = missionsClaimedCount();
+  const doneN = MISSIONS.filter(m => ms.done[m.id]).length;
+  const ready = missionsPendingCount();
+  return `<button type="button" class="mission-strip" data-mission-open="1" aria-label="초반 미션 열기">
+    <span class="ms-ico">🎯</span>
+    <span class="ms-mid"><b>초반 미션 ${claimedN}/4</b><span>${ready ? `🎁 받을 보상 ${ready}개 · ` : ''}목표 ${doneN}/4 달성</span></span>
+    <span class="ms-go">${ready ? '받기' : '보기'} ›</span>
+  </button>`;
+}
+function updateMissionUi(){
+  if(rt.modalKind === 'missions') refreshModal();
+  if(!rt.battle) renderInfo();
+}
+function renderMissions(){
+  const ms = missionState();
+  const claimedN = missionsClaimedCount();
+  const all = claimedN >= MISSIONS.length;
+  const rows = MISSIONS.map((m, i) => {
+    const done = !!ms.done[m.id], claimed = !!ms.claimed[m.id];
+    const can = done && !claimed;
+    return `<div class="ms-row${claimed ? ' claimed' : done ? ' ready' : ''}" data-mission="${m.id}">
+      <span class="ms-ico">${m.icon}</span>
+      <div class="ms-mid">
+        <div class="ms-name">${i + 1}. ${m.name}</div>
+        <div class="ms-sub">${m.desc} · 보상 <b>${fmt(m.gold)}G</b></div>
+      </div>
+      ${claimed ? '<span class="ms-done">✔ 수령 완료</span>'
+        : `<button type="button" class="ms-btn" data-act="mission-claim" data-id="${m.id}" ${can ? '' : 'disabled'}>${can ? '받기' : '미완료'}</button>`}
+    </div>`;
+  }).join('');
+  return `<div class="ms-head-note">처음 출정한 지휘관을 위한 짧은 목표 4개입니다. 조건을 달성하면 <b>[받기]</b>를 눌러 보상을 수령하세요. 4개 모두 받으면 홈 화면의 미션 배너가 사라집니다.</div>
+    <div class="ms-progress">수령 <b>${claimedN}/4</b>${all ? ' · 🎉 모든 미션 완료!' : ''}</div>
+    <div class="ms-list">${rows}</div>`;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -5189,6 +5505,7 @@ const ENEMY_STYLE = {
   lich_wraith:     { style:'shot', dur:0.40, proj:'arcane', flightMs:230, fx:'staffGlow', tint:'90,225,215', launchMs:70 },  // 비전 화살
   lich_boss:       { style:'shot', dur:0.46, proj:'soul', flightMs:260, fx:'staffGlow', tint:'185,120,255', launchMs:90 },  // 소울 블래스트
   xmas_goblin:     { style:'slam', dist:20, dur:0.50, hitMs:180, elem:'slash' },                                    // 선물 자루 휘두르기
+  vault_golem:     { style:'slam', dist:20, dur:0.52, hitMs:180, elem:'slash' },                                    // 황금 망치 내려찍기
 };
 function attackProfile(u, card, tgt){
   let p;
@@ -5951,9 +6268,10 @@ async function runEncounter(token){
     if(!actor){
       // 라운드 종료
       if(B.xmas && B.round >= XMAS.turns) return { result:'timeup', rounds: B.round };   // 🎄 성야 이벤트 — 5턴 제한 종료
+      if(B.vault && B.round >= VAULT.turns) return { result:'timeup', rounds: B.round };   // 🪙 황금 보물 창고 — 5턴 제한 종료
       B.round++;
       if(B.xmas) xmasRoundBegin(B);   // 🎄 성야 이벤트 — 새 라운드 약점/가드 상태 결정
-      if(!B.xmas) B.torch = Math.max(0, B.torch - 2);   // 라운드마다 횟불(빛) -2 (🎄 성야 이벤트는 횃불 소모 0)
+      if(!B.xmas && !B.vault) B.torch = Math.max(0, B.torch - 2);   // 라운드마다 횟불(빛) -2 (🎄 성야 이벤트·🪙 황금 보물 창고는 횃불 소모 0)
       updateGauges();
       // 사신왕 모르반 — 생명 절반 이하에서 죽음의 장막
       const morvan = B.enemies.find(e => e.alive && e.kind === 'morvan_boss');
@@ -5965,7 +6283,7 @@ async function runEncounter(token){
         await sleepGame(500);
         if(token !== battleToken) return { aborted: true };
       }
-      // 대마법사 리치 — 생명 35% 이하에서 격노 (enrageEvery 3 = every 3, 주기 단축 없음)
+      // 대마법사 리치 — 생명 35% 이하에서 격노 (every 3 → 격노 시 enrageEvery 2 로 스킬 주기 3턴 → 2턴 단축)
       const lich = B.enemies.find(e => e.alive && e.kind === 'lich_boss');
       if(lich && !B.lichPhase && lich.hp <= lich.maxHp * LICH_ENRAGE_HP){
         B.lichPhase = true;
@@ -6056,10 +6374,41 @@ function buildQueue(){
   return units;
 }
 
+/* ⚠ 보스 출현 경고 — 첫 조우 순간 붉은 비네팅·번쩍임 + 짧은 화면 흔들림 + WARNING · 보스 이름 배너 + boss_warn 효과음
+   · 실제 화면 노출은 배속과 무관하게 ~0.5초(0.45~0.55초 · BOSS_WARN_MS = 500) — 5배속·🔁 반복 중에도 답답하지 않게 짧게 스쳐 간다 (게임 시간으로 늘어나지 않음).
+   · 설정의 화면 흔들림·타격 플래시 OFF 시 흔들림/비네팅·플래시만 끄고 배너는 가볍게 표시한다. */
+const BOSS_WARN_MS = 500;
+async function showBossWarning(enemy, token){
+  if(!enemy) return;
+  const el = document.getElementById('boss-warning');
+  if(!el) return;
+  const spd = Math.max(1, Number(state.speed) || 1);
+  const realMs = BOSS_WARN_MS;   // 배속과 무관한 실제 노출 시간(~0.5초) — 5배속·반복 중에도 짧게 스쳐 간다
+  const shakeOn = !!(state.settings && state.settings.shake);
+  el.style.setProperty('--bw-dur', realMs + 'ms');
+  el.classList.toggle('shake-off', !shakeOn);
+  el.innerHTML = `<div class="bw-vignette"></div><div class="bw-flash"></div>`
+    + `<div class="bw-banner"><span class="bw-warn">⚠ WARNING</span><span class="bw-sep">·</span><b class="bw-name">${enemy.name}</b></div>`;
+  el.classList.remove('hidden');
+  rt.bossWarnSeq = (rt.bossWarnSeq || 0) + 1;
+  const seq = rt.bossWarnSeq;
+  if(shakeOn){
+    rt.shake = Math.max(rt.shake, 5.5);
+    if(rt.battle) rt.battle.flashT = Math.max(rt.battle.flashT || 0, 0.7);
+  }
+  sfx('boss_warn');
+  addLog(`⚠ WARNING · ${enemy.name}`, 'bad');
+  if(!Array.isArray(rt.bossWarnLog)) rt.bossWarnLog = [];
+  rt.bossWarnLog.push({ kind: enemy.kind, name: enemy.name, baseMs: BOSS_WARN_MS, realMs, speed: spd, shake: shakeOn, at: Date.now() });
+  await new Promise(res => setTimeout(res, realMs));   // 실제 시간 기준 500ms (sleepGame 아님 — 5배속에서도 100ms로 찰나에 사라지지 않게)
+  if(rt.bossWarnSeq === seq){ el.classList.add('hidden'); el.innerHTML = ''; }
+}
+
 /* 원정 시작 */
 async function runExpedition(){
   if(rt.busy) return;
   cancelAutoNext();
+  hideClearResult();
   const check = canDepart();
   if(!check.ok){ sfx('click'); toast(check.msg); return; }
   const token = ++battleToken;
@@ -6102,7 +6451,12 @@ async function runExpedition(){
     rt.battle.round = 1; rt.battle.queue = []; rt.battle.qi = 0; rt.battle.actor = null; rt.battle.shroud = false; rt.battle.lichPhase = false;
     addLog(`[조우 ${i+1}/${encs.length}] ${rt.battle.enemies.map(e => e.name).join(', ')} 출현!`, 'sys');
     updateChip(); renderTurnBar();
-    await sleepGame(600);
+    const bossEnemy = rt.battle.enemies.find(e => e.boss);
+    if(bossEnemy){
+      await showBossWarning(bossEnemy, token);
+      if(token !== battleToken) return;
+    }
+    await sleepGame(bossEnemy ? 360 : 600);
     if(token !== battleToken) return;
     const res = await runEncounter(token);
     if(res.aborted || token !== battleToken) return;
@@ -6125,10 +6479,20 @@ async function runExpedition(){
 
 async function finishExpedition(victory, st, token, failKind){
   const zone = ZONES[st.zone];
+  let clearInfo = null;
   if(victory){
     const gold = ZONE_GOLD[st.zone][st.idx - 1];
     state.gold += gold; state.wins++; state.winStreak++;
     sfx('coin');
+    /* 🎁 1-1 최초 1회 클리어 보너스 (state.firstClear) — 뽑기 4회분 이상 추가 골드 */
+    let firstBonus = 0;
+    if(st.key === '1-1' && !(state.firstClear && state.firstClear['1-1'])){
+      state.firstClear = (state.firstClear && typeof state.firstClear === 'object') ? state.firstClear : {};
+      state.firstClear['1-1'] = true;
+      firstBonus = FIRST_CLEAR_BONUS_1_1;
+      state.gold += firstBonus;
+      sfx('coin');
+    }
     const xpGain = 40 * (st.zone + 1) * st.idx;
     for(const id of state.party){
       const o = state.owned[id], m = MERC[id], maxLv = GRADE[m.grade].maxLv;
@@ -6142,18 +6506,18 @@ async function finishExpedition(victory, st, token, failKind){
     }
     const wasNew = !state.cleared[st.key];
     state.cleared[st.key] = true;
+    if(st.key === '1-2') missionMark('clear12');
     addLog(`[원정 완료] ${zone.code} ${st.label} 승리 · +${fmt(gold)}G · 경험치 +${xpGain}`, 'good');
-    // 일반 클리어 시 다음 스테이지로 자동 이동 / 🔁 반복으로 돌던 판(또는 반복이 켜진 원정)은 현재 스테이지 고정
+    if(firstBonus) addLog(`🎁 첫 출정 보너스! +${fmt(firstBonus)}G (1-1 최초 클리어)`, 'good');
+    /* ▶ 다음 스테이지 수동 버튼 — 반복 OFF(반복 없이 출발 포함)는 결과 화면에서 직접 고른다:
+         [🔁 다시 도전] [▶ 다음 스테이지 (X-Y)] [🏠 마을] — 자동으로 다음 스테이지로 밀려 넘어가지 않는다.
+       🔁 반복으로 돌던 판(또는 반복이 켜진 원정)은 기존처럼 현재 스테이지 고정 · 결과 선택 화면 없음. */
     const nextKey = nextStageKey(st.key);
+    const hasNext = nextKey !== st.key;
     const pinnedStage = !!(state.repeat || rt.expeditionRepeat);
-    const advanced = !pinnedStage && nextKey !== st.key;
-    if(advanced){
-      state.stage = nextKey;
-      addLog(`[진행] 다음 스테이지 ${stageInfo(nextKey).label} ${stageInfo(nextKey).name}(으)로 이동!`, 'good');
-    }
-    const nextLine = advanced ? `\n➡ 다음: ${stageInfo(nextKey).label} ${stageInfo(nextKey).name}`
-      : (pinnedStage ? `\n🔒 ${st.label} 스테이지 고정${state.repeat ? ' · 반복 대기' : ' (반복 꺼짐)'}` : '');
-    // 🎁 장비 드롭 — 일반 35%(S1~S2 R · S3~S4 SR) / 보스 45% 보스 전용 전설 · 미당칩 시 40% SR
+    const nextLine = pinnedStage ? `\n🔒 ${st.label} 스테이지 고정${state.repeat ? ' · 반복 대기' : ' (반복 꺼짐)'}`
+      : (hasNext ? `\n➡ 다음: ${stageInfo(nextKey).label} ${stageInfo(nextKey).name}` : '');
+    // 🎁 장비 드롭 — 일반 35%(S1~S2 R · S3~S4 SR) / 보스 45% 보스 전용 전설 · 미당첨 시 40% SR
     let dropLine = '';
     const dropDef = rollGearDrop(st);
     if(dropDef){
@@ -6163,12 +6527,16 @@ async function finishExpedition(victory, st, token, failKind){
       dropLine = `\n🎁 장비 획득: ${gd.name} +${got.lv}`;
       sfx('drop');
     }
-    if(wasNew && st.idx === 5){
+    const bonusLine = firstBonus ? `\n🎁 첫 출정 보너스! +${fmt(firstBonus)}G` : '';
+    const newBoss = wasNew && st.idx === 5;
+    if(newBoss){
       addLog(`🚩 ${zone.name}에 아스텔의 배너를 게양했다!`, 'sys');
-      showResult(`🚩 ${zone.name} 정복!\n+${fmt(gold)}G` + dropLine + nextLine, true);
+      showResult(`🚩 ${zone.name} 정복!\n+${fmt(gold)}G` + bonusLine + dropLine + nextLine, true);
     } else {
-      showResult(`원정 성공!\n+${fmt(gold)}G` + dropLine + nextLine, true);
+      showResult(`원정 성공!\n+${fmt(gold)}G` + bonusLine + dropLine + nextLine, true);
     }
+    clearInfo = { key: st.key, label: st.label, name: st.name, zoneName: zone.name, zoneCode: zone.code,
+      gold, firstBonus, dropDef: dropDef || null, nextKey, hasNext, newBoss, pinnedStage };
   } else {
     state.winStreak = 0; state.defeats++;
     sfx('lose');
@@ -6181,9 +6549,10 @@ async function finishExpedition(victory, st, token, failKind){
       showResult('원정 실패…', false);
     }
   }
+  const needsChoice = !!(clearInfo && !state.repeat);   // ▶ 결과 선택 화면 (반복 OFF일 때만)
   saveState();
   updateHud(); renderPartyCards();
-  await sleepGame(1800);
+  await sleepGame(needsChoice ? 1000 : 1800);
   if(token !== battleToken) return;
   rt.mode = 'idle'; rt.battle = null; rt.busy = false;
   rt.floats = []; rt.parts = []; rt.fx = []; rt.selected = null; rt.projectiles = [];
@@ -6244,6 +6613,9 @@ async function finishExpedition(victory, st, token, failKind){
     bgmHoldBattle = false;
     bgmSync();                     // 🎵 마을 테마로 복귀
   }
+  /* ▶ 반복 OFF 클리어 → 결과 선택 화면 (다시 도전 / ▶ 다음 스테이지 (X-Y) / 마을)
+     · state.stage 는 [▶ 다음 스테이지]를 눌러야 이동한다 (자동 이동 없음) */
+  if(needsChoice && token === battleToken) showClearResult(clearInfo);
 }
 
 
@@ -6316,6 +6688,7 @@ function doPull(n){
   if(rt.pendingReveal) return;
   state.gold -= cost;
   const results = rollMany(n);
+  missionMark('pull');
   const top = bestGrade(results);
   rt.pendingReveal = results;
   rt.lastPull = { results, revealed: false };
@@ -6462,7 +6835,7 @@ function openMercDetail(id, fromKind){
   refreshModal();
   const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
 }
-const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 스테이지 반복 설정', xmas:'🎄 성야의 선물 대소동' };
+const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 스테이지 반복 설정', xmas:'🎄 성야의 선물 대소동', vault:'🪙 황금 보물 창고', missions:'🎯 초반 미션' };
 function openModal(kind){
   rt.modalKind = kind;
   if(kind === 'tavern'){ rt.tavTab = 'recruit'; }
@@ -6488,6 +6861,8 @@ function refreshModal(){
   else if(rt.modalKind === 'stages') body.innerHTML = renderStages();
   else if(rt.modalKind === 'settings') body.innerHTML = renderSettings();
   else if(rt.modalKind === 'xmas') body.innerHTML = renderXmas();
+  else if(rt.modalKind === 'vault') body.innerHTML = renderVault();
+  else if(rt.modalKind === 'missions') body.innerHTML = renderMissions();
   else if(rt.modalKind === 'merc'){ $('#modal-title').textContent = '📜 용병 상세'; body.innerHTML = renderMercDetail(rt.mercDetail); }
   else if(rt.modalKind === 'autoRepeat') body.innerHTML = renderAutoRepeat();
   else if(rt.modalKind === 'guide'){ $('#modal-title').textContent = rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드'; body.innerHTML = renderGuide(); }
@@ -6614,10 +6989,11 @@ function renderTavern(){
 function renderTavernCombo(){
   const recipes = COMBO_RECIPES.map(rc => {
     const m = MERC[rc.result], g = GRADE[m.grade];
-    const mats = rc.mats.map(id => {
-      const mm = MERC[id], have = !!state.owned[id];
-      const extra = have && state.owned[id].star > 1 ? ` ★${state.owned[id].star}` : '';
-      return `<span class="cm-mat ${have ? 'on' : 'off'}"><img src="assets/dot/${mm.sprite}.png" alt="">${mm.short}${extra}</span>`;
+    const mats = rc.mats.map(mm0 => {
+      const id = mm0.id, mm = MERC[id], own = state.owned[id], have = !!own, need = mm0.star || 1;
+      const okStar = have && (Number(own.star) || 1) >= need;
+      const cur = have ? ` (현재 ★${own.star || 1})` : '';
+      return `<span class="cm-mat ${okStar ? 'on' : 'off'}"><img src="assets/dot/${mm.sprite}.png" alt="">${mm.short} ★${need}${cur}</span>`;
     }).join('<span class="cm-plus">+</span>');
     const ok = comboReady(rc);
     const goldCls = state.gold >= rc.gold ? '' : ' lack';
@@ -6654,7 +7030,7 @@ function renderTavernCombo(){
   }).join('');
   return `
   <div class="sec-title">① 확정 사천왕 조합 (레시피 4종)</div>
-  <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">가챠 0.3% 운에 기대지 않고, 모은 용병 2명 + 골드로 사천왕을 확정 제작합니다. 재료는 각 1명씩 소모되며(중복 보유분은 ★ 1개만 차감), 출전 용병이 모자라게 남으면 남은 용병으로 자동 편성됩니다.</div>
+  <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">가챠 0.3% 운에 기대지 않고, 모은 용병 2명 + 골드로 사천왕을 확정 제작합니다. 재료 용병은 <b>최소 성급(★)</b> 이상을 보유해야 하며(공용 재료 ★3 · SR/SSR 재료 ★2 — 오토·고든·그리프·하르트 ★3 / 레온·몰록·벨라·카시안 ★2), 조합 시 각 1명(중복 보유분은 ★ 1개)이 차감됩니다. 출전 용병이 모자라게 남으면 남은 용병으로 자동 편성됩니다.</div>
   ${recipes}
   <div class="sec-title">② 등급 합성 (세븐나이츠식 진화)</div>
   <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">미출전 용병(또는 출전 용병의 중복 여유분) 같은 등급 2명 + 골드로 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
@@ -6902,7 +7278,7 @@ function renderEstate(){
       <button class="fac-btn" data-act="upgrade" data-fac="${key}" ${can ? '' : 'disabled'}>${maxed ? '최고<br>등급' : `업그레이드<small>${fmt(cost)}G</small>`}</button>
     </div>`;
   }
-  return xmasBannerHtml() + `
+  return vaultBannerHtml() + xmasBannerHtml() + `
   <div class="load-box" style="display:flex;justify-content:space-between;align-items:center">
     <span style="font-size:11.5px">보유 골드</span><b style="font-size:17px;color:var(--brass-hi)">🪙 ${fmt(state.gold)}G</b>
   </div>
@@ -6915,7 +7291,7 @@ function renderEstate(){
 }
 function renderStages(){
   const curZone = stageInfo(state.stage).zone;
-  let html = `<div class="load-note" style="margin-bottom:8px">현재 편성 전투력 <b style="color:var(--brass-hi)">${fmt(partyPower())}</b> · 출전 인원 ${state.party.length}명 · 원정을 떠날 스테이지를 고르세요.</div>`;
+  let html = vaultBannerHtml() + `<div class="load-note" style="margin-bottom:8px">현재 편성 전투력 <b style="color:var(--brass-hi)">${fmt(partyPower())}</b> · 출전 인원 ${state.party.length}명 · 원정을 떠날 스테이지를 고르세요.</div>`;
   // S1~S4 지역 바로가기 버튼 — 모바일·폴드 화면에서도 4등분 그리드로 안착
   html += `<div class="zone-tabs">`;
   ZONES.forEach((z, zi) => {
@@ -6961,7 +7337,7 @@ const GUIDE_TABS = [
 const TOUR_STEPS = [
   { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점(가챠)</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
   { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 아래 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 5배속(1x → 2x → 3x → 5x)까지 올라갑니다.` },
-  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 가챠에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며, 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
+  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 가챠에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며(재료 최소 성급 ★ + 골드), 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
 ];
 function renderGuideTour(){
   const n = TOUR_STEPS.length;
@@ -7056,8 +7432,9 @@ function renderGuideUnion(){
     ${astCards}
   </div>
   <div class='gd-card acc'><h4>⚗️ 용병 조합 — 사천왕 확정 제작 · 등급 합성</h4>
-    <p>주점의 <b>[⚗️ 용병 조합]</b> 탭에서 추첨 운 없이 사천왕을 확정 제작할 수 있습니다.</p>
-    ${COMBO_RECIPES.map(rc => `<div class='gd-row'><span>${rc.mats.map(id => MERC[id].short).join(' + ')} <span style='color:var(--sub)'>→</span> <b>${MERC[rc.result].short}</b></span><b>${fmt(rc.gold)}G</b></div>`).join('')}
+    <p>주점의 <b>[⚗️ 용병 조합]</b> 탭에서 추첨 운 없이 사천왕을 확정 제작할 수 있습니다. 재료 용병은 <b>최소 성급(★)</b> 이상을 보유해야 하며, 조합 시 골드가 차감되고 재료는 각 1명(중복 보유분은 ★ 1개) 소모됩니다.</p>
+    ${COMBO_RECIPES.map(rc => `<div class='gd-row'><span>${rc.mats.map(mm => `${MERC[mm.id].short} <b>★${mm.star || 1}</b>`).join(' + ')} <span style='color:var(--sub)'>→</span> <b>${MERC[rc.result].short}</b></span><b>${fmt(rc.gold)}G</b></div>`).join('')}
+    <div class='gd-note'><b>조합 난이도 상향(2026-12-22)</b> — ${COMBO_STAR_RULE} · 골드 ×3 (프레이야·세라피나 9,000G / 아리아·이그니스 15,000G). 황금 보물 창고 골드 유입을 감안해 S3~S4 파밍으로 도달 가능한 목표감 선으로 조정했습니다.</div>
     <div class='gd-note'>등급 합성: <b>N+N → R (${fmt(MERC_SYNTH.N.gold)}G)</b> · <b>R+R → SR (${fmt(MERC_SYNTH.R.gold)}G)</b> · <b>SR+SR → SSR (${fmt(MERC_SYNTH.SR.gold)}G)</b> — 미출전·중복 여유분 2명을 소모해 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
   </div>
   <div class='gd-card acc'><h4>📖 도감 영구 보너스</h4>
@@ -7260,6 +7637,16 @@ $('#modal-body').addEventListener('click', (e) => {
   const act = el.dataset.act;
   if(act === 'save-now'){ manualSave(); return; }
   if(act === 'xmas-open'){ sfx('click'); openModal('xmas'); return; }
+  if(act === 'vault-open'){ sfx('click'); openModal('vault'); return; }
+  if(act === 'vault-diff'){ const k = el.dataset.diff; if(VAULT_DIFFS[k]){ vaultSelectDiff(k); sfx('click'); refreshModal(); } return; }
+  if(act === 'vault-enter'){ sfx('click'); closeModal(); runVaultEvent(); return; }
+  if(act === 'mission-claim'){
+    const r = missionClaim(el.dataset.id);
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
+    sfx('coin'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+    toast(`🎯 미션 보상 +${fmt(r.gold)}G 수령!`);
+    return;
+  }
   if(act === 'xmas-diff'){ const k = el.dataset.diff; if(XMAS_DIFFS[k]){ xmasSelectDiff(k); sfx('click'); refreshModal(); } return; }
   if(act === 'xmas-enter'){ sfx('click'); closeModal(); runXmasEvent(); return; }
   if(act === 'share-game'){ sfx('click'); shareGame(); return; }
@@ -7543,6 +7930,7 @@ function resetAllData(){
   rt.busy = false; rt.mode = 'idle'; rt.battle = null;
   rt.floats = []; rt.parts = []; rt.fx = []; rt.log = []; rt.selected = null;
   rt.lastPull = null; rt.pendingReveal = null;
+  rt.vaultLastResult = null; rt.bossWarnLog = [];
   rt.tavTab = 'recruit'; rt.gearSynth = null;
   rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
   state = sanitize(defaultState());
@@ -7552,6 +7940,8 @@ function resetAllData(){
   hideModalSilent();
   hideResult();
   xmasCancelResult();
+  vaultCancelResult();
+  hideClearResult();
   $('#action-row').classList.remove('hidden');
   $('#auto-row').classList.add('hidden');
   $('#cards-row').classList.add('hidden');
@@ -7771,6 +8161,34 @@ $('#tour-banner-open').addEventListener('click', () => {
   openModal('guide');
 });
 $('#tour-banner-close').addEventListener('click', () => { sfx('click'); markTourSeen(); });
+/* 🎯 홈(info-box) 초반 미션 스트립 클릭 → 미션 모달 */
+$('#info-box').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-mission-open]');
+  if(!el) return;
+  sfx('click'); openModal('missions');
+});
+/* 🏆 원정 클리어 결과 선택 — [▶ 다음 스테이지 (X-Y)] [🔁 다시 도전] [🏠 마을] */
+$('#cr-next').addEventListener('click', () => {
+  if(rt.busy) return;
+  const cr = rt.clearResult;
+  if(!cr || !cr.hasNext) return;
+  const ni = stageInfo(cr.nextKey);
+  state.stage = cr.nextKey;
+  sfx('click'); hideClearResult();
+  saveState(); updateHud(); renderInfo();
+  addLog(`[진행] 다음 스테이지 ${ni.label} ${ni.name}(으)로 이동!`, 'good');
+  runExpedition();
+});
+$('#cr-retry').addEventListener('click', () => {
+  if(rt.busy) return;
+  sfx('click'); hideClearResult();
+  runExpedition();
+});
+$('#cr-village').addEventListener('click', () => {
+  sfx('click'); hideClearResult();
+  saveState(); updateHud(); renderInfo(); updateChip(); renderBattleSummary(); updateGoButton();
+  toast('마을로 돌아왔습니다.');
+});
 
 /* 앱 종료·백그라운드 전환 직전 자동 저장 — 게임을 꺼도 최신 상태가 남도록 */
 document.addEventListener('visibilitychange', () => { if(document.hidden) autoSaveOnExit(); });
@@ -8187,6 +8605,8 @@ async function runXmasEvent(){
   const chk = xmasCanEnter();
   if(!chk.ok){ sfx('click'); toast(chk.msg); return { ok:false, msg: chk.msg }; }
   cancelAutoNext();
+  hideClearResult();
+  vaultHideResult();
   const token = ++battleToken;
   rt.busy = true;
   rt.expeditionRepeat = false;
@@ -8228,6 +8648,8 @@ async function runXmasEvent(){
   $('#action-row').classList.add('hidden');
   $('#auto-row').classList.remove('hidden');
   addLog(`[🎄 성야 이벤트 · 난이도 ${diff.label}(${diff.name})] 눈 내리는 아스텔 광장 — 선물 자루 산타 고블린(HP ${fmt(hp)} · ATK ${gob.atk}) 출현! (5턴 제한 · 오늘 남은 입장 ${Math.max(0, XMAS.daily - xs.used)}/${XMAS.daily}회)`, 'sys');
+  await showBossWarning(gob, token);
+  if(token !== battleToken) return { ok:false, aborted:true };
   await sleepGame(520);
   if(token !== battleToken) return { ok:false, aborted:true };
   const res = await runEncounter(token);
@@ -8333,6 +8755,324 @@ async function finishXmasEvent(dealt, killed, result, rounds, token){
   if(ok) ok.addEventListener('click', (e) => { e.preventDefault(); xmasConfirmResult(); });
 })();
 
+/* ══════════════════════════════════════════════════════════
+   🏆 원정 클리어 결과 — [🔁 다시 도전] [▶ 다음 스테이지 (X-Y)] [🏠 마을]
+   · 반복 OFF일 때 자동으로 다음 스테이지로 밀려 넘어가지 않고 직접 고르게 한다
+   ══════════════════════════════════════════════════════════ */
+function showClearResult(info){
+  const el = document.getElementById('clear-result');
+  if(!el || !info) return;
+  rt.clearResult = info;
+  const hasNext = !!info.hasNext;
+  document.getElementById('cr-ico').textContent = info.newBoss ? '🚩' : '🏆';
+  document.getElementById('cr-title').textContent = info.newBoss ? `${info.zoneName} 정복!` : '원정 성공!';
+  document.getElementById('cr-stage').textContent = `${info.zoneCode} ${info.label} ${info.name}`;
+  const dropTxt = info.dropDef ? `${GEAR_DEFS[info.dropDef].grade} [${GEAR_DEFS[info.dropDef].name}] +0` : '—';
+  const nextEl = document.getElementById('cr-next');
+  if(hasNext){
+    const ni = stageInfo(info.nextKey);
+    nextEl.disabled = false;
+    nextEl.textContent = `▶ 다음 스테이지 (${ni.label})`;
+    nextEl.dataset.key = info.nextKey;
+  } else {
+    nextEl.disabled = true;
+    nextEl.textContent = '🏁 최종 스테이지';
+    delete nextEl.dataset.key;
+  }
+  const nextRow = hasNext
+    ? `<div class="xr-row"><span>다음 스테이지</span><b>${stageInfo(info.nextKey).label} ${stageInfo(info.nextKey).name}</b></div>`
+    : `<div class="xr-row"><span>진행</span><b>🏁 최종 스테이지 클리어</b></div>`;
+  document.getElementById('cr-rows').innerHTML = `
+    <div class="xr-row"><span>원정 보상</span><b>+${fmt(info.gold)}G</b></div>
+    ${info.firstBonus ? `<div class="xr-row total"><span>🎁 첫 출정 보너스!</span><b>+${fmt(info.firstBonus)}G</b></div>` : ''}
+    <div class="xr-row"><span>획득 장비</span><b>${dropTxt}</b></div>
+    ${nextRow}`;
+  el.classList.remove('hidden');
+  updateChip(); renderBattleSummary(); updateGoButton();
+}
+function hideClearResult(){
+  rt.clearResult = null;
+  const el = document.getElementById('clear-result');
+  if(el) el.classList.add('hidden');
+}
+
+/* ══════════════════════════════════════════════════════════
+   🪙 황금 보물 창고 — 하루 3회 골드 던전 (KST 자정 리셋 · 식량·횃불 소모 0)
+   ══════════════════════════════════════════════════════════ */
+rt.vaultLastResult = null;
+function vaultSelectedDiff(){
+  const v = state.vault;
+  return (v && VAULT_DIFFS[v.diff]) ? v.diff : VAULT.defaultDiff;
+}
+function vaultSelectDiff(key){
+  const v = vaultSyncDay();
+  v.diff = VAULT_DIFFS[key] ? key : VAULT.defaultDiff;
+  saveState();
+  return v.diff;
+}
+function vaultGolemBaseHp(){ return Math.max(1600, Math.round(partyPower() * 0.95)); }
+function vaultGolemBaseAtk(){ return Math.round(40 + partyPower() * 0.012); }
+function vaultGolemHp(key){
+  const d = vaultDiff(key == null ? vaultSelectedDiff() : key);
+  return Math.max(1, Math.round(vaultGolemBaseHp() * d.hpMult));
+}
+function vaultGolemAtk(key){
+  const d = vaultDiff(key == null ? vaultSelectedDiff() : key);
+  return Math.max(1, Math.round(vaultGolemBaseAtk() * d.atkMult));
+}
+/* 처치 보너스 장비 — 일반 R/SR 장비 1개 100% (보스 전설 없음) */
+function vaultKillGear(d){
+  let grade, pool;
+  if(d.killGear === 'R'){ grade = 'R'; pool = GEAR_POOLS.R; }
+  else if(d.killGear === 'SR'){ grade = 'SR'; pool = GEAR_POOLS.SR; }
+  else { grade = Math.random() < 0.5 ? 'SR' : 'R'; pool = GEAR_POOLS[grade]; }
+  const defId = pool[Math.floor(Math.random() * pool.length)];
+  return { grade, defId };
+}
+/* ── 일일 입장 (KST 자정 리셋) ── */
+function vaultSyncDay(){
+  if(!state.vault || typeof state.vault !== 'object') state.vault = vaultDefault();
+  const today = kstDateKey();
+  if(state.vault.date !== today){ state.vault.date = today; state.vault.used = 0; }
+  return state.vault;
+}
+function vaultUsedToday(){ return vaultSyncDay().used || 0; }
+function vaultRemaining(){ return Math.max(0, VAULT.daily - vaultUsedToday()); }
+function vaultResetDaily(){
+  const v = vaultSyncDay();
+  v.date = kstDateKey(); v.used = 0;
+  saveState();
+  return v;
+}
+function vaultCanEnter(){
+  if(rt.busy) return { ok:false, short:'전투 진행 중', msg:'진행 중인 전투가 있습니다.' };
+  if(!state.party.length) return { ok:false, short:'출전 용병 편성 필요', msg:'출전 용병을 먼저 편성하세요.' };
+  if(vaultUsedToday() >= VAULT.daily) return { ok:false, short:'오늘 입장 3/3회 완료 · 자정 리셋', msg:'오늘의 입장 횟수(3회)를 모두 사용했습니다. 자정에 초기화됩니다.' };
+  return { ok:true };
+}
+/* ── 입구 배너(영지·스테이지 모달 상단) · 모달 ── */
+function vaultBannerHtml(){
+  const left = vaultRemaining();
+  const txt = left > 0 ? `하루 3회 골드 던전 · 오늘 남은 입장 ${left}/${VAULT.daily}회` : `오늘 입장 완료 (${VAULT.daily}/${VAULT.daily}) · 자정 리셋`;
+  return `<button class="vault-banner" data-act="vault-open" aria-label="🪙 황금 보물 창고 열기">
+    <span class="xb-ico">🪙</span>
+    <span class="xb-mid"><b>황금 보물 창고</b><small>${txt} · 1회 최대 ${fmt(VAULT.maxGold)}G 상한</small></span>
+    <span class="xb-go">입장 ›</span>
+  </button>`;
+}
+function renderVault(){
+  const left = vaultRemaining();
+  const chk = vaultCanEnter();
+  const pp = partyPower();
+  const selKey = vaultSelectedDiff();
+  const sd = vaultDiff(selKey);
+  const last = rt.vaultLastResult;
+  const lastTxt = last ? `지난 결과 [${vaultDiff(last.diff).label}·${vaultDiff(last.diff).name}]: 누적 딜 ${fmt(last.dealt)} → +${fmt(last.totalGold)}G${last.killed ? ' · 처치 보너스' : ''}${last.killGear ? ' · 🎁 ' + GEAR_DEFS[last.killGear].name : ''}` : '';
+  const killGearTxt = sd.killGear === 'R' ? 'R' : sd.killGear === 'SR' ? 'SR' : 'R/SR';
+  const cards = VAULT_DIFF_ORDER.map(k => {
+    const d = vaultDiff(k);
+    const hp = vaultGolemHp(k), atk = vaultGolemAtk(k);
+    const on = k === selKey;
+    return `<button type="button" class="xd-card ${d.key}${on ? ' on' : ''}" data-act="vault-diff" data-diff="${d.key}" aria-pressed="${on}" aria-label="난이도 ${d.label} ${d.name}">
+      <span class="xd-badge">${d.label}</span>
+      <span class="xd-name">${d.name}</span>
+      <span class="xd-l">권장 전투력 <b>${fmt(d.recPower)}</b></span>
+      <span class="xd-l">골렘 HP <b>${fmt(hp)}</b> · ATK <b>${fmt(atk)}</b></span>
+      <span class="xd-l">딜×<b>${d.perDmg}G</b> · 최소 <b>${fmt(d.minGold)}G</b></span>
+      <span class="xd-l">처치 <b>+${fmt(d.killBonus)}G</b></span>
+      <span class="xd-l">1회 상한 <b>${fmt(d.cap)}G</b></span>
+    </button>`;
+  }).join('');
+  const sdDetail = `<b>${sd.label} (${sd.name})</b> 선택 — 골렘 HP ×${sd.hpMult.toFixed(2)} · ATK ×${sd.atkMult.toFixed(2)} · 누적 딜 ×${sd.perDmg}G (최소 ${fmt(sd.minGold)}G · 기본 상한 ${fmt(sd.baseCap)}G) · 처치 보너스 +${fmt(sd.killBonus)}G + ${killGearTxt} 장비 1개 100% · 이 난이도 1회 최대 <b>${fmt(sd.cap)}G</b> (전역 상한 ${fmt(VAULT.maxGold)}G 이하)`;
+  return `
+  <div class="vault-hero">
+    <div class="xh-title">🪙 황금 보물 창고</div>
+    <div class="xh-sub">5턴 동안 황금 수호 골렘을 최대한 때려 골드를 챙기세요! 식량·횃불 소모 0 · 하루 3회(자정 리셋)</div>
+    <div class="xh-tags">
+      <span class="xh-tag">🎟️ 오늘 남은 입장 <b>${left}/${VAULT.daily}</b></span>
+      <span class="xh-tag">🪙 보유 골드 <b>${fmt(state.gold)}G</b></span>
+      <span class="xh-tag">🛡️ 1회 최대 <b>${fmt(VAULT.maxGold)}G 상한</b></span>
+      <span class="xh-tag">⚔ 난이도 <b>${sd.label} (${sd.name})</b></span>
+    </div>
+  </div>
+  <div class="xmas-diff" role="group" aria-label="황금 보물 창고 난이도 선택">
+    <div class="xd-head"><b>⚔ 난이도 선택 (하 · 중 · 상)</b><small>내 파티 전투력 ${fmt(pp)}</small></div>
+    <div class="xd-grid">${cards}</div>
+    <div class="xd-detail" id="vault-diff-detail">${sdDetail}</div>
+  </div>
+  <div class="vault-rule">
+    <div><b>⏳ 5턴 제한</b> · 식량·횃불 소모 0 · 하루 3회(자정 리셋)</div>
+    <div><b>🪙 기본 보상</b> 때린 누적 딜량 × ${sd.perDmg}G (최소 ${fmt(sd.minGold)}G · 기본 상한 ${fmt(sd.baseCap)}G)</div>
+    <div><b>💥 처치 보너스</b> +${fmt(sd.killBonus)}G + ${killGearTxt} 장비 1개 100% (일반 장비만 · 보스 전설 없음)</div>
+    <div><b>🛡️ 상한</b> 이 난이도 1회 최대 <b>${fmt(sd.cap)}G</b> · 전역 최대 <b>${fmt(VAULT.maxGold)}G</b> — 인플레 방지 상한</div>
+    <div><b>🔨 황금 망치 강타</b> 3번째 행동마다 — 공격력 120% 단일 강타</div>
+    <div><b>✅ 결과 확인</b> 보상 화면은 <b>OK</b> 버튼을 눌러야 닫힙니다</div>
+  </div>
+  ${lastTxt ? `<div class="vault-last">${lastTxt}</div>` : ''}
+  <button class="btn primary vault-enter-btn" data-act="vault-enter" ${chk.ok ? '' : 'disabled'}>${chk.ok ? `🪙 황금 보물 창고 입장 [${sd.label}·${sd.name}]<small>오늘 남은 입장 ${left}/${VAULT.daily}회 · 골렘 HP ${fmt(vaultGolemHp(selKey))} · ATK ${fmt(vaultGolemAtk(selKey))}</small>` : `🚫 ${chk.short || chk.msg}`}</button>
+  ${chk.ok ? '' : `<div class="load-note" style="margin-top:6px;color:#F0B8A8">${chk.msg}</div>`}
+  <div class="load-note" style="margin-top:8px">입장하면 바로 전투가 시작됩니다. 5턴이 지나거나 황금 골렘을 처치하면(또는 전멸하면) 결과 화면이 뜨고, <b>OK</b>를 눌러야 마을로 돌아갑니다. 처치 보너스 장비는 R/SR 일반 장비만 나오며 보스 전설 장비는 지급되지 않습니다.</div>
+  `;
+}
+/* ── 🪙 황금 보물 창고 결과 — OK(확인) 버튼을 눌러야만 닫힌다 ── */
+let vaultConfirmResolve = null;
+function vaultShowResult(res){
+  const el = document.getElementById('vault-result');
+  if(!el || !res) return;
+  const d = vaultDiff(res.diff);
+  const diffEl = document.getElementById('vr-diff');
+  diffEl.textContent = `난이도 ${d.label} (${d.name})`;
+  diffEl.className = 'xr-diff ' + d.key;
+  const resEl = document.getElementById('vr-result');
+  const kind = res.killed ? 'win' : (res.result === 'lose' ? 'lose' : 'timeup');
+  resEl.className = 'xr-result ' + kind;
+  resEl.textContent = res.killed ? '🪙 황금 골렘 처치!' : (res.result === 'lose' ? '💀 전멸 — 파티가 쓰러졌다' : '⏳ 5턴 종료');
+  const hpPct = res.hp ? Math.round((res.dealt / res.hp) * 100) : 0;
+  const gearTxt = res.killGear ? `${res.killGearGrade} [${GEAR_DEFS[res.killGear].name}] +0` : '—';
+  document.getElementById('vr-rows').innerHTML = `
+    <div class="xr-row"><span>누적 딜</span><b>${fmt(res.dealt)} <small>(골렘 HP의 ${hpPct}%)</small></b></div>
+    <div class="xr-row"><span>기본 골드</span><b>+${fmt(res.baseGold)}G${res.capApplied ? `<span class="xr-tag">총 상한 ${fmt(res.cap)}G 적용</span>` : (res.minApplied ? '<span class="xr-tag">최소 보장</span>' : '')}</b></div>
+    <div class="xr-row"><span>처치 보너스</span><b>${res.killBonus ? '+' + fmt(res.killBonus) + 'G' : '—'}</b></div>
+    <div class="xr-row total"><span>획득 골드</span><b>+${fmt(res.totalGold)}G</b></div>
+    <div class="xr-row"><span>처치 보너스 장비</span><b>${gearTxt}</b></div>
+    <div class="xr-row"><span>오늘 남은 입장</span><b>${res.remaining}/${VAULT.daily}회</b></div>`;
+  el.classList.remove('hidden');
+}
+function vaultHideResult(){
+  const el = document.getElementById('vault-result');
+  if(el) el.classList.add('hidden');
+}
+function vaultCancelResult(){
+  vaultHideResult();
+  const r = vaultConfirmResolve; vaultConfirmResolve = null;
+  if(r) r(false);
+}
+function waitVaultOk(){
+  return new Promise(res => { vaultConfirmResolve = res; });
+}
+function vaultConfirmResult(){
+  const el = document.getElementById('vault-result');
+  if(!el || el.classList.contains('hidden')) return false;
+  sfx('up');
+  if(rt.vaultLastResult) rt.vaultLastResult.confirmedAt = Date.now();
+  vaultHideResult();
+  const r = vaultConfirmResolve; vaultConfirmResolve = null;
+  if(r) r(true);
+  return true;
+}
+/* ── 🪙 황금 보물 창고 입장 → 5턴 전투 → 보상 ── */
+async function runVaultEvent(){
+  if(rt.busy) return { ok:false, msg:'진행 중인 전투가 있습니다.' };
+  const chk = vaultCanEnter();
+  if(!chk.ok){ sfx('click'); toast(chk.msg); return { ok:false, msg: chk.msg }; }
+  cancelAutoNext();
+  hideClearResult();
+  const token = ++battleToken;
+  rt.busy = true;
+  rt.expeditionRepeat = false;
+  rt.floats = []; rt.parts = []; rt.fx = []; rt.selected = null;
+  rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
+  const vs = vaultSyncDay();
+  vs.used = (vs.used || 0) + 1;              // 입장 1회 차감 (KST 자정 리셋)
+  saveState();
+  const diffKey = vaultSelectedDiff();
+  const diff = vaultDiff(diffKey);
+  const morale = departMorale();
+  const allies = state.party.map((id, i) => makeAlly(id, i));
+  const hp = vaultGolemHp(diffKey);
+  const gol = makeEnemy({ kind: VAULT.mob, mult: 1, suffix: '' }, 0);
+  gol.maxHp = gol.hp = hp;
+  gol.atk = vaultGolemAtk(diffKey);
+  gol.def = Math.round(30 * diff.defMult);
+  gol.spd = 8;
+  rt.battle = {
+    zone: 2, vault: true, vaultDiff: diffKey, allies, enemies: [gol], round: 1, queue: [], qi: 0, actor: null,
+    encIdx: 1, encTotal: 1, phase: 'idle', torch: 100, moraleMult: 0.85 + morale / 200,
+    flashT: 0, stageKey: '', shroud: false, lichPhase: false, vaultHp: hp,
+  };
+  rt.mode = 'battle';
+  bgmHoldBattle = false;
+  bgmSync();
+  hideResult();
+  xmasHideResult();
+  vaultHideResult();
+  $('#panel').classList.add('battle');
+  $('#viewport').classList.add('battle');
+  renderInfo();
+  layoutUnits();
+  updateGoButton(); updateChip(); renderPartyCards(); updateGauges();
+  hideModalSilent();
+  sfx('click');
+  $('#action-row').classList.add('hidden');
+  $('#auto-row').classList.remove('hidden');
+  addLog(`[🪙 황금 보물 창고 · 난이도 ${diff.label}(${diff.name})] 황금 수호 골렘(HP ${fmt(hp)} · ATK ${gol.atk}) 출현! (5턴 제한 · 식량·횃불 소모 0 · 오늘 남은 입장 ${Math.max(0, VAULT.daily - vs.used)}/${VAULT.daily}회)`, 'sys');
+  await showBossWarning(gol, token);
+  if(token !== battleToken) return { ok:false, aborted:true };
+  await sleepGame(420);
+  if(token !== battleToken) return { ok:false, aborted:true };
+  const res = await runEncounter(token);
+  if(token !== battleToken || !rt.battle) return { ok:false, aborted:true };
+  const dealt = clamp(hp - Math.max(0, gol.hp), 0, hp);
+  const killed = (res && res.result === 'win') || !gol.alive;
+  await finishVaultEvent(dealt, killed, res ? res.result : 'timeup', res ? res.rounds : null, token);
+  return rt.vaultLastResult;
+}
+async function finishVaultEvent(dealt, killed, result, rounds, token){
+  const v = vaultSyncDay();
+  const diffKey = (rt.battle && rt.battle.vaultDiff) || vaultSelectedDiff();
+  const d = vaultDiff(diffKey);
+  const rw = vaultReward(diffKey, dealt, killed);
+  state.gold += rw.totalGold;
+  const resWord = killed ? '처치 성공!' : (result === 'lose' ? '전멸' : '5턴 종료');
+  addLog(`[🪙 황금 보물 창고 · ${d.label}] ${resWord} 누적 딜량 ${fmt(dealt)} → +${fmt(rw.totalGold)}G${rw.capApplied ? ` (상한 ${fmt(d.cap)}G)` : ''}${rw.minApplied ? ` (최소 보장 ${fmt(d.minGold)}G)` : ''}${killed ? ` (처치 보너스 +${fmt(rw.killBonus)}G 포함)` : ''}`, killed ? 'good' : 'sys');
+  let killGear = null, killGearGrade = null;
+  if(killed){
+    const kg = vaultKillGear(d);
+    killGear = grantGear(kg.defId, 0);
+    killGearGrade = kg.grade;
+    const kd = GEAR_DEFS[kg.defId];
+    addLog(`[🪙 처치 보너스] ${kd.grade} [${kd.name}] +0 획득 (일반 R/SR 장비 · 보스 전설 없음)`, 'good');
+  } else if(result === 'lose'){
+    addLog('[🪙 황금 보물 창고] 아군이 쓰러져 전투가 끝났다… 누적 딜량만큼은 보상으로 지급!', 'sys');
+  }
+  rt.vaultLastResult = {
+    at: Date.now(), diff: diffKey, diffLabel: d.label, diffName: d.name,
+    dealt, killed, result, rounds,
+    rawBase: rw.rawBase, baseGold: rw.baseGold, minApplied: rw.minApplied, capApplied: rw.capApplied,
+    killBonus: rw.killBonus, totalGold: rw.totalGold, cap: d.cap, maxGold: VAULT.maxGold,
+    killGear: killGear ? killGear.defId : null, killGearGrade,
+    hp: rt.battle ? rt.battle.vaultHp : null, usedToday: v.used, remaining: vaultRemaining(),
+  };
+  saveState();
+  updateHud(); renderPartyCards();
+  sfx('coin');
+  if(killed) sfx('win');
+  if(killGear) sfx('drop');
+  cancelAutoNext();
+  vaultShowResult(rt.vaultLastResult);
+  await waitVaultOk();
+  if(token !== battleToken) return rt.vaultLastResult;
+  vaultHideResult();
+  rt.mode = 'idle'; rt.battle = null; rt.busy = false;
+  rt.floats = []; rt.parts = []; rt.fx = []; rt.selected = null; rt.projectiles = [];
+  hideResult();
+  $('#action-row').classList.remove('hidden');
+  $('#auto-row').classList.add('hidden');
+  $('#cards-row').classList.add('hidden');
+  $('#card-hint').textContent = '';
+  $('#tb-order').innerHTML = '';
+  $('#panel').classList.remove('battle');
+  $('#viewport').classList.remove('battle');
+  renderInfo(); updateChip(); updateGoButton(); renderPartyCards(); updateHud(); renderTurnBar();
+  bgmHoldBattle = false; bgmSync();
+}
+
+/* OK(확인) 버튼 클릭 — 황금 보물 창고 결과 화면이 열려 있을 때만 동작 */
+(function(){
+  const ok = document.getElementById('vr-ok');
+  if(ok) ok.addEventListener('click', (e) => { e.preventDefault(); vaultConfirmResult(); });
+})();
+
 /* 검증용 읽기 전용 핸들 */
 window.__BOA__ = {
   get state(){ return state; },
@@ -8340,13 +9080,14 @@ window.__BOA__ = {
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, GACHA_RATE_ORDER, GACHA_SOFT_STEP, GACHA_SOFT_CAP, GACHA_HARD_FROM, GACHA_PITY_MAX, gachaSoftBonus, gachaSsrChance, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER, STAGE_MULT, ZONE_GOLD,
   GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
-  GEAR_SYNTH, GEAR_SYNTH_ORDER, COMBO_RECIPES, MERC_SYNTH, MERC_SYNTH_ORDER, CODEX_BONUS, ENEMY_BASIC_SKILL,
+  GEAR_SYNTH, GEAR_SYNTH_ORDER, COMBO_RECIPES, COMBO_STAR_RULE, comboMatOk, MERC_SYNTH, MERC_SYNTH_ORDER, CODEX_BONUS, ENEMY_BASIC_SKILL,
   gearStatAt, gearBonus, gearById, gearEquippedBy, gearUpgradeCost, gearSalvageValue, rollGearDrop,
   gearSynthCandidates, gearSynthInfo, synthGear,
   comboRecipe, comboGrade, gradeCopyCount, gradeCopyList, comboReady, consumeMercOne, ensurePartyAfterConsume,
   codexData, codexBonus, registerCodexMerc, registerCodexGear, codexSummaryLine, codexBoxHtml,
   pickEnemySkill, enemySkillTargets, enemySkillAct, enemyAct, drawIntentBadge, addFx, launchProjectile,
   renderTavern, renderTavernCombo, renderGearBag,
+  updateHud, updateChip, renderInfo, updateGoButton, renderPartyCards, updateGauges, refreshModal, hideClearResult,
   drawErrors, imgStats, setAuto, setRepeat, stopRepeat, updateAutoUi, updateRepeatUi, repeatLabel, saveState, unitDrawnWidth, packFormation, idlePartyPositions, rollOne, rollMany,
   SFX, noiseBurst, renderMercDetail, openMercDetail, SPRITE_SCALE, SPRITE_SCALE_ATK, spriteScaleFor,
   bgmSync, bgmApplyVolume, bgmEnabled, bgmMode,
@@ -8368,6 +9109,19 @@ window.__BOA__ = {
   XMAS_DIFFS, XMAS_DIFF_ORDER, xmasDiff, xmasSelectedDiff, xmasSelectDiff, xmasGoblinAtk, xmasGoblinBaseHp, xmasGoblinBaseAtk, xmasLegendaryRoll,
   xmasShowResult, xmasConfirmResult, xmasCancelResult,
   get xmasResultOpen(){ const el = document.getElementById('xmas-result'); return !!el && !el.classList.contains('hidden'); },
+  /* 🪙 황금 보물 창고 · ⚡ 초반 미션 · 🎁 첫 출정 보너스 · ⚠ 보스 경고 · 🏆 클리어 결과 선택 · 💀 리치 격뇌 복구 */
+  VAULT, VAULT_DIFFS, VAULT_DIFF_ORDER, vaultDiff, vaultReward, vaultRewardCapCheck, vaultCanEnter, vaultUsedToday, vaultRemaining,
+  vaultSyncDay, vaultResetDaily, vaultSelectedDiff, vaultSelectDiff, vaultGolemHp, vaultGolemAtk, vaultGolemBaseHp, vaultGolemBaseAtk, vaultKillGear,
+  renderVault, vaultBannerHtml, runVaultEvent, vaultShowResult, vaultConfirmResult, vaultCancelResult, vaultHideResult,
+  get vaultLastResult(){ return rt.vaultLastResult; },
+  get vaultResultOpen(){ const el = document.getElementById('vault-result'); return !!el && !el.classList.contains('hidden'); },
+  get vaultState(){ return state.vault; },
+  FIRST_CLEAR_BONUS_1_1, MISSIONS, missionState, missionMark, missionCanClaim, missionClaim, missionsPendingCount, missionsAllClaimed, missionsClaimedCount, missionStripHtml, renderMissions,
+  BOSS_WARN_MS, showBossWarning,
+  get bossWarnLog(){ return Array.isArray(rt.bossWarnLog) ? rt.bossWarnLog.slice() : []; },
+  showClearResult, hideClearResult,
+  get clearResult(){ return rt.clearResult || null; },
+  get clearResultOpen(){ const el = document.getElementById('clear-result'); return !!el && !el.classList.contains('hidden'); },
   /* 검수용: 지정한 이펙트를 적 하나에 재생 (게임 상태에는 영향 없음) */
   fxDemo(type){
     const B = rt.battle;
