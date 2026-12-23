@@ -1282,6 +1282,167 @@ button.cx-cell{font-family:inherit;color:inherit;}
   .title-main-btn{height:48px;font-size:15px;}
   .title-sub-btn{height:36px;font-size:11.5px;}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   🖥️ PC·와이드 전용 — 좌우 2단 대시보드 (≥900px)
+   · 모바일·좁은 화면(≤899px)은 위의 기존 단일 컬럼 레이아웃을 100% 그대로 유지한다.
+   · 좌측(≈60%): 상단 HUD + 전투·캠프 디오라마(#viewport) / 우측(≈40%): 편성·미션·로그·내비 패널(#panel, 독립 스크롤)
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width:900px){
+  body{
+    display:flex; justify-content:center; align-items:stretch;
+    background:
+      radial-gradient(ellipse 62% 58% at 14% 10%, rgba(110,66,160,.22) 0%, rgba(110,66,160,0) 64%),
+      radial-gradient(ellipse 58% 54% at 88% 86%, rgba(201,151,58,.15) 0%, rgba(201,151,58,0) 62%),
+      radial-gradient(ellipse 85% 85% at 50% 45%, #191320 0%, #0a0910 55%, #05060a 100%);
+  }
+  /* 울트라와이드 여백 — 은은한 비네팅 + 미세 텍스처 */
+  body::before{content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 46%, rgba(0,0,0,.55) 100%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.013) 0 2px, rgba(0,0,0,0) 2px 6px);}
+
+  #app{position:relative; z-index:1;
+    width:100%; max-width:1540px; height:100vh; height:100dvh; margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(0, 1.5fr) minmax(380px, 1fr);
+    grid-template-rows:auto minmax(0, 1fr);
+    grid-template-areas:"hud hud" "viewport panel";
+    background:#0d0b10; overflow:hidden;
+    border-left:1px solid rgba(201,151,58,.30); border-right:1px solid rgba(201,151,58,.30);
+    box-shadow:0 0 90px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6);}
+
+  /* ── 상단 HUD — 한 줄 대시보드 헤더 ── */
+  #hud{grid-area:hud; display:flex; flex-direction:row; align-items:center; gap:14px;
+    height:56px; padding:0 16px; border-bottom:2px solid var(--border);
+    background:linear-gradient(180deg,#30231a 0%,#1a120e 100%);
+    box-shadow:0 3px 12px rgba(0,0,0,.55);}
+  .hud-row{flex:1 1 auto; gap:8px;}
+  #hud .hud-cell{height:32px; padding:0 11px; gap:5px; font-size:12.5px; border-radius:6px;}
+  #hud .hud-cell .ico{font-size:14px;}
+  #hud .hud-cell.gold small{font-size:10px;}
+  #hud .hud-cell.food{flex:0 1 auto;}
+  #hud .hud-cell.weight{gap:6px;}
+  #hud .hud-cell.weight .mini-gauge{width:46px; height:7px;}
+  #hud .hud-sub{flex:none; height:32px; gap:12px; justify-content:flex-end;}
+  #hud-morale{font-size:11.5px; padding-left:0;}
+  #hud-medal{font-size:12px; padding:0 4px;}
+  #save-status{font-size:10.5px; margin-left:0;}
+  .hud-btns{gap:6px;}
+  .chip-btn{height:32px; min-width:50px; padding:0 12px; font-size:12px; border-radius:6px;}
+  #btn-speed{min-width:46px;}
+
+  /* ── 좌측 메인 — 전투·캠프 디오라마 ── */
+  #viewport{grid-area:viewport; height:100%; min-height:0; max-height:none; overflow:hidden;
+    border-right:1px solid rgba(201,151,58,.30);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.55), inset 0 -40px 70px rgba(0,0,0,.30);}
+  #turnbar{gap:8px; padding:8px 14px 10px;}
+  #tb-order{height:44px; gap:5px;}
+  .tb-slot{width:40px; height:44px; border-radius:6px; border-width:2px;}
+  .tb-slot img{height:60px; top:2px;}
+  .tb-slot.now{width:48px; height:48px;}
+  .tb-arrow{font-size:11px;}
+  #tb-gauges{gap:9px;}
+  .gauge{gap:3px; font-size:11px;}
+  .gauge .g-ico{font-size:12px;}
+  .gauge .g-bar{width:64px; height:8px; border-radius:4px;}
+  .gauge b{font-size:11.5px;}
+  #btn-auto,#btn-repeat{height:32px; padding:0 13px; font-size:12px; border-radius:6px;}
+  #vp-chip,#vp-zone{font-size:12px; padding:5px 11px; border-radius:6px;}
+  #vp-chip{left:12px; bottom:10px;}
+  #vp-zone{right:12px; bottom:10px;}
+  .res-ribbon{font-size:26px; padding:14px 40px;}
+
+  /* ── 우측 대시보드 패널 — 독립 스크롤 ── */
+  #panel{grid-area:panel; height:100%; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+    display:flex; flex-direction:column; gap:8px;
+    padding:12px 12px max(12px, env(safe-area-inset-bottom, 12px));
+    border-top:none; border-left:1px solid rgba(201,151,58,.30);
+    background:linear-gradient(180deg,#221913 0%,#14100d 46%,#100c0a 100%);
+    box-shadow:inset 14px 0 26px -18px rgba(0,0,0,.85);
+    scrollbar-width:thin; scrollbar-color:#6b5230 #100c0a;}
+  #panel::-webkit-scrollbar{width:8px;}
+  #panel::-webkit-scrollbar-track{background:#100c0a;}
+  #panel::-webkit-scrollbar-thumb{background:#5a4426; border-radius:4px; border:1px solid #2a1f14;}
+  #panel > *{flex:none;}
+
+  #tour-banner{margin:0; padding:8px 10px;}
+  #tour-banner .tb-txt b{font-size:12px;}
+  #tour-banner .tb-txt span{font-size:10px;}
+  #tour-banner .tb-btn{height:34px; font-size:11.5px;}
+  #tour-banner .tb-x{height:34px; width:32px; font-size:12px;}
+
+  /* 편성 파티 슬롯 */
+  #party-row{gap:8px; padding:0;}
+  #party-row .pcard, #party-row .pcard.empty{height:84px; padding:4px 3px 4px; border-radius:8px;}
+  #party-row .p-face-wrap{width:48px; height:42px; border-radius:4px;}
+  #party-row .p-face{height:76px;}
+  #party-row .p-name{font-size:12px; margin-top:2px;}
+  #party-row .p-hpbar{height:5px; margin-top:3px;}
+  #party-row .p-meta{font-size:9.5px; margin-top:2px;}
+  .p-num{font-size:9px; top:2px; left:4px;}
+  .p-grade{font-size:8px; top:2px; right:2px; padding:1px 3px;}
+  .p-star{font-size:9.5px;}
+
+  /* 스킬 카드 (전투 중) */
+  #cards-row{gap:8px; padding:0; min-height:108px;}
+  .ghost-card{min-height:104px; font-size:11px; border-radius:8px;}
+  .ghost-card b{font-size:12.5px;}
+  .skill-card{min-height:104px; padding:7px 5px 6px; gap:2px; border-radius:8px;}
+  .skill-card .sc-icon{font-size:22px;}
+  .skill-card .sc-name{font-size:12.5px;}
+  .skill-card .sc-desc{font-size:9.5px; line-height:1.35;}
+  .skill-card .sc-cd{font-size:9.5px; padding:1px 6px;}
+  .skill-card .sc-key{font-size:8.5px;}
+  #card-hint{height:16px; line-height:16px; font-size:11px; padding:0;}
+
+  /* 행동 · 내비게이션 버튼 */
+  #action-row{gap:8px; padding:0;}
+  #action-row .btn, .btn{height:52px; font-size:14px; border-radius:8px;}
+  #menu-row{gap:8px; padding:0; margin-top:auto;}
+  #menu-row .menu-btn{height:52px; font-size:13px; border-radius:8px;}
+
+  /* 정보 박스 · 전황 요약 · 안내 로그 */
+  #info-box{flex:none; margin:0; padding:11px 12px; font-size:12px; line-height:1.6; overflow-y:visible;}
+  #info-box .info-head{margin-bottom:5px;}
+  .info-head b{font-size:13.5px;}
+  .info-head .tag{font-size:10px;}
+  .mission-strip{padding:7px 9px; margin:0 0 8px;}
+  .mission-strip .ms-ico{font-size:16px;}
+  .mission-strip .ms-mid b{font-size:12px;}
+  .mission-strip .ms-mid span{font-size:10px;}
+  .mission-strip .ms-go{font-size:10px; padding:3px 7px;}
+
+  #battle-summary{min-height:28px; padding:4px 10px; margin:0; gap:6px; font-size:11.5px; border-radius:6px;}
+  #battle-summary .bs-round{font-size:12px;}
+  #battle-summary .bs-chip{font-size:10.5px; padding:2px 7px;}
+
+  #log-box{flex:1 0 auto; height:auto; min-height:96px; margin:0; padding:6px 10px; border-radius:8px;}
+  #panel.battle #log-box{flex:1 0 auto; height:auto; min-height:150px; max-height:none; padding:6px 10px;}
+  .log-line{font-size:11.5px; line-height:1.55;}
+
+  /* ── 모달 — 화면 중앙에 여유로운 너비로 (배경은 뷰포트 전체를 덮는다) ── */
+  #modal-backdrop{position:fixed; align-items:center; padding:24px 16px;}
+  #modal{width:min(640px, 100%); max-width:640px; max-height:min(86vh, 820px); border-radius:14px;}
+  #modal-head{padding:13px 16px 11px;}
+  #modal-title{font-size:19px;}
+  #modal-close{width:38px; height:38px; font-size:16px;}
+  #modal-body{padding:14px 16px 18px;}
+  .xr-card, .cr-card{width:min(100%, 460px);}
+
+  /* ── 타이틀 대기화면 — 뷰포트 전체를 웅장하게 ── */
+  #title-screen{position:fixed; inset:0;}
+  .title-top{padding:clamp(28px, 7vh, 88px) 12px 0;}
+  .title-logo{font-size:clamp(44px, 5.4vw, 88px); letter-spacing:clamp(3px, .35vw, 8px);}
+  .title-sub{font-size:clamp(14px, 1.35vw, 22px); margin-top:8px; letter-spacing:.4em;}
+  .title-rule{width:min(400px, 42%); margin-top:12px;}
+  .title-tagline{font-size:clamp(13px, 1.15vw, 17px); margin-top:12px;}
+  .title-bottom{gap:14px; padding:0 18px clamp(20px, 4.5vh, 56px);}
+  .title-main-btn{width:min(360px, 100%); height:62px; font-size:19px; border-radius:12px;}
+  .title-sub-row{width:min(360px, 100%); gap:10px;}
+  .title-sub-btn{height:46px; font-size:13.5px; border-radius:9px;}
+  .title-note{font-size:11px;}
+}
 </style>
 </head>
 <body>
@@ -1342,7 +1503,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
     <div id="battle-summary" aria-live="off"></div>
     <div id="log-box"></div>
     <nav id="menu-row">
-      <button class="menu-btn" data-modal="tavern">🍺 주점(가챠)</button>
+      <button class="menu-btn" data-modal="tavern">🍺 주점</button>
       <button class="menu-btn" data-modal="roster">🎒 편성·보급</button>
       <button class="menu-btn" data-modal="estate">🏰 영지</button>
     </nav>
@@ -1458,7 +1619,10 @@ const XMAS_DIFFS = Object.freeze({
   /* 2026-12-23 300판 시뮬레이션 패치 — 상 난이도 처치 보너스 먹힘 해소: 기본 골드에 baseCap 8,000G 를 두고 maxGold 를 20,000→23,000G 로 올렸다.
      예전에는 누적 딜×0.5G 만으로 20,000 상한에 닿아(딜 40,000 이상) 처치 보너스 +15,000G 가 전부 상한에 먹혀 처치·비처치가 똑같이 20,000G 였다.
      이제 비처치 = 최대 8,000G(기본 상한) · 처치 = 8,000 + 15,000 = 23,000G 로 15,000G 차이가 그대로 난다. (baseCap 은 상 난이도에만 있고, 하·중은 baseCap 없음 = 기존 계산 그대로) */
-  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.90, perDmg:0.5, minGold:3000, baseCap:8000,  killBonus:15000, maxGold:23000, dropRate:0.08, recPower:47000, killGear:'SR', extraLegend:0.20, bashMaxHp:0.24, counterMaxHp:0.15 }),
+  /* 🎄 2026-12-23 엔드게임 상향(사용자 확정) — 사천왕 4인 표준(47,442, 아스텔 없음)은 거의 처치 불가(승률 0~10%), 아스텔 포함 최종 파티(62,841)는 처치 가능(40~70%)하도록
+     hpMult 1.80→2.65 · atkMult 1.90→2.40 · bashMaxHp 0.24→0.30 · counterMaxHp 0.15→0.20 · recPower 47000→63000(실측 62,841 반올림)
+     보상은 처치 시에만 대박: baseCap 8,000 유지(비처치 최대 8,000G) · killBonus 15,000→30,000 · maxGold 23,000→38,000(= 8,000+30,000) · extraLegend 0.20→0.35 */
+  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:2.50, atkMult:2.40, perDmg:0.5, minGold:3000, baseCap:8000,  killBonus:30000, maxGold:38000, dropRate:0.08, recPower:63000, killGear:'SR', extraLegend:0.35, bashMaxHp:0.30, counterMaxHp:0.20 }),
 });
 /* 🎁🛡️ 약점 턴 · 선물 자루 가드 — 고블린이 라운드마다 상태 전환 (받는 피해 배율 · 아군 치명타 보너스 · 머리 위 배지·전황 칩 문구) */
 const XMAS_GIMMICK = Object.freeze({
@@ -1517,8 +1681,8 @@ const VAULT = Object.freeze({
 });
 /* 보상 구조: 기본 골드 = clamp(누적 딜 × perDmg, minGold~baseCap) · 처치 보너스 = killBonus · 1회 총액은 cap(<= maxGold) */
 const VAULT_DIFFS = Object.freeze({
-  easy:   Object.freeze({ key:'easy',   label:'하', name:'쉬움',   hpMult:0.55, atkMult:0.60, defMult:0.60, perDmg:0.5, minGold:1500, baseCap:1800, killBonus:2200,  cap:4000,  recPower:1200,  minPower:0,     killGear:'R'  }),
-  normal: Object.freeze({ key:'normal', label:'중', name:'보통',   hpMult:1.00, atkMult:1.00, defMult:1.00, perDmg:0.9, minGold:3000, baseCap:5000, killBonus:5000,  cap:10000, recPower:9000,  minPower:8000,  killGear:'RS' }),
+  easy:   Object.freeze({ key:'easy',   label:'하', name:'쉬움',   hpMult:0.95, atkMult:0.95, defMult:0.85, perDmg:0.5, minGold:1500, baseCap:1800, killBonus:2200,  cap:4000,  recPower:1200,  minPower:0,     killGear:'R'  }),
+  normal: Object.freeze({ key:'normal', label:'중', name:'보통',   hpMult:1.30, atkMult:1.30, defMult:1.20, perDmg:0.9, minGold:3000, baseCap:5000, killBonus:5000,  cap:10000, recPower:9000,  minPower:8000,  killGear:'RS' }),
   hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.80, defMult:1.50, perDmg:1.5, minGold:5000, baseCap:12000, killBonus:13000, cap:24000, recPower:32000, minPower:30000, killGear:'SR' }),
 });
 const VAULT_DIFF_ORDER = Object.freeze(['easy', 'normal', 'hard']);
@@ -1568,9 +1732,9 @@ const GRADE = {
   LEGENDARY:{ c:'#FFD700', mult:4.50, maxStar:5, medal:200, maxLv:60 },
 };
 const GRADE_ORDER = ['LEGENDARY','MASTER','SSR','SR','R','N'];
-// 🍺 주점 모집은 N / R / SR / SSR만 등장 — MASTER(사천왕)는 가챠 미출현, ⚗️ 용병 조합 전용
-// (기존 MASTER 0.3% 확률분은 SSR로 흡수: SSR 1.5% → 1.8%)
-const GACHA_RATE = { SSR:0.018, SR:0.085, R:0.30, N:0.597 };
+// 🍺 주점 모집은 N / R / SR / SSR만 등장 — MASTER(사천왕)는 모집 미출현, ⚗️ 용병 조합 전용
+// 🎯 2026-12-23 확률 조정(합계 100.0%) — SSR 1.0% · SR 3.0% · R 26.0% · N 70.0%
+const GACHA_RATE = { SSR:0.01, SR:0.03, R:0.26, N:0.70 };
 const GACHA_RATE_ORDER = ['SSR','SR','R','N'];
 const GACHA_SOFT_STEP = 0.001;   // SSR 미획득 1회당 누적 SSR 확률 +0.1%p
 const GACHA_SOFT_CAP = 0.05;     // 누적 보너스 상한 +5.0%p
@@ -1590,7 +1754,7 @@ function gachaSsrChance(pity){
 const UNION_IDS = ['baldur','aria','ignis','seraphina'];
 const UNION_COST = { gold:5000, medal:50 };   // 아스텔 중복 돌파 비용
 
-/* ⚗️ 세븐나이츠식 용병 조합 — ① 확정 사천왕 레시피 4종 / ② 등급 합성(진화)
+/* ⚗️ 용병 조합 — ① 확정 사천왕 레시피 4종 / ② 등급 합성
    · 🪙 황금 보물 창고 골드 유입을 감안한 사천왕 조합 난이도 상향 (2026-12-22):
      골드 ×3 (프레이야·세라피나 9,000G · 아리아·이그니스 15,000G) + 재료 최소 성급 조건
      (공용 재료 오토·고든·그리프·하르트 ★3 · SR/SSR 재료 레온·몰록·벨라·카시안 ★2) — S3~S4 파밍으로 도달 가능한 목표감 선 */
@@ -1672,7 +1836,7 @@ const MERC = {
     trait:'패시브: 공격 적중 시 10% 확률로 적 현재 체력 50% 반감 · 1% 확률로 즉사. 궁니르 천벌·만물의 광배·발할라의 심판 3장 모두 전체공격이며 기본 체력 ×3·공격력 ×2.' },
 };
 const MERC_IDS = Object.keys(MERC);
-// LEGENDARY(아스텔)는 가챠 미출현 — 사천왕 4명 조합 전용
+// LEGENDARY(아스텔)는 모집 미출현 — 사천왕 4명 조합 전용
 const POOL = { MASTER:['baldur','aria','ignis','seraphina'], SSR:['cassian','bella'], SR:['moloch','leon'], R:['griff','hart'], N:['otto','gordon'] }; 
 
 /* ── 용병별 전술 카드 (기본 + 고유 스킬 1~2장) ──
@@ -1817,7 +1981,7 @@ const GEAR_DEFS = {
   morvan_plate:    { name:'성채 흑철 중갑',         slot:'armor',  grade:'LEGENDARY', base:{hp:880, atk:8,  def:52, spd:0},   perLv:{hp:186, atk:1.8,  def:12,  spd:0.10} },
   lich_staff:      { name:'말라카르의 비전 지팡이', slot:'weapon', grade:'LEGENDARY', base:{hp:420, atk:52, def:16, spd:1},   perLv:{hp:94,  atk:11.8, def:3.8, spd:0.35} },
   lich_robe:       { name:'영생자의 빙옥 로브',     slot:'armor',  grade:'LEGENDARY', base:{hp:920, atk:12, def:56, spd:0.5}, perLv:{hp:196, atk:2.6,  def:13,  spd:0.15} },
-  /* ── 🎄 성야 이벤트 한정 전설 (기본 1/3/8% · 누적 5회 확정 드롭 · 상 처치 시 20% 추가 판정) ── */
+  /* ── 🎄 성야 이벤트 한정 전설 (기본 1/3/8% · 누적 5회 확정 드롭 · 상 처치 시 35% 추가 판정) ── */
   xmas_staff:      { name:'성야의 지팡이',         slot:'weapon', grade:'LEGENDARY', limited:true, base:{hp:400, atk:50, def:15, spd:1},   perLv:{hp:90,  atk:11.2, def:3.6,  spd:0.30} },
   xmas_shield:     { name:'눈꽃 방패',             slot:'armor',  grade:'LEGENDARY', limited:true, base:{hp:900, atk:10, def:54, spd:0.5}, perLv:{hp:190, atk:2.4,  def:12.6, spd:0.15} },
 };
@@ -1952,13 +2116,23 @@ function upgradeGear(uid){
   return { ok:true, cost, lv: it.lv };
 }
 function salvageGear(uid){
-  const it = gearById(uid);
+  /* 🔒 분해는 '찾은 그 장비(it.uid)'만 정확히 1개 제거한다.
+     · 인자(uid)를 dataset(항상 문자열)에서 받아도 타입이 어긋나지 않게 문자열로 맞추고,
+     · 제거 판정은 인자가 아니라 gearById 가 찾아낸 it.uid 로 한다 → 같은 uid 가 여러 개로 불어나거나,
+       타입 불일치로 제거가 빠지면서 골드만 지급되는(아이템 복사처럼 보이는) 경우를 원천 차단.
+     · uid 하나당 장비 1개(중복 uid 는 sanitizeGear 가 고유 uid 로 재부여)가 전제다. */
+  const key = String(uid == null ? '' : uid);
+  const it = gearById(key);
   if(!it) return { ok:false, msg:'장비를 찾을 수 없습니다.' };
-  if(gearEquippedBy(uid)) return { ok:false, msg:'장착 중인 장비는 분해할 수 없습니다.' };
+  if(gearEquippedBy(it.uid)) return { ok:false, msg:'장착 중인 장비는 분해할 수 없습니다.' };
   const val = gearSalvageValue(it);
-  state.gearInv = state.gearInv.filter(g => g.uid !== uid);
+  const targetUid = it.uid;
+  const before = state.gearInv.length;
+  const next = state.gearInv.filter(g => g && g.uid !== targetUid);
+  if(before - next.length !== 1) return { ok:false, msg:'장비 정보가 손상되어 분해할 수 없습니다.' };   // 정상이라면 정확히 1개만 빠진다 — 아니면 상태·골드 변경 없이 중단
+  state.gearInv = next;
   state.gold += val;
-  return { ok:true, val };
+  return { ok:true, val, uid: targetUid };
 }
 /* 원정 승리 시 장비 드롭 판정 — 일반 35%(S1~S2 R · S3~S4 SR) / 보스 45% 전설 · 미당첨 시 40% SR */
 function rollGearDrop(st){
@@ -1989,7 +2163,7 @@ function sanitizeGear(s){
     const defId = String(g.defId || '');
     if(!GEAR_DEFS[defId]) continue;
     let uid = (typeof g.uid === 'string' && g.uid) ? g.uid : ('g' + (inv.length + 1));
-    while(seen[uid]) uid += 'x';
+    while(Object.prototype.hasOwnProperty.call(seen, uid)) uid += 'x';   // 🔒 중복 uid 는 고유 uid 로 재부여 — 같은 uid 장비가 둘 이상 존재할 수 없다
     seen[uid] = true;
     inv.push({ uid, defId, lv: clamp(Math.round(Number(g.lv) || 0), 0, GEAR_MAX_LV) });
   }
@@ -2920,8 +3094,9 @@ function resizeCanvas(){
   cssW = Math.max(240, Math.round(rect.width));
   cssH = Math.max(160, Math.round(rect.height));
   DPR = Math.min(2.5, window.devicePixelRatio || 1);
-  // 논리 캔버스 좌표계는 ART=2 로 항상 고정 — 1x/2x/3x 어느 모드에서도 구도·캐릭터 위치·배경 채움이 100% 동일
-  ART = 2;
+  // 논리 캔버스 좌표계 — 모바일에서는 ART=2 로 항상 고정(1x/2x/3x 어느 모드에서도 구도·캐릭터 위치·배경 채움이 100% 동일)
+  // 🖥️ PC·와이드 2단 대시보드(≥900px)에서는 디오라마가 커진 만큼 논리 단위도 키워(2~4) 캐릭터·이펙트가 화면 높이에 맞게 시원하게 보이도록 한다
+  ART = (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) ? clamp(Math.round(cssH / 210), 2, 4) : 2;
   UNIT_K = 1;
   VW = cssW / ART;
   VH = cssH / ART;
@@ -6833,7 +7008,7 @@ async function finishExpedition(victory, st, token, failKind){
    ══════════════════════════════════════════════════════════ */
 function rollOne(){
   // 🍺 주점 모집은 N / R / SR / SSR만 — MASTER(사천왕)는 등장하지 않는다(용병 조합 전용)
-  // SSR 확률 = 기본 1.8% + 소프트 천장 누적 보너스(+0.1%p/회, 최대 +5.0%p) → 70회차부터 급상승, 80회 이내 확정
+  // SSR 확률 = 기본 1.0% + 소프트 천장 누적 보너스(+0.1%p/회, 최대 +5.0%p) → 70회차부터 급상승, 80회 이내 확정
   const ssrP = gachaSsrChance(state.pity);
   const r = Math.random();
   let grade;
@@ -7147,7 +7322,7 @@ function renderTavern(){
     <div class="union-head"><b>👑 사천왕 조합</b><span>보유 ${haveUnion}/4</span></div>
     <div class="union-slots">${unionSlots}</div>
     <button class="union-btn" data-act="union-summon" ${canUnion ? '' : 'disabled'}>${unionBtnLabel}</button>
-    <div class="union-note">사천왕 4명을 모두 보유하면 레전더리 [천상의 주신 아스텔]을 조합 소환할 수 있습니다. 조합하면 사천왕 4명이 각 1명씩 소모되며(중복 보유분은 1개 차감), 사천왕은 가챠가 아닌 <b>⚗️ 용병 조합</b>(확정 레시피·등급 합성)으로만 다시 모을 수 있습니다.</div>
+    <div class="union-note">사천왕 4명을 모두 보유하면 레전더리 [천상의 주신 아스텔]을 조합 소환할 수 있습니다. 조합하면 사천왕 4명이 각 1명씩 소모되며(중복 보유분은 1개 차감), 사천왕은 모집이 아닌 <b>⚗️ 용병 조합</b>(확정 레시피·등급 합성)으로만 다시 모을 수 있습니다.</div>
   </div>`;
   let resHtml = '';
   let gridCls = 'g-grid';
@@ -7165,7 +7340,7 @@ function renderTavern(){
     <div class="pity-row"><span>다음 SSR까지 <small style="font-size:9px;color:var(--sub);font-weight:400">(천장 카운트 ${state.pity}/80)</small></span><b>${pityLeft}회</b></div>
     <div class="pity-bar"><i style="width:${clamp(state.pity / GACHA_PITY_MAX * 100, 0, 100)}%"></i></div>
     <div class="pity-rate" id="pity-rate">SSR 확률 ${ssrLine}</div>
-    <div class="pity-sub">SSR ${pct1(ssrBase).toFixed(1)}%(기본) · SR 8.5% · R 30% · N 59.7% — MASTER(사천왕) 가챠 미출현 · 용병 조합 전용<br>10연차마다 SR 이상 1명 확정 · SSR은 뽑을수록 1회당 +0.1%p(최대 +5.0%p) 누적 상승, 70회차부터 급상승, 80회 이내 확정</div>
+    <div class="pity-sub">SSR ${pct1(ssrBase).toFixed(1)}%(기본) · SR ${pct1(GACHA_RATE.SR).toFixed(1)}% · R ${pct1(GACHA_RATE.R).toFixed(1)}% · N ${pct1(GACHA_RATE.N).toFixed(1)}% — MASTER(사천왕) 모집 미출현 · 용병 조합 전용<br>10연차마다 SR 이상 1명 확정 · SSR은 뽑을수록 1회당 +0.1%p(최대 +5.0%p) 누적 상승, 70회차부터 급상승, 80회 이내 확정</div>
   </div>
   <div class="pull-btns">
     <button class="btn-pull" data-act="pull1" ${can1 ? '' : 'disabled'}><b>단차 모집</b><span>300G</span></button>
@@ -7181,19 +7356,19 @@ function renderTavern(){
     <summary>확률 정보 · 모집 용병 풀 8종 (N·R·SR·SSR)</summary>
     <table class="rate-table">
       <tr><th>등급</th><th>확률</th><th>용병</th><th>중복</th></tr>
-      <tr><td style="color:#FFD700;font-weight:700">LEGENDARY</td><td>—</td><td>천상의 주신 아스텔</td><td>가챠 미출현 · 사천왕 4인 조합 전용 (중복 시 5,000G·메달 50)</td></tr>
-      <tr><td style="color:#FF6B4A;font-weight:700">MASTER</td><td>—</td><td>프레이야, 아리아, 이그니스, 세라피나</td><td>가챠 미출현 · ⚗️ 용병 조합 전용 (별 +1, 최대 5성 / 최대 시 메달 100)</td></tr>
+      <tr><td style="color:#FFD700;font-weight:700">LEGENDARY</td><td>—</td><td>천상의 주신 아스텔</td><td>모집 미출현 · 사천왕 4인 조합 전용 (중복 시 5,000G·메달 50)</td></tr>
+      <tr><td style="color:#FF6B4A;font-weight:700">MASTER</td><td>—</td><td>프레이야, 아리아, 이그니스, 세라피나</td><td>모집 미출현 · ⚗️ 용병 조합 전용 (별 +1, 최대 5성 / 최대 시 메달 100)</td></tr>
       <tr><td>SSR</td><td>${pct1(ssrBase).toFixed(1)}% + 누적</td><td>카시안, 벨라</td><td>별 +1 (최대 5성) / 최대 시 메달 40</td></tr>
-      <tr><td>SR</td><td>8.5%</td><td>몰록, 레온</td><td>별 +1 (최대 5성) / 최대 시 메달 15</td></tr>
-      <tr><td>R</td><td>30%</td><td>그리프, 하르트</td><td>별 +1 (최대 4성) / 최대 시 메달 5</td></tr>
-      <tr><td>N</td><td>59.7%</td><td>오토, 고든</td><td>별 +1 (최대 3성) / 최대 시 메달 2</td></tr>
+      <tr><td>SR</td><td>${pct1(GACHA_RATE.SR).toFixed(1)}%</td><td>몰록, 레온</td><td>별 +1 (최대 5성) / 최대 시 메달 15</td></tr>
+      <tr><td>R</td><td>${pct1(GACHA_RATE.R).toFixed(1)}%</td><td>그리프, 하르트</td><td>별 +1 (최대 4성) / 최대 시 메달 5</td></tr>
+      <tr><td>N</td><td>${pct1(GACHA_RATE.N).toFixed(1)}%</td><td>오토, 고든</td><td>별 +1 (최대 3성) / 최대 시 메달 2</td></tr>
     </table>
     <div class="rate-note">
       · 같은 등급 풀에서 균등 확률로 등장합니다.<br>
-      · <b>사천왕(MASTER)은 가챠에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다.<br>
+      · <b>사천왕(MASTER)은 주점 모집에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다.<br>
       · 10연 모집의 마지막 자리는 앞 9회에 SR 이상이 없었다면 SR 이상으로 확정됩니다(SSR 15% 이상 / SR 나머지).<br>
       · SSR 소프트 천장: 기본 ${pct1(ssrBase).toFixed(1)}%, SSR 미획득 1회당 +0.1%p 누적(최대 +5.0%p) → 70회차 10%부터 매 회차 +10%p, 80회차 이내 100% 확정. SSR을 획득하면 누적 보너스는 0%로 초기화되며, 카운터는 이월됩니다.<br>
-      · LEGENDARY(천상의 주신 아스텔)는 주점 가챠에 등장하지 않으며, 주점 상단 [👑 사천왕 조합]에서 사천왕 4명을 모두 보유하면 소환됩니다.<br>
+      · LEGENDARY(천상의 주신 아스텔)는 주점 모집에 등장하지 않으며, 주점 상단 [👑 사천왕 조합]에서 사천왕 4명을 모두 보유하면 소환됩니다.<br>
       · 별 1개당 스탯 +8%, 같은 용병 중복 시 별이 오릅니다.<br>
       · ⚗️ <b>[용병 조합]</b> 탭에서 재료를 모아 사천왕을 확정 조합하거나, 남는 N/R/SR 용병 2명을 합성해 상위 등급을 뽑을 수 있습니다.<br>
       · 📖 도감: 새 용병·장비를 <b>최초</b> 획득할 때마다 영구 보너스가 쌓입니다(용병 HP +2%·ATK +1% / 장비 DEF +2%·ATK +1%).
@@ -7245,9 +7420,9 @@ function renderTavernCombo(){
   }).join('');
   return `
   <div class="sec-title">① 확정 사천왕 조합 (레시피 4종)</div>
-  <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">가챠 0.3% 운에 기대지 않고, 모은 용병 2명 + 골드로 사천왕을 확정 제작합니다. 재료 용병은 <b>최소 성급(★)</b> 이상을 보유해야 하며(공용 재료 ★3 · SR/SSR 재료 ★2 — 오토·고든·그리프·하르트 ★3 / 레온·몰록·벨라·카시안 ★2), 조합 시 각 1명(중복 보유분은 ★ 1개)이 차감됩니다. 출전 용병이 모자라게 남으면 남은 용병으로 자동 편성됩니다.</div>
+  <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">희박한 모집 확률에 기대지 않고, 모은 용병 2명 + 골드로 사천왕을 확정 제작합니다. 재료 용병은 <b>최소 성급(★)</b> 이상을 보유해야 하며(공용 재료 ★3 · SR/SSR 재료 ★2 — 오토·고든·그리프·하르트 ★3 / 레온·몰록·벨라·카시안 ★2), 조합 시 각 1명(중복 보유분은 ★ 1개)이 차감됩니다. 출전 용병이 모자라게 남으면 남은 용병으로 자동 편성됩니다.</div>
   ${recipes}
-  <div class="sec-title">② 등급 합성 (세븐나이츠식 진화)</div>
+  <div class="sec-title">② 등급 합성</div>
   <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">미출전 용병(또는 출전 용병의 중복 여유분) 같은 등급 2명 + 골드로 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
   ${grades}
   <div class="sec-title">③ 사천왕 조합 → 아스텔</div>
@@ -7550,9 +7725,9 @@ const GUIDE_TABS = [
   ['gear',    '🎁 보스 장비 도감'],
 ];
 const TOUR_STEPS = [
-  { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점(가챠)</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
+  { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
   { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 아래 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 5배속(1x → 2x → 3x → 5x)까지 올라갑니다.` },
-  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 가챠에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며(재료 최소 성급 ★ + 골드), 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
+  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 주점 모집에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며(재료 최소 성급 ★ + 골드), 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
 ];
 function renderGuideTour(){
   const n = TOUR_STEPS.length;
@@ -7619,7 +7794,7 @@ function renderGuideUnion(){
   const order = ['N', 'R', 'SR', 'SSR', 'MASTER', 'LEGENDARY'];
   const gradeRows = order.map(g => {
     const d = GRADE[g];
-    const note = g === 'MASTER' ? '사천왕 · 가챠 미출현 · 용병 조합 전용' : g === 'LEGENDARY' ? '천상의 주신 아스텔' : '';
+    const note = g === 'MASTER' ? '사천왕 · 모집 미출현 · 용병 조합 전용' : g === 'LEGENDARY' ? '천상의 주신 아스텔' : '';
     return `<div class='gd-row'><span><span class='gd-tag' style='background:${d.c}'>${g}</span> <span style='font-size:9px;color:var(--sub)'>${note}</span></span><b>×${d.mult.toFixed(2)} · Lv.${d.maxLv} · ★${d.maxStar}</b></div>`;
   }).join('');
   const rateRows = GACHA_RATE_ORDER.map(g => {
@@ -7636,7 +7811,7 @@ function renderGuideUnion(){
   return `<div class='gd-hero'><span class='gd-ico'>👑</span><div><b>등급: N → R → SR → SSR → MASTER → LEGENDARY</b><span>같은 용병을 중복 획득하면 성급(★)이 오르고, 최대 성급 이후에는 명예 메달로 바뀝니다.</span></div></div>
   <div class='gd-card'><h4>🎖️ 등급표 (능력치 배율 · 최대 Lv · 최대 ★)</h4>${gradeRows}</div>
   <div class='gd-card'><h4>🎲 주점 모집 확률</h4>${rateRows}
-    <div class='gd-note'>🍺 주점 모집에는 <b>N · R · SR · SSR</b>만 등장합니다. <b>사천왕(MASTER)은 가챠에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다. 10연 모집은 <b>SR 이상 1명 확정</b>. <b>SSR은 뽑을수록 누적 보너스(+0.1%p/회, 최대 +5.0%p)가 붙고 70회차부터 급상승, 80회 이내 확정</b>되며, SSR을 획득하면 누적 보너스는 0%로 초기화됩니다.</div>
+    <div class='gd-note'>🍺 주점 모집에는 <b>N · R · SR · SSR</b>만 등장합니다. <b>사천왕(MASTER)은 주점 모집에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다. 10연 모집은 <b>SR 이상 1명 확정</b>. <b>SSR은 뽑을수록 누적 보너스(+0.1%p/회, 최대 +5.0%p)가 붙고 70회차부터 급상승, 80회 이내 확정</b>되며, SSR을 획득하면 누적 보너스는 0%로 초기화됩니다.</div>
   </div>
   <div class='gd-card acc'><h4>👑 사천왕 4인 (MASTER)</h4>${kingRows}
     <div class='gd-note'>4명을 모두 보유하면 주점 맨 위 <b>[👑 사천왕 조합]</b>에서 <b>[✨ 레전더리 [아스텔] 조합 소환]</b>이 열립니다. 조합 시 사천왕 4명을 각 1명씩 소모(중복 보유분은 ★ 1개 차감). 첫 소환 이후에는 <b>${fmt(UNION_COST.gold)}G · 명예 메달 ${UNION_COST.medal}</b>을 내고 아스텔을 중복 돌파합니다.</div>
@@ -9081,7 +9256,7 @@ function drawXmasGimmickBadge(u){
 }
 function xmasKillGearText(d){ return (d.killGear === 'RS' ? 'R/SR' : 'SR') + ' 장비 1개 100%'; }
 function xmasDropPct(d){ return Math.round(d.dropRate * 100) + '%'; }
-/* 한정 전설 드롭 판정(난이도 반영) — 기본 확률 →(미당첨 시) 상 난이도 '처치 시 20%' 보너스 → 미당첨 시 pity +1 */
+/* 한정 전설 드롭 판정(난이도 반영) — 기본 확률 →(미당첨 시) 상 난이도 '처치 시 35%' 보너스 → 미당첨 시 pity +1 */
 function xmasLegendaryRoll(diffKey, killed, pity, rnd){
   const d = xmasDiff(diffKey);
   const p = clamp(Math.floor(Number(pity) || 0), 0, XMAS.pity - 1);
