@@ -1418,7 +1418,10 @@ const XMAS_DIFFS = Object.freeze({
      · hpMult 1.63 → 1.80: 예전 1.63 은 약점 턴 보장 이전 기준(승률 62.5%)이라, 🎁 열린 틈 보장으로 오르는 딜을 보정해 사천왕 4인(B) 상 난이도 실전 50판 승률 58% · 전멸 0% · 최저 HP 중앙값 64% 로 다시 맞춤 */
   /* 2026-12-22 경제 패치 — 1회 골드 상한 maxGold 추가: 하 4,000G · 중 8,000G · 상 20,000G.
      과스펙 파티(예: 47,442)가 상 1판에 55,563G → 하루 166,689G를 얻던 인플레이션 구멍을 막는다. 기믹·전설 확률·5회 확정 천장은 그대로. */
-  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.90, perDmg:0.5, minGold:3000, killBonus:15000, maxGold:20000, dropRate:0.08, recPower:47000, killGear:'SR', extraLegend:0.20, bashMaxHp:0.24, counterMaxHp:0.15 }),
+  /* 2026-12-23 300판 시뮬레이션 패치 — 상 난이도 처치 보너스 먹힘 해소: 기본 골드에 baseCap 8,000G 를 두고 maxGold 를 20,000→23,000G 로 올렸다.
+     예전에는 누적 딜×0.5G 만으로 20,000 상한에 닿아(딜 40,000 이상) 처치 보너스 +15,000G 가 전부 상한에 먹혀 처치·비처치가 똑같이 20,000G 였다.
+     이제 비처치 = 최대 8,000G(기본 상한) · 처치 = 8,000 + 15,000 = 23,000G 로 15,000G 차이가 그대로 난다. (baseCap 은 상 난이도에만 있고, 하·중은 baseCap 없음 = 기존 계산 그대로) */
+  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.90, perDmg:0.5, minGold:3000, baseCap:8000,  killBonus:15000, maxGold:23000, dropRate:0.08, recPower:47000, killGear:'SR', extraLegend:0.20, bashMaxHp:0.24, counterMaxHp:0.15 }),
 });
 /* 🎁🛡️ 약점 턴 · 선물 자루 가드 — 고블린이 라운드마다 상태 전환 (받는 피해 배율 · 아군 치명타 보너스 · 머리 위 배지·전황 칩 문구) */
 const XMAS_GIMMICK = Object.freeze({
@@ -1463,9 +1466,12 @@ function xmasLegendaryHit(pity, rnd, rate){
 
 /* ══════════════════════════════════════════════════════════
    🪙 황금 보물 창고 — 하루 3회 골드 던전 (KST 자정 리셋 · 식량·횟불 소모 0)
-   · 1회 최대 지급 상한 <= 24,000G (인플레 방지): 하 1,500~4,000G · 중 3,000~10,000G · 상 5,000~22,000G
+   · 1회 최대 지급 상한 <= 24,000G (인플레 방지): 하 1,500~4,000G · 중 3,000~10,000G · 상 5,000~24,000G
    · 입장 전투력 게이트(2026-12-22): 하 0(제한 없음) · 중 8,000+ · 상 30,000+ — 조건 미달 난이도는 잠금
    · 최소 보장을 낮추고 처치 보너스로 재분배 — "잡아야 많이 받는" 구조 (하 1,500+2,200 · 중 3,000+5,000 · 상 5,000+13,000)
+   · 2026-12-23 300판 시뮬레이션 패치 — 상 난이도 보상 역전 해소: 게이트 통과 파티(30,000~47,442)가 골렘을 못 잡아 9,000G(기본 상한)만 받아
+     중 난이도 확정 10,000G 보다 낮은 역전이 생겼다 → 상 baseCap 9,000→12,000G · cap 22,000→24,000G (전역 상한 24,000G 이하 유지).
+     이제 비처치(기본 상한) 12,000G > 중 확정 10,000G, 처치 시 12,000+13,000 → 1회 상한 24,000G.
    · 보스 전설 장비 직접 지급 금지 — 순수 골드 + 처치 시 일반 R/SR 장비 1개만
    ══════════════════════════════════════════════════════════ */
 const VAULT = Object.freeze({
@@ -1476,7 +1482,7 @@ const VAULT = Object.freeze({
 const VAULT_DIFFS = Object.freeze({
   easy:   Object.freeze({ key:'easy',   label:'하', name:'쉬움',   hpMult:0.55, atkMult:0.60, defMult:0.60, perDmg:0.5, minGold:1500, baseCap:1800, killBonus:2200,  cap:4000,  recPower:1200,  minPower:0,     killGear:'R'  }),
   normal: Object.freeze({ key:'normal', label:'중', name:'보통',   hpMult:1.00, atkMult:1.00, defMult:1.00, perDmg:0.9, minGold:3000, baseCap:5000, killBonus:5000,  cap:10000, recPower:9000,  minPower:8000,  killGear:'RS' }),
-  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.80, defMult:1.50, perDmg:1.5, minGold:5000, baseCap:9000, killBonus:13000, cap:22000, recPower:32000, minPower:30000, killGear:'SR' }),
+  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:1.80, atkMult:1.80, defMult:1.50, perDmg:1.5, minGold:5000, baseCap:12000, killBonus:13000, cap:24000, recPower:32000, minPower:30000, killGear:'SR' }),
 });
 const VAULT_DIFF_ORDER = Object.freeze(['easy', 'normal', 'hard']);
 function vaultDiff(key){ return (key && VAULT_DIFFS[key]) || VAULT_DIFFS[VAULT.defaultDiff]; }
@@ -2501,10 +2507,11 @@ if(stateLoaded && state.savedAt){ try{ lastSaveAt = new Date(state.savedAt); }ca
 /* 파생 계산 */
 /* 스테이지별 적 강도 배율 — 20단계 전체를 매 단계 약 ×1.11~1.12의 완만한 성장 곡선으로 다듬었다.
    이전의 경계 급상승(1-5→2-1 · 2-5→3-1 · 3-5→4-1)을 없애고, 3-5 5.0배·4-5 8.5배 고점은 유지.
-   S1 1.00→1.58 · S2 1.77→2.81 · S3 3.15→5.00 · S4 5.56→8.50 */
+   S1 1.00→1.58 · S2 1.77→2.81 · S3 3.15→5.00 · S4 5.56→8.50
+   2026-12-23: 2-4 만 2.50→2.32 로 완화(숨은 벽 — 아래 STAGE_POWER_FACTOR 주석 참고). */
 const STAGE_MULT = {
   '1-1':1.00, '1-2':1.12, '1-3':1.26, '1-4':1.41, '1-5':1.58,
-  '2-1':1.77, '2-2':1.99, '2-3':2.23, '2-4':2.50, '2-5':2.81,
+  '2-1':1.77, '2-2':1.99, '2-3':2.23, '2-4':2.32, '2-5':2.81,
   '3-1':3.15, '3-2':3.54, '3-3':3.97, '3-4':4.45, '3-5':5.00,
   '4-1':5.56, '4-2':6.18, '4-3':6.88, '4-4':7.65, '4-5':8.50,
 };
@@ -2616,8 +2623,13 @@ function encountersFor(st){
 }
 /* ⑥ 보스 권장 전투력 계수 — 3-5·4-5 는 실제 클리어 임계 파티 전투력에 맞춘 실측 계수 */
 const STAGE_POWER_FACTOR = { '3-5': 0.95, '4-5': 1.4 };
-/* ⑥-2 표시 권장 전투력 실측 보정 — 1-2는 기본 2인(pp 1,121)이 2/2 패배하는 구간이라 실측 클리어선(약 2,000~2,500)에 맞춰 2,200으로 상향 (몬스터 스탯·보상은 그대로) */
-const STAGE_POWER_OVERRIDE = { '1-2': 2200 };
+/* ① 2026-12-23 300판 시뮬레이션 패치 — 2-4 성가대의 그림자 숨은 벽 완화: mult 2.50→2.32.
+   표시 권장 2,280인데 S1 표준 4인(P2 3,259, 1.43×)이 1/5승(4패 19~21라운드)이던 구간. 2.32 에서 P2 10/10승 · P3 5/5승,
+   표시 권장 2,110 이고, 2-3(1,840) → 2-4(2,110) → 2-5(3,390) 순행을 유지한다. */
+/* ⑥-2 표시 권장 전투력 실측 보정 — 1-2~1-5 는 기본 2인·3인(pp 1,121~2,210) 실측에서 권장보다 훨씬 낮은 표기여서
+   “권장 이상인데 진다”가 생기던 구간. 실측 클리어선(2인 기준 ≈1,400~2,400 · 3인 Lv1 1,922)에 맞춰 1-2 2,200 에 이어 1-3~1-5 를 순차 상향한다(몬스터 스탯·보상 불변).
+   1-3 2,300 · 1-4 2,400 · 1-5 2,500 — 2026-12-23 */
+const STAGE_POWER_OVERRIDE = { '1-2': 2200, '1-3': 2300, '1-4': 2400, '1-5': 2500 };
 function stagePower(key){
   if(STAGE_POWER_OVERRIDE[key] != null) return STAGE_POWER_OVERRIDE[key];
   const st = stageInfo(key);
@@ -6741,7 +6753,7 @@ async function finishExpedition(victory, st, token, failKind){
     updateGoButton();
     updateRepeatUi();
     rt.autoCountInterval = setInterval(() => {
-      if(!state.repeat || rt.busy || rt.mode !== 'idle' || rt.modalKind){
+      if(!state.repeat || rt.busy || rt.mode !== 'idle' || rt.modalKind || rt.titleOpen){
         cancelAutoNext();
         if(!rt.battle && rt.mode === 'idle'){ bgmHoldBattle = false; bgmSync(); }
         return;
@@ -6751,7 +6763,7 @@ async function finishExpedition(victory, st, token, failKind){
     }, 1000);
     rt.autoNextTimer = setTimeout(() => {
       cancelAutoNext();
-      if(state.repeat && !rt.busy && rt.mode === 'idle' && !rt.modalKind) runExpedition();
+      if(state.repeat && !rt.busy && rt.mode === 'idle' && !rt.modalKind && !rt.titleOpen) runExpedition();
       else { bgmHoldBattle = false; bgmSync(); }
     }, 2000);
     updateGoButton();              // 타이머 등록 직후 바로 '⏹ 반복 중지 (2초 · N회째)' 라벨 표시
@@ -7825,7 +7837,7 @@ $('#modal-body').addEventListener('click', (e) => {
   if(act === 'xmas-diff'){ const k = el.dataset.diff; if(XMAS_DIFFS[k]){ xmasSelectDiff(k); sfx('click'); refreshModal(); } return; }
   if(act === 'xmas-enter'){ sfx('click'); closeModal(); runXmasEvent(); return; }
   if(act === 'share-game'){ sfx('click'); shareGame(); return; }
-  if(act === 'open-title'){ sfx('click'); closeModal(); showTitle(); return; }
+  if(act === 'open-title'){ sfx('click'); cancelAutoNext(); if(state.repeat) stopRepeat(true); closeModal(); showTitle(); return; }
   if(act === 'merc-detail'){
     const id = el.dataset.id;
     if(MERC[id]){ sfx('click'); openMercDetail(id, rt.modalKind === 'merc' ? (rt.mercReturn || null) : rt.modalKind); }
@@ -8464,17 +8476,20 @@ function xmasGoblinAtk(key){
   const d = xmasDiff(key == null ? xmasSelectedDiff() : key);
   return Math.max(1, Math.round(xmasGoblinBaseAtk() * d.atkMult));
 }
-/* 🎄 보상 계산 (순수 함수) — 기본 골드 = max(minGold, 누적 딜 × perDmg) · 처치 보너스 = killBonus · 합계는 1회 상한 maxGold 로 제한(2026-12-22) */
+/* 🎄 보상 계산 (순수 함수) — 기본 골드 = clamp(누적 딜 × perDmg, minGold~baseCap) · 처치 보너스 = killBonus · 합계는 1회 상한 maxGold 로 제한(2026-12-22, 2026-12-23 상 baseCap 추가)
+   baseCap 은 상 난이도에만 있다 — 없으면(baseCap null) 예전처럼 minGold~무제한 기본 골드. */
 function xmasReward(diffKey, dealt, killed){
   const d = xmasDiff(diffKey);
   const rawBase = Math.round(Math.max(0, Number(dealt) || 0) * d.perDmg);
-  const baseGold = Math.max(d.minGold, rawBase);
+  const hasBaseCap = d.baseCap != null;
+  const baseGold = Math.max(d.minGold, hasBaseCap ? Math.min(d.baseCap, rawBase) : rawBase);
   const minApplied = rawBase < d.minGold;
+  const baseCapApplied = hasBaseCap && rawBase > d.baseCap;
   const killBonus = killed ? d.killBonus : 0;
   const rawTotal = baseGold + killBonus;
   const totalGold = Math.min(rawTotal, d.maxGold);
   const capApplied = rawTotal > d.maxGold;
-  return { rawBase, baseGold, minApplied, killBonus, rawTotal, totalGold, capApplied, maxGold: d.maxGold };
+  return { rawBase, baseGold, minApplied, baseCapApplied, killBonus, rawTotal, totalGold, capApplied, maxGold: d.maxGold, baseCap: hasBaseCap ? d.baseCap : null };
 }
 
 /* ── 🎁🛡️ 약점 턴 · 선물 자루 가드 (③ 딜 편차·손맛 기믹) ──
@@ -8691,7 +8706,7 @@ function renderXmas(){
       <span class="xd-l">✨ 한정 전설 <b>${xmasDropPct(d)}</b></span>
     </button>`;
   }).join('');
-  const sdDetail = `<b>${sd.label} (${sd.name})</b> 선택 — 고블린 HP ×${sd.hpMult.toFixed(2)} · ATK ×${sd.atkMult.toFixed(2)} · 누적 딜 ×${sd.perDmg}G (최소 보장 ${fmt(sd.minGold)}G) · 처치 보너스 +${fmt(sd.killBonus)}G + ${xmasKillGearText(sd)} · 1회 최대 <b>${fmt(sd.maxGold)}G</b> 상한 · 한정 전설 ${xmasDropPct(sd)}${sd.extraLegend ? ` · 처치 시 ${Math.round(sd.extraLegend * 100)}%로 보스 전설 대신 한정 전설 추가 판정` : ''} (누적 5회 확정은 전 난이도 공통) · 🎁 강타 최대 HP ${Math.round(sd.bashMaxHp * 100)}% · 🛡️ 반격 최대 HP ${Math.round(sd.counterMaxHp * 100)}% + 공격력 ×${XMAS_GIMMICK.guard.counterMult}`;
+  const sdDetail = `<b>${sd.label} (${sd.name})</b> 선택 — 고블린 HP ×${sd.hpMult.toFixed(2)} · ATK ×${sd.atkMult.toFixed(2)} · 누적 딜 ×${sd.perDmg}G (최소 보장 ${fmt(sd.minGold)}G${sd.baseCap ? ` · 기본 상한 ${fmt(sd.baseCap)}G` : ''}) · 처치 보너스 +${fmt(sd.killBonus)}G + ${xmasKillGearText(sd)} · 1회 최대 <b>${fmt(sd.maxGold)}G</b> 상한 · 한정 전설 ${xmasDropPct(sd)}${sd.extraLegend ? ` · 처치 시 ${Math.round(sd.extraLegend * 100)}%로 보스 전설 대신 한정 전설 추가 판정` : ''} (누적 5회 확정은 전 난이도 공통) · 🎁 강타 최대 HP ${Math.round(sd.bashMaxHp * 100)}% · 🛡️ 반격 최대 HP ${Math.round(sd.counterMaxHp * 100)}% + 공격력 ×${XMAS_GIMMICK.guard.counterMult}`;
   /* 점선 요약 박스 — 첫 화면에는 1~2줄 핵심만 (상세 수치·규칙은 접이식 안에) */
   const compactDetail = `<b>${sd.label} (${sd.name})</b> 선택 — 처치 <b>+${fmt(sd.killBonus)}G</b> + ${xmasKillGearText(sd)} · 1회 최대 <b>${fmt(sd.maxGold)}G</b> 상한 · ✨ 한정 전설 <b>${xmasDropPct(sd)}</b> (누적 5회 확정)<br>한정 전설 ⚔ 성야의 지팡이 · 🛡 눈꽃 방패 — 이벤트 종료 후에도 영구 보유`;
   return `
@@ -8716,9 +8731,9 @@ function renderXmas(){
   <div class="ev-rules-body">
   <div class="xmas-rule">
     <div><b>⏳ 5턴 제한</b> · 식량·횃불 소모 0 · 하루 3회(자정 리셋)</div>
-    <div><b>🪙 기본 보상</b> 때린 누적 딜량 × ${sd.perDmg}G (최소 ${fmt(sd.minGold)}G 보장)</div>
+    <div><b>🪙 기본 보상</b> 때린 누적 딜량 × ${sd.perDmg}G (최소 ${fmt(sd.minGold)}G${sd.baseCap ? ` · 기본 상한 ${fmt(sd.baseCap)}G` : ''})</div>
     <div><b>💥 처치 보너스</b> +${fmt(sd.killBonus)}G + ${xmasKillGearText(sd)}</div>
-    <div><b>🛡️ 1회 골드 상한</b> ${capTxt} — 기본 골드와 처치 보너스를 합친 1회 획득 골드의 최대치 (인플레 방지)</div>
+    <div><b>🛡️ 1회 골드 상한</b> ${capTxt} — 기본 골드(기본 상한까지)와 처치 보너스를 합친 1회 획득 골드의 최대치 (인플레 방지)</div>
     <div><b>🎁🛡️ 약점 턴</b> 라운드마다 고블린 상태 전환 — 🎁 열린 틈(받는 피해 +40% · 아군 치명타 +20%, 2~4턴 중 최소 1회) / 🛡️ 선물 자루 가드(받는 피해 -30% · 다음 턴 아군 전체에 강한 반격: 최대 HP ${Math.round(sd.counterMaxHp * 100)}% + 공격력 ×${XMAS_GIMMICK.guard.counterMult})</div>
     <div><b>🎁 선물 자루 강타</b> 3번째 행동마다 — 공격력 115% + 최대 HP <b>${Math.round(sd.bashMaxHp * 100)}%</b> 추가 타격(방어력 무시)</div>
     <div><b>✨ 한정 전설</b> 성야의 지팡이 ⚔ · 눈꽃 방패 🛡 — 기본 ${xmasDropPct(sd)}, <b>누적 5회 확정</b> (전 난이도 공통)</div>
@@ -8756,7 +8771,7 @@ function xmasShowResult(res){
     : `미획득 · 확정까지 ${Math.max(0, XMAS.pity - res.pityAfter)}회`;
   document.getElementById('xr-rows').innerHTML = `
     <div class="xr-row"><span>누적 딜</span><b>${fmt(res.dealt)} <small>(고블린 HP의 ${hpPct}%)</small></b></div>
-    <div class="xr-row"><span>기본 골드</span><b>+${fmt(res.baseGold)}G${res.minApplied ? '<span class="xr-tag">최소 보장</span>' : ''}</b></div>
+    <div class="xr-row"><span>기본 골드</span><b>+${fmt(res.baseGold)}G${res.minApplied ? '<span class="xr-tag">최소 보장</span>' : ''}${res.baseCapApplied ? '<span class="xr-tag">기본 상한</span>' : ''}</b></div>
     <div class="xr-row"><span>처치 보너스</span><b>${res.killBonus ? '+' + fmt(res.killBonus) + 'G' : '—'}</b></div>
     <div class="xr-row total"><span>획득 골드</span><b>+${fmt(res.totalGold)}G${res.capApplied ? `<span class="xr-tag">1회 상한 ${fmt(d.maxGold)}G 적용</span>` : ''}</b></div>
     <div class="xr-row"><span>처치 보너스 장비</span><b>${killGearTxt}</b></div>
@@ -8851,13 +8866,13 @@ async function finishXmasEvent(dealt, killed, result, rounds, token){
   const diffKey = (rt.battle && rt.battle.xmasDiff) || xmasSelectedDiff();
   const d = xmasDiff(diffKey);
   const rw = xmasReward(diffKey, dealt, killed);
-  const baseGold = rw.baseGold, minApplied = rw.minApplied, killBonus = rw.killBonus, totalGold = rw.totalGold, capApplied = rw.capApplied;
+  const baseGold = rw.baseGold, minApplied = rw.minApplied, baseCapApplied = rw.baseCapApplied, killBonus = rw.killBonus, totalGold = rw.totalGold, capApplied = rw.capApplied;
   state.gold += totalGold;
   x.totalPlays = (x.totalPlays || 0) + 1;
   x.totalDmg = (x.totalDmg || 0) + dealt;
   x.totalGold = (x.totalGold || 0) + totalGold;
   const resWord = killed ? '처치 성공!' : (result === 'lose' ? '전멸' : '5턴 종료');
-  addLog(`[🎄 성야 이벤트 · ${d.label}] ${resWord} 누적 딜량 ${fmt(dealt)} → +${fmt(baseGold)}G${minApplied ? ` (최소 보장 ${fmt(d.minGold)}G)` : ''}${killed ? ` + 처치 보너스 ${fmt(killBonus)}G` : ''}${capApplied ? ` (1회 상한 ${fmt(d.maxGold)}G 적용)` : ''}`, killed ? 'good' : 'sys');
+  addLog(`[🎄 성야 이벤트 · ${d.label}] ${resWord} 누적 딜량 ${fmt(dealt)} → +${fmt(baseGold)}G${minApplied ? ` (최소 보장 ${fmt(d.minGold)}G)` : ''}${baseCapApplied ? ` (기본 상한 ${fmt(d.baseCap)}G)` : ''}${killed ? ` + 처치 보너스 ${fmt(killBonus)}G` : ''}${capApplied ? ` (1회 상한 ${fmt(d.maxGold)}G 적용)` : ''}`, killed ? 'good' : 'sys');
   let killGear = null, killGearGrade = null;
   if(killed){
     x.kills = (x.kills || 0) + 1;
@@ -8893,7 +8908,7 @@ async function finishXmasEvent(dealt, killed, result, rounds, token){
   }
   rt.xmasLastResult = {
     at: Date.now(), diff: diffKey, diffLabel: d.label, diffName: d.name,
-    dealt, killed, result, rounds, baseGold, minApplied, killBonus, rawTotal: rw.rawTotal, totalGold, capApplied, maxGold: d.maxGold,
+    dealt, killed, result, rounds, baseGold, minApplied, baseCapApplied, killBonus, rawTotal: rw.rawTotal, totalGold, capApplied, maxGold: d.maxGold, baseCap: rw.baseCap,
     killGear: killGear ? killGear.defId : null, killGearGrade,
     legendary: legend, guarantee: !!(legend && legend.guarantee), extraLegendary: !!(legend && legend.extra),
     pityBefore: beforePity, pityAfter: x.pity, hp: rt.battle ? rt.battle.xmasHp : null,
@@ -9150,7 +9165,7 @@ function vaultShowResult(res){
   const gearTxt = res.killGear ? `${res.killGearGrade} [${GEAR_DEFS[res.killGear].name}] +0` : '—';
   document.getElementById('vr-rows').innerHTML = `
     <div class="xr-row"><span>누적 딜</span><b>${fmt(res.dealt)} <small>(골렘 HP의 ${hpPct}%)</small></b></div>
-    <div class="xr-row"><span>기본 골드</span><b>+${fmt(res.baseGold)}G${res.capApplied ? `<span class="xr-tag">총 상한 ${fmt(res.cap)}G 적용</span>` : (res.minApplied ? '<span class="xr-tag">최소 보장</span>' : '')}</b></div>
+    <div class="xr-row"><span>기본 골드</span><b>+${fmt(res.baseGold)}G${res.capApplied ? `<span class="xr-tag">기본 상한 ${fmt(res.baseGold)}G 적용</span>` : (res.minApplied ? '<span class="xr-tag">최소 보장</span>' : '')}</b></div>
     <div class="xr-row"><span>처치 보너스</span><b>${res.killBonus ? '+' + fmt(res.killBonus) + 'G' : '—'}</b></div>
     <div class="xr-row total"><span>획득 골드</span><b>+${fmt(res.totalGold)}G</b></div>
     <div class="xr-row"><span>처치 보너스 장비</span><b>${gearTxt}</b></div>
@@ -9248,7 +9263,7 @@ async function finishVaultEvent(dealt, killed, result, rounds, token){
   const rw = vaultReward(diffKey, dealt, killed);
   state.gold += rw.totalGold;
   const resWord = killed ? '처치 성공!' : (result === 'lose' ? '전멸' : '5턴 종료');
-  addLog(`[🪙 황금 보물 창고 · ${d.label}] ${resWord} 누적 딜량 ${fmt(dealt)} → +${fmt(rw.totalGold)}G${rw.capApplied ? ` (상한 ${fmt(d.cap)}G)` : ''}${rw.minApplied ? ` (최소 보장 ${fmt(d.minGold)}G)` : ''}${killed ? ` (처치 보너스 +${fmt(rw.killBonus)}G 포함)` : ''}`, killed ? 'good' : 'sys');
+  addLog(`[🪙 황금 보물 창고 · ${d.label}] ${resWord} 누적 딜량 ${fmt(dealt)} → +${fmt(rw.totalGold)}G${rw.capApplied ? ` (기본 상한 ${fmt(d.baseCap)}G)` : ''}${rw.minApplied ? ` (최소 보장 ${fmt(d.minGold)}G)` : ''}${killed ? ` (처치 보너스 +${fmt(rw.killBonus)}G 포함)` : ''}`, killed ? 'good' : 'sys');
   let killGear = null, killGearGrade = null;
   if(killed){
     const kg = vaultKillGear(d);
