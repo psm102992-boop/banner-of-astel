@@ -525,6 +525,43 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   background:linear-gradient(180deg,#f0cf7a 0%,#C9973A 55%,#9a6f22 100%);border:1.5px solid #6b4a17;color:#241a12;
   box-shadow:inset 0 1px 0 rgba(255,245,210,.6), 0 2px 0 #3d2a0c;}
 .set-save-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,245,210,.4), 0 1px 0 #3d2a0c;}
+/* 📦 세이브 코드 백업·복구 (설정) */
+.set-code-info{font-size:9.5px;color:var(--sub);line-height:1.55;margin-top:5px;word-break:break-word;}
+.set-code-info b{color:var(--brass-hi);font-weight:700;}
+.set-code-ta{display:block;width:100%;max-width:100%;min-height:62px;margin-top:7px;padding:8px 9px;border-radius:7px;
+  background:#0a0706;border:1.5px solid var(--border);color:var(--text);font-family:Galmuri11,Pretendard,monospace;font-size:10px;line-height:1.55;
+  resize:vertical;word-break:break-all;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
+.set-code-ta:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 2px rgba(201,151,58,.22);}
+.set-code-ta::placeholder{color:#6f665c;}
+.set-code-ta[readonly]{color:#d8c9a6;}
+.set-code-btns{display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px;}
+.set-code-btns.two{grid-template-columns:1fr 1fr;}
+.set-code-btn{min-height:40px;width:100%;min-width:0;padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:700;line-height:1.25;white-space:normal;
+  background:linear-gradient(180deg,#f0cf7a 0%,#C9973A 55%,#9a6f22 100%);border:1.5px solid #6b4a17;color:#241a12;
+  box-shadow:inset 0 1px 0 rgba(255,245,210,.6), 0 2px 0 #3d2a0c;}
+.set-code-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,245,210,.4), 0 1px 0 #3d2a0c;}
+.set-code-btn.ghost{background:linear-gradient(180deg,#3a2a20,#231913);border-color:#6b5230;color:var(--brass-hi);
+  box-shadow:inset 0 1px 0 rgba(255,220,160,.14), 0 2px 0 rgba(0,0,0,.5);}
+.set-code-btn.danger{background:linear-gradient(180deg,#c9473a,#8f2b22);border-color:#7a211b;color:#fff0ea;
+  box-shadow:inset 0 1px 0 rgba(255,220,210,.35), 0 2px 0 #4a120e;}
+.set-code-msg{margin-top:6px;padding:6px 8px;border-radius:6px;font-size:10px;line-height:1.5;word-break:break-word;}
+.set-code-msg.ok{background:#10200f;border:1px solid #3f6a41;color:#A6E8A0;}
+.set-code-msg.err{background:#2a0f0c;border:1px solid #a5443a;color:#FF9A84;}
+.set-code-msg.warn{background:#2a2210;border:1px solid #8a6a20;color:#FFD98A;}
+.set-code-confirm{margin-top:8px;padding:8px 9px;border-radius:8px;background:linear-gradient(180deg,#2a1a12,#160f0c);
+  border:1.5px solid var(--brass);box-shadow:inset 0 0 0 1px rgba(230,195,106,.16);}
+.set-code-confirm .cc-title{font-size:11.5px;font-weight:700;color:var(--brass-hi);margin-bottom:4px;}
+.set-code-confirm .cc-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:10px;color:var(--sub);line-height:1.5;}
+.set-code-confirm .cc-row + .cc-row{margin-top:3px;padding-top:3px;border-top:1px dashed rgba(77,74,82,.5);}
+.set-code-confirm .cc-row span{flex:none;}
+.set-code-confirm .cc-row b{color:var(--text);font-weight:700;text-align:right;min-width:0;word-break:break-word;}
+.set-code-confirm .cc-row small{display:block;font-size:9px;font-weight:400;color:var(--sub);margin-top:1px;}
+.set-code-confirm .cc-note{font-size:9.5px;color:#F08A78;line-height:1.5;margin-top:6px;}
+@media (max-width:350px){
+  .set-code-btn{font-size:10.5px;padding:6px 4px;}
+  .set-code-ta{font-size:9.5px;padding:7px 7px;}
+  .set-code-confirm .cc-row{font-size:9.5px;gap:5px;}
+}
 
 /* 스테이지 */
 .zone-head{display:flex;align-items:baseline;gap:7px;margin:8px 0 5px;font-size:12px;font-weight:700;color:var(--brass-hi);}
@@ -2803,6 +2840,7 @@ const rt = {
   tavTab: 'recruit', gearSynth: null,
   guideTab: 'starter', tourStep: 0,
   mercDetail: null, mercReturn: null, codexOpen: false,
+  saveBackup: { code: '', exportAt: null, copyNote: '', text: '', pending: null, error: '' },
 };
 let battleToken = 0;
 const drawErrors = [];
@@ -7014,6 +7052,7 @@ function openMercDetail(id, fromKind){
 const MODAL_TITLES = { tavern:'🍺 주점 · 용병 모집', roster:'🎒 편성 · 보급', estate:'🏰 아스텔 영지', stages:'🗺️ 스테이지 선택', settings:'⚙️ 설정', autoRepeat:'🔁 스테이지 반복 설정', xmas:'🎄 성야의 선물 대소동', vault:'🪙 황금 보물 창고', missions:'🎯 초반 미션' };
 function openModal(kind){
   rt.modalKind = kind;
+  if(kind === 'settings'){ resetSaveBackupUi(); }   // 📦 세이브 코드 백업 카드 — 열 때마다 초기 상태
   if(kind === 'tavern'){ rt.tavTab = 'recruit'; }
   if(kind === 'roster'){ rt.rosterTab = 'party'; rt.gearPick = null; rt.gearEquip = null; rt.gearSalvage = null; rt.gearFilter = 'all'; rt.gearSynth = null; }
   $('#modal-title').textContent = kind === 'guide' ? (rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드') : (MODAL_TITLES[kind] || '');
@@ -7703,6 +7742,8 @@ function renderSettings(){
     <div class="set-sub">누르면 현재 진행 상황을 즉시 기기에 저장하고, 실제 저장 여부를 검증해 알려줍니다. 앱을 끄거나 다른 화면으로 전환할 때도 자동 저장됩니다.</div>
   </div>
 
+  ${renderSaveBackupCard()}
+
   <div class="set-card">
     <div class="set-row"><span class="set-label">🔗 친구에게 공유</span></div>
     <button class="set-save-btn" data-act="share-game">🔗 친구에게 공유 (카톡 · 메신저)</button>
@@ -7813,6 +7854,403 @@ async function shareGame(){
   else toast('게임 링크: ' + SHARE_URL);
 }
 
+/* ══════════════════════════════════════════════════════════
+   📦 세이브 코드 백업 · 복구 (텍스트 코드 내보내기 / 불러오기)
+   · 형식: BOA1:<Base64URL(UTF-8 JSON)>:<FNV-1a 32비트 8자리 hex>
+     - 본문: localStorage 'banner_of_astel_v1' 의 JSON 문자열을 UTF-8 바이트로 바꿔 URL 안전 Base64로 인코딩
+     - 체크섬: 본문 바이트 + 길이를 섞은 FNV-1a 32비트 → 8자리 소문자 hex (잘림·변조 검출)
+   · 기존 저장 키(banner_of_astel_v1)와 저장 형식은 그대로 — 코드는 보관용 문자열일 뿐이다
+   · 불러오기: 접두사·본문·체크섬·UTF-8·JSON → 구조/타입/수치 검증 → sanitize → 확인(덮어쓰기) 후 반영
+   ══════════════════════════════════════════════════════════ */
+const BACKUP_PREFIX = 'BOA1:';
+const BACKUP_MAX_CHARS = 200000;        // 코드 문자열 상한 (약 100KB 세이브까지)
+const BACKUP_MAX_JSON = 400000;         // 복원한 JSON 문자열 상한
+const IMPORT_BAD_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
+const STAGE_KEY_RE = /^[1-4]-[1-5]$/;
+
+function saveEsc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function saveBackupState(){
+  if(!rt.saveBackup) rt.saveBackup = { code:'', exportAt:null, copyNote:'', text:'', pending:null, error:'' };
+  return rt.saveBackup;
+}
+function resetSaveBackupUi(){
+  const sb = saveBackupState();
+  sb.code = ''; sb.exportAt = null; sb.copyNote = ''; sb.text = ''; sb.pending = null; sb.error = '';
+}
+function backupChecksum(bytes){
+  let h = 0x811c9dc5;
+  for(let i = 0; i < bytes.length; i++){ h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+  h ^= bytes.length; h = Math.imul(h, 0x01000193) >>> 0;   // 길이도 섞어 잘림·덧붙임까지 검출
+  return ('0000000' + h.toString(16)).slice(-8);
+}
+function bytesToB64url(bytes){
+  let bin = '';
+  const CH = 0x8000;
+  for(let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlToBytes(s){
+  if(typeof s !== 'string' || !s.length || !/^[A-Za-z0-9_-]+$/.test(s)) return null;
+  if(s.length % 4 === 1) return null;
+  try{
+    const pad = s.length % 4 ? '='.repeat(4 - (s.length % 4)) : '';
+    const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + pad);
+    const out = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }catch(e){ return null; }
+}
+function encodeSaveCode(jsonStr){
+  const bytes = new TextEncoder().encode(String(jsonStr));
+  return BACKUP_PREFIX + bytesToB64url(bytes) + ':' + backupChecksum(bytes);
+}
+function isFiniteNum(v){ return typeof v === 'number' && isFinite(v); }
+/* 원본 JSON 트리 검사 — 위험 키(__proto__ 등)·비유한 숫자·과도한 길이/깊이/항목 수 차단 */
+function importTreeCheck(o){
+  let nodes = 0;
+  const stack = [{ v: o, d: 0 }];
+  while(stack.length){
+    const cur = stack.pop(), v = cur.v, d = cur.d;
+    if(typeof v === 'number'){ if(!isFinite(v)) return '비정상 숫자(무한대·NaN)가 있습니다.'; continue; }
+    if(typeof v === 'string'){ if(v.length > 20000) return '지나치게 긴 문자열이 있습니다.'; continue; }
+    if(v === null || typeof v !== 'object') continue;
+    nodes++;
+    if(nodes > 20000) return '데이터 항목이 너무 많습니다.';
+    if(d > 8) return '중첩 구조가 너무 깊습니다.';
+    if(Array.isArray(v)){
+      if(v.length > 5000) return '목록이 너무 깁니다.';
+      for(const x of v) stack.push({ v:x, d:d+1 });
+    } else {
+      for(const k of Object.keys(v)){
+        if(IMPORT_BAD_KEYS.has(k)) return '허용되지 않는 키가 포함되어 있습니다.';
+        stack.push({ v: v[k], d: d+1 });
+      }
+    }
+  }
+  return '';
+}
+/* 구조·타입·수치 범위 검사 — 통과해야만 sanitize 로 넘긴다 (음수·비정상·치트성 상한 거절) */
+function validateImportState(o){
+  const err = msg => ({ ok:false, error: msg });
+  if(!o || typeof o !== 'object' || Array.isArray(o)) return err('세이브 데이터가 아닙니다 (JSON 객체가 아님).');
+  const treeBad = importTreeCheck(o);
+  if(treeBad) return err(treeBad);
+  const numChk = (obj, key, min, max, label) => {
+    if(obj[key] === undefined) return null;
+    if(!isFiniteNum(obj[key])) return `${label} 값이 숫자가 아니거나 비정상입니다.`;
+    if(obj[key] < min || obj[key] > max) return `${label} 값이 허용 범위를 벗어났습니다.`;
+    return null;
+  };
+  const boolChk = (obj, key, label) => (obj[key] !== undefined && typeof obj[key] !== 'boolean') ? `${label} 값 형식이 올바르지 않습니다.` : null;
+
+  for(const [k, a, b, lab] of [
+    ['v', 0, 100, '세이브 버전'], ['gold', 0, 999999999, '골드'], ['pity', 0, 1000, '천장 누적'],
+    ['pulls', 0, 1000000, '모집 횟수'], ['medals', 0, 10000000, '명예 메달'], ['speed', 0, 10, '배속'],
+    ['autoTarget', 0, 1000, '반복 횟수'], ['autoDone', 0, 1000000, '반복 진행'], ['autoGold', 0, 10000000000, '반복 누적 골드'],
+    ['winStreak', 0, 10000000, '연속 승리'], ['wins', 0, 10000000, '승리'], ['defeats', 0, 10000000, '패배'],
+    ['savedAt', 0, 4102444800000, '저장 시각'],
+  ]){ const e = numChk(o, k, a, b, lab); if(e) return err(e); }
+  for(const [k, lab] of [['sound','소리'], ['auto','자동 공격'], ['repeat','스테이지 반복'], ['tourDone','가이드']]){
+    const e = boolChk(o, k, lab); if(e) return err(e);
+  }
+  if(o.food !== undefined && typeof o.food !== 'string') return err('음식(food) 값 형식이 올바르지 않습니다.');
+  if(o.stage !== undefined && typeof o.stage !== 'string') return err('스테이지(stage) 값 형식이 올바르지 않습니다.');
+
+  for(const key of ['cleared', 'firstClear']){
+    const obj = o[key];
+    if(obj === undefined) continue;
+    if(!obj || typeof obj !== 'object' || Array.isArray(obj)) return err(`${key} 값 형식이 올바르지 않습니다.`);
+    const ks = Object.keys(obj);
+    if(ks.length > 20) return err(`${key} 항목이 너무 많습니다.`);
+    for(const k of ks){
+      if(!STAGE_KEY_RE.test(k)) return err(`${key} 에 알 수 없는 스테이지 키가 있습니다.`);
+      if(typeof obj[k] !== 'boolean') return err(`${key} 값은 true/false 여야 합니다.`);
+    }
+  }
+  if(o.owned !== undefined){
+    if(!o.owned || typeof o.owned !== 'object' || Array.isArray(o.owned)) return err('보유 용병(owned) 형식이 올바르지 않습니다.');
+    const ids = Object.keys(o.owned);
+    if(ids.length > 64) return err('보유 용병 항목이 너무 많습니다.');
+    for(const id of ids){
+      const v = o.owned[id];
+      if(!v || typeof v !== 'object' || Array.isArray(v)) return err('용병 정보 형식이 올바르지 않습니다.');
+      for(const [f, a, b, lab] of [['lv', 0, 999, '레벨'], ['star', 0, 99, '성급'], ['xp', 0, 100000000, '경험치']]){
+        const e = numChk(v, f, a, b, `용병 ${lab}`); if(e) return err(e);
+      }
+    }
+  }
+  if(o.party !== undefined){
+    if(!Array.isArray(o.party) || o.party.length > 8 || o.party.some(x => typeof x !== 'string')) return err('출전 편성(party) 형식이 올바르지 않습니다.');
+  }
+  if(o.codex !== undefined){
+    const c = o.codex;
+    if(!c || typeof c !== 'object' || Array.isArray(c)) return err('도감(codex) 형식이 올바르지 않습니다.');
+    for(const key of ['mercs', 'gear']){
+      if(c[key] === undefined) continue;
+      if(!Array.isArray(c[key]) || c[key].length > 500 || c[key].some(x => typeof x !== 'string')) return err(`도감(${key}) 형식이 올바르지 않습니다.`);
+    }
+  }
+  if(o.fac !== undefined){
+    if(!o.fac || typeof o.fac !== 'object' || Array.isArray(o.fac)) return err('영지 시설(fac) 형식이 올바르지 않습니다.');
+    if(Object.keys(o.fac).length > 10) return err('영지 시설 항목이 너무 많습니다.');
+    for(const k of Object.keys(o.fac)){ const e = numChk(o.fac, k, 0, 100, '영지 시설'); if(e) return err(e); }
+  }
+  if(o.settings !== undefined){
+    const s = o.settings;
+    if(!s || typeof s !== 'object' || Array.isArray(s)) return err('설정(settings) 형식이 올바르지 않습니다.');
+    for(const [k, a, b, lab] of [['vol', 0, 100, '음량'], ['res', 0, 10, '화질'], ['speed', 0, 10, '배속']]){
+      const e = numChk(s, k, a, b, lab); if(e) return err(e);
+    }
+    for(const [k, lab] of [['shake','화면 흔들림'], ['bgm','배경음악']]){ const e = boolChk(s, k, lab); if(e) return err(e); }
+  }
+  if(o.gearInv !== undefined){
+    if(!Array.isArray(o.gearInv)) return err('장비함(gearInv) 형식이 올바르지 않습니다.');
+    if(o.gearInv.length > 1000) return err('장비가 너무 많아 불러올 수 없습니다 (최대 1,000개).');
+    for(const g of o.gearInv){
+      if(!g || typeof g !== 'object' || Array.isArray(g)) return err('장비 항목 형식이 올바르지 않습니다.');
+      if(typeof g.defId !== 'string') return err('장비 정의(defId) 형식이 올바르지 않습니다.');
+      if(g.uid !== undefined && typeof g.uid !== 'string') return err('장비 식별자(uid) 형식이 올바르지 않습니다.');
+      if(g.lv !== undefined && (!isFiniteNum(g.lv) || g.lv < 0 || g.lv > GEAR_MAX_LV)) return err('장비 강화 수치가 비정상입니다.');
+    }
+  }
+  if(o.equipped !== undefined){
+    const eq = o.equipped;
+    if(!eq || typeof eq !== 'object' || Array.isArray(eq)) return err('장착 정보(equipped) 형식이 올바르지 않습니다.');
+    const ids = Object.keys(eq);
+    if(ids.length > 64) return err('장착 정보가 너무 많습니다.');
+    for(const id of ids){
+      const e = eq[id];
+      if(!e || typeof e !== 'object' || Array.isArray(e)) return err('장착 정보 형식이 올바르지 않습니다.');
+      for(const slot of ['weapon', 'armor']){
+        if(e[slot] !== undefined && e[slot] !== null && typeof e[slot] !== 'string') return err('장착 슬롯 형식이 올바르지 않습니다.');
+      }
+    }
+  }
+  if(o.xmas !== undefined){
+    const x = o.xmas;
+    if(!x || typeof x !== 'object' || Array.isArray(x)) return err('성야 기록(xmas) 형식이 올바르지 않습니다.');
+    if(x.day !== undefined && typeof x.day !== 'string') return err('성야 날짜(day) 형식이 올바르지 않습니다.');
+    if(x.diff !== undefined && ['easy','normal','hard'].indexOf(x.diff) < 0) return err('성야 난이도(diff) 값이 올바르지 않습니다.');
+    for(const [k, a, b, lab] of [['used', 0, 999, '성야 입장 횟수'], ['pity', 0, 100, '성야 천장'], ['totalPlays', 0, 10000000, '성야 총 도전'],
+      ['totalGold', 0, 1000000000000, '성야 누적 골드'], ['totalDmg', 0, 100000000000000, '성야 누적 피해'], ['kills', 0, 10000000, '성야 처치']]){
+      const e = numChk(x, k, a, b, lab); if(e) return err(e);
+    }
+  }
+  if(o.vault !== undefined){
+    const v = o.vault;
+    if(!v || typeof v !== 'object' || Array.isArray(v)) return err('황금 창고 기록(vault) 형식이 올바르지 않습니다.');
+    if(v.date !== undefined && typeof v.date !== 'string') return err('황금 창고 날짜(date) 형식이 올바르지 않습니다.');
+    if(v.diff !== undefined && ['easy','normal','hard'].indexOf(v.diff) < 0) return err('황금 창고 난이도(diff) 값이 올바르지 않습니다.');
+    const e = numChk(v, 'used', 0, 999, '황금 창고 입장 횟수'); if(e) return err(e);
+  }
+  if(o.missions !== undefined){
+    const m = o.missions;
+    if(!m || typeof m !== 'object' || Array.isArray(m)) return err('미션 기록(missions) 형식이 올바르지 않습니다.');
+    for(const key of ['done', 'claimed']){
+      if(m[key] === undefined) continue;
+      if(!m[key] || typeof m[key] !== 'object' || Array.isArray(m[key])) return err(`미션(${key}) 형식이 올바르지 않습니다.`);
+      if(Object.keys(m[key]).length > 50) return err('미션 항목이 너무 많습니다.');
+      for(const k of Object.keys(m[key])){ if(typeof m[key][k] !== 'boolean') return err('미션 값은 true/false 여야 합니다.'); }
+    }
+  }
+  return { ok:true };
+}
+/* 코드 문자열 → 검증된 세이브 후보 (현재 state·저장소는 건드리지 않는다) */
+function decodeSaveCode(text){
+  const err = msg => ({ ok:false, error: msg });
+  /* 줄바꿈·공백·보이지 않는 문자(제로폭·BOM)는 제거 — 메신저·메모장에서 복사해도 깨지지 않게 */
+  let s = String(text == null ? '' : text).replace(/[\s\u200b\u200c\u200d\u2060\ufeff]/g, '');
+  if(!s) return err('세이브 코드를 붙여넣어 주세요.');
+  if(s.length > BACKUP_MAX_CHARS) return err('코드가 너무 깁니다 — 올바른 세이브 코드가 아닙니다.');
+  if(s.indexOf(BACKUP_PREFIX) !== 0) return err('세이브 코드가 아닙니다 — 코드는 BOA1: 으로 시작해야 합니다.');
+  const body = s.slice(BACKUP_PREFIX.length);
+  const cut = body.lastIndexOf(':');
+  if(cut <= 0) return err('코드 형식이 올바르지 않습니다 — 접두사·본문·체크섬이 모두 필요합니다.');
+  const payload = body.slice(0, cut), sum = body.slice(cut + 1);
+  if(payload.indexOf(':') >= 0) return err('코드 형식이 올바르지 않습니다 — 구분자가 너무 많습니다.');
+  if(!/^[0-9a-f]{8}$/.test(sum)) return err('체크섬이 손상되었습니다 — 코드 일부가 바뀌었거나 잘렸습니다.');
+  const bytes = b64urlToBytes(payload);
+  if(!bytes) return err('코드 본문이 손상되었습니다 — 일부가 잘렸거나 허용되지 않는 문자가 섞였습니다.');
+  if(bytesToB64url(bytes) !== payload) return err('코드 본문이 손상되었습니다 — 일부가 바뀌었습니다.');
+  if(backupChecksum(bytes) !== sum) return err('체크섬이 맞지 않습니다 — 코드가 일부 잘렸거나 바뀌었습니다.');
+  let json = '';
+  try{ json = new TextDecoder('utf-8', { fatal:true }).decode(bytes); }catch(e){ return err('코드 본문의 문자 인코딩이 올바르지 않습니다.'); }
+  if(json.length > BACKUP_MAX_JSON) return err('세이브 데이터가 너무 큽니다.');
+  let parsed;
+  try{ parsed = JSON.parse(json); }catch(e){ return err('세이브 데이터를 읽을 수 없습니다 (JSON 손상).'); }
+  const v = validateImportState(parsed);
+  if(!v.ok) return err(v.error);
+  let cand = null;
+  try{ cand = sanitize(JSON.parse(json)); }catch(e){ cand = null; }
+  if(!cand || typeof cand !== 'object' || !isFiniteNum(cand.gold) || cand.gold < 0 || !isFiniteNum(cand.medals) || cand.medals < 0) return err('세이브 데이터를 복구할 수 없습니다.');
+  return { ok:true, state: cand, summary: saveSummaryInfo(cand) };
+}
+function saveSummaryInfo(st){
+  const si = stageInfo(st.stage);
+  const ownedN = Object.keys(st.owned || {}).length;
+  const gearN = (st.gearInv || []).length;
+  const xmasN = (st.xmas && st.xmas.totalPlays) || 0;
+  const head = `진행 S${si.zone + 1}-${si.idx} (${si.name})`;
+  return {
+    head,
+    text: `${head} · 골드 ${fmt(st.gold)}G · 용병 ${ownedN}명`,
+    detail: `메달 ${fmt(st.medals)} · 장비 ${gearN}개 · 성야 ${fmt(xmasN)}회 · 승리 ${fmt(st.wins || 0)} · 패배 ${fmt(st.defeats || 0)}`,
+  };
+}
+function renderSaveBackupCard(){
+  const sb = saveBackupState();
+  const code = sb.code || '';
+  const info = sb.exportAt
+    ? `마지막 코드 생성 <b>${hhmmss(new Date(sb.exportAt))}</b> · 코드 <b>${fmt(code.length)}자</b>`
+    : '아직 만든 코드가 없습니다 — <b>📤 세이브 코드 내보내기</b>를 누르면 현재 세이브가 텍스트 코드로 만들어집니다.';
+  const exportBlock = code ? `
+    <textarea class="set-code-ta" id="set-export-ta" rows="4" readonly spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="내보낸 세이브 코드">${saveEsc(code)}</textarea>
+    <div class="set-code-btns"><button class="set-code-btn" data-act="save-copy" id="save-copy-btn">📋 코드 복사</button></div>
+    <div class="set-code-msg ${sb.copyNote ? 'ok' : 'hidden'}" id="set-copy-msg">${sb.copyNote ? saveEsc(sb.copyNote) : ''}</div>` : '';
+  let confirmHtml = '';
+  if(sb.pending && sb.pending.state){
+    const cur = saveSummaryInfo(state);
+    const nw = sb.pending.summary || saveSummaryInfo(sb.pending.state);
+    confirmHtml = `<div class="set-code-confirm" id="set-import-confirm">
+      <div class="cc-title">📥 이 세이브로 덮어쓸까요?</div>
+      <div class="cc-row"><span>복구할 세이브</span><b>${saveEsc(nw.text)}<small>${saveEsc(nw.detail)}</small></b></div>
+      <div class="cc-row"><span>지금 세이브</span><b>${saveEsc(cur.text)}<small>${saveEsc(cur.detail)}</small></b></div>
+      <div class="cc-note">⚠ 덮어쓰면 지금 진행 데이터는 이 코드의 내용으로 바뀝니다. 필요하면 먼저 위에서 현재 세이브 코드를 복사해 두세요.</div>
+      <div class="set-code-btns two">
+        <button class="set-code-btn ghost" data-act="save-import-cancel" id="save-import-cancel">취소</button>
+        <button class="set-code-btn danger" data-act="save-import-confirm" id="save-import-confirm-btn">덮어쓰기</button>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="set-card" id="set-save-code">
+    <div class="set-row"><span class="set-label">📦 세이브 코드 백업 · 복구</span><span class="set-val" style="font-size:11.5px" id="set-code-len">${code ? fmt(code.length) + '자' : '텍스트'}</span></div>
+    <div class="set-sub">현재 진행 상황을 하나의 텍스트 코드로 만들어 보관하거나, 그 코드로 되돌릴 수 있습니다. 코드를 메모장·카카오톡 <b>나에게 보내기</b>에 보관하면 PC↔모바일 이동이나 브라우저 초기화 시 복구할 수 있습니다.</div>
+    <button class="set-save-btn" data-act="save-export" id="save-export-btn">📤 세이브 코드 내보내기</button>
+    <div class="set-code-info" id="set-export-info">${info}</div>
+    ${exportBlock}
+    <div class="set-code-info" style="margin-top:12px;padding-top:9px;border-top:1px solid rgba(77,74,82,.5)"><b>📥 세이브 코드 불러오기</b> — 복사해 둔 코드를 그대로 붙여넣으세요. 적용 전에 한 번 더 확인합니다.</div>
+    <textarea class="set-code-ta" id="set-import-ta" rows="3" placeholder="BOA1:... 세이브 코드를 붙여넣으세요" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="불러올 세이브 코드">${saveEsc(sb.text || '')}</textarea>
+    <div class="set-code-msg err${sb.error ? '' : ' hidden'}" id="set-import-err">${sb.error ? '⚠ ' + saveEsc(sb.error) : ''}</div>
+    <div class="set-code-btns"><button class="set-code-btn ghost" data-act="save-import" id="save-import-btn">📥 코드 불러오기</button></div>
+    ${confirmHtml}
+  </div>`;
+}
+function exportSaveCode(){
+  const sb = saveBackupState();
+  let raw = null;
+  try{ saveState(); raw = localStorage.getItem(SAVE_KEY); }catch(e){ raw = null; }
+  if(!raw || typeof raw !== 'string'){ sb.error = '저장된 세이브가 없어 코드를 만들지 못했습니다.'; refreshModal(); toast('⚠️ ' + sb.error); return null; }
+  try{ const p = JSON.parse(raw); if(!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('bad'); }catch(e){
+    sb.error = '저장된 세이브가 손상되어 코드를 만들지 못했습니다.'; refreshModal(); toast('⚠️ ' + sb.error); return null;
+  }
+  const code = encodeSaveCode(raw);
+  if(!code || code.length > BACKUP_MAX_CHARS){ sb.error = '세이브 데이터가 너무 커서 코드를 만들지 못했습니다.'; refreshModal(); toast('⚠️ ' + sb.error); return null; }
+  sb.code = code; sb.exportAt = Date.now(); sb.copyNote = ''; sb.error = ''; sb.pending = null;
+  refreshModal();
+  toast('📤 세이브 코드를 만들었습니다 — 아래 코드를 복사해 보관하세요.');
+  return code;
+}
+async function copySaveCode(){
+  const sb = saveBackupState();
+  const ta = document.getElementById('set-export-ta');
+  const code = (ta && ta.value) || sb.code || '';
+  if(!code){ toast('먼저 📤 세이브 코드 내보내기를 눌러 코드를 만드세요.'); return false; }
+  let ok = false;
+  try{
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      await navigator.clipboard.writeText(code);
+      ok = true;
+    }
+  }catch(e){ ok = false; }
+  if(!ok && ta){
+    /* 클립보드 API 실패 → 텍스트 영역 선택 + execCommand('copy') 폴백. 그래도 안 되면 선택 상태를 남겨 직접 길게 눌러 복사하게 안내 */
+    try{ ta.focus(); ta.select(); if(ta.setSelectionRange) ta.setSelectionRange(0, code.length); ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  }
+  sb.copyNote = ok ? '📋 복사 완료! 메모장·카카오톡 나에게 보내기에 붙여넣어 보관하세요.' : '⚠ 자동 복사가 되지 않았습니다. 코드 칸을 길게 눌러 전체 선택한 뒤 직접 복사해 주세요.';
+  const note = document.getElementById('set-copy-msg');
+  if(note){ note.textContent = sb.copyNote; note.classList.remove('hidden'); note.classList.toggle('ok', ok); note.classList.toggle('warn', !ok); }
+  toast(ok ? '📋 세이브 코드를 복사했습니다!' : '코드 칸을 길게 눌러 직접 복사해 주세요.');
+  return ok;
+}
+function showImportError(msg){
+  const sb = saveBackupState();
+  sb.error = msg; sb.pending = null;
+  const el = document.getElementById('set-import-err');
+  if(el){ el.textContent = '⚠ ' + msg; el.classList.remove('hidden'); }
+  const cf = document.getElementById('set-import-confirm'); if(cf) cf.remove();
+}
+function requestSaveImport(){
+  const sb = saveBackupState();
+  const ta = document.getElementById('set-import-ta');
+  const text = ta ? ta.value : (sb.text || '');
+  sb.text = text;
+  const r = decodeSaveCode(text);
+  if(!r.ok){ showImportError(r.error); toast('⚠️ ' + r.error); return false; }
+  sb.error = ''; sb.pending = { state: r.state, summary: r.summary };
+  refreshModal();
+  const cf = document.getElementById('set-import-confirm');
+  if(cf && cf.scrollIntoView){ try{ cf.scrollIntoView({ block:'nearest' }); }catch(e){} }
+  return true;
+}
+function cancelSaveImport(){
+  const sb = saveBackupState();
+  sb.pending = null; sb.error = '';
+  refreshModal();
+  toast('불러오기를 취소했습니다. 지금 세이브는 그대로입니다.');
+}
+function applySaveImport(){
+  const sb = saveBackupState();
+  const p = sb.pending;
+  if(!p || !p.state){ toast('불러올 세이브 코드가 없습니다.'); return false; }
+  /* 진행 중 전투·반복 타이머·결과 창을 resetAllData 와 같은 절차로 정리 */
+  battleToken++;
+  cancelAutoNext();
+  if(typeof resolveChoice === 'function') resolveChoice(null);
+  rt.sleeps.splice(0).forEach(s => { try{ s.res(); }catch(e){} });
+  rt.busy = false; rt.mode = 'idle'; rt.battle = null;
+  rt.floats = []; rt.parts = []; rt.fx = []; rt.log = []; rt.selected = null;
+  rt.lastPull = null; rt.pendingReveal = null;
+  rt.vaultLastResult = null; rt.bossWarnLog = [];
+  rt.tavTab = 'recruit'; rt.gearSynth = null;
+  rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
+  bgmHoldBattle = false;
+  /* sanitize 통과 후보를 state 로 → 기존 키(banner_of_astel_v1)에 저장 → 저장소에서 다시 읽어 실제 반영 확인 */
+  state = sanitize(p.state);
+  const saved = saveState();
+  let verified = false;
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    verified = saved && !!raw && raw === JSON.stringify(state);
+    if(verified){ const re = loadState(); if(re) state = re; }
+  }catch(e){ verified = false; }
+  if(!verified){
+    showImportError('저장소에 쓰지 못했습니다. 브라우저 저장 공간을 확인하세요.');
+    refreshModal(); toast('⚠️ 저장하지 못해 불러오기를 취소했습니다.');
+    return false;
+  }
+  lastSavedStr = JSON.stringify(state);
+  lastSaveAt = new Date(state.savedAt || Date.now());
+  /* 화면·상태 갱신 — 타이틀 대기 화면이 열려 있으면 라벨/소리 표시도 함께 맞춘다 */
+  hideResult(); xmasCancelResult(); vaultCancelResult(); hideClearResult();
+  $('#action-row').classList.remove('hidden');
+  $('#cards-row').classList.add('hidden');
+  $('#card-hint').textContent = '';
+  $('#tb-order').innerHTML = '';
+  $('#panel').classList.remove('battle');
+  $('#viewport').classList.remove('battle');
+  bgmApplyVolume(); bgmSync();
+  updateHud(); renderPartyCards(); renderInfo(); updateRepeatUi(); updateGoButton(); updateChip(); updateTourUi(); resizeCanvas();
+  titleUpdateUi();
+  const summary = saveSummaryInfo(state);
+  sb.code = ''; sb.exportAt = null; sb.copyNote = ''; sb.text = ''; sb.pending = null; sb.error = '';
+  closeModal();
+  addLog('[시스템] 세이브 코드로 진행 데이터를 복구했다 — ' + summary.text, 'sys');
+  toast('📥 세이브를 불러왔습니다 — ' + summary.text);
+  sfx('up');
+  return true;
+}
+
 /* 📖 도감 접이식 열림 상태 유지 — 미보유 용병 미리보기에서 돌아와도 펼쳐진 상태를 유지 */
 $('#modal-body').addEventListener('toggle', (e) => {
   const t = e.target;
@@ -7823,6 +8261,11 @@ $('#modal-body').addEventListener('click', (e) => {
   if(!el) return;
   const act = el.dataset.act;
   if(act === 'save-now'){ manualSave(); return; }
+  if(act === 'save-export'){ sfx('click'); exportSaveCode(); return; }
+  if(act === 'save-copy'){ sfx('click'); copySaveCode(); return; }
+  if(act === 'save-import'){ sfx('click'); requestSaveImport(); return; }
+  if(act === 'save-import-cancel'){ sfx('click'); cancelSaveImport(); return; }
+  if(act === 'save-import-confirm'){ sfx('click'); applySaveImport(); return; }
   if(act === 'xmas-open'){ sfx('click'); openModal('xmas'); return; }
   if(act === 'vault-open'){ sfx('click'); openModal('vault'); return; }
   if(act === 'vault-diff'){ const k = el.dataset.diff; if(VAULT_DIFFS[k]){ vaultSelectDiff(k); sfx('click'); refreshModal(); } return; }
@@ -8093,6 +8536,12 @@ $('#modal-body').addEventListener('click', (e) => {
   }
 });
 $('#modal-body').addEventListener('input', (e) => {
+  if(e.target && e.target.id === 'set-import-ta'){
+    const sb = saveBackupState();
+    sb.text = e.target.value;
+    if(sb.error){ sb.error = ''; const el = $('#set-import-err'); if(el){ el.textContent = ''; el.classList.add('hidden'); } }
+    return;
+  }
   if(e.target && e.target.id === 'set-vol'){
     const v = clamp(Math.round(Number(e.target.value)) || 0, 0, 100);
     state.settings.vol = v;
@@ -8121,6 +8570,7 @@ function resetAllData(){
   rt.vaultLastResult = null; rt.bossWarnLog = [];
   rt.tavTab = 'recruit'; rt.gearSynth = null;
   rt.projectiles = []; rt.motionCounts = {}; rt.motionLog = [];
+  resetSaveBackupUi();
   state = sanitize(defaultState());
   bgmApplyVolume(); bgmSync();
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
@@ -9668,6 +10118,9 @@ window.__BOA__ = {
   get titleOpen(){ return !!rt.titleOpen; }, get titleInfo(){ return titleInfo(); },
   get titleLayout(){ return TITLE.layout ? JSON.parse(JSON.stringify(TITLE.layout)) : null; },
   titleHasProgress, titleMainLabel, titleSoundOn, showTitle, hideTitle, titleAct,
+  /* 📦 세이브 코드 백업·복구 (검수용) */
+  encodeSaveCode, decodeSaveCode, backupChecksum, validateImportState, saveSummaryInfo, exportSaveCode, copySaveCode, requestSaveImport, cancelSaveImport, applySaveImport, resetSaveBackupUi,
+  get saveBackup(){ return saveBackupState(); },
   rt, canDepart, totalWeight, capacity, foodWeight, departMorale, partyPower,
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, GACHA_RATE_ORDER, GACHA_SOFT_STEP, GACHA_SOFT_CAP, GACHA_HARD_FROM, GACHA_PITY_MAX, gachaSoftBonus, gachaSsrChance, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER, STAGE_MULT, ZONE_GOLD,
