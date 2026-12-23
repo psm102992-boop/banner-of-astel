@@ -259,6 +259,10 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .bs-chip.bs-bleed{color:#FF9A94;border-color:rgba(224,54,63,.55);background:rgba(224,54,63,.14);}
 .bs-chip.bs-burn{color:#FFB067;border-color:rgba(242,140,40,.55);background:rgba(242,140,40,.12);}
 .bs-chip.bs-plague{color:#B4CF78;border-color:rgba(122,154,61,.6);background:rgba(122,154,61,.14);}
+.bs-chip.bs-poison{color:#9BF07A;border-color:rgba(124,224,74,.55);background:rgba(124,224,74,.14);}
+.bs-chip.bs-curse{color:#D3B0FF;border-color:rgba(192,140,255,.55);background:rgba(192,140,255,.14);}
+.bs-chip.bs-stun{color:#FFE46A;border-color:rgba(255,228,106,.55);background:rgba(255,228,106,.12);}
+.bs-chip.bs-confuse{color:#8FE4FF;border-color:rgba(127,216,255,.55);background:rgba(127,216,255,.14);}
 .bs-chip.bs-buff{color:#FFE08A;border-color:rgba(230,195,106,.55);background:rgba(230,195,106,.12);}
 #log-box{flex:0 0 54px;min-height:44px;margin:0 6px;padding:3px 7px;display:flex;flex-direction:column;justify-content:flex-end;
   background:#120d0b;border:1px solid var(--border);border-radius:6px;overflow-x:hidden;overflow-y:auto;
@@ -1821,7 +1825,7 @@ const MERC = {
   aria:      { name:'서방의 뇌신 아리아', short:'아리아',  grade:'MASTER',    role:'딜러', weight:34.0, sprite:'aria',      basic:'뇌전 베기',
     lore:'번개의 절벽에서 검을 익힌 이. 말이 끝나기 전에 이미 적을 베고 돌아와, 피곤한 미소로 머리를 털어낸다.',
     quote:'망설이지 마. 천둥보다 먼저 움직여야 이겨.', obtain:'사천왕 조합 전용',
-    trait:'번개 연격 딜러 — 질풍 연격 185%에 기절 50%·출혈 확정 3턴, 뇌신 강림은 적 전체 115%. 빠른 속도와 폭발력으로 판을 뒤집는다. 사천왕 조합의 재료.' },
+    trait:'번개 연격 딜러 — 질풍 연격 185%에 기절(스턴) 50%·출혈 확정 3턴, 뇌신 강림은 적 전체 115%. 빠른 속도와 폭발력으로 판을 뒤집는다. 사천왕 조합의 재료.' },
   ignis:     { name:'남방의 화염마 이그니스', short:'이그니스', grade:'MASTER', role:'딜러', weight:29.0, sprite:'ignis',    basic:'화염탄',
     lore:'스스로를 불꽃으로 다시 태워낸 마법사. 거친 웃음 뒤에 동료들의 추위를 걱정하는 다정한 마음이 숨어 있다.',
     quote:'춥지? 내 옆으로 와. 횃불 대신 녹여 줄게.', obtain:'사천왕 조합 전용',
@@ -1855,8 +1859,8 @@ const CARDS = {
   gordon: [
     { id:'dagger', name:'단검 찌르기', icon:'🗡️', target:'enemy', mult:0.95, fx:'slash', cd:0, desc:'단일 95%',
       stat:{ bleed:{ chance:0.20, turns:2, ratio:0.06 } } },
-    { id:'supply', name:'빈틈없는 보급', icon:'🍲', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 18%\n출혈 정화',
-      heal:{ ratio:0.18, count:2, cleanse:['bleed'] } },
+    { id:'supply', name:'빈틈없는 보급', icon:'🍲', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 18%\n출혈·중독 정화',
+      heal:{ ratio:0.18, count:2, cleanse:['bleed','poison'] } },
     { id:'smoke',  name:'연막통',     icon:'💨', target:'enemies', fx:'plague', cd:4, desc:'적 전체 공격 -25%\n2턴',
       debuffAtk:{ val:0.25, turns:2 } },
   ],
@@ -1871,10 +1875,10 @@ const CARDS = {
     { id:'reload', name:'쇠뇌 재장전', icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +30%\n2턴', buffAtk:{ val:0.30, turns:2 } },
   ],
   moloch: [
-    { id:'pray',   name:'기도',       icon:'🙏', target:'ally', mult:1.2, fx:'heal', cd:0, desc:'아군 1명 회복\n(공격력 120%)',
-      heal:{ ratio:1.2, count:1 } },
-    { id:'dose',   name:'독한 처방',   icon:'⚗️', target:'allies', fx:'heal', cd:2, desc:'아군 2명 회복\n역병 정화',
-      heal:{ ratio:1.4, count:2, cleanse:['plague','bleed'] } },
+    { id:'pray',   name:'기도',       icon:'🙏', target:'ally', mult:1.2, fx:'heal', cd:0, desc:'아군 1명 회복(120%)\n중독·저주·스턴·혼란 정화',
+      heal:{ ratio:1.2, count:1, cleanse:['poison','curse','stun','confuse'] } },
+    { id:'dose',   name:'독한 처방',   icon:'⚗️', target:'allies', fx:'heal', cd:2, desc:'아군 2명 회복\n상태이상 정화',
+      heal:{ ratio:1.4, count:2, cleanse:['plague','bleed','poison','curse','stun','confuse'] } },
     { id:'mist',   name:'역병 독안개', icon:'☠️', target:'enemies', fx:'plague', cd:3, desc:'적 전체 역병\n3턴(피해·공격-25%)',
       stat:{ plague:{ chance:1.0, turns:3, ratio:0.05 } } },
   ],
@@ -1913,7 +1917,7 @@ const CARDS = {
   aria: [
     { id:'thunderSlash', name:'뇌전 베기', icon:'⚡', target:'enemy', mult:1.05, fx:'bolt', cd:0, desc:'단일 105%\n출혈 25%',
       stat:{ bleed:{ chance:0.25, turns:2, ratio:0.07 } } },
-    { id:'galeCombo',    name:'질풍 연격', icon:'🌪️', target:'enemy', mult:1.85, fx:'bolt', cd:3, desc:'단일 185%\n기절 50% · 출혈 확정 3턴',
+    { id:'galeCombo',    name:'질풍 연격', icon:'🌪️', target:'enemy', mult:1.85, fx:'bolt', cd:3, desc:'단일 185%\n스턴 50% · 출혈 확정 3턴',
       stun:{ chance:0.5, turns:1 }, stat:{ bleed:{ chance:1.0, turns:3, ratio:0.07 } } },
     { id:'thunderGod',   name:'뇌신 강림', icon:'⛈️', target:'enemies', mult:1.15, fx:'bolt', cd:4, desc:'적 전체 115%' },
   ],
@@ -1929,7 +1933,7 @@ const CARDS = {
     { id:'starShot',      name:'성광탄',       icon:'✨', target:'enemy', mult:1.0, fx:'holy', cd:0, desc:'단일 100%\n최저 체력 아군 회복 80%',
       heal:{ ratio:0.8, count:1 } },
     { id:'angelBless',    name:'천사의 축복',  icon:'🕊️', target:'allies', fx:'heal', cd:4, desc:'아군 전체 회복 220%\n상태이상 정화',
-      heal:{ ratio:2.2, count:4, cleanse:['bleed','burn','plague'] } },
+      heal:{ ratio:2.2, count:4, cleanse:['bleed','burn','plague','poison','curse','stun','confuse'] } },
     { id:'judgmentLight', name:'심판의 빛',    icon:'🌟', target:'enemies', mult:1.05, fx:'holy', cd:3, desc:'적 전체 105%\n아군 전체 회복 50%',
       heal:{ ratio:0.5, count:4 } },
   ],
@@ -2493,31 +2497,50 @@ const SPEED_CYCLE = [1, 2, 3, 5];
 const MAX_ROUNDS = 28;              // 원정 최대 라운드 — 넘기면 시간 초과(철수)
 const PLAGUE_ATK_MULT = 0.75;       // ☠ 역병 — 걸린 유닛의 공격력 -25%
 const LICH_ENRAGE_HP = 0.35;        // ② 대마법사 리치 격노 임계 (체력 35% 이하)
+/* ☠ 보스 4종 고유 상태이상 (2026-12-23) — S1 중독 · S2 저주 · S3 스턴 · S4 혼란 */
+const POISON_HP_RATIO = 0.05;       // 🧪 중독 — 매 턴 최대 HP 5% 피해 · 3턴
+const CURSE_TAKEN_ADD = 0.25;       // 💀 저주 — 받는 피해 +25% · 2턴
+const CURSE_HEAL_MULT = 0.60;       // 💀 저주 — 받는 치유 효율 -40%
+const CONFUSE_PROC = 0.35;          // 🌀 혼란 — 행동 시 35% 확률로 적/아군 무작위 타격 · 2턴
+const STATUS_KINDS = ['bleed','burn','plague','poison','curse','confuse'];
+const STATUS_META = {
+  bleed:  { label:'출혈', emoji:'🩸', col:'#E0363F', fx:'bleed' },
+  burn:   { label:'화상', emoji:'🔥', col:'#F28C28', fx:'fire' },
+  plague: { label:'역병', emoji:'☠',  col:'#8FBF4A', fx:'plague' },
+  poison: { label:'중독', emoji:'🧪', col:'#7CE04A', fx:'poison' },
+  curse:  { label:'저주', emoji:'💀', col:'#C08CFF', fx:'curse' },
+  stun:   { label:'스턴', emoji:'💫', col:'#FFE46A', fx:'stun' },
+  confuse:{ label:'혼란', emoji:'🌀', col:'#7FD8FF', fx:'confuse' },
+};
 const ENEMY = {
   wolf:           { name:'가시덩굴 늑대', tag:'늑대', sprite:'wolf', hp:300, atk:55, def:20, spd:10, h:66, fx:'slash',
                     stat:{ bleed:{ chance:0.3, turns:2, ratio:0.05 } },
                     skill:{ id:'frenzy', name:'광란의 물어뜯기', icon:'🩸', intent:{ icon:'🩸', label:'출혈 강타' }, chance:0.42, mult:1.25, target:'one', fx:'clawX',
                       stat:{ bleed:{ chance:1.0, turns:2, ratio:0.06 } }, prof:{ style:'claw', dur:0.56, hitMs:165 } } },
   gross_boss:     { name:'가시나무 목동 그로스', tag:'그로스', sprite:'gross_boss', hp:820, atk:82, def:32, spd:6, h:100, boss:true, fx:'plague',
-                    stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
+                    /* 🧪 S1 고유 상태이상 「중독」 — 기본 공격(가시 가시돌기)에도 50% 확률로 중독을 묻히고, 고유기 「야수왕의 대지 분쇄」는 전열 2명에 100% 중독 3턴 */
+                    stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 }, poison:{ chance:0.5, turns:3, ratio:0.05 } },
+                    /* 🧪 S1 고유 상태이상 「중독」 — 매 턴 최대 HP 5% 피해 · 3턴 (역병과 별개) */
                     skill:{ id:'earthCrush', name:'야수왕의 대지 분쇄', icon:'💥', intent:{ icon:'💥', label:'전열 강타' }, every:3, mult:1.40, target:'front', count:2, fx:'earthCrush', shake:5,
-                      stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } }, prof:{ style:'slam', dur:0.74, hitMs:300, elem:'fire', leap:true } } },
+                      stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 }, poison:{ chance:1.0, turns:3, ratio:0.05 } }, prof:{ style:'slam', dur:0.74, hitMs:300, elem:'fire', leap:true } } },
   cultist:        { name:'타락한 수도사', tag:'수도사', sprite:'cultist', hp:430, atk:72, def:26, spd:9, h:84, fx:'plague',
                     stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } },
                     skill:{ id:'hexOrb', name:'저주의 암흑구', icon:'🌑', intent:{ icon:'☠️', label:'저주' }, chance:0.42, mult:1.30, target:'one', fx:'hexOrb',
                       stat:{ plague:{ chance:0.85, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'orb', flightMs:280, launchMs:100, dur:0.46, tint:'190,110,230' } } },
   penitent_boss:  { name:'가시관 고행자', tag:'고행자', sprite:'penitent_boss', hp:1850, atk:112, def:46, spd:7, h:104, boss:true, fx:'bleed',
                     stat:{ bleed:{ chance:0.7, turns:3, ratio:0.06 } },
+                    /* 💀 S2 고유 상태이상 「저주」 — 받는 피해 +25% · 치유 -40% · 2턴 */
                     skill:{ id:'bloodCross', name:'피의 십자 심판', icon:'✝️', intent:{ icon:'✝️', label:'십자 심판' }, every:2, mult:1.30, target:'multi', count:2, fx:'bloodCross',
-                      stat:{ bleed:{ chance:0.8, turns:3, ratio:0.06 } }, prof:{ style:'slam', dur:0.68, hitMs:270, elem:'bleed' } } },
+                      stat:{ bleed:{ chance:0.8, turns:3, ratio:0.06 }, curse:{ chance:1.0, turns:2 } }, prof:{ style:'slam', dur:0.68, hitMs:270, elem:'bleed' } } },
   skeleton_knight:{ name:'해골 기사', tag:'해골 기사', sprite:'skeleton_knight', hp:620, atk:92, def:45, spd:9, h:88, fx:'slash',
                     stat:{ bleed:{ chance:0.35, turns:2, ratio:0.05 } },
                     skill:{ id:'boneSlash', name:'망자의 뼈 검기', icon:'🦴', intent:{ icon:'⚔️', label:'검기' }, chance:0.42, mult:1.35, target:'one', fx:'boneSlash',
                       stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.60, hitMs:215, elem:'slash' } } },
   morvan_boss:    { name:'사신왕 모르반', tag:'모르반', sprite:'morvan_boss', hp:3300, atk:150, def:70, spd:11, h:106, boss:true, fx:'fire',
                     stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } },
-                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'🛡️', label:'방어 파동' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
-                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
+                    /* 💫 S3 고유 상태이상 「스턴」 — 전열 1명 1턴 행동 불가 (예고 배지 💫 스턴으로 미리 경고 · 정화로 즉시 해제 가능) */
+                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'💫', label:'스턴' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
+                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, frontStun:{ chance:1.0, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
   /* ── S4 망자의 마탑 — 대마법사 리치와 수하들 ── */
   death_knight:   { name:'데스 나이트', tag:'데스 나이트', sprite:'death_knight', hp:780, atk:108, def:56, spd:10, h:92, fx:'frost',
                     stat:{ bleed:{ chance:0.45, turns:2, ratio:0.05 } },
@@ -2529,9 +2552,10 @@ const ENEMY = {
                       stat:{ plague:{ chance:0.4, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'frostorb', flightMs:250, launchMs:80, dur:0.46, tint:'110,225,250', fx:'staffGlow' } } },
   lich_boss:      { name:'대마법사 리치', tag:'대마법사 리치', sprite:'lich_boss', hp:4600, atk:178, def:84, spd:12, h:112, boss:true, fx:'soul',
                     stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
-                    /* 💀 4-5 대마법사 리치 — every 3 · 격노(체력 35% 이하) 시 enrageEvery 2 로 실제 스킬 주기 3턴 → 2턴 단축 (2026-12-22 복구) */
+                    /* 💀 4-5 대마법사 리치 — every 3 · 격노(체력 35% 이하) 시 enrageEvery 2 로 실제 스킬 주기 3턴 → 2턴 단축 (2026-12-22 복구)
+                       🌀 S4 고유 상태이상 「혼란」 — 2턴 · 행동 시 35% 확률로 적/아군 무작위 타격 (격노 시 1명 → 2명) */
                     skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
-                      stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
+                      stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 }, confuse:{ chance:1.0, turns:2 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
   /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
                     skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
@@ -3505,24 +3529,48 @@ function drawAllyAura(cx, baseY, h, w, star, t, seed, R, leg){
   ctx.restore();
 }
 
-function statusBadges(u){
-  const list = [];
-  if(u.st.bleed) list.push(['#E0363F', u.st.bleed.turns]);
-  if(u.st.burn) list.push(['#F28C28', u.st.burn.turns]);
-  if(u.st.plague) list.push(['#8FBF4A', u.st.plague.turns]);
-  if(u.st.taunt) list.push(['#E6C36A', u.st.taunt.turns]);
-  if(u.st.stun && u.st.stun.turns > 0) list.push(['#FFE46A', u.st.stun.turns]);
-  if(!list.length) return;
-  let x = px(u.x + (u._dx || 0) - (list.length * 5) / 2);
-  const y = px(Math.max(u.y - u.h - 8, topSafeArt() + 18 + ((u.depth || 0) % 2) * 10));
-  for(const [c, turns] of list){
-    ctx.fillStyle = c;
-    ctx.fillRect(x, y, 4, 4);
-    ctx.fillStyle = 'rgba(0,0,0,.65)';
-    ctx.fillRect(x, y + 4, 4, 1);
-    x += 5;
-    void turns;
+/* 유닛 위 상태 배지 — 출혈·화상·역병 + 🧪 중독 · 💀 저주 · 💫 스턴 · 🌀 혼란 · 🎯 도발을 아이콘+남은 턴 수로 표시 */
+function statusBadgeItems(u){
+  const order = ['bleed','burn','plague','poison','curse','stun','confuse'];
+  const out = [];
+  for(const k of order){
+    const s = u.st && u.st[k];
+    if(!s) continue;
+    if(s.turns != null && s.turns <= 0) continue;
+    const meta = STATUS_META[k];
+    out.push({ k, text: meta.emoji + Math.max(0, s.turns || 0), col: meta.col });
   }
+  if(u.st && u.st.taunt && u.st.taunt.turns > 0) out.push({ k:'taunt', text:'🎯' + u.st.taunt.turns, col:'#E6C36A' });
+  return out;
+}
+function statusBadges(u){
+  const items = statusBadgeItems(u);
+  if(!items.length) return;
+  const cnt = rt.battle ? rt.battle.enemies.length : 1;
+  ctx.save();
+  ctx.font = enemyTagFont(cnt);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const label = items.map(i => i.text).join(' ');
+  const tw = Math.max(14, Math.round(ctx.measureText(label).width + 6));
+  const bh = 9;
+  const cx = u.x + (u._dx || 0);
+  const bx = px(clamp(cx - tw / 2, 2, Math.max(2, VW - tw - 2)));
+  /* 적은 HP 바 바로 아래(머리 위), 아군은 머리 위 — 의도 배지·HP 바와 겹치지 않는다 */
+  let by;
+  if(u.side === 'enemy' && u._hudBarY != null) by = px(u._hudBarY + 4);
+  else by = px(Math.max(u.y - u.h - 11, topSafeArt() + 18 + ((u.depth || 0) % 2) * 10));
+  ctx.fillStyle = 'rgba(14,10,18,.88)';
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(bx, by, tw, bh, 2.5); else ctx.rect(bx, by, tw, bh);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(230,210,180,.55)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(bx + 0.5, by + 0.5, tw - 1, bh - 1, 2.5); else ctx.rect(bx + 0.5, by + 0.5, tw - 1, bh - 1);
+  ctx.stroke();
+  ctx.fillStyle = '#FFE9C9';
+  ctx.fillText(label, bx + tw / 2, by + bh / 2 + 0.5);
+  ctx.restore();
 }
 
 /* ── 무기별 공격 모션 포즈 · 잔상 틴트 ── */
@@ -4111,6 +4159,64 @@ function drawFx(){
       }
       ctx.fillStyle = 'rgba(120,160,60,' + (a * 0.3).toFixed(2) + ')';
       ctx.beginPath(); ctx.arc(px(f.x), px(f.y), f.w * (0.22 + p * 0.45), 0, 6.283); ctx.fill();
+    } else if(f.type === 'poison'){
+      /* 🧪 중독 — 진초록 독방울이 보글보글 피어오르는 연출 (역병의 탁한 연기와 구분) */
+      for(let k = 0; k < 7; k++){
+        const ang = k * 1.1 + p * 1.3;
+        const rr = f.w * (0.12 + p * 0.45);
+        const qx = f.x + Math.cos(ang) * rr * 0.7;
+        const qy = f.y + Math.sin(ang) * rr * 0.35 - p * 12;
+        ctx.fillStyle = 'rgba(124,224,74,' + (a * 0.85).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(px(qx), px(qy), 1.2 + (1 - p) * 2.6, 0, 6.283); ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(180,255,130,' + (a * 0.7).toFixed(2) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(px(f.x), px(f.y), f.w * (0.2 + p * 0.5), 0, 6.283); ctx.stroke();
+    } else if(f.type === 'curse'){
+      /* 💀 저주 — 보라빛 해골 문양 + 어둠 고리 */
+      const r = f.w * (0.2 + p * 0.55);
+      ctx.fillStyle = 'rgba(120,60,200,' + (a * 0.32).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(px(f.x), px(f.y), r * 0.78, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(192,140,255,' + (a * 0.9).toFixed(2) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(px(f.x), px(f.y), r, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = 'rgba(230,200,255,' + (a * 0.95).toFixed(2) + ')';
+      ctx.fillRect(px(f.x - 4), px(f.y - 5), 8, 6);
+      ctx.fillStyle = 'rgba(30,10,50,' + (a * 0.95).toFixed(2) + ')';
+      ctx.fillRect(px(f.x - 3), px(f.y - 3), 2, 2);
+      ctx.fillRect(px(f.x + 1), px(f.y - 3), 2, 2);
+      ctx.fillStyle = 'rgba(230,200,255,' + (a * 0.95).toFixed(2) + ')';
+      ctx.fillRect(px(f.x - 2), px(f.y + 1), 1, 2);
+      ctx.fillRect(px(f.x + 1), px(f.y + 1), 1, 2);
+    } else if(f.type === 'stun'){
+      /* 💫 스턴 — 머리 위를 도는 노란 별과 회전 고리 */
+      for(let k = 0; k < 3; k++){
+        const ang = p * 6.283 + k * 2.094;
+        const sx = f.x + Math.cos(ang) * f.w * 0.32;
+        const sy = f.y - 2 + Math.sin(ang) * f.w * 0.12;
+        ctx.fillStyle = 'rgba(255,228,106,' + (a * 0.95).toFixed(2) + ')';
+        ctx.fillRect(px(sx - 2), px(sy - 0.5), 4, 1);
+        ctx.fillRect(px(sx - 0.5), px(sy - 2), 1, 4);
+      }
+      ctx.strokeStyle = 'rgba(255,240,170,' + (a * 0.6).toFixed(2) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(px(f.x), px(f.y - 2), f.w * 0.36, f.w * 0.14, 0, 0, 6.283); ctx.stroke();
+    } else if(f.type === 'confuse'){
+      /* 🌀 혼란 — 청록·보라 소용돌이 */
+      for(let k = 0; k < 2; k++){
+        const r = f.w * (0.16 + p * 0.45) * (1 - k * 0.3);
+        const rot = p * 4 + k * 1.5;
+        ctx.strokeStyle = k ? 'rgba(160,120,255,' + (a * 0.8).toFixed(2) + ')' : 'rgba(127,216,255,' + (a * 0.9).toFixed(2) + ')';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for(let i = 0; i <= 14; i++){
+          const ang = rot + i * 0.45;
+          const rr = r * (i / 14);
+          const xx = f.x + Math.cos(ang) * rr, yy = f.y + Math.sin(ang) * rr * 0.75;
+          if(i === 0) ctx.moveTo(px(xx), px(yy)); else ctx.lineTo(px(xx), px(yy));
+        }
+        ctx.stroke();
+      }
     } else if(f.type === 'holy'){
       const r = f.w * (0.2 + p * 0.62);
       const g = ctx.createRadialGradient(px(f.x), px(f.y), 1, px(f.x), px(f.y), r);
@@ -5372,14 +5478,17 @@ function renderLog(){
    대기 중에는 현재 스테이지(권장 전투력 vs 내 전투력·반복 설정)를 한 줄 배지로 보여 준다. */
 let _bsHtml = '';
 function battleStatusCounts(B){
-  const c = { bleed:0, burn:0, plague:0, stun:0, prot:0, atkUp:0, atkDown:0 };
+  const c = { bleed:0, burn:0, plague:0, poison:0, curse:0, stun:0, confuse:0, prot:0, atkUp:0, atkDown:0 };
   for(const u of [...B.allies, ...B.enemies]){
     if(!u.alive) continue;
     const st = u.st || {}, bf = u.buff || {};
     if(st.bleed && st.bleed.turns > 0) c.bleed++;
     if(st.burn && st.burn.turns > 0) c.burn++;
     if(st.plague && st.plague.turns > 0) c.plague++;
+    if(st.poison && st.poison.turns > 0) c.poison++;
+    if(st.curse && st.curse.turns > 0) c.curse++;
     if(st.stun && st.stun.turns > 0) c.stun++;
+    if(st.confuse && st.confuse.turns > 0) c.confuse++;
     if(bf.prot && bf.prot.turns > 0) c.prot++;
     if(bf.atk && bf.atk.turns > 0){ if(bf.atk.val > 0) c.atkUp++; else c.atkDown++; }
   }
@@ -5425,7 +5534,10 @@ function renderBattleSummary(){
     if(c.bleed) chips.push(`<span class="bs-chip bs-bleed">🩸 출혈 ${c.bleed}</span>`);
     if(c.burn) chips.push(`<span class="bs-chip bs-burn">🔥 화상 ${c.burn}</span>`);
     if(c.plague) chips.push(`<span class="bs-chip bs-plague">☠ 역병 ${c.plague}</span>`);
-    if(c.stun) chips.push(`<span class="bs-chip bs-buff">💫 기절 ${c.stun}</span>`);
+    if(c.poison) chips.push(`<span class="bs-chip bs-poison">🧪 중독 ${c.poison}</span>`);
+    if(c.curse) chips.push(`<span class="bs-chip bs-curse">💀 저주 ${c.curse}</span>`);
+    if(c.stun) chips.push(`<span class="bs-chip bs-stun">💫 스턴 ${c.stun}</span>`);
+    if(c.confuse) chips.push(`<span class="bs-chip bs-confuse">🌀 혼란 ${c.confuse}</span>`);
     if(c.prot) chips.push(`<span class="bs-chip bs-buff">🛡 보호 ${c.prot}</span>`);
     if(c.atkUp) chips.push(`<span class="bs-chip bs-buff">⚔ 공↑ ${c.atkUp}</span>`);
     if(c.atkDown) chips.push(`<span class="bs-chip bs-muted">⚔ 적공↓ ${c.atkDown}</span>`);
@@ -5524,11 +5636,14 @@ function updateGauges(){
 }
 
 function stLabel(u){
-  if(u.st.stun && u.st.stun.turns > 0) return '💫' + u.st.stun.turns;
-  if(u.st.bleed) return '🩸' + u.st.bleed.turns;
-  if(u.st.plague) return '☠️' + u.st.plague.turns;
-  if(u.st.burn) return '🔥' + u.st.burn.turns;
-  return '';
+  const order = ['stun','confuse','curse','poison','bleed','plague','burn'];
+  const out = [];
+  for(const k of order){
+    const s = u.st && u.st[k];
+    if(!s || !(s.turns > 0)) continue;
+    out.push(STATUS_META[k].emoji + s.turns);
+  }
+  return out.slice(0, 4).join(' ');
 }
 function renderPartyCards(){
   const row = $('#party-row');
@@ -5645,6 +5760,11 @@ function renderCards(){
   } else {
     hintEl.textContent = '카드를 눌러 행동 · 적을 먼저 눌러 표적 지정';
     hintEl.classList.remove('warn');
+  }
+  /* 🌀 혼란 — 행동 시 35% 확률로 무작위 타격을 경고 */
+  if(B.phase === 'player' && actor.st && actor.st.confuse && actor.st.confuse.turns > 0){
+    hintEl.textContent = '🌀 혼란 — 행동 시 35% 확률로 적/아군 무작위 타격';
+    hintEl.classList.add('warn');
   }
 }
 
@@ -5776,7 +5896,7 @@ function makeAlly(id, idx){
   return {
     side:'ally', id, name: m.short, sprite: m.sprite, role: m.role, grade: m.grade,
     hp: s.hp, maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd,
-    alive: true, st: { bleed:null, burn:null, plague:null, taunt:null, stun:null }, buff: { prot:null, atk:null },
+    alive: true, st: { bleed:null, burn:null, plague:null, poison:null, curse:null, taunt:null, stun:null, confuse:null }, buff: { prot:null, atk:null },
     cd: {}, anim: null, idx, _dx: 0,
   };
 }
@@ -5787,7 +5907,7 @@ function makeEnemy(spec, j){
     side:'enemy', kind: spec.kind, name: d.name + (spec.suffix || ''), tag: d.tag + (spec.suffix || ''),
     sprite: d.sprite, boss: !!d.boss,
     hp, maxHp: hp, atk: Math.round(d.atk * spec.mult), def: Math.round(d.def * spec.mult), spd: d.spd,
-    alive: true, st: { bleed:null, burn:null, plague:null, taunt:null, stun:null }, buff: { prot:null, atk:null },
+    alive: true, st: { bleed:null, burn:null, plague:null, poison:null, curse:null, taunt:null, stun:null, confuse:null }, buff: { prot:null, atk:null },
     anim: null, showTag: true, idx: j, _dx: 0, deadAt: 0,
     nextSkill: null, acts: 0,
   };
@@ -5820,14 +5940,38 @@ function spawnFloat(u, text, color, big){
   const y = u ? u.y - u.h * 0.75 : VH / 2;
   rt.floats.push({ x, y, text, color, big: !!big, t0: rt.clock, life: big ? 0.95 : 0.8 });
 }
+/* ☠🟣💫🌀 2026-12-23 — 보스 4종 상태이상 효과 배수·힐 보정 헬퍼 */
+function curseTakenMult(u){ return (u && u.st && u.st.curse && u.st.curse.turns > 0) ? (1 + CURSE_TAKEN_ADD) : 1; }
+function curseHealMult(u){ return (u && u.st && u.st.curse && u.st.curse.turns > 0) ? CURSE_HEAL_MULT : 1; }
+function healAmount(base, tgt){ return Math.max(1, Math.round(base * curseHealMult(tgt))); }
+function statusEffectHint(kind){
+  if(kind === 'poison') return ' (매 턴 최대 HP 5% 피해)';
+  if(kind === 'curse') return ' (받는 피해 +25% · 치유 -40%)';
+  if(kind === 'confuse') return ' (행동 시 35% 확률로 무작위 타격)';
+  return '';
+}
 function applyStatus(u, kind, turns, ratio, srcAtk, moraleMult){
-  const base = kind === 'plague' ? (u.maxHp * ratio) : (srcAtk * ratio * moraleMult);
-  const dmg = Math.max(1, Math.round(base));
+  const meta = STATUS_META[kind] || STATUS_META.plague;
+  let dmg = 0;
+  if(kind === 'bleed' || kind === 'burn') dmg = Math.max(1, Math.round(srcAtk * ratio * moraleMult));
+  else if(kind === 'plague' || kind === 'poison') dmg = Math.max(1, Math.round(u.maxHp * ratio));
   u.st[kind] = { turns, dmg };
-  const label = kind === 'bleed' ? '출혈' : kind === 'burn' ? '화상' : '역병';
-  const col = kind === 'bleed' ? '#E0363F' : kind === 'burn' ? '#F28C28' : '#8FBF4A';
-  spawnFloat(u, label, col, false);
-  return label;
+  spawnFloat(u, meta.label, meta.col, false);
+  /* 보스 신규 상태이상은 부여 순간 전용 이펙트 — 🧪 초록 독방울 · 💀 보라 해골 · 💫 노란 별 · 🌀 소용돌이 */
+  if(kind === 'poison' || kind === 'curse' || kind === 'stun' || kind === 'confuse') addFx(meta.fx, u, { life: 0.45 });
+  return meta.label;
+}
+/* 상태이상 목록 부여 (역병·출혈·화상 + 보스 신규 중독·저주·혼란) — 턴 수·효과를 로그로 명확히 남긴다 */
+function applyStatusList(tgt, stats, srcAtk, mm){
+  if(!stats || !tgt || !tgt.alive) return;
+  for(const kind of STATUS_KINDS){
+    const s = stats[kind];
+    if(s && Math.random() < s.chance){
+      const label = applyStatus(tgt, kind, s.turns, s.ratio, srcAtk, mm);
+      const meta = STATUS_META[kind];
+      addLog(`　${tgt.name}에 ${meta.emoji} ${label} ${s.turns}턴${statusEffectHint(kind)}`, 'dmg');
+    }
+  }
 }
 
 /* 피해 적용 */
@@ -5838,6 +5982,7 @@ async function dealDamage(src, tgt, amount, opt){
   let dmg = amount;
   if(tgt.buff.prot && tgt.buff.prot.turns > 0) dmg = Math.max(1, Math.round(dmg * (1 - tgt.buff.prot.val)));
   if(tgt.st.plague) dmg = Math.max(1, Math.round(dmg * 1.0)); // ☠ 역병은 받는 피해 증폭 없음 — 공격력 -25%는 공격 측 계산(effAtk)에서 적용
+  if(tgt.st.curse && tgt.st.curse.turns > 0) dmg = Math.max(1, Math.round(dmg * (1 + CURSE_TAKEN_ADD))); // 💀 저주 — 받는 피해 +25%
   /* 🎄 성야 이벤트 — 🎁 열린 틈(받는 피해 +40%) · 🛡️ 선물 자루 가드(받는 피해 -30%) 배율을 여기서 한 번만 적용 */
   if(B && B.xmas && tgt.side === 'enemy' && tgt.kind === 'xmas_goblin') dmg = Math.max(1, Math.round(dmg * xmasEnemyTakenMult(tgt)));
   tgt.hp = Math.max(0, tgt.hp - dmg);
@@ -6093,18 +6238,12 @@ async function applyCardHit(actor, tgt, card, prof, mm, token){
     }
   }
   if(card.stat && tgt.alive){
-    for(const kind of ['bleed','burn','plague']){
-      const s = card.stat[kind];
-      if(s && Math.random() < s.chance){
-        const label = applyStatus(tgt, kind, s.turns, s.ratio, actor.atk, mm);
-        addLog(`　${tgt.name}에 ${label} ${s.turns}턴`, 'dmg');
-      }
-    }
+    applyStatusList(tgt, card.stat, actor.atk, mm);
   }
   if(card.stun && tgt.alive && Math.random() < (card.stun.chance != null ? card.stun.chance : 1)){
     tgt.st.stun = { turns: card.stun.turns || 1 };
-    spawnFloat(tgt, '기절', '#FFE46A', false);
-    addLog(`　${tgt.name} 기절! (다음 행동 불가)`, 'dmg');
+    spawnFloat(tgt, '💫 스턴', '#FFE46A', false);
+    addLog(`　${tgt.name} 💫 스턴 ${card.stun.turns || 1}턴 (다음 행동 불가 · 정화로 해제 가능)`, 'dmg');
   }
   return true;
 }
@@ -6128,7 +6267,10 @@ async function performCard(actor, card, token){
   } else if(card.target === 'enemies'){
     targets = aliveList(B.enemies);
   } else if(card.target === 'ally'){
-    const hs = aliveList(B.allies).sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp));
+    /* 🧹 정화 카드(기도 등)는 해제할 상태이상을 가진 아군을 먼저 고르고, 없으면 HP 비율이 가장 낮은 아군 */
+    const cl = card.heal && card.heal.cleanse;
+    const need = (u) => cl ? cl.filter(k => u.st[k] && u.st[k].turns > 0).length : 0;
+    const hs = aliveList(B.allies).sort((a, b) => (need(b) - need(a)) || ((a.hp / a.maxHp) - (b.hp / b.maxHp)));
     targets = hs.slice(0, 1);
   } else if(card.target === 'allies'){
     targets = aliveList(B.allies);
@@ -6175,13 +6317,16 @@ async function performCard(actor, card, token){
         await sleepGame(prof.afterMs != null ? prof.afterMs : 110);
       }
     }
-    // 카시안 성광: 아군 치유
+    // 카시안 성광: 아군 치유 (💀 저주 중이면 치유 효율 -40%)
     if(card.heal && card.heal.ratio){
       const hs = aliveList(B.allies).sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp)).slice(0, card.heal.count);
       for(const h of hs){
-        const amt = Math.max(1, Math.round(actor.atk * card.heal.ratio));
+        const base = Math.max(1, Math.round(actor.atk * card.heal.ratio));
+        const amt = healAmount(base, h);
+        const cursed = curseHealMult(h) < 1;
         h.hp = Math.min(h.maxHp, h.hp + amt);
         addFx('heal', h); spawnFloat(h, '+' + amt, '#8FD496', false);
+        addLog(`　→ ${h.name} +${amt}${cursed ? ' (저주 — 치유 -40%)' : ''}`, 'heal');
       }
       sfx('heal');
       syncPanelHp();
@@ -6204,34 +6349,35 @@ async function performCard(actor, card, token){
       if(!tgt.alive) continue;
       addHitFx(actor, tgt, card.fx || 'plague', prof);
       addParts(8, tgt.x, tgt.y - tgt.h * 0.5, '#8FBF4A', 18, 0.7, 2);
-      for(const kind of ['bleed','burn','plague']){
-        const s = card.stat[kind];
-        if(s && Math.random() < s.chance){
-          const label = applyStatus(tgt, kind, s.turns, s.ratio, actor.atk, mm);
-          addLog(`　${tgt.name}에 ${label} ${s.turns}턴`, 'dmg');
-        }
-      }
+      applyStatusList(tgt, card.stat, actor.atk, mm);
       syncPanelHp();
       await sleepGame(110);
     }
   }
   // 회복형
   if(card.heal && (card.target === 'ally' || card.target === 'allies' || card.target === 'self')){
-    /* ③ 아군 2명 회복(독한 처방·빈틈없는 보급 등)은 HP 비율이 가장 낮은 아군부터 적용 */
-    const hs = (card.target === 'allies' ? targets.slice().sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp)) : targets).slice(0, card.heal.count || 1);
+    /* ③ 아군 2명 회복(독한 처방·빈틈없는 보급 등)은 정화가 필요한 아군 → HP 비율이 가장 낮은 아군 순서로 적용 */
+    const clH = card.heal.cleanse;
+    const needH = (u) => clH ? clH.filter(k => u.st[k] && u.st[k].turns > 0).length : 0;
+    const hs = (card.target === 'allies' ? targets.slice().sort((a, b) => (needH(b) - needH(a)) || ((a.hp / a.maxHp) - (b.hp / b.maxHp))) : targets).slice(0, card.heal.count || 1);
     if(!hs.length) return;
     actor.anim = { type:'cast', t0: rt.clock, dur: 0.36 };
     sfx('heal');
     for(const h of hs){
-      const amt = Math.max(1, Math.round(actor.atk * card.heal.ratio));
+      /* 🧹 정화를 먼저 하고 치유 — 이 행동으로 저주를 걷어내면 치유 -40% 페널티 없이 회복된다 (정화 스킬의 대가) */
+      const cursed = curseHealMult(h) < 1;
+      if(card.heal.cleanse){
+        const cleaned = [];
+        for(const k of card.heal.cleanse){ if(h.st[k]){ h.st[k] = null; cleaned.push(STATUS_META[k] ? STATUS_META[k].label : k); } }
+        if(cleaned.length){ addFx('holy', h, { life: 0.3 }); addLog(`　✨ ${h.name} 정화 — ${cleaned.join('·')} 해제`, 'heal'); }
+      }
+      const base = Math.max(1, Math.round(actor.atk * card.heal.ratio));
+      const amt = healAmount(base, h);   // 💀 저주 중이면 받는 치유 -40%
       const real = Math.min(h.maxHp - h.hp, amt);
       h.hp += real;
       addFx('heal', h);
       spawnFloat(h, '+' + amt, '#8FD496', false);
-      if(card.heal.cleanse){
-        for(const k of card.heal.cleanse){ if(h.st[k]) h.st[k] = null; }
-      }
-      addLog(`　→ ${h.name} +${real}`, 'heal');
+      addLog(`　→ ${h.name} +${real}${cursed ? ' (저주 — 치유 -40%)' : ''}`, 'heal');
     }
     syncPanelHp();
     await sleepGame(340);
@@ -6378,13 +6524,7 @@ async function enemyHitOnce(e, tgt, prof, opt, token){
   await dealDamage(e, tgt, r.dmg + xmExtra, { crit: r.crit });
   if(token !== battleToken) return false;
   if(opt.stat && tgt.alive){
-    for(const kind of ['bleed','burn','plague']){
-      const s = opt.stat[kind];
-      if(s && Math.random() < s.chance){
-        const label = applyStatus(tgt, kind, s.turns, s.ratio, e.atk, 1);
-        addLog(`　${tgt.name}에 ${label} ${s.turns}턴`, 'dmg');
-      }
-    }
+    applyStatusList(tgt, opt.stat, e.atk, 1);
   }
   syncPanelHp();
   return true;
@@ -6494,6 +6634,21 @@ async function enemySkillAct(e, sk, token){
       await sleepGame(130);
     }
   }
+  // 💫 전열 1명 스턴 (모르반 「성채의 흑철 파동」) — 전열 생존 아군 1명이 1턴 행동 불가 (정화로 즉시 해제 가능)
+  if(sk.frontStun){
+    const Bf = rt.battle;
+    const front = aliveList(Bf.allies).sort((a, b) => a.idx - b.idx)[0];
+    const fChance = sk.frontStun.chance != null ? sk.frontStun.chance : 1;
+    if(front && Math.random() < fChance){
+      const fTurns = sk.frontStun.turns || 1;
+      front.st.stun = { turns: fTurns };
+      spawnFloat(front, '💫 스턴', '#FFE46A', true);
+      addFx('stun', front, { life: 0.55 });
+      addLog(`　${front.name} 💫 스턴 ${fTurns}턴 (전열 · 행동 불가 — 정화로 즉시 해제 가능)`, 'bad');
+      await sleepGame(220);
+      if(token !== battleToken) return;
+    }
+  }
   // 자가 방어 버프 (모르반 「성채의 흑철 파동」)
   if(sk.selfGuard){
     e.buff.prot = { val: sk.selfGuard.prot, turns: sk.selfGuard.turns };
@@ -6544,29 +6699,78 @@ async function enemyAct(e, token){
   e.nextSkill = pickEnemySkill(e);
 }
 
-/* 턴 시작 시 상태이상 피해 */
+/* 턴 시작 시 상태이상 피해 — 출혈·화상·역병 + 🧪 중독(매 턴 최대 HP 5%) */
 async function tickStatus(u, token){
   const B = rt.battle;
-  for(const kind of ['bleed','burn','plague']){
+  for(const kind of ['bleed','burn','plague','poison']){
     const s = u.st[kind];
     if(!s || !u.alive) continue;
     s.turns--;
-    const dmg = s.dmg;
-    const col = kind === 'bleed' ? '#E0363F' : kind === 'burn' ? '#F28C28' : '#8FBF4A';
-    const label = kind === 'bleed' ? '출혈' : kind === 'burn' ? '화상' : '역병';
+    const meta = STATUS_META[kind];
+    const dmg = Math.max(1, Math.round(s.dmg * curseTakenMult(u)));   // 💀 저주 — 받는 지속 피해 +25%
     u.hp = Math.max(0, u.hp - dmg);
-    spawnFloat(u, label + ' -' + dmg, col, false);
-    addFx(kind === 'burn' ? 'fire' : kind === 'plague' ? 'plague' : 'bleed', u, { life: 0.32 });
-    sfx(kind === 'burn' ? 'fire' : kind === 'plague' ? 'plague' : 'bleed');
-    addLog(`　${u.name} ${label} -${dmg}`, 'dmg');
+    spawnFloat(u, meta.emoji + meta.label + ' -' + dmg, meta.col, false);
+    addFx(meta.fx, u, { life: 0.32 });
+    sfx(kind === 'burn' ? 'fire' : (kind === 'plague' || kind === 'poison') ? 'plague' : 'bleed');
+    addLog(`　${u.name} ${meta.emoji} ${meta.label} -${dmg}${kind === 'poison' ? ' (최대 HP 5%)' : ''}`, 'dmg');
     if(u.hp <= 0 && u.alive){
       u.alive = false; u.deadAt = rt.clock;
       addLog(`　${u.name} 쓰러졌다!`, u.side === 'enemy' ? 'good' : 'bad');
     }
-    if(s.turns <= 0) u.st[kind] = null;
+    if(s.turns <= 0){
+      u.st[kind] = null;
+      if(kind === 'poison') addLog(`　${u.name}의 🧪 중독 지속시간 종료`, 'sys');
+    }
     syncPanelHp(); updateChip();
     await sleepGame(260);
     if(token !== battleToken) return;
+  }
+}
+
+/* 🌀💀 턴 종료 시 지속시간 감소 — 저주·혼란은 해당 유닛이 행동을 마친 뒤 1턴씩 줄어든다 */
+function advanceTurnStatus(u){
+  if(!u || !u.st) return;
+  for(const k of ['curse','confuse']){
+    const s = u.st[k];
+    if(!s) continue;
+    if(s.turns > 0) s.turns--;
+    if(s.turns <= 0){
+      u.st[k] = null;
+      addLog(`　${u.name}의 ${STATUS_META[k].emoji} ${STATUS_META[k].label}이(가) 풀렸다.`, 'sys');
+    }
+  }
+}
+
+/* 🌀 혼란 — 행동 시 35% 확률로 적/아군 무작위 타격. 평소 1명, 리치 격노(HP ≤ 35%) 중에는 2명 */
+async function confusedStrike(actor, token){
+  const B = rt.battle;
+  const lich = B.enemies.find(e => e.alive && e.kind === 'lich_boss');
+  const enraged = !!(lich && (B.lichPhase || lich.hp <= lich.maxHp * LICH_ENRAGE_HP));
+  const n = enraged ? 2 : 1;
+  const arr = [...aliveList(B.allies), ...aliveList(B.enemies)].filter(u => u !== actor);
+  const targets = [];
+  for(let i = 0; i < n && arr.length; i++) targets.push(arr.splice(Math.floor(Math.random() * arr.length), 1)[0]);
+  if(!targets.length) return;
+  addLog(`[🌀 혼란] ${actor.name}이(가) 이성을 잃고 적·아군을 가리지 않고 무작위로 훠둘렀다! (${targets.length}명${enraged ? ' · 격노' : ''})`, 'bad');
+  spawnFloat(actor, '🌀 혼란!', '#7FD8FF', true);
+  addFx('confuse', actor, { life: 0.6, w: actor.h * 1.5 });
+  const prof = attackProfile(actor, null, targets[0]);
+  noteMotion(actor, prof);
+  actor.anim = { type:'attack', t0: rt.clock, dur: prof.dur / (state.speed || 1), style: prof.style, dist: prof.dist, elem: prof.elem };
+  startAttackFx(actor, null, prof, targets[0]);
+  if(prof.launchMs){ await sleepGame(prof.launchMs); if(token !== battleToken) return; }
+  await sleepGame(prof.style === 'shot' ? (prof.flightMs || 200) : (prof.hitMs || 120));
+  if(token !== battleToken) return;
+  for(const tgt of targets){
+    if(token !== battleToken) return;
+    if(!tgt.alive) continue;
+    const r = calcDmg(effAtk(actor), 1.0, tgt.def, 0.12);
+    addHitFx(actor, tgt, 'slash', prof);
+    addHitParts(tgt, 'slash', prof);
+    addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}${tgt.side === 'ally' ? ' (아군 오폭!)' : ''}`, tgt.side === 'ally' ? 'bad' : 'dmg');
+    await dealDamage(actor, tgt, r.dmg, { crit: r.crit });
+    if(token !== battleToken) return;
+    await sleepGame(120);
   }
 }
 
@@ -6610,6 +6814,17 @@ function aiChoose(actor){
   if(hurt.length >= 2 && aoeHeal) return { card: aoeHeal, target: null };
   // ② 위험한 아군(HP 35% 미만)은 연속 여부와 무관하게 즉시 회복
   if(hurt.length >= 1 && lowPct < 0.35 && bestHeal) return { card: bestHeal, target: lowAlly };
+  // ②-2 🧹 보스 신규 상태이상(중독·저주·스턴·혼란) 정화 우선 — 정화 카드가 준비돼 있고 해당 상태이상이 있으면 최우선
+  const NEW_ST = ['poison','curse','stun','confuse'];
+  const ST_W = { stun:3, confuse:2, curse:2, poison:1 };
+  const cleanseCards = ready.filter(c => isHealCard(c) && c.heal.cleanse && c.heal.cleanse.some(k => NEW_ST.includes(k)));
+  const afflicted = allies.filter(a => NEW_ST.some(k => a.st[k] && a.st[k].turns > 0));
+  if(cleanseCards.length && afflicted.length){
+    const val = (c, a) => NEW_ST.reduce((m, k) => m + ((c.heal.cleanse.includes(k) && a.st[k] && a.st[k].turns > 0) ? (ST_W[k] || 1) : 0), 0);
+    const cover = c => c.target === 'allies' ? afflicted.reduce((n, a) => n + val(c, a), 0) : afflicted.reduce((mx, a) => Math.max(mx, val(c, a)), 0);
+    const pickC = cleanseCards.slice().sort((a, b) => (cover(b) - cover(a)) || ((b.heal.ratio || 0) - (a.heal.ratio || 0)))[0];
+    if(cover(pickC) > 0) return { card: pickC, target: afflicted[0] };
+  }
   // ③ 1명만 65% 미만 → 직전 턴에도 힐을 썼으면 이번 턴은 디버프·보호·공격으로 전환 (단일 힐 연속 반복 방지)
   if(hurt.length >= 1 && !lastWasHeal && bestHeal) return { card: bestHeal, target: lowAlly };
   // ④ 디버프 스킬(몰록 「역병 독안개」·고든 「연막통」 등) — 아직 걸리지 않은 적이 있으면 먼저 사용
@@ -6710,13 +6925,14 @@ async function runEncounter(token){
     await tickStatus(actor, token);
     if(token !== battleToken) return { aborted: true };
     if(!actor.alive){ renderTurnBar(); continue; }
-    // 기절(뇌신 아리아 「질풍 연격」 등) — 적이 다음 행동을 건너뛴다
-    if(actor.side === 'enemy' && actor.st.stun && actor.st.stun.turns > 0){
+    // 💫 스턴(모르반 「성채의 흑철 파동」·뇌신 아리아 「질풍 연격」) — 양측 모두 해당 턴을 건너뛴다
+    if(actor.st.stun && actor.st.stun.turns > 0){
       actor.st.stun.turns--;
       if(actor.st.stun.turns <= 0) actor.st.stun = null;
-      addLog(`[기절] ${actor.name}은(는) 기절해 행동하지 못했다.`, 'sys');
-      spawnFloat(actor, '기절', '#FFE46A', false);
+      addLog(`[스턴] ${actor.name}은(는) 스턴되어 행동하지 못했다. (1턴 행동 불가)`, 'sys');
+      spawnFloat(actor, '💫 스턴', '#FFE46A', false);
       sfx('click');
+      advanceTurnStatus(actor);
       B.actor = null;
       renderTurnBar(); syncPanelHp();
       await sleepGame(360);
@@ -6738,14 +6954,21 @@ async function runEncounter(token){
       if(!choice){ choice = aiChoose(actor); }
       B.phase = 'anim';
       renderCards();
-      await performCard(actor, choice.card, token);
+      /* 🌀 혼란 — 행동 시 35% 확률로 선택과 무관하게 적/아군 무작위 타격 */
+      if(actor.st.confuse && actor.st.confuse.turns > 0 && Math.random() < CONFUSE_PROC){
+        await confusedStrike(actor, token);
+      } else {
+        await performCard(actor, choice.card, token);
+      }
       if(token !== battleToken) return { aborted: true };
+      advanceTurnStatus(actor);
     } else {
       B.phase = 'enemy';
       renderCards();
       await sleepGame(260);
       await enemyAct(actor, token);
       if(token !== battleToken) return { aborted: true };
+      advanceTurnStatus(actor);
     }
     B.actor = null;
     renderCards(); syncPanelHp(); renderTurnBar();
@@ -7781,7 +8004,7 @@ function renderGuideBattle(){
       <li><b>🔥 횃불(빛)</b> — 전투 시작 시 <b>100</b>에서 시작해 <b>라운드마다 -2</b>씩 줄어듭니다(최소 0). <b>횃불이 70을 넘는 동안</b>(71 이상) 아군 전체 <b>치명타 +5%</b>. 상단 ↕ 게이지와 숫자로 확인하세요.</li>
       <li><b>🚩 사기</b> — <b>출발 사기 = 50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12). <b>식량</b>(건빵 0 · 말린 고기 +8 · 꿀술 +15)과 <b>주점</b> Lv.로 올리며, 사기에 따라 상단 HUD <b>전투력 배율</b>(×0.80~1.20)이 보정됩니다.</li>
       <li>사기가 높을수록 아군 <b>출혈·화상 지속 피해</b>가 커집니다(피해 배율 0.85 + 사기/200). 패배하면 연승 보너스 초기화.</li>
-      <li>상태이상: <b>출혈 · 화상 · 역병(지속 피해) · 기절</b> — 스킬 카드의 확률·턴 수를 확인하세요.</li>
+      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 4종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 예고 배지 💫 스턴) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명). 힐러의 정화 스킬(기도 · 독한 처방 · 천사의 축복 등)로 해제하세요.</li>
     </ul>
   </div>
   <div class='gd-card'><h4>⚡ 자동 공격 · 🔁 스테이지 반복 · 배속</h4>
@@ -10305,20 +10528,20 @@ window.__BOA__ = {
   gearSynthCandidates, gearSynthInfo, synthGear,
   comboRecipe, comboGrade, gradeCopyCount, gradeCopyList, comboReady, consumeMercOne, ensurePartyAfterConsume,
   codexData, codexBonus, registerCodexMerc, registerCodexGear, codexSummaryLine, codexBoxHtml, obtainHint, codexMercCellHtml,
-  pickEnemySkill, enemySkillTargets, enemySkillAct, enemyAct, drawIntentBadge, addFx, launchProjectile,
+  pickEnemySkill, enemySkillTargets, enemySkillAct, enemyAct, drawIntentBadge, addFx, launchProjectile, runEncounter,
   renderTavern, renderTavernCombo, renderGearBag,
-  updateHud, updateChip, renderInfo, updateGoButton, renderPartyCards, updateGauges, refreshModal, hideClearResult,
+  updateHud, updateChip, renderInfo, updateGoButton, renderPartyCards, updateGauges, refreshModal, hideClearResult, syncPanelHp, renderCards,
   drawErrors, imgStats, setAuto, setRepeat, stopRepeat, updateAutoUi, updateRepeatUi, repeatLabel, saveState, unitDrawnWidth, packFormation, idlePartyPositions, rollOne, rollMany,
   SFX, noiseBurst, renderMercDetail, openMercDetail, SPRITE_SCALE, SPRITE_SCALE_ATK, spriteScaleFor,
   bgmSync, bgmApplyVolume, bgmEnabled, bgmMode,
   get bgm(){ return { on: bgmEnabled(), unlocked: bgmUnlocked, mode: bgmMode(), current: bgmCurrent, maxVol: BGM_VOL, ctx: audioCtx ? audioCtx.state : null, holdBattle: bgmHoldBattle }; },
   GUIDE_TABS, TOUR_STEPS, renderGuide, openModal, closeModal, markTourSeen, updateTourUi,
   ALLY_STYLE, ENEMY_STYLE, attackProfile, attackPose,
-  makeAlly, makeEnemy, layoutUnits, buildQueue, renderBattleSummary, topSafeArt, AURA, allyStarOf, hasLegendaryGear, allyDrawCap, intentAnchors, ALLY_H,
+  makeAlly, makeEnemy, layoutUnits, buildQueue, renderBattleSummary, battleStatusCounts, topSafeArt, AURA, allyStarOf, hasLegendaryGear, allyDrawCap, intentAnchors, ALLY_H,
   get battleToken(){ return battleToken; },
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
-  MAX_ROUNDS, PLAGUE_ATK_MULT, LICH_ENRAGE_HP, STAGE_POWER_FACTOR, STAGE_POWER_OVERRIDE, stagePower, aiChoose, effAtk, calcDmg, dealDamage, applyStatus, tickStatus, finishExpedition, SPEED_CYCLE, performCard, sleepGame,
+  MAX_ROUNDS, PLAGUE_ATK_MULT, LICH_ENRAGE_HP, POISON_HP_RATIO, CURSE_TAKEN_ADD, CURSE_HEAL_MULT, CONFUSE_PROC, STATUS_KINDS, STATUS_META, STAGE_POWER_FACTOR, STAGE_POWER_OVERRIDE, stagePower, aiChoose, effAtk, calcDmg, dealDamage, applyStatus, applyStatusList, tickStatus, advanceTurnStatus, confusedStrike, curseTakenMult, curseHealMult, healAmount, statusEffectHint, statusBadgeItems, finishExpedition, SPEED_CYCLE, performCard, sleepGame,
   XMAS, kstDateKey, xmasDateShort, xmasPhase, xmasCanEnter, xmasUsedToday, xmasRemaining, xmasSyncDay, xmasResetDaily, xmasLegendaryHit, xmasGoblinHp, runXmasEvent, renderXmas, xmasBannerHtml,
   XMAS_GIMMICK, XMAS_GIMMICK_ODDS, XMAS_COUNTER_SKILL, xmasGimmickOf, xmasEnemyTakenMult, xmasCritBonusVs, xmasAtkHitCap, xmasGoblinExtraParts, xmasRollGimmick, xmasGimmickChipHtml, xmasRoundBegin, drawXmasGimmickBadge,
   get xmasGimmickPlan(){ return rt.xmasGimmickPlan ? rt.xmasGimmickPlan.slice() : null; }, set xmasGimmickPlan(v){ rt.xmasGimmickPlan = Array.isArray(v) ? v.slice() : null; },
