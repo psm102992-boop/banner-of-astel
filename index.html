@@ -232,6 +232,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .skill-card .sc-icon{font-size:17px;line-height:1.15;filter:drop-shadow(0 1px 1px #000);}
 .skill-card .sc-name{font-size:10.5px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .skill-card .sc-desc{font-size:8px;color:#a89a86;line-height:1.25;text-align:center;flex:1;}
+.skill-card .sc-heal,.md-sdesc .sc-heal{color:#8FD496;font-weight:700;}
 .skill-card .sc-cd{font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;line-height:1.25;
   background:rgba(94,140,97,.22);border:1px solid rgba(94,140,97,.6);color:#8FD496;}
 .skill-card.cool .sc-cd{background:rgba(30,20,16,.8);border-color:#5a4a3a;color:#8a7a68;}
@@ -1231,6 +1232,21 @@ button.cx-cell{font-family:inherit;color:inherit;}
   box-shadow:inset 0 1px 0 rgba(255,240,200,.14);}
 .cr-tip b{color:#FFD27A;}
 .cr-tip small{display:block;margin-top:2px;font-size:9px;color:var(--sub);}
+/* ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] (2026-12-24 MARK² 피드백) */
+.cr-eq-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0;}
+.cr-eq-btn{min-height:38px;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:700;white-space:nowrap;
+  color:#241a12;background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);border:1.5px solid #6b4a17;}
+.cr-eq-btn:active{transform:translateY(1px);}
+.cr-eq-done{font-size:10px;font-weight:700;color:#8FD496;white-space:nowrap;}
+.cr-equip-pick{margin-top:1px;padding:7px 8px;border-radius:8px;border:1px solid rgba(201,151,58,.45);background:#150e0b;text-align:left;}
+.cr-ep-head{font-size:10px;font-weight:700;color:var(--brass-hi);margin-bottom:5px;}
+.cr-ep-head small{display:block;font-weight:400;font-size:8.5px;color:var(--sub);margin-top:1px;}
+.cr-ep-list{display:flex;flex-wrap:wrap;gap:4px;}
+.cr-etbtn{min-height:38px;padding:3px 8px;border-radius:5px;border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);font-size:10px;font-weight:700;color:var(--text);}
+.cr-etbtn small{font-size:8px;font-weight:400;color:var(--sub);margin-left:2px;}
+.cr-etbtn.cur{border-color:var(--brass-hi);color:var(--brass-hi);}
+.cr-etbtn.cancel{border-color:var(--border);color:var(--sub);}
+.cr-etbtn:active{transform:translateY(1px);}
 
 /* 🎯 초반 미니 미션 — 홈(info-box) 상단 스트립 + 모달 */
 .mission-strip{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:5px 7px;margin:0 0 5px;
@@ -1645,6 +1661,26 @@ const fmt = n => Math.round(n).toLocaleString('ko-KR');
 const fmtMedalHud = n => { n = Math.max(0, Math.round(Number(n) || 0)); if(n < 10000) return fmt(n); return String(Math.floor(n / 1000) / 10).replace(/\.0$/, '') + '만'; };
 const r1 = n => Math.round(n * 10) / 10;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/* 🇰🇷 받침 판별 · 조사 자동 선택 — 받침 없는 이름엔 '오토를' 처럼 이름 끝 받침에 맞춘 조사(을/를·이/가·은/는·과/와·으로/로)를 붙인다.
+   kind: '을' → 을/를 · '이' → 이/가 · '은' → 은/는 · '과' → 과/와 · '으' → 으로/로 (ㄹ 받침은 '로'). 한글 음절이 아니면(영문·숫자) 받침 없음으로 본다. */
+const hasBatchim = (word) => {
+  const s = String(word == null ? '' : word).trim();
+  if(!s) return false;
+  const c = s.charCodeAt(s.length - 1);
+  return (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+};
+const josa = (word, kind) => {
+  const bat = hasBatchim(word);
+  if(kind === '이') return bat ? '이' : '가';
+  if(kind === '은') return bat ? '은' : '는';
+  if(kind === '과') return bat ? '과' : '와';
+  if(kind === '으'){
+    if(!bat) return '로';
+    const s = String(word).trim(); const c = s.charCodeAt(s.length - 1);
+    return ((c - 0xAC00) % 28 === 8) ? '로' : '으로';
+  }
+  return bat ? '을' : '를';
+};
 
 /* ══════════════════════════════════════════════════════════
    🎄 성야의 선물 대소동 — 기간 한정 이벤트 상수 (2026-12-23 ~ 12-31 KST)
@@ -1693,7 +1729,7 @@ const XMAS_GIMMICK_ODDS = Object.freeze({
   5: Object.freeze({ open:0.25, guard:0 }),   // 5턴 가드는 다음 턴 반격이 오지 않으므로 굴리지 않는다
 });
 /* 🛡️ 선물 자루 가드가 예고하는 '강한 반격' — 다음 턴 고블린이 자루를 크게 휘둘러 아군 전원을 후려친다 (enemySkillAct 'all' + 공격력 ×1.5 + 최대 HP 비례) */
-const XMAS_COUNTER_SKILL = Object.freeze({ id:'xmasCounter', name:'강한 반격', icon:'💥', intent:{ icon:'💥', label:'반격 예고' }, mult:1, target:'all', fx:'slash', noProjectile:true,
+const XMAS_COUNTER_SKILL = Object.freeze({ id:'xmasCounter', name:'강한 반격', icon:'💥', intent:{ icon:'💥', label:'강한 반격' }, mult:1, target:'all', fx:'slash', noProjectile:true,
   prof:Object.freeze({ style:'slam', dur:0.60, hitMs:250 }) });
 const XMAS_DIFF_ORDER = Object.freeze(['easy', 'normal', 'hard']);
 function xmasDiff(key){ return (key && XMAS_DIFFS[key]) || XMAS_DIFFS[XMAS.defaultDiff]; }
@@ -1945,7 +1981,7 @@ const CARDS = {
   gordon: [
     { id:'dagger', name:'단검 찌르기', icon:'🗡️', target:'enemy', mult:0.95, fx:'slash', cd:0, desc:'단일 95%',
       stat:{ bleed:{ chance:0.20, turns:2, ratio:0.06 } } },
-    { id:'supply', name:'빈틈없는 보급', icon:'🍲', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 18%\n출혈·중독 정화',
+    { id:'supply', name:'빈틈없는 보급', icon:'🍲', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 (공격력 18%)\n출혈·중독 정화',
       heal:{ ratio:0.18, count:2, cleanse:['bleed','poison'] } },
     { id:'smoke',  name:'연막통',     icon:'💨', target:'enemies', fx:'plague', cd:4, desc:'적 전체 공격 -25%\n2턴',
       debuffAtk:{ val:0.25, turns:2 } },
@@ -1965,9 +2001,9 @@ const CARDS = {
   ],
   thomas: [
     { id:'staff',  name:'지팡이 타격', icon:'🪄', target:'enemy', mult:1.0, fx:'slash', cd:0, desc:'단일 100%' },
-    { id:'prayer', name:'소박한 기도', icon:'🙏', target:'ally', fx:'heal', cd:2, desc:'아군 1명 회복(100%)\n상태이상 정화',
+    { id:'prayer', name:'소박한 기도', icon:'🙏', target:'ally', fx:'heal', cd:2, desc:'아군 1명 회복 (공격력 100%)\n상태이상 정화',
       heal:{ ratio:1.0, count:1, cleanse:['bleed','burn','plague','poison','curse','stun','confuse'] } },
-    { id:'peace',  name:'평화의 기도', icon:'🕊️', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 55%',
+    { id:'peace',  name:'평화의 기도', icon:'🕊️', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 (공격력 55%)',
       heal:{ ratio:0.55, count:2 } },
   ],
   bruno: [
@@ -2000,9 +2036,9 @@ const CARDS = {
     { id:'focus',   name:'조준 집중',     icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +15%\n2턴', buffAtk:{ val:0.15, turns:2 } },
   ],
   moloch: [
-    { id:'pray',   name:'기도',       icon:'🙏', target:'ally', mult:1.2, fx:'heal', cd:0, desc:'아군 1명 회복(120%)\n중독·저주·스턴·혼란 정화',
+    { id:'pray',   name:'기도',       icon:'🙏', target:'ally', mult:1.2, fx:'heal', cd:0, desc:'아군 1명 회복 (공격력 120%)\n중독·저주·스턴·혼란 정화',
       heal:{ ratio:1.2, count:1, cleanse:['poison','curse','stun','confuse'] } },
-    { id:'dose',   name:'독한 처방',   icon:'⚗️', target:'allies', fx:'heal', cd:2, desc:'아군 2명 회복\n상태이상 정화',
+    { id:'dose',   name:'독한 처방',   icon:'⚗️', target:'allies', fx:'heal', cd:2, desc:'아군 2명 회복 (공격력 140%)\n상태이상 정화',
       heal:{ ratio:1.4, count:2, cleanse:['plague','bleed','poison','curse','stun','confuse'] } },
     { id:'mist',   name:'역병 독안개', icon:'☠️', target:'enemies', fx:'plague', cd:3, desc:'적 전체 역병\n3턴(피해·공격-25%)',
       stat:{ plague:{ chance:1.0, turns:3, ratio:0.05 } } },
@@ -2042,7 +2078,7 @@ const CARDS = {
       stat:{ bleed:{ chance:0.20, turns:2, ratio:0.07 } } },
     { id:'oath',   name:'타락한 서약',  icon:'🕯️', target:'allies', fx:'holy', cd:3, desc:'아군 전체 피해 -30%\n2턴 · 자신 HP 10%',
       allProt:{ prot:0.30, turns:2, taunt:2 }, selfHp:0.10 },
-    { id:'smite',  name:'성광 강타',   icon:'✨', target:'enemy', mult:1.35, fx:'holy', cd:2, desc:'단일 135%\n아군 기도(치유 6%)',
+    { id:'smite',  name:'성광 강타',   icon:'✨', target:'enemy', mult:1.35, fx:'holy', cd:2, desc:'단일 135%\n아군 전체 회복 (공격력 6%)',
       heal:{ ratio:0.06, count:4 } },
   ],
   /* ── MASTER 사천왕 4인 ── */
@@ -2070,11 +2106,11 @@ const CARDS = {
       stat:{ burn:{ chance:1.0, turns:3, ratio:0.10 } } },
   ],
   seraphina: [
-    { id:'starShot',      name:'성광탄',       icon:'✨', target:'enemy', mult:1.0, fx:'holy', cd:0, desc:'단일 100%\n최저 체력 아군 회복 80%',
+    { id:'starShot',      name:'성광탄',       icon:'✨', target:'enemy', mult:1.0, fx:'holy', cd:0, desc:'단일 100%\n최저 체력 아군 회복 (공격력 80%)',
       heal:{ ratio:0.8, count:1 } },
-    { id:'angelBless',    name:'천사의 축복',  icon:'🕊️', target:'allies', fx:'heal', cd:4, desc:'아군 전체 회복 220%\n상태이상 정화',
+    { id:'angelBless',    name:'천사의 축복',  icon:'🕊️', target:'allies', fx:'heal', cd:4, desc:'아군 전체 회복 (공격력 220%)\n상태이상 정화',
       heal:{ ratio:2.2, count:4, cleanse:['bleed','burn','plague','poison','curse','stun','confuse'] } },
-    { id:'judgmentLight', name:'심판의 빛',    icon:'🌟', target:'enemies', mult:1.05, fx:'holy', cd:3, desc:'적 전체 105%\n아군 전체 회복 50%',
+    { id:'judgmentLight', name:'심판의 빛',    icon:'🌟', target:'enemies', mult:1.05, fx:'holy', cd:3, desc:'적 전체 105%\n아군 전체 회복 (공격력 50%)',
       heal:{ ratio:0.5, count:4 } },
   ],
   /* ── LEGENDARY 천상의 주신 아스텔 (사천왕 조합 전용 — 기본 전체공격 + 10% HP 30% 반감 + 0.3% 즉사 패시브) ── */
@@ -2475,8 +2511,8 @@ function comboRecipe(resultId){
   for(const mm of rc.mats){
     const need = mm.star || 1;
     const short = MERC[mm.id].short;
-    if(!state.owned[mm.id]) return { ok:false, msg:`재료 용병 ${short}이(가) 부족합니다. (★${need} 이상 필요)` };
-    if((Number(state.owned[mm.id].star) || 1) < need) return { ok:false, msg:`재료 용병 ${short}이(가) ★${need} 이상이어야 합니다. (현재 ★${state.owned[mm.id].star || 1})` };
+    if(!state.owned[mm.id]) return { ok:false, msg:`재료 용병 ${short}${josa(short, '이')} 부족합니다. (★${need} 이상 필요)` };
+    if((Number(state.owned[mm.id].star) || 1) < need) return { ok:false, msg:`재료 용병 ${short}${josa(short, '이')} ★${need} 이상이어야 합니다. (현재 ★${state.owned[mm.id].star || 1})` };
   }
   if(state.gold < rc.gold) return { ok:false, msg:`골드가 부족합니다. (${fmt(rc.gold)}G 필요)` };
   state.gold -= rc.gold;
@@ -2632,7 +2668,7 @@ const ZONE_GOLD = [
 /* 적 — fx: 피격 연출, stat: 기본 공격 상태이상, skill: 예고(Intent) 후 발동하는 고유 스킬
    skill.chance: 확률 발동 / skill.every: 매 N번째 행동마다 확정 발동
 target: one | all | front(count) | multi(count) */
-const ENEMY_BASIC_SKILL = { id:'basic', name:'일반 공격', basic:true, intent:{ icon:'⚔️', label:'공격' } };
+const ENEMY_BASIC_SKILL = { id:'basic', name:'일반 공격', basic:true, intent:{ icon:'⚔️', label:'일반 공격' } };
 /* ⚡ 전투 배속 순환 (2026-12-22 — 5배속 추가) */
 const SPEED_CYCLE = [1, 2, 3, 5];
 /* ⚖ 본편 밸런스 상수 (2026-12-22 패치) */
@@ -2657,54 +2693,54 @@ const STATUS_META = {
 const ENEMY = {
   wolf:           { name:'가시덩굴 늑대', tag:'늑대', sprite:'wolf', hp:300, atk:55, def:20, spd:10, h:66, fx:'slash',
                     stat:{ bleed:{ chance:0.3, turns:2, ratio:0.05 } },
-                    skill:{ id:'frenzy', name:'광란의 물어뜯기', icon:'🩸', intent:{ icon:'🩸', label:'출혈 강타' }, chance:0.42, mult:1.25, target:'one', fx:'clawX',
+                    skill:{ id:'frenzy', name:'광란의 물어뜯기', icon:'🩸', intent:{ icon:'🩸', label:'광란의 물어뜯기' }, chance:0.42, mult:1.25, target:'one', fx:'clawX',
                       stat:{ bleed:{ chance:1.0, turns:2, ratio:0.06 } }, prof:{ style:'claw', dur:0.56, hitMs:165 } } },
   gross_boss:     { name:'가시나무 목동 그로스', tag:'그로스', sprite:'gross_boss', hp:820, atk:82, def:32, spd:6, h:100, boss:true, fx:'plague',
                     /* 🧪 S1 고유 상태이상 「중독」 — 기본 공격(가시 가시돌기)에도 50% 확률로 중독을 묻히고, 고유기 「야수왕의 대지 분쇄」는 전열 2명에 100% 중독 3턴 */
                     stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 }, poison:{ chance:0.5, turns:3, ratio:0.05 } },
                     /* 🧪 S1 고유 상태이상 「중독」 — 매 턴 최대 HP 5% 피해 · 3턴 (역병과 별개) */
-                    skill:{ id:'earthCrush', name:'야수왕의 대지 분쇄', icon:'💥', intent:{ icon:'💥', label:'전열 강타' }, every:3, mult:1.40, target:'front', count:2, fx:'earthCrush', shake:5,
+                    skill:{ id:'earthCrush', name:'야수왕의 대지 분쇄', icon:'💥', intent:{ icon:'💥', label:'야수왕의 대지 분쇄' }, every:3, mult:1.40, target:'front', count:2, fx:'earthCrush', shake:5,
                       stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 }, poison:{ chance:1.0, turns:3, ratio:0.05 } }, prof:{ style:'slam', dur:0.74, hitMs:300, elem:'fire', leap:true } } },
   cultist:        { name:'타락한 수도사', tag:'수도사', sprite:'cultist', hp:430, atk:72, def:26, spd:9, h:84, fx:'plague',
                     stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 } },
-                    skill:{ id:'hexOrb', name:'저주의 암흑구', icon:'🌑', intent:{ icon:'☠️', label:'저주' }, chance:0.42, mult:1.30, target:'one', fx:'hexOrb',
+                    skill:{ id:'hexOrb', name:'저주의 암흑구', icon:'🌑', intent:{ icon:'☠️', label:'저주의 암흑구' }, chance:0.42, mult:1.30, target:'one', fx:'hexOrb',
                       stat:{ plague:{ chance:0.85, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'orb', flightMs:280, launchMs:100, dur:0.46, tint:'190,110,230' } } },
   penitent_boss:  { name:'가시관 고행자', tag:'고행자', sprite:'penitent_boss', hp:1850, atk:112, def:46, spd:7, h:104, boss:true, fx:'bleed',
                     stat:{ bleed:{ chance:0.7, turns:3, ratio:0.06 } },
                     /* 💀 S2 고유 상태이상 「저주」 — 받는 피해 +25% · 치유 -40% · 2턴 */
-                    skill:{ id:'bloodCross', name:'피의 십자 심판', icon:'✝️', intent:{ icon:'✝️', label:'십자 심판' }, every:2, mult:1.30, target:'multi', count:2, fx:'bloodCross',
+                    skill:{ id:'bloodCross', name:'피의 십자 심판', icon:'✝️', intent:{ icon:'✝️', label:'피의 십자 심판' }, every:2, mult:1.30, target:'multi', count:2, fx:'bloodCross',
                       stat:{ bleed:{ chance:0.8, turns:3, ratio:0.06 }, curse:{ chance:1.0, turns:2 } }, prof:{ style:'slam', dur:0.68, hitMs:270, elem:'bleed' } } },
   skeleton_knight:{ name:'해골 기사', tag:'해골 기사', sprite:'skeleton_knight', hp:620, atk:92, def:45, spd:9, h:88, fx:'slash',
                     stat:{ bleed:{ chance:0.35, turns:2, ratio:0.05 } },
-                    skill:{ id:'boneSlash', name:'망자의 뼈 검기', icon:'🦴', intent:{ icon:'⚔️', label:'검기' }, chance:0.42, mult:1.35, target:'one', fx:'boneSlash',
+                    skill:{ id:'boneSlash', name:'망자의 뼈 검기', icon:'🦴', intent:{ icon:'⚔️', label:'망자의 뼈 검기' }, chance:0.42, mult:1.35, target:'one', fx:'boneSlash',
                       stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.60, hitMs:215, elem:'slash' } } },
   morvan_boss:    { name:'사신왕 모르반', tag:'모르반', sprite:'morvan_boss', hp:3300, atk:150, def:70, spd:11, h:106, boss:true, fx:'fire',
                     stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } },
-                    /* 💫 S3 고유 상태이상 「스턴」 — 전열 1명 1턴 행동 불가 (예고 배지 💫 스턴으로 미리 경고 · 정화로 즉시 해제 가능) */
-                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'💫', label:'스턴' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
+                    /* 💫 S3 고유 상태이상 「스턴」 — 전열 1명 1턴 행동 불가 (예고 배지 💫 「성채의 흑철 파동」으로 미리 경고 · 정화로 즉시 해제 가능) */
+                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'💫', label:'성채의 흑철 파동' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
                       stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, frontStun:{ chance:0.75, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
   /* ── S4 망자의 마탑 — 대마법사 리치와 수하들 ── */
   death_knight:   { name:'데스 나이트', tag:'데스 나이트', sprite:'death_knight', hp:780, atk:108, def:56, spd:10, h:92, fx:'frost',
                     stat:{ bleed:{ chance:0.45, turns:2, ratio:0.05 } },
-                    skill:{ id:'darkThunder', name:'암흑 뇌전 돌진', icon:'🌩️', intent:{ icon:'⚡', label:'돌진 강타' }, chance:0.45, mult:1.65, target:'one', fx:'darkDash',
+                    skill:{ id:'darkThunder', name:'암흑 뇌전 돌진', icon:'🌩️', intent:{ icon:'⚡', label:'암흑 뇌전 돌진' }, chance:0.45, mult:1.65, target:'one', fx:'darkDash',
                       stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'dash', dur:0.60, hitMs:160, tint1:'dark', tint2:'purple', dashCol:['90,35,160','200,120,255'] } } },
   lich_wraith:    { name:'망령 마도사', tag:'망령 마도사', sprite:'lich_wraith', hp:540, atk:114, def:38, spd:12, h:86, fx:'arcane',
                     stat:{ plague:{ chance:0.35, turns:2, ratio:0.04 } },
-                    skill:{ id:'frostShot', name:'혹한의 빙결탄', icon:'❄️', intent:{ icon:'❄️', label:'빙결' }, chance:0.45, mult:1.20, target:'multi', count:2, fx:'iceCrystal',
+                    skill:{ id:'frostShot', name:'혹한의 빙결탄', icon:'❄️', intent:{ icon:'❄️', label:'혹한의 빙결탄' }, chance:0.45, mult:1.20, target:'multi', count:2, fx:'iceCrystal',
                       stat:{ plague:{ chance:0.4, turns:2, ratio:0.04 } }, prof:{ style:'shot', proj:'frostorb', flightMs:250, launchMs:80, dur:0.46, tint:'110,225,250', fx:'staffGlow' } } },
   lich_boss:      { name:'대마법사 리치', tag:'대마법사 리치', sprite:'lich_boss', hp:4600, atk:178, def:84, spd:12, h:112, boss:true, fx:'soul',
                     stat:{ plague:{ chance:0.6, turns:2, ratio:0.04 } },
                     /* 💀 4-5 대마법사 리치 — every 3 · 격노(체력 35% 이하) 시 enrageEvery 2 로 실제 스킬 주기 3턴 → 2턴 단축 (2026-12-22 복구)
                        🌀 S4 고유 상태이상 「혼란」 — 2턴 · 행동 시 35% 확률로 적/아군 무작위 타격 (격노 시 1명 → 2명) */
-                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'전체기' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
+                    skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'절대 영도의 마법진' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
                       stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 }, confuse:{ chance:1.0, turns:2 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
   /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
-                    skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
+                    skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'선물 자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
                       prof:{ style:'slam', dur:0.55, hitMs:200, elem:'slash' } } },
   /* ── 🪙 황금 보물 창고 — 황금 수호 골렘 (전용 스프라이트 golden_golem / golden_golem_atk · 체력·공격력은 입장 시 파티 전투력·난이도로 보정) ── */
   vault_golem:    { name:'황금 수호 골렘', tag:'수호 골렘', sprite:'golden_golem', hp:1200, atk:70, def:30, spd:8, h:104, boss:true, fx:'earthCrush',
-                    skill:{ id:'goldSlam', name:'황금 망치 강타', icon:'🪙', intent:{ icon:'🪙', label:'망치 강타' }, every:3, mult:1.20, target:'one', fx:'earthCrush',
+                    skill:{ id:'goldSlam', name:'황금 망치 강타', icon:'🪙', intent:{ icon:'🪙', label:'황금 망치 강타' }, every:3, mult:1.20, target:'one', fx:'earthCrush',
                       prof:{ style:'slam', dur:0.60, hitMs:220, elem:'slash' } } },
 };
 
@@ -3192,6 +3228,7 @@ const rt = {
   hoverEnemy: null,
   projectiles: [], motionCounts: {}, motionLog: [], autoNextTimer: null, expeditionRepeat: false,
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
+  clearEquipPick: null,   // ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] 용병 선택 중인 장비 uid
   tavTab: 'recruit', gearSynth: null,
   guideTab: 'starter', tourStep: 0,
   mercDetail: null, mercReturn: null, codexOpen: false, titleCodexReturn: false,
@@ -5904,11 +5941,14 @@ function renderCards(){
     const cool = cd > 0;
     const cls = 'skill-card' + (cool ? ' cool' : (canAct ? ' hot' : ''));
     const cdTxt = cool ? '쿨 ' + cd : (c.selfHp ? 'HP 10%' : '준비');
+    /* 🍲 회복 카드 — 실제 회복량 = 시전자 공격력 × 비율(저주 중 -40%). 지금 이 용병의 공격력 기준 예상 회복량을 함께 보여 준다 */
+    const healNow = (c.heal && c.heal.ratio) ? Math.max(1, Math.round(actor.atk * c.heal.ratio)) : 0;
+    const descHtml = c.desc.replace(/\n/g, '<br>') + (healNow ? `<br><b class="sc-heal">예상 회복 +${healNow}</b>` : '');
     return `<button class="${cls}" data-card="${i}">
       <span class="sc-key">${i+1}</span>
       <span class="sc-icon">${c.icon}</span>
       <span class="sc-name">${c.name}</span>
-      <span class="sc-desc">${c.desc.replace(/\n/g, '<br>')}</span>
+      <span class="sc-desc">${descHtml}</span>
       <span class="sc-cd">${cdTxt}</span>
     </button>`;
   }).join('');
@@ -6564,7 +6604,7 @@ async function performCard(actor, card, token){
   // 보호 태세
   if(card.guard){
     actor.buff.prot = { val: card.guard.prot, turns: card.guard.turns };
-    if(card.guard.taunt){ actor.st.taunt = { turns: card.guard.taunt }; addLog(`　적 전체가 ${actor.name}을(를) 노린다 (도발)`, 'skill'); }
+    if(card.guard.taunt){ actor.st.taunt = { turns: card.guard.taunt }; addLog(`　적 전체가 ${actor.name}${josa(actor.name, '을')} 노린다 (도발)`, 'skill'); }
     addFx('shield', actor);
     if(actor.side === 'ally' && actor.id === 'otto'){
       // 방패 스킬(방패벽) — 전방 황금 방패 방벽 연출
@@ -6578,7 +6618,7 @@ async function performCard(actor, card, token){
   }
   if(card.selfTaunt){
     actor.st.taunt = { turns: card.selfTaunt };
-    addLog(`　적 전체가 ${actor.name}을(를) 노린다 (도발)`, 'skill');
+    addLog(`　적 전체가 ${actor.name}${josa(actor.name, '을')} 노린다 (도발)`, 'skill');
     spawnFloat(actor, '도발', '#E6C36A', false);
     await sleepGame(200);
   }
@@ -6915,7 +6955,7 @@ function advanceTurnStatus(u){
     if(s.turns > 0) s.turns--;
     if(s.turns <= 0){
       u.st[k] = null;
-      addLog(`　${u.name}의 ${STATUS_META[k].emoji} ${STATUS_META[k].label}이(가) 풀렸다.`, 'sys');
+      addLog(`　${u.name}의 ${STATUS_META[k].emoji} ${STATUS_META[k].label}${josa(STATUS_META[k].label, '이')} 풀렸다.`, 'sys');
     }
   }
 }
@@ -6930,7 +6970,7 @@ async function confusedStrike(actor, token){
   const targets = [];
   for(let i = 0; i < n && arr.length; i++) targets.push(arr.splice(Math.floor(Math.random() * arr.length), 1)[0]);
   if(!targets.length) return;
-  addLog(`[🌀 혼란] ${actor.name}이(가) 이성을 잃고 적·아군을 가리지 않고 무작위로 훠둘렀다! (${targets.length}명${enraged ? ' · 격노' : ''})`, 'bad');
+  addLog(`[🌀 혼란] ${actor.name}${josa(actor.name, '이')} 이성을 잃고 적·아군을 가리지 않고 무작위로 훠둘렀다! (${targets.length}명${enraged ? ' · 격노' : ''})`, 'bad');
   spawnFloat(actor, '🌀 혼란!', '#7FD8FF', true);
   addFx('confuse', actor, { life: 0.6, w: actor.h * 1.5 });
   const prof = attackProfile(actor, null, targets[0]);
@@ -7119,7 +7159,7 @@ async function runEncounter(token){
     if(actor.st.stun && actor.st.stun.turns > 0){
       actor.st.stun.turns--;
       if(actor.st.stun.turns <= 0) actor.st.stun = null;
-      addLog(`[스턴] ${actor.name}은(는) 스턴되어 행동하지 못했다. (1턴 행동 불가)`, 'sys');
+      addLog(`[스턴] ${actor.name}${josa(actor.name, '은')} 스턴되어 행동하지 못했다. (1턴 행동 불가)`, 'sys');
       spawnFloat(actor, '💫 스턴', '#FFE46A', false);
       sfx('click');
       advanceTurnStatus(actor);
@@ -7316,10 +7356,12 @@ async function finishExpedition(victory, st, token, failKind){
       : (hasNext ? `\n➡ 다음: ${stageInfo(nextKey).label} ${stageInfo(nextKey).name}` : '');
     // 🎁 장비 드롭 — 일반 35%(S1~S2 R · S3~S4 SR) / 보스 45% 보스 전용 전설 · 미당첨 시 40% SR
     let dropLine = '';
+    let dropUid = null;
     const dropDef = rollGearDrop(st);
     if(dropDef){
       const got = grantGear(dropDef);
       const gd = GEAR_DEFS[dropDef];
+      dropUid = got ? got.uid : null;
       addLog(`[장비 획득] ${gd.grade} ${gd.name} +${got.lv} (${GEAR_SLOT_INFO[gd.slot].name})`, 'good');
       dropLine = `\n🎁 장비 획득: ${gd.name} +${got.lv}`;
       sfx('drop');
@@ -7333,7 +7375,7 @@ async function finishExpedition(victory, st, token, failKind){
       showResult(`원정 성공!\n+${fmt(gold)}G` + bonusLine + dropLine + nextLine, true);
     }
     clearInfo = { key: st.key, label: st.label, name: st.name, zoneName: zone.name, zoneCode: zone.code,
-      gold, firstBonus, dropDef: dropDef || null, nextKey, hasNext, newBoss, pinnedStage };
+      gold, firstBonus, dropDef: dropDef || null, dropUid: dropUid || null, nextKey, hasNext, newBoss, pinnedStage };
   } else {
     state.winStreak = 0; state.defeats++;
     sfx('lose');
@@ -7592,7 +7634,7 @@ function renderMercDetail(id){
       <span class="md-sico">${c.icon}</span>
       <div class="md-sbody">
         <div class="md-sname">${c.name}<span class="md-scd">${c.cd > 0 ? '쿨다운 ' + c.cd + '턴' : '기본 공격'}</span></div>
-        <div class="md-sdesc">${c.desc.replace(/\n/g, ' · ')}</div>
+        <div class="md-sdesc">${c.desc.replace(/\n/g, ' · ')}${(c.heal && c.heal.ratio) ? ` · <b class="sc-heal">예상 회복 +${Math.max(1, Math.round(s.atk * c.heal.ratio))}</b>` : ''}</div>
       </div>
     </div>`).join('');
   return `<div class="md-hero g-${m.grade}">
@@ -8200,7 +8242,7 @@ function renderGuideBattle(){
       <li><b>🔥 횃불(빛)</b> — 전투 시작 시 <b>100</b>에서 시작해 <b>라운드마다 -2</b>씩 줄어듭니다(최소 0). <b>횃불이 70을 넘는 동안</b>(71 이상) 아군 전체 <b>치명타 +5%</b>. 상단 ↕ 게이지와 숫자로 확인하세요.</li>
       <li><b>🚩 사기</b> — <b>출발 사기 = 50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12). <b>식량</b>(건빵 0 · 말린 고기 +8 · 꿀술 +15)과 <b>주점</b> Lv.로 올리며, 사기에 따라 상단 HUD <b>전투력 배율</b>(×0.80~1.20)이 보정됩니다.</li>
       <li>사기가 높을수록 아군 <b>출혈·화상 지속 피해</b>가 커집니다(피해 배율 0.85 + 사기/200). 패배하면 연승 보너스 초기화.</li>
-      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 4종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 75% 확률 · 예고 배지 💫 스턴) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명). <b>3-5 모르반은 정화 스킬 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
+      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 4종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 75% 확률 · 예고 배지 💫 「성채의 흑철 파동」) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명). <b>3-5 모르반은 정화 스킬 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
     </ul>
   </div>
   <div class='gd-card'><h4>⚡ 자동 공격 · 🔁 스테이지 반복 · 배속</h4>
@@ -9412,6 +9454,32 @@ $('#cr-village').addEventListener('click', () => {
   saveState(); updateHud(); renderInfo(); updateChip(); renderBattleSummary(); updateGoButton();
   toast('마을로 돌아왔습니다.');
 });
+/* ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] (2026-12-24 MARK² 피드백)
+   [바로 장착] → 용병 선택 → equipGearTo → 즉시 저장·HUD·파티 카드 갱신 → 결과 창의 장착 상태 표시로 전환 */
+$('#clear-result').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-cr-equip]');
+  if(!btn) return;
+  const cr = rt.clearResult;
+  if(!cr || !cr.dropUid) return;
+  const act = btn.dataset.crEquip;
+  if(act === 'open'){ sfx('click'); rt.clearEquipPick = cr.dropUid; renderClearResultRows(cr); return; }
+  if(act === 'close'){ sfx('click'); rt.clearEquipPick = null; renderClearResultRows(cr); return; }
+  if(act === 'to'){
+    const id = btn.dataset.id;
+    const it = gearById(cr.dropUid);
+    if(!it){ toast('장비를 찾을 수 없습니다.'); return; }
+    const def = GEAR_DEFS[it.defId];
+    const res = equipGearTo(id, it.uid);
+    if(!res.ok){ toast(res.msg); return; }
+    rt.clearEquipPick = null;
+    saveState(); updateHud(); renderPartyCards(); updateChip(); updateGoButton();
+    sfx('up');
+    addLog(`[장비 장착] ${MERC[id].short} — ${def.grade} ${def.name} +${it.lv} (${GEAR_SLOT_INFO[def.slot].name})${res.oldUid ? ' 교체' : ''}`, 'good');
+    toast(`⚔ ${MERC[id].short}${josa(MERC[id].short, '이')} ${def.name} +${it.lv} 장착!`);
+    renderClearResultRows(cr);
+    return;
+  }
+});
 
 /* 앱 종료·백그라운드 전환 직전 자동 저장 — 게임을 꺼도 최신 상태가 남도록 */
 document.addEventListener('visibilitychange', () => { if(document.hidden) autoSaveOnExit(); });
@@ -10002,15 +10070,58 @@ async function finishXmasEvent(dealt, killed, result, rounds, token){
    🏆 원정 클리어 결과 — [🔁 다시 도전] [▶ 다음 스테이지 (X-Y)] [🏠 마을]
    · 반복 OFF일 때 자동으로 다음 스테이지로 밀려 넘어가지 않고 직접 고르게 한다
    ══════════════════════════════════════════════════════════ */
+/* ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] (2026-12-24 MARK² 피드백)
+   결과 창에서 바로 용병을 골라 장착한다(편성·장비함까지 가지 않아도 됨). 장착 즉시 저장·전투력 갱신.
+   대상 용병 순서: 이번 원정 편성(state.party) 먼저 → 그 외 보유 용병(등급·무게 순). */
+function clearEquipTargets(){
+  const party = (state.party || []).filter(id => MERC[id] && state.owned[id]);
+  return party.concat(ownedSortedIds().filter(id => !party.includes(id)));
+}
+function clearDropRowHtml(info){
+  const def = info.dropDef ? GEAR_DEFS[info.dropDef] : null;
+  if(!def) return `<div class="xr-row"><span>획득 장비</span><b>—</b></div>`;
+  const txt = `${def.grade} [${def.name}] +0`;
+  const it = info.dropUid ? gearById(info.dropUid) : null;
+  if(!it) return `<div class="xr-row"><span>획득 장비</span><b>${txt}</b></div>`;
+  const owner = gearEquippedBy(it.uid);
+  let side = `<b>${txt}</b>`;
+  if(owner){
+    side += `<span class="cr-eq-done">✔ ${MERC[owner].short} 장착</span><button type="button" class="cr-eq-btn" data-cr-equip="open">변경</button>`;
+  } else {
+    side += `<button type="button" class="cr-eq-btn" data-cr-equip="open" aria-label="획득 장비 ${def.name} 바로 장착">⚔ 바로 장착</button>`;
+  }
+  let picker = '';
+  if(rt.clearEquipPick === it.uid){
+    const slot = def.slot, ids = clearEquipTargets();
+    picker = `<div class="cr-equip-pick">
+      <div class="cr-ep-head">${GEAR_SLOT_INFO[slot].icon} ${GEAR_SLOT_INFO[slot].name} — 누구에게 장착할까요?<small>같은 부위에 이미 장비가 있으면 교체됩니다</small></div>
+      <div class="cr-ep-list">${ids.map(id => {
+        const cur = equippedUid(id, slot);
+        return `<button type="button" class="cr-etbtn${cur ? ' cur' : ''}" data-cr-equip="to" data-id="${id}">${MERC[id].short}${cur ? '<small>교체</small>' : ''}</button>`;
+      }).join('')}<button type="button" class="cr-etbtn cancel" data-cr-equip="close">취소</button></div></div>`;
+  }
+  return `<div class="xr-row"><span>획득 장비</span><div class="cr-eq-right">${side}</div></div>${picker}`;
+}
+function renderClearResultRows(info){
+  if(!info) return;
+  const nextRow = info.hasNext
+    ? `<div class="xr-row"><span>다음 스테이지</span><b>${stageInfo(info.nextKey).label} ${stageInfo(info.nextKey).name}</b></div>`
+    : `<div class="xr-row"><span>진행</span><b>🏁 최종 스테이지 클리어</b></div>`;
+  document.getElementById('cr-rows').innerHTML = `
+    <div class="xr-row"><span>원정 보상</span><b>+${fmt(info.gold)}G</b></div>
+    ${info.firstBonus ? `<div class="xr-row total"><span>🎁 첫 출정 보너스!</span><b>+${fmt(info.firstBonus)}G</b></div>` : ''}
+    ${clearDropRowHtml(info)}
+    ${nextRow}`;
+}
 function showClearResult(info){
   const el = document.getElementById('clear-result');
   if(!el || !info) return;
   rt.clearResult = info;
+  rt.clearEquipPick = (rt.clearEquipPick && rt.clearEquipPick === info.dropUid) ? rt.clearEquipPick : null;
   const hasNext = !!info.hasNext;
   document.getElementById('cr-ico').textContent = info.newBoss ? '🚩' : '🏆';
   document.getElementById('cr-title').textContent = info.newBoss ? `${info.zoneName} 정복!` : '원정 성공!';
   document.getElementById('cr-stage').textContent = `${info.zoneCode} ${info.label} ${info.name}`;
-  const dropTxt = info.dropDef ? `${GEAR_DEFS[info.dropDef].grade} [${GEAR_DEFS[info.dropDef].name}] +0` : '—';
   const nextEl = document.getElementById('cr-next');
   if(hasNext){
     const ni = stageInfo(info.nextKey);
@@ -10022,14 +10133,7 @@ function showClearResult(info){
     nextEl.textContent = '🏁 최종 스테이지';
     delete nextEl.dataset.key;
   }
-  const nextRow = hasNext
-    ? `<div class="xr-row"><span>다음 스테이지</span><b>${stageInfo(info.nextKey).label} ${stageInfo(info.nextKey).name}</b></div>`
-    : `<div class="xr-row"><span>진행</span><b>🏁 최종 스테이지 클리어</b></div>`;
-  document.getElementById('cr-rows').innerHTML = `
-    <div class="xr-row"><span>원정 보상</span><b>+${fmt(info.gold)}G</b></div>
-    ${info.firstBonus ? `<div class="xr-row total"><span>🎁 첫 출정 보너스!</span><b>+${fmt(info.firstBonus)}G</b></div>` : ''}
-    <div class="xr-row"><span>획득 장비</span><b>${dropTxt}</b></div>
-    ${nextRow}`;
+  renderClearResultRows(info);
   /* 💡 1-1 클리어 직후 — 다음 1-2 권장 전투력(2,200) 미만인 파티에만 보강 추천 한 줄 안내 (다음 버튼은 막지 않는다) */
   const tipEl = document.getElementById('cr-tip');
   let tipHtml = '';
@@ -10051,6 +10155,7 @@ function showClearResult(info){
 }
 function hideClearResult(){
   rt.clearResult = null;
+  rt.clearEquipPick = null;
   const el = document.getElementById('clear-result');
   if(el) el.classList.add('hidden');
   const tipEl = document.getElementById('cr-tip');
@@ -10740,7 +10845,7 @@ window.__BOA__ = {
   get battleToken(){ return battleToken; },
   get battle(){ return rt.battle; },
   get view(){ return { ART, VW, VH, GY, cssW, cssH, PIXEL_SCALE, DPR }; },
-  MAX_ROUNDS, PLAGUE_ATK_MULT, LICH_ENRAGE_HP, POISON_HP_RATIO, CURSE_TAKEN_ADD, CURSE_HEAL_MULT, CONFUSE_PROC, STATUS_KINDS, STATUS_META, STAGE_POWER_FACTOR, STAGE_POWER_OVERRIDE, stagePower, aiChoose, effAtk, calcDmg, dealDamage, applyStatus, applyStatusList, tickStatus, advanceTurnStatus, confusedStrike, curseTakenMult, curseHealMult, healAmount, statusEffectHint, statusBadgeItems, finishExpedition, SPEED_CYCLE, performCard, sleepGame,
+  MAX_ROUNDS, PLAGUE_ATK_MULT, LICH_ENRAGE_HP, POISON_HP_RATIO, CURSE_TAKEN_ADD, CURSE_HEAL_MULT, CONFUSE_PROC, STATUS_KINDS, STATUS_META, STAGE_POWER_FACTOR, STAGE_POWER_OVERRIDE, stagePower, josa, hasBatchim, aiChoose, effAtk, calcDmg, dealDamage, applyStatus, applyStatusList, tickStatus, advanceTurnStatus, confusedStrike, curseTakenMult, curseHealMult, healAmount, statusEffectHint, statusBadgeItems, finishExpedition, SPEED_CYCLE, performCard, sleepGame,
   XMAS, kstDateKey, xmasDateShort, xmasPhase, xmasCanEnter, xmasUsedToday, xmasRemaining, xmasSyncDay, xmasResetDaily, xmasLegendaryHit, xmasGoblinHp, runXmasEvent, renderXmas, xmasBannerHtml,
   XMAS_GIMMICK, XMAS_GIMMICK_ODDS, XMAS_COUNTER_SKILL, xmasGimmickOf, xmasEnemyTakenMult, xmasCritBonusVs, xmasAtkHitCap, xmasGoblinExtraParts, xmasRollGimmick, xmasGimmickChipHtml, xmasRoundBegin, drawXmasGimmickBadge,
   get xmasGimmickPlan(){ return rt.xmasGimmickPlan ? rt.xmasGimmickPlan.slice() : null; }, set xmasGimmickPlan(v){ rt.xmasGimmickPlan = Array.isArray(v) ? v.slice() : null; },
