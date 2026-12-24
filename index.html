@@ -1794,6 +1794,26 @@ const MERC = {
     lore:'시장 상단을 오가던 짐꾼. 무거운 건빵 자루를 지고도 투덜거릴 힘은 남아 있는 이 원정대의 진짜 버팀목이다.',
     quote:'건빵 반쪽 남았습니다. 아껴 드십쇼… 아, 몰래 드시진 말고요.', obtain:'주점 모집',
     trait:'출전하는 것만으로 마차 적재 +15kg · 식량 무게 ×0.85(15% 경감). 빈틈없는 보급으로 아군 2명 회복·출혈 정화, 연막통으로 적 전체 공격 -25%까지 — 원정 물자 계산의 핵심.' },
+  luka:    { name:'민병대 창병 루카',    short:'루카',   grade:'N',   role:'탱커', weight:50.0, sprite:'luka',     basic:'창 찌르기',
+    lore:'국경 마을 민병대의 창병. 낡은 가죽 갑옷과 나무방패를 매일 손질하면서도, 마을을 지켜 냈다는 자부심만은 누구에게도 지지 않는다.',
+    quote:'창은 짧아도 사정거리는 내가 정한다. 내 뒤로는 못 지나가!', obtain:'주점 모집',
+    trait:'전열 방어 보조 — 방어 태세로 2턴 피해 -20%와 적 전체 도발을 걸고, 견제 휘두르기로 적 전체 55% 피해와 공격 -15%(2턴)를 남긴다. 오토보다 가볍게 전열을 받쳐 주는 창병.' },
+  finn:    { name:'견습 석궁수 핀',      short:'핀',     grade:'N',   role:'딜러', weight:29.0, sprite:'finn',     basic:'석궁 사격',
+    lore:'상단 호위대에 들어가려고 매일 석궁을 메고 다니는 견습 사수. 아직 실수투성이지만, 마지막 한 발을 끝까지 겨누는 끈기만은 선배들보다 낫다.',
+    quote:'한 발만 남았다고? 그럼 그 한 발로 끝내면 되지!', obtain:'주점 모집',
+    trait:'후열 단일 저격형 — 기본 사격에 방어 15% 무시가 붙고, 관통 사격은 방어 40% 무시로 150% 피해를 입힌다. 재장전으로 자신의 공격을 2턴 +20% 올린다.' },
+  thomas:  { name:'떠돌이 수도승 토마스', short:'토마스', grade:'N',   role:'힐러', weight:33.0, sprite:'thomas',   basic:'지팡이 타격',
+    lore:'수도원의 담을 벗어나 길 위에서 기도를 배운 떠돌이 수도승. 남은 빵은 나누어 먹고, 지친 동료에겐 따뜻한 기도 한 줄을 건넨다.',
+    quote:'자네 지칠 때마다 부르게. 기도는 두 손이 아니라 마음으로 하는 걸세.', obtain:'주점 모집',
+    trait:'중·후열 보조 힐러 — 소박한 기도로 아군 1명을 100% 회복하고 상태이상을 정화한다. 평화의 기도로 아군 2명을 55% 회복한다.' },
+  bruno:   { name:'성문 방패병 브루노',  short:'브루노', grade:'N',   role:'탱커', weight:54.0, sprite:'bruno',    basic:'방패 밀치기',
+    lore:'성문 앞을 지키는 일만 10년. 등 뒤의 사람들을 한 번도 돌아본 적은 없지만, 그 덕에 마을은 한 번도 뚫린 적이 없다.',
+    quote:'이 문은 내가 닫아 두지. 자네들은 안에서 불 좀 피우고 있어.', obtain:'주점 모집',
+    trait:'전열 탱커 — 방패 밀치기로 90% 피해와 스턴 20%를 노리고, 철벽 방어로 2턴 피해 -25%와 적 전체 도발을 건다. 성문 수호는 1턴 피해를 -45% 줄이는 비상 방어 태세.' },
+  robin:   { name:'사냥꾼 궁수 로빈',   short:'로빈',   grade:'N',   role:'딜러', weight:27.5, sprite:'robin',    basic:'단궁 사격',
+    lore:'숲길을 가르는 사냥꾼. 짐승의 발자국을 읽는 눈썰미로, 사냥감의 숨통이 트이는 자리를 정확히 노린다.',
+    quote:'바람을 등지고 쏴. 놈들이 내 화살을 보기 전에 끝나니까.', obtain:'주점 모집',
+    trait:'후열 속공·치명형 — 단궁 사격 95%에 치명 +10%, 속사 125%에 치명 +20%. 사냥감 표식은 80% 피해와 함께 출혈을 확정으로 2턴 건다.' },
   griff:   { name:'무법자 총잡이 그리프', short:'그리프', grade:'R',   role:'딜러', weight:28.2, sprite:'griff',    basic:'화약총 사격',
     lore:'국경에서 쫓겨난 말썽꾸러기. 고장 난 화약총을 보물처럼 품고 다니며, 위험할 때일수록 더 씩 웃는다.',
     quote:'방아쇠만 당기면 돼. 빗나가면? 뭐, 소리라도 크잖아.', obtain:'주점 모집 (R)',
@@ -1802,6 +1822,10 @@ const MERC = {
     lore:'말수 적은 떠돌이 궁수. 갑옷의 이음새만 정확히 노리며, 헛된 싸움보다 확실한 한 발을 믿는다.',
     quote:'바람이 바뀌었군. 오늘 밤은 불을 낮춰.', obtain:'주점 모집 (R)',
     trait:'방어 무시가 무기 — 기본 공격 25%·철갑 관통 60% 무시에 180% 피해. 방어가 높은 보스에게 유효하며, 쇠뇌 재장전으로 2턴 공격 +30%.' },
+  edric:   { name:'장궁 명사수 에드릭',  short:'에드릭', grade:'R',   role:'딜러', weight:36.0, sprite:'edric',    basic:'장궁 사격',
+    lore:'성채의 탑에서 내려온 명사수. 숨을 세 번 내쉬는 동안 표적을 놓지 않으며, 한 번 쏜 화살은 반드시 갑옷의 틈을 찾아간다.',
+    quote:'세 번 숨 쉬고 쏜다. 그 사이에 움직이지 않으면, 넌 이미 내 표적이야.', obtain:'주점 모집 (R)',
+    trait:'후열 고계수 저격·방어 관통 — 장궁 사격 105%에 방어 30% 무시, 철갑 관통 저격은 방어 65% 무시로 185% 피해. 조준 집중으로 2턴간 자신의 공격 +25%.' },
   moloch:  { name:'역병의사 몰록',      short:'몰록',   grade:'SR',  role:'힐러', weight:23.2, sprite:'moloch',   basic:'기도',
     lore:'역병이 휩쓴 수도원에서 홀로 살아남은 의사. 약과 독의 경계를 알기에 누구보다 생명을 아낀다.',
     quote:'열이 내렸군. 살아남는 것도… 실력이야.', obtain:'주점 모집 (SR)',
@@ -1810,6 +1834,14 @@ const MERC = {
     lore:'꺼지지 않는 불꽃을 들고 잿빛 세상을 걸어온 남자. 차가운 눈매 뒤로, 죄 없는 이를 더는 잃지 않겠다는 다짐이 남아 있다.',
     quote:'불을 가까이 대라. 어둠은 방심한 틈을 사랑한다.', obtain:'주점 모집 (SR)',
     trait:'화상·출혈 특화 근접 딜러 — 화형 선고 220%에 화상 확정 2턴, 출혈 참격 115%에 출혈 확정 3턴. 지속 피해를 겹쳐 넣어 보스에게 강하다.' },
+  gareth:  { name:'철퇴파쇄병 가레스',  short:'가레스', grade:'SR',  role:'탱커', weight:66.0, sprite:'gareth',   basic:'워해머 강타',
+    lore:'성벽을 부수던 공성 병기가 사람이 되어 걸어 나온 듯한 중갑 전사. 느리지만 한 번 내려찍은 철퇴 아래에는 갑옷도 방패도 남지 않는다.',
+    quote:'빨리 끝내고 싶으면 비켜라. 내 철퇴는 한 번 휘두르면 멈추기 힘들어서 말이지.', obtain:'주점 모집 (SR)',
+    trait:'전열 중갑 브루저 — 워해머 강타 105%에 방어 20% 무시, 대지 분쇄 강타는 200% 피해와 스턴 50%·방어 30% 무시. 갑옷 파쇄는 적 전체 90%에 스턴 20%를 노린다.' },
+  selene:  { name:'빙결 마법사 셀레네',  short:'셀레네', grade:'SR',  role:'딜러', weight:32.0, sprite:'selene',   basic:'서리 화살',
+    lore:'북방 마탑의 얼음 정원에서 자란 마법사. 감정을 얼려 두었기에 서리를 다루는 데는 누구보다 능하지만, 따뜻한 차 앞에서는 유난히 어색해진다.',
+    quote:'움직이지 마. 숨결까지 얼어붙으면… 내가 미안해지니까.', obtain:'주점 모집 (SR)',
+    trait:'후열 빙결 광역 제어 — 서리 화살 105%에 스턴 15%, 서리 폭풍은 적 전체 100%와 스턴 25%·공격 -15%(2턴). 절대 빙결은 단일 175%와 함께 스턴 55%를 노린다.' },
   bella:   { name:'혈월의 암살자 벨라', short:'벨라',   grade:'SSR', role:'딜러', weight:23.8, sprite:'bella',    basic:'톱니 단검',
     lore:'달이 붉게 물드는 밤에만 나타나는 그림자. 정작 동료들에게는 따뜻한 차 한 잔을 말없이 건넨다.',
     quote:'보초는 내가 설게. 넌 눈 좀 붙여.', obtain:'주점 모집 (SSR)',
@@ -1841,7 +1873,7 @@ const MERC = {
 };
 const MERC_IDS = Object.keys(MERC);
 // LEGENDARY(아스텔)는 모집 미출현 — 사천왕 4명 조합 전용
-const POOL = { MASTER:['baldur','aria','ignis','seraphina'], SSR:['cassian','bella'], SR:['moloch','leon'], R:['griff','hart'], N:['otto','gordon'] }; 
+const POOL = { MASTER:['baldur','aria','ignis','seraphina'], SSR:['cassian','bella'], SR:['moloch','leon','gareth','selene'], R:['griff','hart','edric'], N:['otto','gordon','luka','finn','thomas','bruno','robin'] }; 
 
 /* ── 용병별 전술 카드 (기본 + 고유 스킬 1~2장) ──
    target: enemy | enemies | ally | allies | self
@@ -1864,6 +1896,40 @@ const CARDS = {
     { id:'smoke',  name:'연막통',     icon:'💨', target:'enemies', fx:'plague', cd:4, desc:'적 전체 공격 -25%\n2턴',
       debuffAtk:{ val:0.25, turns:2 } },
   ],
+  luka: [
+    { id:'spear',  name:'창 찌르기',   icon:'🔱', target:'enemy', mult:1.0, fx:'slash', cd:0, desc:'단일 100%\n출혈 20%',
+      stat:{ bleed:{ chance:0.20, turns:2, ratio:0.07 } } },
+    { id:'stance', name:'방어 태세',   icon:'🛡️', target:'self', fx:'holy', cd:3, desc:'2턴 피해 -20%\n적 전체 도발',
+      guard:{ prot:0.20, turns:2, taunt:2 } },
+    { id:'harass', name:'견제 휘두르기', icon:'💥', target:'enemies', mult:0.55, fx:'slash', cd:3, desc:'적 전체 55%\n공격 -15% 2턴',
+      debuffAtk:{ val:0.15, turns:2 } },
+  ],
+  finn: [
+    { id:'boltShot', name:'석궁 사격',   icon:'🏹', target:'enemy', mult:1.0, fx:'slash', cd:0, desc:'단일 100%\n방어 15% 무시', pierce:0.15 },
+    { id:'pierceShot', name:'관통 사격', icon:'⛏️', target:'enemy', mult:1.5, fx:'slash', cd:3, desc:'단일 150%\n방어 40% 무시', pierce:0.40 },
+    { id:'reload', name:'재장전',      icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +20%\n2턴', buffAtk:{ val:0.20, turns:2 } },
+  ],
+  thomas: [
+    { id:'staff',  name:'지팡이 타격', icon:'🪄', target:'enemy', mult:1.0, fx:'slash', cd:0, desc:'단일 100%' },
+    { id:'prayer', name:'소박한 기도', icon:'🙏', target:'ally', fx:'heal', cd:2, desc:'아군 1명 회복(100%)\n상태이상 정화',
+      heal:{ ratio:1.0, count:1, cleanse:['bleed','burn','plague','poison','curse','stun','confuse'] } },
+    { id:'peace',  name:'평화의 기도', icon:'🕊️', target:'allies', fx:'heal', cd:3, desc:'아군 2명 회복 55%',
+      heal:{ ratio:0.55, count:2 } },
+  ],
+  bruno: [
+    { id:'shieldBash', name:'방패 밀치기', icon:'🛡️', target:'enemy', mult:0.9, fx:'slash', cd:0, desc:'단일 90%\n스턴 20%',
+      stun:{ chance:0.20, turns:1 } },
+    { id:'ironWall',   name:'철벽 방어',   icon:'🧱', target:'self', fx:'holy', cd:3, desc:'2턴 피해 -25%\n적 전체 도발',
+      guard:{ prot:0.25, turns:2, taunt:2 } },
+    { id:'gateGuard',  name:'성문 수호',   icon:'🚪', target:'self', fx:'holy', cd:4, desc:'1턴 피해 -45%\n적 전체 도발',
+      guard:{ prot:0.45, turns:1, taunt:1 } },
+  ],
+  robin: [
+    { id:'shortbow', name:'단궁 사격',   icon:'🏹', target:'enemy', mult:0.95, fx:'slash', cd:0, desc:'단일 95%\n치명 +10%', critBonus:0.10 },
+    { id:'rapid',    name:'속사',        icon:'⚡', target:'enemy', mult:1.25, fx:'slash', cd:2, desc:'단일 125%\n치명 +20%', critBonus:0.20 },
+    { id:'mark',     name:'사냥감 표식', icon:'🎯', target:'enemy', mult:0.8, fx:'bleed', cd:3, desc:'단일 80%\n출혈 확정 2턴',
+      stat:{ bleed:{ chance:1.0, turns:2, ratio:0.07 } } },
+  ],
   griff: [
     { id:'shot',   name:'화약총 사격', icon:'🔫', target:'enemy', mult:1.05, fx:'gun', cd:0, desc:'단일 105%\n치명 +8%', critBonus:0.08 },
     { id:'scatter',name:'산탄 일제사격', icon:'💥', target:'enemies', mult:0.72, fx:'spread', cd:3, desc:'적 전체 72%' },
@@ -1873,6 +1939,11 @@ const CARDS = {
     { id:'bolt',   name:'쇠뇌 사격',   icon:'🏹', target:'enemy', mult:1.0, fx:'slash', cd:0, desc:'단일 100%\n방어 25% 무시', pierce:0.25 },
     { id:'pierce', name:'철갑 관통',   icon:'⛏️', target:'enemy', mult:1.8, fx:'slash', cd:3, desc:'단일 180%\n방어 60% 무시', pierce:0.60 },
     { id:'reload', name:'쇠뇌 재장전', icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +30%\n2턴', buffAtk:{ val:0.30, turns:2 } },
+  ],
+  edric: [
+    { id:'longbow', name:'장궁 사격',     icon:'🏹', target:'enemy', mult:1.05, fx:'slash', cd:0, desc:'단일 105%\n방어 30% 무시', pierce:0.30 },
+    { id:'snipe',   name:'철갑 관통 저격', icon:'🎯', target:'enemy', mult:1.85, fx:'slash', cd:3, desc:'단일 185%\n방어 65% 무시', pierce:0.65 },
+    { id:'focus',   name:'조준 집중',     icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +25%\n2턴', buffAtk:{ val:0.25, turns:2 } },
   ],
   moloch: [
     { id:'pray',   name:'기도',       icon:'🙏', target:'ally', mult:1.2, fx:'heal', cd:0, desc:'아군 1명 회복(120%)\n중독·저주·스턴·혼란 정화',
@@ -1889,6 +1960,21 @@ const CARDS = {
       stat:{ burn:{ chance:1.0, turns:2, ratio:0.08 } } },
     { id:'carve',   name:'출혈 참격',  icon:'🩸', target:'enemy', mult:1.15, fx:'bleed', cd:2, desc:'단일 115%\n출혈 확정 3턴',
       stat:{ bleed:{ chance:1.0, turns:3, ratio:0.07 } } },
+  ],
+  gareth: [
+    { id:'hammer', name:'워해머 강타',   icon:'🔨', target:'enemy', mult:1.05, fx:'slash', cd:0, desc:'단일 105%\n방어 20% 무시', pierce:0.20 },
+    { id:'quake',  name:'대지 분쇄 강타', icon:'💥', target:'enemy', mult:2.0, fx:'earthCrush', cd:3, desc:'단일 200%\n스턴 50% · 방어 30% 무시',
+      pierce:0.30, stun:{ chance:0.50, turns:1 } },
+    { id:'sunder', name:'갑옷 파쇄',     icon:'🛡️', target:'enemies', mult:0.9, fx:'slash', cd:4, desc:'적 전체 90%\n스턴 20%',
+      stun:{ chance:0.20, turns:1 } },
+  ],
+  selene: [
+    { id:'frostBolt', name:'서리 화살', icon:'❄️', target:'enemy', mult:1.05, fx:'iceCrystal', cd:0, desc:'단일 105%\n스턴 15%',
+      stun:{ chance:0.15, turns:1 } },
+    { id:'frostStorm', name:'서리 폭풍', icon:'🌨️', target:'enemies', mult:1.0, fx:'iceCrystal', cd:4, desc:'적 전체 100%\n스턴 25% · 공격 -15% 2턴',
+      stun:{ chance:0.25, turns:1 }, debuffAtk:{ val:0.15, turns:2 } },
+    { id:'deepFreeze', name:'절대 빙결', icon:'🧊', target:'enemy', mult:1.75, fx:'iceCrystal', cd:3, desc:'단일 175%\n스턴 55%',
+      stun:{ chance:0.55, turns:1 } },
   ],
   bella: [
     { id:'knife',  name:'톱니 단검',  icon:'🗡️', target:'enemy', mult:1.05, fx:'slash', cd:0, desc:'단일 105%\n출혈 30%',
@@ -3045,11 +3131,13 @@ const drawErrors = [];
 
 const SPRITE_NAMES = ['otto','gordon','griff','hart','moloch','leon','bella','cassian','wagon',
   'baldur','aria','ignis','seraphina','astell',
+  'luka','finn','thomas','bruno','robin','edric','gareth','selene',
   'wolf','gross_boss','cultist','penitent_boss','morvan_boss','skeleton_knight',
   'death_knight','lich_wraith','lich_boss','xmas_goblin','golden_golem'];
-// 용병 12종(사천왕 4인·레전더리 아스텔 포함) + 적 몬스터 9종 공격 포즈(*_atk) — IMG·SIL·RED 자동 생성 대상
+// 용병 21종(신규 8종·사천왕 4인·레전더리 아스텔 포함) + 적 몬스터 9종 공격 포즈(*_atk) — IMG·SIL·RED 자동 생성 대상
 const ATK_NAMES = ['otto_atk','gordon_atk','griff_atk','hart_atk','moloch_atk','leon_atk','bella_atk','cassian_atk',
   'baldur_atk','aria_atk','ignis_atk','seraphina_atk','astell_atk',
+  'luka_atk','finn_atk','thomas_atk','bruno_atk','robin_atk','edric_atk','gareth_atk','selene_atk',
   'wolf_atk','gross_boss_atk','cultist_atk','penitent_boss_atk','skeleton_knight_atk','morvan_boss_atk',
   'death_knight_atk','lich_wraith_atk','lich_boss_atk','xmas_goblin_atk','golden_golem_atk'];
 const BG_NAMES = ['bg_forest','bg_abbey','bg_citadel','bg_lich_tower','bg_xmas_square'];
@@ -3149,10 +3237,12 @@ const ALLY_H = [38, 38, 38, 38];   // 슬롯과 무관하게 아군 몸집 높�
 const SPRITE_SCALE = {
   otto: 1.101, gordon: 1.134, griff: 1.000, hart: 1.000, leon: 1.188, moloch: 1.000, cassian: 1.162,
   bella: 1.000, baldur: 1.206, aria: 1.013, ignis: 1.027, seraphina: 1.134, astell: 1.415,
+  luka: 1.000, finn: 1.000, thomas: 1.000, bruno: 1.000, robin: 1.000, edric: 1.000, gareth: 1.000, selene: 1.000,
 };
 const SPRITE_SCALE_ATK = {
   otto_atk: 1.000, gordon_atk: 1.152, griff_atk: 1.000, hart_atk: 1.000, leon_atk: 1.169, moloch_atk: 1.041, cassian_atk: 1.169,
   bella_atk: 1.000, baldur_atk: 1.086, aria_atk: 1.013, ignis_atk: 1.027, seraphina_atk: 1.134, astell_atk: 1.466,
+  luka_atk: 1.000, finn_atk: 1.000, thomas_atk: 1.000, bruno_atk: 1.000, robin_atk: 1.000, edric_atk: 1.000, gareth_atk: 1.000, selene_atk: 1.000,
 };
 function spriteScaleFor(spriteKey){
   if(SPRITE_SCALE_ATK[spriteKey]) return SPRITE_SCALE_ATK[spriteKey];
@@ -6023,6 +6113,14 @@ const ALLY_STYLE = {
   ignis:     { style:'shot',   dur:0.34, proj:'fireball', flightMs:220, fx:'staffGlow', tint:'255,170,60' },            // 원거리 불꽃 구체
   seraphina: { style:'shot',   dur:0.36, proj:'radiant',  flightMs:230, fx:'staffGlow', tint:'255,225,130' },           // 원거리 성광 구체
   astell:    { style:'god',    dist:14, dur:0.64, hitMs:210, elem:'holy', tint:'gold' },                                  // 천상의 주신 궁니르 천벌 + 번개
+  luka:      { style:'thrust', dist:30, dur:0.42, hitMs:90,  elem:'silver' },                                            // 나무 창 찌르기
+  finn:      { style:'shot',   dur:0.34, proj:'bolt', flightMs:220, fx:'twang' },                                        // 견습 석궁
+  thomas:    { style:'slam',   dist:20, dur:0.50, hitMs:170, elem:'holy' },                                              // 지팡이 내려치기
+  bruno:     { style:'thrust', dist:26, dur:0.44, hitMs:100, elem:'silver' },                                            // 방패 밀치기
+  robin:     { style:'shot',   dur:0.32, proj:'bolt', flightMs:190, fx:'twang' },                                        // 사냥꾼 단궁
+  edric:     { style:'shot',   dur:0.36, proj:'bolt', flightMs:180, fx:'twang' },                                        // 장궁 저격
+  gareth:    { style:'slam',   dist:24, dur:0.60, hitMs:220, elem:'slash' },                                             // 양손 워해머 내려치기
+  selene:    { style:'shot',   dur:0.38, proj:'frostorb', flightMs:230, launchMs:70, fx:'staffGlow', tint:'110,225,250' }, // 서리 마법
 };
 const ENEMY_STYLE = {
   wolf:            { style:'claw', dist:20, dur:0.40, hitMs:110 },                                                // 근접 할퀴기
@@ -6061,6 +6159,14 @@ function attackProfile(u, card, tgt){
       if(card && card.id === 'mist'){ p.poisonFlask = true; p.tint = '143,191,74'; }
     } else if(u.id === 'gordon'){
       if(card && card.id === 'smoke'){ p.proj = 'flask'; p.flightMs = 210; p.poisonFlask = true; p.tint = '143,191,74'; } // 연막통
+    } else if(u.id === 'bruno'){
+      if(card && card.id === 'shieldBash'){ p.shieldBash = true; p.hitMs = 100; }   // 방패 밀치기 — 방패 앞세워 밀어내기
+    } else if(u.id === 'gareth'){
+      if(card && card.id === 'quake'){ p.hitMs = 250; }                             // 대지 분쇄 강타 — 묵직한 내려치기
+    } else if(u.id === 'finn'){
+      if(card && card.id === 'pierceShot'){ p.flightMs = 190; }
+    } else if(u.id === 'edric'){
+      if(card && card.id === 'snipe'){ p.flightMs = 150; }
     }
   }
   if(tgt && (p.style === 'dash' || p.style === 'thrust' || p.style === 'slam' || p.style === 'claw')){
@@ -7576,15 +7682,15 @@ function renderTavern(){
   </div>
   ${resHtml ? `<div class="${gridCls}">${resHtml}</div>` : ''}
   <details class="rate-box">
-    <summary>확률 정보 · 모집 용병 풀 8종 (N·R·SR·SSR)</summary>
+    <summary>확률 정보 · 모집 용병 풀 16종 (N·R·SR·SSR)</summary>
     <table class="rate-table">
       <tr><th>등급</th><th>확률</th><th>용병</th><th>중복</th></tr>
       <tr><td style="color:#FFD700;font-weight:700">LEGENDARY</td><td>—</td><td>천상의 주신 아스텔</td><td>모집 미출현 · 사천왕 4인 조합 전용 (중복 시 5,000G·메달 50)</td></tr>
       <tr><td style="color:#FF6B4A;font-weight:700">MASTER</td><td>—</td><td>프레이야, 아리아, 이그니스, 세라피나</td><td>모집 미출현 · ⚗️ 용병 조합 전용 (별 +1, 최대 5성 / 최대 시 메달 100)</td></tr>
       <tr><td>SSR</td><td>${pct1(ssrBase).toFixed(1)}% + 누적</td><td>카시안, 벨라</td><td>별 +1 (최대 5성) / 최대 시 메달 40</td></tr>
-      <tr><td>SR</td><td>${pct1(GACHA_RATE.SR).toFixed(1)}%</td><td>몰록, 레온</td><td>별 +1 (최대 5성) / 최대 시 메달 15</td></tr>
-      <tr><td>R</td><td>${pct1(GACHA_RATE.R).toFixed(1)}%</td><td>그리프, 하르트</td><td>별 +1 (최대 4성) / 최대 시 메달 5</td></tr>
-      <tr><td>N</td><td>${pct1(GACHA_RATE.N).toFixed(1)}%</td><td>오토, 고든</td><td>별 +1 (최대 3성) / 최대 시 메달 2</td></tr>
+      <tr><td>SR</td><td>${pct1(GACHA_RATE.SR).toFixed(1)}%</td><td>몰록, 레온, 가레스, 셀레네</td><td>별 +1 (최대 5성) / 최대 시 메달 15</td></tr>
+      <tr><td>R</td><td>${pct1(GACHA_RATE.R).toFixed(1)}%</td><td>그리프, 하르트, 에드릭</td><td>별 +1 (최대 4성) / 최대 시 메달 5</td></tr>
+      <tr><td>N</td><td>${pct1(GACHA_RATE.N).toFixed(1)}%</td><td>오토, 고든, 루카, 핀, 토마스, 브루노, 로빈</td><td>별 +1 (최대 3성) / 최대 시 메달 2</td></tr>
     </table>
     <div class="rate-note">
       · 같은 등급 풀에서 균등 확률로 등장합니다.<br>
