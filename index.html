@@ -219,6 +219,9 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .info-head .tag{font-size:8.5px;padding:1px 5px;border-radius:3px;background:rgba(201,151,58,.16);border:1px solid rgba(201,151,58,.45);color:var(--brass-hi);}
 .info-line{display:flex;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .info-line b{color:#c9d8c0;font-weight:400;}
+/* B-2: 3-5 정화 안내처럼 긴 문장은 말줄임 대신 줄바꿈해 전체를 읽을 수 있게 한다 */
+.info-line.st-hint{display:block;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word;line-height:1.55;}
+.info-line.st-hint b{color:#FFF3C4;font-weight:700;}
 .info-pw{color:var(--brass-hi);font-weight:700;}
 .info-pw.low{color:#F07A6A;}
 .skill-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
@@ -462,6 +465,13 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .dep-tag{margin-left:auto;font-size:8.5px;color:#241a12;background:var(--brass-hi);padding:1px 5px;border-radius:3px;flex:none;}
 .m-line2{font-size:9.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .m-line2 b{color:#c9d8c0;font-weight:400;}
+/* B-3: 320~370px 좁은 화면 — 용병 이름을 한 줄 전체로 두고 등급·역할·출전 태그·ⓘ는 다음 줄로 내려 압축 말줄임을 없앤다 */
+@media (max-width:370px){
+  .m-line1{flex-wrap:wrap;row-gap:2px;white-space:normal;overflow:visible;}
+  .m-line1 .m-name-btn{flex:1 1 100%;max-width:100%;}
+  .m-line1 .m-name-btn b{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.2;}
+  .m-line1 .m-info-btn{margin-left:auto;}
+}
 
 .food-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
 .food-opt{min-height:60px;padding:5px 4px;border-radius:7px;border:1.5px solid var(--border);background:linear-gradient(180deg,#2c2019,#19120f);
@@ -950,7 +960,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .m-face-btn{flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0;}
 .m-face-btn:active{transform:scale(.94);}
 .m-name-btn{display:flex;min-width:0;max-width:100%;align-items:center;text-align:left;padding:0;border-radius:4px;color:inherit;font:inherit;}
-.m-name-btn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.m-name-btn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:normal;word-break:keep-all;line-height:1.2;}
 .m-name-btn:active b{color:var(--brass-hi);}
 .m-info-btn{flex:none;width:22px;height:22px;border-radius:4px;border:1px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);
   color:var(--brass-hi);font-size:10px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;}
@@ -1013,6 +1023,14 @@ button.cx-cell{font-family:inherit;color:inherit;}
   border:1.5px solid #6b5230;background:linear-gradient(180deg,#3a2a20,#231913);color:var(--text);}
 .md-back:active{transform:translateY(1px);}
 .md-note{font-size:9px;color:var(--sub);line-height:1.5;margin-top:5px;}
+/* A-1: 용병 상세 — 보조 정보(배경 스토리·캠프 대사) 접이식 토글 (기본 접힘) */
+.md-fold{margin-top:10px;border-radius:8px;background:linear-gradient(180deg,#221913,#16100d);border:1.5px solid var(--border);overflow:hidden;}
+.md-fold>summary{display:flex;align-items:center;gap:6px;min-height:42px;padding:8px 10px;font-size:11px;font-weight:700;color:var(--brass-hi);cursor:pointer;list-style:none;user-select:none;}
+.md-fold>summary::-webkit-details-marker{display:none;}
+.md-fold>summary::after{content:'▾ 펼치기';margin-left:auto;font-size:9.5px;font-weight:700;color:var(--sub);}
+.md-fold[open]>summary::after{content:'▴ 접기';color:var(--brass-hi);}
+.md-fold>summary:active{background:rgba(201,151,58,.08);}
+.md-fold-body{display:flex;flex-direction:column;gap:6px;padding:0 8px 9px;}
 
 /* 🎄 성야의 선물 대소동 — 기간 한정 이벤트 (2026-12-23 ~ 12-31 KST, 정식) */
 #btn-xmas{color:#FFF3C4;border-color:#E6C36A;font-weight:700;
@@ -1436,14 +1454,21 @@ button.cx-cell{font-family:inherit;color:inherit;}
   #panel.battle #log-box{flex:1 0 auto; height:auto; min-height:150px; max-height:none; padding:6px 10px;}
   .log-line{font-size:11.5px; line-height:1.55;}
 
-  /* ── 모달 — 화면 중앙에 여유로운 너비로 (배경은 뷰포트 전체를 덮는다) ── */
-  #modal-backdrop{position:fixed; align-items:center; padding:24px 16px;}
-  #modal{width:min(640px, 100%); max-width:640px; max-height:min(86vh, 820px); border-radius:14px;}
+  /* ── 모달 — 화면 중앙에 여유로운 너비로 (배경은 뷰포트 전체를 덮는다) · A-2 PC 팝업 확대 ── */
+  #modal-backdrop{position:fixed; align-items:center; padding:20px 24px;}
+  #modal{width:min(960px, 100%); max-width:960px; max-height:min(92vh, 1040px); border-radius:14px;}
   #modal-head{padding:13px 16px 11px;}
   #modal-title{font-size:19px;}
   #modal-close{width:38px; height:38px; font-size:16px;}
   #modal-body{padding:14px 16px 18px;}
   .xr-card, .cr-card{width:min(100%, 460px);}
+  /* A-2: 넓어진 PC 팝업 안에서 편성 목록·스킬은 2열, 도감·모집 결과는 여러 열로 펼쳐 스크롤을 줄인다 */
+  #modal .m-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:6px 8px;}
+  #modal .cx-grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+  #modal .g-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));}
+  #modal .g-grid.single{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:260px;}
+  #modal .md-skills{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start;}
+  #modal .md-gears{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start;}
 
   /* ── 타이틀 대기화면 — 뷰포트 전체를 웅장하게 ── */
   #title-screen{position:fixed; inset:0;}
@@ -1457,6 +1482,16 @@ button.cx-cell{font-family:inherit;color:inherit;}
   .title-sub-row{width:min(360px, 100%); gap:10px;}
   .title-sub-btn{height:46px; font-size:13.5px; border-radius:9px;}
   .title-note{font-size:11px;}
+}
+/* A-2: 1200px↑ 데스크톱 — 팝업을 화면 폭 대부분(최대 1180px)으로 더 크게 열어 드래그·스크롤을 최소화 */
+@media (min-width:1200px){
+  #modal-backdrop{padding:28px 32px;}
+  #modal{width:min(1180px, 100%); max-width:1180px; max-height:min(92vh, 1080px);}
+  #modal-head{padding:15px 20px 12px;}
+  #modal-title{font-size:21px;}
+  #modal-close{width:40px; height:40px; font-size:17px;}
+  #modal-body{padding:16px 20px 22px;}
+  #modal .cx-grid{grid-template-columns:repeat(7,minmax(0,1fr));}
 }
 </style>
 </head>
@@ -3144,7 +3179,7 @@ const rt = {
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
   tavTab: 'recruit', gearSynth: null,
   guideTab: 'starter', tourStep: 0,
-  mercDetail: null, mercReturn: null, codexOpen: false,
+  mercDetail: null, mercReturn: null, codexOpen: false, titleCodexReturn: false,
   saveBackup: { code: '', exportAt: null, copyNote: '', text: '', pending: null, error: '' },
 };
 let battleToken = 0;
@@ -7537,8 +7572,6 @@ function renderMercDetail(id){
   const gearHtml = GEAR_SLOTS.map(slot => mercDetailGearHtml(id, slot)).join('');
   const obtainHtml = (!owned && m.obtain) ? `<div class="sec-title">🎯 획득처</div>
     <div class="md-obtain"><b>${m.obtain}</b><small>${obtainHint(id)}</small></div>` : '';
-  const quoteHtml = m.quote ? `<div class="sec-title">🔥 캠프 대사</div>
-    <div class="md-quote">“${m.quote}”</div>` : '';
   const skillHtml = cards.map(c => `<div class="md-skill">
       <span class="md-sico">${c.icon}</span>
       <div class="md-sbody">
@@ -7564,15 +7597,16 @@ function renderMercDetail(id){
     </div>
     <div class="md-note">현재 Lv·★와 영지 대장간·도감·장착 장비 보너스가 모두 반영된 능력치입니다.</div>
     ${obtainHtml}
-    <div class="sec-title">📜 배경 스토리</div>
-    <div class="md-lore">${m.lore || ''}</div>
-    ${quoteHtml}
-    <div class="sec-title">✨ 고유 특성 · 운용 팁</div>
-    <div class="md-trait">${m.trait || ''}</div>
     <div class="sec-title">⚔️ 전술 스킬 ${cards.length}종</div>
     <div class="md-skills">${skillHtml}</div>
+    <div class="sec-title">✨ 고유 특성 · 운용 팁</div>
+    <div class="md-trait">${m.trait || ''}</div>
     <div class="sec-title">🎒 현재 장착 장비</div>
     <div class="md-gears">${gearHtml}</div>
+    ${(m.lore || m.quote) ? `<details class="md-fold">
+      <summary>📜 배경 스토리 · 🔥 캠프 대사</summary>
+      <div class="md-fold-body">${m.lore ? `<div class="md-lore">${m.lore}</div>` : ''}${m.quote ? `<div class="md-quote">“${m.quote}”</div>` : ''}</div>
+    </details>` : ''}
     <div class="md-note">${owned ? '편성·보급의 용병 카드에서 초상화·이름을 눌러 언제든 이 창을 열 수 있습니다.' : `아직 보유하지 않은 용병입니다(도감 미리보기). 획득처: <b>${m.obtain}</b> — 획득하면 성장·장비 정보가 열립니다.`}</div>
     ${rt.mercReturn ? `<button class="md-back" data-act="merc-detail-back">← ${rt.mercReturn === 'roster' ? '편성 · 보급' : (MODAL_TITLES[rt.mercReturn] || '이전 화면')}으로 돌아가기</button>` : ''}`;
 }
@@ -7595,13 +7629,19 @@ function openModal(kind){
   $('#modal-title').textContent = kind === 'guide' ? (rt.guideTab === 'tour' ? '📖 30초 시작 가이드' : '❓ 게임 가이드') : (MODAL_TITLES[kind] || '');
   $('#modal-backdrop').classList.remove('hidden');
   refreshModal();
+  const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;   // B-1: 어떤 모달을 열든 항상 맨 위부터 (이전 모달의 스크롤 위치 이월 방지)
 }
 function closeModal(){
+  const backToTitle = !!rt.titleCodexReturn;              // B-4: 타이틀 📖 용병 도감에서 연 모달이면 닫을 때 타이틀로 복귀
+  rt.titleCodexReturn = false;
   rt.modalKind = null;
   $('#modal-backdrop').classList.add('hidden');
-  $('#modal-body').innerHTML = '';
+  const mb = $('#modal-body');
+  if(mb){ mb.innerHTML = ''; mb.scrollTop = 0; }
+  if(backToTitle) showTitle();
 }
 function hideModalSilent(){
+  rt.titleCodexReturn = false;
   rt.modalKind = null;
   $('#modal-backdrop').classList.add('hidden');
 }
@@ -10580,6 +10620,7 @@ function titleAct(act){
     sfx('click');
     hideTitle(() => {
       rt.codexOpen = true;           // 편성·보급 모달의 📖 도감 수집을 펼친 상태로 연다
+      rt.titleCodexReturn = true;    // B-4: 닫기(✕·ESC·바깥 클릭) 시 캠프가 아니라 타이틀 화면으로 복귀
       openModal('roster');
       const mb = document.getElementById('modal-body');
       const box = mb && mb.querySelector('.codex-box');
