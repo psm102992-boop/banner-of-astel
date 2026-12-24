@@ -1626,7 +1626,11 @@ const XMAS_DIFFS = Object.freeze({
   /* 🎄 2026-12-23 엔드게임 상향(사용자 확정) — 사천왕 4인 표준(47,442, 아스텔 없음)은 거의 처치 불가(승률 0~10%), 아스텔 포함 최종 파티(62,841)는 처치 가능(40~70%)하도록
      hpMult 1.80→2.65 · atkMult 1.90→2.40 · bashMaxHp 0.24→0.30 · counterMaxHp 0.15→0.20 · recPower 47000→63000(실측 62,841 반올림)
      보상은 처치 시에만 대박: baseCap 8,000 유지(비처치 최대 8,000G) · killBonus 15,000→30,000 · maxGold 23,000→38,000(= 8,000+30,000) · extraLegend 0.20→0.35 */
-  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:2.50, atkMult:2.40, perDmg:0.5, minGold:3000, baseCap:8000,  killBonus:30000, maxGold:38000, dropRate:0.08, recPower:63000, killGear:'SR', extraLegend:0.35, bashMaxHp:0.30, counterMaxHp:0.20 }),
+  /* 2026-12-24 핵심 6종 패치(C2) — 상 처치 가능화 & 보상 역전 해소:
+     442판 시뮬에서 아스텔 포함 최종 파티(END 79,013, 1.25× 권장)도 0/4 처치(평균 딜 87.0%) · 상 비처치 8,000G = 중 처치 8,000G 였다.
+     → hpMult 2.50→2.10 (END 고블린 HP 187,655→~157,600, 처치 목표 40~70%) · baseCap 8,000→10,000G (비처치 10,000G > 중 10,000G 동률 이상, 처치 시 10,000+30,000=40,000G 상한).
+     killBonus 30,000 · extraLegend 0.35 · atkMult 2.40 · recPower 63,000 은 유지. */
+  hard:   Object.freeze({ key:'hard',   label:'상', name:'어려움', hpMult:2.10, atkMult:2.40, perDmg:0.5, minGold:3000, baseCap:10000, killBonus:30000, maxGold:40000, dropRate:0.08, recPower:63000, killGear:'SR', extraLegend:0.35, bashMaxHp:0.30, counterMaxHp:0.20 }),
 });
 /* 🎁🛡️ 약점 턴 · 선물 자루 가드 — 고블린이 라운드마다 상태 전환 (받는 피해 배율 · 아군 치명타 보너스 · 머리 위 배지·전황 칩 문구) */
 const XMAS_GIMMICK = Object.freeze({
@@ -1761,13 +1765,16 @@ const UNION_COST = { gold:5000, medal:50 };   // 아스텔 중복 돌파 비용
 /* ⚗️ 용병 조합 — ① 확정 사천왕 레시피 4종 / ② 등급 합성
    · 🪙 황금 보물 창고 골드 유입을 감안한 사천왕 조합 난이도 상향 (2026-12-22):
      골드 ×3 (프레이야·세라피나 9,000G · 아리아·이그니스 15,000G) + 재료 최소 성급 조건
-     (공용 재료 오토·고든·그리프·하르트 ★3 · SR/SSR 재료 레온·몰록·벨라·카시안 ★2) — S3~S4 파밍으로 도달 가능한 목표감 선 */
+     (공용 재료 오토·고든·그리프·하르트 ★3 · SR/SSR 재료 레온·몰록·벨라·카시안 ★2) — S3~S4 파밍으로 도달 가능한 목표감 선
+   · 2026-12-24 핵심 6종 패치(C1): S4 골드 커브 재조정에 맞춰 사천왕 조합 골드를 30,000~50,000G 로 상향
+     (프레이야·세라피나 9,000→30,000G · 아리아·이그니스 15,000→50,000G). 초반 골드 폭주로 Day 3~4에 사천왕 4명·아스텔까지
+     도달하던 흐름을 늦춰 성장 곡선에 목표감을 남긴다. */
 const COMBO_STAR_RULE = '재료 최소 성급 — 공용 재료(오토·고든·그리프·하르트) ★3 · SR/SSR 재료(레온·몰록·벨라·카시안) ★2';
 const COMBO_RECIPES = [
-  { result:'baldur',    mats:[{ id:'otto',   star:3 }, { id:'leon',    star:2 }], gold:9000  },
-  { result:'aria',      mats:[{ id:'griff',  star:3 }, { id:'bella',   star:2 }], gold:15000 },
-  { result:'ignis',     mats:[{ id:'hart',   star:3 }, { id:'cassian', star:2 }], gold:15000 },
-  { result:'seraphina', mats:[{ id:'gordon', star:3 }, { id:'moloch',  star:2 }], gold:9000  },
+  { result:'baldur',    mats:[{ id:'otto',   star:3 }, { id:'leon',    star:2 }], gold:30000 },
+  { result:'aria',      mats:[{ id:'griff',  star:3 }, { id:'bella',   star:2 }], gold:50000 },
+  { result:'ignis',     mats:[{ id:'hart',   star:3 }, { id:'cassian', star:2 }], gold:50000 },
+  { result:'seraphina', mats:[{ id:'gordon', star:3 }, { id:'moloch',  star:2 }], gold:30000 },
 ];
 const MERC_SYNTH = {
   N:  { next:'R',   gold:500  },
@@ -1813,7 +1820,7 @@ const MERC = {
   robin:   { name:'사냥꾼 궁수 로빈',   short:'로빈',   grade:'N',   role:'딜러', weight:27.5, sprite:'robin',    basic:'단궁 사격',
     lore:'숲길을 가르는 사냥꾼. 짐승의 발자국을 읽는 눈썰미로, 사냥감의 숨통이 트이는 자리를 정확히 노린다.',
     quote:'바람을 등지고 쏴. 놈들이 내 화살을 보기 전에 끝나니까.', obtain:'주점 모집',
-    trait:'후열 속공·치명형 — 단궁 사격 95%에 치명 +10%, 속사 125%에 치명 +20%. 사냥감 표식은 80% 피해와 함께 출혈을 확정으로 2턴 건다.' },
+    trait:'후열 속공·치명형 — 단궁 사격 95%에 치명 +10%, 속사 125%에 치명 +20%. 사냥감 표식은 100% 피해와 함께 출혈을 확정으로 2턴 건다.' },
   griff:   { name:'무법자 총잡이 그리프', short:'그리프', grade:'R',   role:'딜러', weight:28.2, sprite:'griff',    basic:'화약총 사격',
     lore:'국경에서 쫓겨난 말썽꾸러기. 고장 난 화약총을 보물처럼 품고 다니며, 위험할 때일수록 더 씩 웃는다.',
     quote:'방아쇠만 당기면 돼. 빗나가면? 뭐, 소리라도 크잖아.', obtain:'주점 모집 (R)',
@@ -1825,7 +1832,7 @@ const MERC = {
   edric:   { name:'장궁 명사수 에드릭',  short:'에드릭', grade:'R',   role:'딜러', weight:36.0, sprite:'edric',    basic:'장궁 사격',
     lore:'성채의 탑에서 내려온 명사수. 숨을 세 번 내쉬는 동안 표적을 놓지 않으며, 한 번 쏜 화살은 반드시 갑옷의 틈을 찾아간다.',
     quote:'세 번 숨 쉬고 쏜다. 그 사이에 움직이지 않으면, 넌 이미 내 표적이야.', obtain:'주점 모집 (R)',
-    trait:'후열 고계수 저격·방어 관통 — 장궁 사격 105%에 방어 30% 무시, 철갑 관통 저격은 방어 65% 무시로 185% 피해. 조준 집중으로 2턴간 자신의 공격 +25%.' },
+    trait:'후열 고계수 저격·방어 관통 — 장궁 사격 105%에 방어 30% 무시, 철갑 관통 저격은 방어 65% 무시로 185% 피해. 조준 집중으로 2턴간 자신의 공격 +15%.' },
   moloch:  { name:'역병의사 몰록',      short:'몰록',   grade:'SR',  role:'힐러', weight:23.2, sprite:'moloch',   basic:'기도',
     lore:'역병이 휩쓴 수도원에서 홀로 살아남은 의사. 약과 독의 경계를 알기에 누구보다 생명을 아낀다.',
     quote:'열이 내렸군. 살아남는 것도… 실력이야.', obtain:'주점 모집 (SR)',
@@ -1869,7 +1876,7 @@ const MERC = {
   astell:    { name:'천상의 주신 아스텔', short:'아스텔',  grade:'LEGENDARY', role:'탱커', weight:52.0, sprite:'astell',    basic:'궁니르 천벌',
     lore:'네 명의 수호자가 하나의 깃발 아래 모일 때, 비로소 모습을 드러내는 별의 주인. 그의 귀환은 끝이 아니라, 더 큰 하늘을 마주하는 시작이다.',
     quote:'작은 횃불들이 끝내 나를 다시 불러냈군. 이제 앞으로 나아가자.', obtain:'사천왕 4인 합체',
-    trait:'패시브: 공격 적중 시 10% 확률로 적 현재 체력 50% 반감 · 1% 확률로 즉사. 궁니르 천벌·만물의 광배·발할라의 심판 3장 모두 전체공격이며 기본 체력 ×3·공격력 ×2.' },
+    trait:'패시브: 공격 적중 시 10% 확률로 적 현재 체력 30% 반감 · 0.3% 확률로 즉사. 궁니르 천벌·만물의 광배·발할라의 심판 3장 모두 전체공격이며 기본 체력 ×3·공격력 ×2.' },
 };
 const MERC_IDS = Object.keys(MERC);
 // LEGENDARY(아스텔)는 모집 미출현 — 사천왕 4명 조합 전용
@@ -1927,7 +1934,7 @@ const CARDS = {
   robin: [
     { id:'shortbow', name:'단궁 사격',   icon:'🏹', target:'enemy', mult:0.95, fx:'slash', cd:0, desc:'단일 95%\n치명 +10%', critBonus:0.10 },
     { id:'rapid',    name:'속사',        icon:'⚡', target:'enemy', mult:1.25, fx:'slash', cd:2, desc:'단일 125%\n치명 +20%', critBonus:0.20 },
-    { id:'mark',     name:'사냥감 표식', icon:'🎯', target:'enemy', mult:0.8, fx:'bleed', cd:3, desc:'단일 80%\n출혈 확정 2턴',
+    { id:'mark',     name:'사냥감 표식', icon:'🎯', target:'enemy', mult:1.0, fx:'bleed', cd:3, desc:'단일 100%\n출혈 확정 2턴',
       stat:{ bleed:{ chance:1.0, turns:2, ratio:0.07 } } },
   ],
   griff: [
@@ -1943,7 +1950,7 @@ const CARDS = {
   edric: [
     { id:'longbow', name:'장궁 사격',     icon:'🏹', target:'enemy', mult:1.05, fx:'slash', cd:0, desc:'단일 105%\n방어 30% 무시', pierce:0.30 },
     { id:'snipe',   name:'철갑 관통 저격', icon:'🎯', target:'enemy', mult:1.85, fx:'slash', cd:3, desc:'단일 185%\n방어 65% 무시', pierce:0.65 },
-    { id:'focus',   name:'조준 집중',     icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +25%\n2턴', buffAtk:{ val:0.25, turns:2 } },
+    { id:'focus',   name:'조준 집중',     icon:'⚙️', target:'self', fx:'holy', cd:3, desc:'자신 공격 +15%\n2턴', buffAtk:{ val:0.15, turns:2 } },
   ],
   moloch: [
     { id:'pray',   name:'기도',       icon:'🙏', target:'ally', mult:1.2, fx:'heal', cd:0, desc:'아군 1명 회복(120%)\n중독·저주·스턴·혼란 정화',
@@ -2023,13 +2030,13 @@ const CARDS = {
     { id:'judgmentLight', name:'심판의 빛',    icon:'🌟', target:'enemies', mult:1.05, fx:'holy', cd:3, desc:'적 전체 105%\n아군 전체 회복 50%',
       heal:{ ratio:0.5, count:4 } },
   ],
-  /* ── LEGENDARY 천상의 주신 아스텔 (사천왕 조합 전용 — 기본 전체공격 + 10% HP 반감 + 1% 즉사 패시브) ── */
+  /* ── LEGENDARY 천상의 주신 아스텔 (사천왕 조합 전용 — 기본 전체공격 + 10% HP 30% 반감 + 0.3% 즉사 패시브) ── */
   astell: [
-    { id:'gungnir',   name:'궁니르 천벌',   icon:'🔱', target:'enemies', mult:1.6, fx:'holy', cd:0, desc:'전체 160% · 출혈 2턴\n패시브: 10% 반감 · 1% 즉사',
+    { id:'gungnir',   name:'궁니르 천벌',   icon:'🔱', target:'enemies', mult:1.6, fx:'holy', cd:0, desc:'전체 160% · 출혈 2턴\n패시브: 10% 반감(30%) · 0.3% 즉사',
       stat:{ bleed:{ chance:1.0, turns:2, ratio:0.09 } } },
-    { id:'allflame',  name:'만물의 광배',   icon:'🌌', target:'enemies', mult:1.4, fx:'holy', cd:3, desc:'전체 140% · 아군 공방↑\n패시브: 10% 반감 · 1% 즉사',
+    { id:'allflame',  name:'만물의 광배',   icon:'🌌', target:'enemies', mult:1.4, fx:'holy', cd:3, desc:'전체 140% · 아군 공방↑\n패시브: 10% 반감(30%) · 0.3% 즉사',
       allProt:{ prot:0.30, turns:2 }, allAtk:{ val:0.25, turns:2 } },
-    { id:'valhalla',  name:'발할라의 심판', icon:'⚡', target:'enemies', mult:2.6, fx:'holy', cd:4, desc:'전체 260% · 치명 +25%\n패시브: 10% 반감 · 1% 즉사',
+    { id:'valhalla',  name:'발할라의 심판', icon:'⚡', target:'enemies', mult:2.6, fx:'holy', cd:4, desc:'전체 260% · 치명 +25%\n패시브: 10% 반감(30%) · 0.3% 즉사',
       critBonus:0.25 },
   ],
 };
@@ -2564,13 +2571,15 @@ const STAGE_NAMES = [
   ['붉은 성문','박쥐의 성벽','재와 갑옷의 길','붉은 융단 회랑','사신왕의 옥좌'],
   ['마탑의 입구','비전 서고 회랑','룬의 열주로','망령의 예배당','대마법사 리치의 성소'],
 ];
-/* 스테이지 클리어 골드 보상 — S1 대폭 상향(1-1 500G … 1-5 2,200G), S2 소폭 상향(10연 2,700G·장비 강화 순환),
-   S3·S4는 기존 그대로 */
+/* 스테이지 클리어 골드 보상 — S1 대폭 상향(1-1 500G … 1-5 2,200G), S2 소폭 상향(10연 2,700G·장비 강화 순환), S3 유지.
+   2026-12-24 핵심 6종 패치(C1): S4 일반 스테이지를 완만한 우상향 곡선으로 재조정
+   (4-1 9,000→3,000 / 4-2 11,000→3,300 / 4-3 13,500→3,600 / 4-4 17,000→4,000 / 4-5 26,000→6,000G)
+   — S3 3-5 2,400G 에서 자연스럽게 이어지고, 4-1 진입 직후 골드 폭증(3.75배 점프)과 무제한 반복 인플레이션을 줄인다. */
 const ZONE_GOLD = [
   [500, 800, 1100, 1500, 2200],
   [900, 1050, 1250, 1500, 1900],
   [1100, 1280, 1480, 1750, 2400],
-  [9000, 11000, 13500, 17000, 26000],
+  [3000, 3300, 3600, 4000, 6000],
 ];
 
 /* 적 — fx: 피격 연출, stat: 기본 공격 상태이상, skill: 예고(Intent) 후 발동하는 고유 스킬
@@ -2626,7 +2635,7 @@ const ENEMY = {
                     stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } },
                     /* 💫 S3 고유 상태이상 「스턴」 — 전열 1명 1턴 행동 불가 (예고 배지 💫 스턴으로 미리 경고 · 정화로 즉시 해제 가능) */
                     skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'💫', label:'스턴' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
-                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, frontStun:{ chance:1.0, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
+                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, frontStun:{ chance:0.75, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
   /* ── S4 망자의 마탑 — 대마법사 리치와 수하들 ── */
   death_knight:   { name:'데스 나이트', tag:'데스 나이트', sprite:'death_knight', hp:780, atk:108, def:56, spd:10, h:92, fx:'frost',
                     stat:{ bleed:{ chance:0.45, turns:2, ratio:0.05 } },
@@ -5904,7 +5913,8 @@ function renderInfo(){
     <div class="info-head"><b>${zone.code} ${st.label} ${st.name}</b><span class="tag">${zone.days}일 일정</span></div>
     <div class="info-line">조우 <b>${encs.length}회</b> · 적 <b>${enemyName}</b> · 보상 <b>${fmt(ZONE_GOLD[st.zone][st.idx-1])}G</b></div>
     <div class="info-line">적 구성 <b>${encDesc}</b> · 권장 전투력 <span class="info-pw${mine < rec ? ' low' : ''}">${fmt(rec)}</span> / 내 <span class="info-pw">${fmt(mine)}</span></div>
-    <div class="info-line">편성 <b>${comp}</b></div>
+    <div class="info-line">편성 <b>${comp}</b></div>${st.key === '3-5' ? `
+    <div class="info-line st-hint" style="color:#FFE08A">💫 사신왕 모르반은 「성채의 흑철 파동」으로 전열 1명을 스턴(75%)시킵니다 — <b>정화 스킬 권장</b>: 몰록 「기도」·토마스 「소박한 기도」·세라피나 「천사의 축복」</div>` : ''}
     <div class="info-line">${codexSummaryLine()}</div>`;
 }
 
@@ -6326,20 +6336,20 @@ async function applyCardHit(actor, tgt, card, prof, mm, token){
   addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}`, 'dmg');
   await dealDamage(actor, tgt, r.dmg, { crit: r.crit });
   if(token !== battleToken) return false;
-  // 아스텔 고유 신격 패시브: 1% 즉사 / 10% 현재 HP 50% 반감
+  // 아스텔 고유 신격 패시브: 0.3% 즉사 / 10% 현재 HP 30% 반감 (2026-12-24 H3 — 저레벨 아스텔 원맨쇼 완화: 즉사 1%→0.3% · 반감 50%→30%)
   if(actor.id === 'astell' && tgt.alive){
     const passiveRoll = Math.random();
-    if(passiveRoll < 0.01){
+    if(passiveRoll < 0.003){
       const execDmg = Math.max(1, tgt.hp);
       spawnFloat(tgt, '💀 즉사!', '#FFD700', true);
       addLog(`　✨ [신벌 즉사] ${tgt.name} 즉사! (-${execDmg})`, 'good');
       await dealDamage(actor, tgt, execDmg, { crit: true });
       if(token !== battleToken) return false;
-    } else if(passiveRoll < 0.11){
-      const halfDmg = Math.max(1, Math.floor(tgt.hp * 0.5));
-      spawnFloat(tgt, '⚡ 반감 -50%', '#FFE46A', true);
-      addLog(`　⚡ [신격 반감] ${tgt.name} 체력 50% 감소 (-${halfDmg})`, 'skill');
-      await dealDamage(actor, tgt, halfDmg, { crit: true });
+    } else if(passiveRoll < 0.103){
+      const cutDmg = Math.max(1, Math.floor(tgt.hp * 0.3));
+      spawnFloat(tgt, '⚡ 반감 -30%', '#FFE46A', true);
+      addLog(`　⚡ [신격 반감] ${tgt.name} 체력 30% 감소 (-${cutDmg})`, 'skill');
+      await dealDamage(actor, tgt, cutDmg, { crit: true });
       if(token !== battleToken) return false;
     }
   }
@@ -6942,6 +6952,17 @@ function aiChoose(actor){
   // ⑤ 탱커: 체력 50% 이상 & 도발 없으면 보호
   const guard = ready.find(c => (c.guard || c.allProt) && hpRatio > 0.5 && !(actor.st.taunt && actor.st.taunt.turns > 0));
   if(guard) return { card: guard, target: null };
+  // ⑤-2 (2026-12-24 H4) 미적용 공격 버프·재장전 카드 우선 사용 — 핀 「재장전」·하르트 「쇠뇌 재장전」·에드릭 「조준 집중」
+  //      기존에는 ⑥ 공격 카드에서 항상 기본기가 반환돼 이 버프 카드들이 자동전투에서 절대 쓰이지 않았다.
+  const atkBuff = ready.find(c => c.buffAtk && !(actor.buff && actor.buff.atk && actor.buff.atk.turns > 0));
+  if(atkBuff) return { card: atkBuff, target: null };
+  // ⑤-3 도발이 비어 있으면 자체 도발 공격 카드로 도발 유지 — 오토 「방패 강타」
+  const tauntAtk = ready.find(c => c.selfTaunt && !(actor.st.taunt && actor.st.taunt.turns > 0));
+  if(tauntAtk && enemies.length) return { card: tauntAtk, target: autoTargetEnemy() };
+  // ⑤-4 표식(확정 상태이상) 카드 — 아직 그 상태이상이 없는 적이 있으면 기본기급(≤1.0) 위력이어도 우선 사용 — 로빈 「사냥감 표식」
+  const markCard = ready.find(c => c.mult && c.mult <= 1.0 && c.target === 'enemy' && c.stat
+    && Object.keys(c.stat).some(k => c.stat[k].chance >= 1 && enemies.some(e => !(e.st && e.st[k] && e.st[k].turns > 0))));
+  if(markCard && enemies.length) return { card: markCard, target: autoTargetEnemy() };
   // ⑥ 공격: 가장 강한 스킬
   const atkCards = ready.filter(c => c.mult && (c.target === 'enemy' || c.target === 'enemies'));
   if(atkCards.length){
@@ -7669,7 +7690,7 @@ function renderTavern(){
     <div class="pity-row"><span>다음 SSR까지 <small style="font-size:9px;color:var(--sub);font-weight:400">(천장 카운트 ${state.pity}/80)</small></span><b>${pityLeft}회</b></div>
     <div class="pity-bar"><i style="width:${clamp(state.pity / GACHA_PITY_MAX * 100, 0, 100)}%"></i></div>
     <div class="pity-rate" id="pity-rate">SSR 확률 ${ssrLine}</div>
-    <div class="pity-sub">SSR ${pct1(ssrBase).toFixed(1)}%(기본) · SR ${pct1(GACHA_RATE.SR).toFixed(1)}% · R ${pct1(GACHA_RATE.R).toFixed(1)}% · N ${pct1(GACHA_RATE.N).toFixed(1)}% — MASTER(사천왕) 모집 미출현 · 용병 조합 전용<br>10연차마다 SR 이상 1명 확정 · SSR은 뽑을수록 1회당 +0.1%p(최대 +5.0%p) 누적 상승, 70회차부터 급상승, 80회 이내 확정</div>
+    <div class="pity-sub">SSR ${pct1(ssrBase).toFixed(1)}%(기본) · SR ${pct1(GACHA_RATE.SR).toFixed(1)}% · R ${pct1(GACHA_RATE.R).toFixed(1)}% · N ${pct1(GACHA_RATE.N).toFixed(1)}% — MASTER(사천왕) 모집 미출현 · 용병 조합 전용<br>10연차마다 SR 이상 1명 확정 · SSR은 뽑을수록 1회당 +0.1%p(최대 +5.0%p) 누적 상승, 70회차부터 급상승, 80회 이내 확정<br><b>실효 확률(소프트 천장·10연 마지막 자리 보정 포함): 단차 SSR 약 3.15% · 10연 SSR 약 3.56% · 10연 SR 약 7.6%</b></div>
   </div>
   <div class="pull-btns">
     <button class="btn-pull" data-act="pull1" ${can1 ? '' : 'disabled'}><b>단차 모집</b><span>300G</span></button>
@@ -7687,7 +7708,7 @@ function renderTavern(){
       <tr><th>등급</th><th>확률</th><th>용병</th><th>중복</th></tr>
       <tr><td style="color:#FFD700;font-weight:700">LEGENDARY</td><td>—</td><td>천상의 주신 아스텔</td><td>모집 미출현 · 사천왕 4인 조합 전용 (중복 시 5,000G·메달 50)</td></tr>
       <tr><td style="color:#FF6B4A;font-weight:700">MASTER</td><td>—</td><td>프레이야, 아리아, 이그니스, 세라피나</td><td>모집 미출현 · ⚗️ 용병 조합 전용 (별 +1, 최대 5성 / 최대 시 메달 100)</td></tr>
-      <tr><td>SSR</td><td>${pct1(ssrBase).toFixed(1)}% + 누적</td><td>카시안, 벨라</td><td>별 +1 (최대 5성) / 최대 시 메달 40</td></tr>
+      <tr><td>SSR</td><td>${pct1(ssrBase).toFixed(1)}% + 누적<br><span style="font-size:9px;color:var(--sub)">실효 약 3.15%(단차) · 3.56%(10연)</span></td><td>카시안, 벨라</td><td>별 +1 (최대 5성) / 최대 시 메달 40</td></tr>
       <tr><td>SR</td><td>${pct1(GACHA_RATE.SR).toFixed(1)}%</td><td>몰록, 레온, 가레스, 셀레네</td><td>별 +1 (최대 5성) / 최대 시 메달 15</td></tr>
       <tr><td>R</td><td>${pct1(GACHA_RATE.R).toFixed(1)}%</td><td>그리프, 하르트, 에드릭</td><td>별 +1 (최대 4성) / 최대 시 메달 5</td></tr>
       <tr><td>N</td><td>${pct1(GACHA_RATE.N).toFixed(1)}%</td><td>오토, 고든, 루카, 핀, 토마스, 브루노, 로빈</td><td>별 +1 (최대 3성) / 최대 시 메달 2</td></tr>
@@ -7696,6 +7717,7 @@ function renderTavern(){
       · 같은 등급 풀에서 균등 확률로 등장합니다.<br>
       · <b>사천왕(MASTER)은 주점 모집에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다.<br>
       · 10연 모집의 마지막 자리는 앞 9회에 SR 이상이 없었다면 SR 이상으로 확정됩니다(SSR 15% 이상 / SR 나머지).<br>
+      · <b>종합 실효 확률</b>(소프트 천장 누적·10연 마지막 자리 보정을 포함한 실제 확률 · 20만 회 실측): <b>단차 SSR 약 3.15%</b> · <b>10연 SSR 약 3.56%</b> / 10연 SR 약 7.6%. 공시 기본 확률(SSR 1.0% · SR 3.0% · R 26.0% · N 70.0%)에 아래 보정이 더해진 값입니다.<br>
       · SSR 소프트 천장: 기본 ${pct1(ssrBase).toFixed(1)}%, SSR 미획득 1회당 +0.1%p 누적(최대 +5.0%p) → 70회차 10%부터 매 회차 +10%p, 80회차 이내 100% 확정. SSR을 획득하면 누적 보너스는 0%로 초기화되며, 카운터는 이월됩니다.<br>
       · LEGENDARY(천상의 주신 아스텔)는 주점 모집에 등장하지 않으며, 주점 상단 [👑 사천왕 조합]에서 사천왕 4명을 모두 보유하면 소환됩니다.<br>
       · 별 1개당 스탯 +8%, 같은 용병 중복 시 별이 오릅니다.<br>
@@ -8110,7 +8132,7 @@ function renderGuideBattle(){
       <li><b>🔥 횃불(빛)</b> — 전투 시작 시 <b>100</b>에서 시작해 <b>라운드마다 -2</b>씩 줄어듭니다(최소 0). <b>횃불이 70을 넘는 동안</b>(71 이상) 아군 전체 <b>치명타 +5%</b>. 상단 ↕ 게이지와 숫자로 확인하세요.</li>
       <li><b>🚩 사기</b> — <b>출발 사기 = 50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12). <b>식량</b>(건빵 0 · 말린 고기 +8 · 꿀술 +15)과 <b>주점</b> Lv.로 올리며, 사기에 따라 상단 HUD <b>전투력 배율</b>(×0.80~1.20)이 보정됩니다.</li>
       <li>사기가 높을수록 아군 <b>출혈·화상 지속 피해</b>가 커집니다(피해 배율 0.85 + 사기/200). 패배하면 연승 보너스 초기화.</li>
-      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 4종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 예고 배지 💫 스턴) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명). 힐러의 정화 스킬(기도 · 독한 처방 · 천사의 축복 등)로 해제하세요.</li>
+      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 4종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 75% 확률 · 예고 배지 💫 스턴) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명). <b>3-5 모르반은 정화 스킬 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
     </ul>
   </div>
   <div class='gd-card'><h4>⚡ 자동 공격 · 🔁 스테이지 반복 · 배속</h4>
@@ -8140,20 +8162,20 @@ function renderGuideUnion(){
   return `<div class='gd-hero'><span class='gd-ico'>👑</span><div><b>등급: N → R → SR → SSR → MASTER → LEGENDARY</b><span>같은 용병을 중복 획득하면 성급(★)이 오르고, 최대 성급 이후에는 명예 메달로 바뀝니다.</span></div></div>
   <div class='gd-card'><h4>🎖️ 등급표 (능력치 배율 · 최대 Lv · 최대 ★)</h4>${gradeRows}</div>
   <div class='gd-card'><h4>🎲 주점 모집 확률</h4>${rateRows}
-    <div class='gd-note'>🍺 주점 모집에는 <b>N · R · SR · SSR</b>만 등장합니다. <b>사천왕(MASTER)은 주점 모집에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다. 10연 모집은 <b>SR 이상 1명 확정</b>. <b>SSR은 뽑을수록 누적 보너스(+0.1%p/회, 최대 +5.0%p)가 붙고 70회차부터 급상승, 80회 이내 확정</b>되며, SSR을 획득하면 누적 보너스는 0%로 초기화됩니다.</div>
+    <div class='gd-note'>🍺 주점 모집에는 <b>N · R · SR · SSR</b>만 등장합니다. <b>사천왕(MASTER)은 주점 모집에서 나오지 않으며, 오직 ⚗️ 용병 조합으로만 소환 가능</b>합니다. 10연 모집은 <b>SR 이상 1명 확정</b>. <b>SSR은 뽑을수록 누적 보너스(+0.1%p/회, 최대 +5.0%p)가 붙고 70회차부터 급상승, 80회 이내 확정</b>되며, SSR을 획득하면 누적 보너스는 0%로 초기화됩니다.<br><b>10연 마지막 자리 보정</b>: 앞 9회에 SR 이상이 없으면 마지막 자리는 SR 이상 확정(그 자리 SSR 15% 이상). 이를 포함한 <b>종합 실효 확률</b>은 <b>단차 SSR 약 3.15% · 10연 SSR 약 3.56%</b>(10연 SR 약 7.6%)입니다.</div>
   </div>
   <div class='gd-card acc'><h4>👑 사천왕 4인 (MASTER)</h4>${kingRows}
     <div class='gd-note'>4명을 모두 보유하면 주점 맨 위 <b>[👑 사천왕 조합]</b>에서 <b>[✨ 레전더리 [아스텔] 조합 소환]</b>이 열립니다. 조합 시 사천왕 4명을 각 1명씩 소모(중복 보유분은 ★ 1개 차감). 첫 소환 이후에는 <b>${fmt(UNION_COST.gold)}G · 명예 메달 ${UNION_COST.medal}</b>을 내고 아스텔을 중복 돌파합니다.</div>
   </div>
   <div class='gd-card acc'><h4>✨ LEGENDARY 천상의 주신 아스텔</h4>
     <p><b>${ast.name}</b> · ${ast.role} · ${ast.weight.toFixed(1)}kg. 같은 등급 대비 <b>기본 체력 ×3 · 공격력 ×2</b>. 전술 카드 3장이 모두 <b>전체공격</b>입니다.</p>
-    <div class='gd-note' style='margin:6px 0 7px'><b>고유 패시브(공격 적중 시)</b> — 1% 확률로 적 <b>즉사</b> · 10% 확률로 적 <b>현재 체력의 50%를 깎습니다(반감)</b>.</div>
+    <div class='gd-note' style='margin:6px 0 7px'><b>고유 패시브(공격 적중 시)</b> — 0.3% 확률로 적 <b>즉사</b> · 10% 확률로 적 <b>현재 체력의 30%를 깎습니다(반감)</b>.</div>
     ${astCards}
   </div>
   <div class='gd-card acc'><h4>⚗️ 용병 조합 — 사천왕 확정 제작 · 등급 합성</h4>
     <p>주점의 <b>[⚗️ 용병 조합]</b> 탭에서 추첨 운 없이 사천왕을 확정 제작할 수 있습니다. 재료 용병은 <b>최소 성급(★)</b> 이상을 보유해야 하며, 조합 시 골드가 차감되고 재료는 각 1명(중복 보유분은 ★ 1개) 소모됩니다.</p>
     ${COMBO_RECIPES.map(rc => `<div class='gd-row'><span>${rc.mats.map(mm => `${MERC[mm.id].short} <b>★${mm.star || 1}</b>`).join(' + ')} <span style='color:var(--sub)'>→</span> <b>${MERC[rc.result].short}</b></span><b>${fmt(rc.gold)}G</b></div>`).join('')}
-    <div class='gd-note'><b>조합 난이도 상향(2026-12-22)</b> — ${COMBO_STAR_RULE} · 골드 ×3 (프레이야·세라피나 9,000G / 아리아·이그니스 15,000G). 황금 보물 창고 골드 유입을 감안해 S3~S4 파밍으로 도달 가능한 목표감 선으로 조정했습니다.</div>
+    <div class='gd-note'><b>조합 골드 (2026-12-24 조정)</b> — ${COMBO_STAR_RULE} · 골드 프레이야·세라피나 <b>30,000G</b> / 아리아·이그니스 <b>50,000G</b>. S4 스테이지 골드를 완만하게 조정한 것에 맞춰 사천왕 조합 비용을 상향한 것으로, 사천왕 1명 → 4명 → 아스텔 순서로 골드를 모아 가는 목표감을 줍니다.</div>
     <div class='gd-note'>등급 합성: <b>N+N → R (${fmt(MERC_SYNTH.N.gold)}G)</b> · <b>R+R → SR (${fmt(MERC_SYNTH.R.gold)}G)</b> · <b>SR+SR → SSR (${fmt(MERC_SYNTH.SR.gold)}G)</b> — 미출전·중복 여유분 2명을 소모해 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
   </div>
   <div class='gd-card acc'><h4>📖 도감 영구 보너스</h4>
