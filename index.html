@@ -1514,6 +1514,74 @@ button.cx-cell{font-family:inherit;color:inherit;}
   #modal-body{padding:16px 20px 22px;}
   #modal .cx-grid{grid-template-columns:repeat(7,minmax(0,1fr));}
 }
+/* ───────── 🎯 3인 편성 온보딩 가이드 (1-1 최초 클리어 직후 · 신규 대상 한정) ───────── */
+#panel.battle #onboard3-banner{display:none !important;}
+#onboard3-banner{flex:none;display:flex;align-items:center;gap:7px;margin:0 6px;padding:7px 8px;border-radius:8px;
+  background:linear-gradient(180deg,#3a2c10 0%,#1f1708 100%);border:1.5px solid var(--brass-hi);
+  box-shadow:0 0 0 1px rgba(255,215,0,.25), 0 0 12px rgba(255,215,0,.35);animation:ob3Glow 1.5s ease-in-out infinite;}
+@keyframes ob3Glow{0%,100%{box-shadow:0 0 0 1px rgba(255,215,0,.22),0 0 8px rgba(255,215,0,.25);}50%{box-shadow:0 0 0 2px rgba(255,215,0,.55),0 0 16px rgba(255,215,0,.55);}}
+#onboard3-banner .ob3-ico{font-size:19px;flex:none;line-height:1;filter:drop-shadow(0 1px 1px #000);}
+#onboard3-banner .ob3-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.28;}
+#onboard3-banner .ob3-txt b{font-size:10.5px;color:#FFE9A8;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#onboard3-banner .ob3-txt span{font-size:9px;color:#d8c8a8;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ob3-btn{flex:none;min-height:36px;padding:0 10px;border-radius:6px;font-size:10.5px;font-weight:700;
+  background:linear-gradient(180deg,#f0cf7a,#C9973A 60%,#9a6f22);color:#241a12;border:1.5px solid #6b4a17;white-space:nowrap;}
+.ob3-btn:active{transform:translateY(1px);}
+#onboard3-banner .ob3-x{flex:none;width:26px;height:30px;border-radius:6px;border:1px solid var(--border);background:#1a1310;color:var(--sub);font-size:11px;}
+.menu-btn.ob3-target{position:relative;border-color:#FFD700;color:#FFE9A8;animation:ob3Pulse 1.1s ease-in-out infinite;}
+.menu-btn.ob3-target::before{content:'👇';position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:14px;line-height:1;
+  animation:ob3Bounce .7s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 1px 1px #000);}
+@keyframes ob3Pulse{0%,100%{box-shadow:0 0 0 1px rgba(255,215,0,.55),0 0 6px rgba(255,215,0,.35);}50%{box-shadow:0 0 0 3px rgba(255,215,0,.9),0 0 16px rgba(255,215,0,.75);}}
+@keyframes ob3Bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(4px);}}
+.btn-pull.ob3-pulse{border-color:#FFD700 !important;box-shadow:0 0 0 2px rgba(255,215,0,.55),0 0 18px rgba(255,215,0,.65) !important;animation:ob3Glow 1.1s ease-in-out infinite;}
+.ob3-tavtip{margin:2px 0 7px;padding:8px 9px;border-radius:8px;font-size:10.5px;line-height:1.5;color:#FFE9A8;
+  background:linear-gradient(180deg,#3a2c10,#1f1708);border:1.5px solid var(--brass-hi);}
+.ob3-tavtip b{color:#FFD700;}
+.ob3-deploy{margin-top:8px;padding:8px 9px;border-radius:8px;background:linear-gradient(180deg,#2c2310,#171006);border:1.5px solid var(--brass-hi);display:flex;flex-direction:column;gap:7px;}
+.ob3-dtxt{font-size:10.5px;line-height:1.5;color:#FFE9A8;}
+.ob3-dtxt b{color:#FFD700;}
+.ob3-cta{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;border-radius:8px;padding:6px 10px;
+  font-size:12px;font-weight:700;color:#241a12;background:linear-gradient(180deg,#f7dc8e,#C9973A 58%,#9a6f22);border:1.5px solid #6b4a17;
+  box-shadow:0 2px 0 #3d2a0c, 0 0 12px rgba(201,151,58,.4);}
+.ob3-cta:active{transform:translateY(1px);}
+.ob3-cr-head{font-size:11.5px;font-weight:700;color:#FFE9A8;display:flex;flex-direction:column;gap:2px;text-align:center;}
+.ob3-cr-head small{font-size:9.5px;font-weight:400;color:#d8c8a8;}
+.ob3-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0 7px;}
+.ob3-steps span{font-size:9px;padding:2px 6px;border-radius:10px;border:1px solid #6b5230;background:#150e0b;color:#cfc2aa;}
+.ob3-steps span.on{border-color:#FFD700;color:#FFE9A8;background:#3a2c10;font-weight:700;}
+.cr-tip.ob3{background:linear-gradient(180deg,#3a2c10,#1f1708);border-color:var(--brass-hi);}
+.cr-btn.next.guide-dim{opacity:.62; filter:saturate(.65);}   /* 🎯 온보딩 중에는 가이드 CTA를 먼저 누르도록 다음 스테이지 버튼을 덜 튀게 (누르는 건 그대로 가능) */
+
+/* ───────── 📤 원클릭 공유 카드 (4-5 클리어 · 10연차 · 덱 공유 코드) ───────── */
+#share-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(6,5,5,.8);}
+.sh-card{width:min(520px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;border-radius:12px;
+  background:linear-gradient(180deg,#1c1512,#120d0b);border:1.5px solid #6b5230;box-shadow:0 10px 40px rgba(0,0,0,.75);overflow:hidden;}
+.sh-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border);}
+.sh-head b{font-size:13.5px;color:var(--brass-hi);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#sh-close{flex:none;width:34px;height:34px;border-radius:7px;border:1px solid var(--border);font-size:16px;color:var(--text);background:#1b130f;}
+.sh-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 12px 14px;display:flex;flex-direction:column;gap:9px;}
+.sh-preview{border-radius:9px;overflow:hidden;border:1px solid #4a3a2a;background:#0a0708;flex:none;}
+.sh-preview img{display:block;width:100%;height:auto;}
+.sh-actions{display:flex;flex-wrap:wrap;gap:6px;}
+.sh-btn{flex:1 1 120px;min-width:0;min-height:46px;padding:6px 8px;border-radius:8px;border:1.5px solid #6b5230;
+  background:linear-gradient(180deg,#33251d,#1a1310);font-size:11.5px;font-weight:700;color:var(--text);}
+.sh-btn:active{transform:translateY(1px);}
+.sh-btn.gold{background:linear-gradient(180deg,#f0cf7a,#C9973A 55%,#9a6f22);color:#241a12;border-color:#6b4a17;}
+.sh-note{font-size:10px;color:var(--sub);line-height:1.5;}
+.sh-note.ok{color:var(--green-hi);font-weight:700;}
+.sh-codebox{display:flex;flex-direction:column;gap:4px;}
+.sh-codehead{font-size:9.5px;color:#F0C36A;font-weight:700;line-height:1.45;}
+.sh-fallback{width:100%;box-sizing:border-box;min-height:86px;border-radius:7px;background:#0a0706;border:1.5px solid var(--border);color:var(--text);
+  font-family:Galmuri11,Pretendard,monospace;font-size:10px;line-height:1.55;padding:6px 7px;resize:none;}
+.sh-codebig{font-family:Galmuri11,Pretendard,monospace;font-size:10.5px;line-height:1.55;color:#FFE9A8;word-break:break-all;
+  background:#0a0706;border:1.5px solid var(--border);border-radius:8px;padding:8px 9px;-webkit-user-select:all;user-select:all;}
+.sh-deckrow{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--sub);min-width:0;}
+.sh-deckrow code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Galmuri11,Pretendard,monospace;
+  color:#cfc2aa;font-size:9.5px;background:#0a0706;padding:4px 6px;border-radius:5px;border:1px solid var(--border);}
+.sh-inline{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:8px;padding:6px 10px;
+  font-size:11.5px;font-weight:700;color:#FFE9A8;background:linear-gradient(180deg,#3a2c10,#1f1708);border:1.5px solid #8a6a20;}
+.cr-share-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:7px;border-radius:8px;padding:6px 10px;
+  font-size:11.5px;font-weight:700;color:#FFE9A8;background:linear-gradient(180deg,#3a2c10,#1f1708);border:1.5px solid var(--brass-hi);}
 </style>
 </head>
 <body>
@@ -1562,6 +1630,12 @@ button.cx-cell{font-family:inherit;color:inherit;}
       <div class="tb-txt"><b>처음 오셨나요? 30초 게임 가이드</b><span>주점 모집 → 편성 → 원정 출발, 3단계로 알려드려요</span></div>
       <button id="tour-banner-open" class="tb-btn">보기</button>
       <button id="tour-banner-close" class="tb-x" aria-label="튜토리얼 배너 닫기">×</button>
+    </div>
+    <div id="onboard3-banner" class="hidden" role="note" aria-label="3인 편성 가이드">
+      <span class="ob3-ico">🎯</span>
+      <div class="ob3-txt"><b id="ob3-title">3인 편성 가이드</b><span id="ob3-sub"></span></div>
+      <button id="ob3-action" type="button" class="ob3-btn" data-ob3="go-tavern">보기</button>
+      <button id="ob3-skip" type="button" class="ob3-x" aria-label="3인 편성 가이드 닫기">×</button>
     </div>
     <div id="party-row"></div>
     <div id="cards-row" class="hidden"></div>
@@ -1632,6 +1706,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
     <div class="cr-stage" id="cr-stage"></div>
     <div class="xr-rows" id="cr-rows"></div>
     <div id="cr-tip" class="cr-tip hidden"></div>
+    <div id="cr-share"></div>
     <div class="cr-btns">
       <button type="button" class="cr-btn next" id="cr-next" data-clear-act="next">▶ 다음 스테이지</button>
       <button type="button" class="cr-btn" id="cr-retry" data-clear-act="retry">🔁 다시 도전</button>
@@ -1648,6 +1723,13 @@ button.cx-cell{font-family:inherit;color:inherit;}
   </div>
 </div>
 <div id="toast" class="hidden"></div>
+<!-- 📤 원클릭 공유 카드 — 4-5 클리어 인증 · 10연차 결과 · 덱 공유 코드 (미니앱·브라우저 공통) -->
+<div id="share-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+  <div class="sh-card">
+    <div class="sh-head"><b id="sh-title">📤 공유 카드</b><button id="sh-close" type="button" aria-label="공유 창 닫기">×</button></div>
+    <div class="sh-body" id="sh-body"></div>
+  </div>
+</div>
 <!-- 🎵 중세 판타지 BGM 루프 — 마을(대기) / 전투 모드에 맞춰 첫 터치 후 자동 재생·전환 -->
 <audio id="bgm-town" src="assets/bgm_town.mp3" loop preload="none" aria-hidden="true"></audio>
 <audio id="bgm-battle" src="assets/bgm_battle.mp3" loop preload="none" aria-hidden="true"></audio>
@@ -2778,6 +2860,8 @@ function defaultState(){
     vault: { date:'', used:0, diff:'normal' },
     missions: { done:{}, claimed:{} },
     firstClear: {},
+    /* 🎯 3인 편성 온보딩 가이드 — status: none | tavern(주점 모집 유도) | party(3번째 편성 유도) | done */
+    onboard3: { status:'none', freePull:false, pulledId:'', at:0 },
   };
 }
 function sanitize(raw){
@@ -2863,6 +2947,22 @@ function sanitize(raw){
   const fcRaw = (raw.firstClear && typeof raw.firstClear === 'object') ? raw.firstClear : {};
   s.firstClear = {};
   Object.keys(fcRaw).forEach(k => { if(fcRaw[k] === true) s.firstClear[k] = true; });
+  /* 🎯 3인 편성 온보딩 — 새 필드(기존 세이브는 'none') · 이미 3인 이상 보유·출전 또는 1-2 이상 클리어 계정은 대상 제외 */
+  const obRaw = (raw.onboard3 && typeof raw.onboard3 === 'object') ? raw.onboard3 : {};
+  const obStatus = ['none','tavern','party','done'].indexOf(obRaw.status) >= 0 ? obRaw.status : 'none';
+  s.onboard3 = {
+    status: obStatus,
+    freePull: obRaw.freePull === true && obStatus === 'tavern',
+    pulledId: (typeof obRaw.pulledId === 'string' && MERC[obRaw.pulledId]) ? obRaw.pulledId : '',
+    at: Math.max(0, Number(obRaw.at) || 0),
+  };
+  if(s.onboard3.status === 'tavern' || s.onboard3.status === 'party'){
+    if(s.cleared['1-2'] || (s.party || []).length >= 3){
+      s.onboard3.status = 'done'; s.onboard3.freePull = false;
+    } else if(Object.keys(s.owned || {}).length >= 3){
+      s.onboard3.status = 'party'; s.onboard3.freePull = false;
+    }
+  }
   return s;
 }
 let stateLoaded = false;   // 시작 시 기존 저장 데이터를 실제로 불러왔는지
@@ -3252,6 +3352,7 @@ const rt = {
   log: [], choiceResolve: null, selected: null, hint: '',
   modalKind: null, pendingReveal: null, lastPull: null,
   hoverEnemy: null,
+  hitstopLog: [], lastHitstop: 0, share: null,   // 💥 히트스톱 기록(검증용) · 📤 공유 카드 상태
   projectiles: [], motionCounts: {}, motionLog: [], autoNextTimer: null, expeditionRepeat: false,
   rosterTab: 'party', gearFilter: 'all', gearPick: null, gearEquip: null, gearSalvage: null,
   clearEquipPick: null,   // ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] 용병 선택 중인 장비 uid
@@ -3374,8 +3475,8 @@ const SPRITE_SCALE = {
   luka: 1.000, finn: 1.000, thomas: 1.000, bruno: 1.000, robin: 1.000, edric: 1.000, gareth: 1.000, selene: 1.000,
 };
 const SPRITE_SCALE_ATK = {
-  otto_atk: 1.000, gordon_atk: 1.152, griff_atk: 1.000, hart_atk: 1.000, leon_atk: 1.169, moloch_atk: 1.041, cassian_atk: 1.169,
-  bella_atk: 1.000, baldur_atk: 1.086, aria_atk: 1.013, ignis_atk: 1.027, seraphina_atk: 1.134, astell_atk: 1.466,
+  otto_atk: 1.101, gordon_atk: 1.152, griff_atk: 1.000, hart_atk: 1.000, leon_atk: 1.188, moloch_atk: 1.041, cassian_atk: 1.169,
+  bella_atk: 1.000, baldur_atk: 1.206, aria_atk: 1.013, ignis_atk: 1.027, seraphina_atk: 1.134, astell_atk: 1.466,
   luka_atk: 1.000, finn_atk: 1.000, thomas_atk: 1.000, bruno_atk: 1.000, robin_atk: 1.000, edric_atk: 1.000, gareth_atk: 1.000, selene_atk: 1.000,
 };
 function spriteScaleFor(spriteKey){
@@ -3930,6 +4031,14 @@ function attackPose(u, anim, p){
     out.dy = -Math.sin(Math.PI * Math.min(1, p * 1.4)) * 4.5;
     out.tilt = dir * lunge * 0.16;
   }
+  /* 🏓 착지 바운스 — 복귀 구간(72%~100%)에 몸이 살짝 눌렸다 튀어오르는 스쿼시·스트레치 (원거리 사격·시전 포즈는 제외) */
+  if(style !== 'shot' && style !== 'orb' && p > 0.72){
+    const q = (p - 0.72) / 0.28;
+    const bnc = Math.sin(Math.PI * q) * (1 - q * 0.6);
+    out.sy *= 1 - 0.055 * bnc;
+    out.sx *= 1 + 0.04 * bnc;
+    out.dy += 1.8 * Math.sin(Math.PI * Math.min(1, q * 1.12));
+  }
   return out;
 }
 
@@ -3953,7 +4062,8 @@ function drawUnit(u){
       if(p >= 1) u.anim = null;
     } else if(anim.type === 'hit'){
       const q = Math.sin(Math.PI * Math.min(1, p * 1.7));
-      dx = (u.side === 'ally' ? -1 : 1) * q * 7.5;
+      const kb = (anim.kb != null) ? anim.kb : 7.5;   // 💥 피격 넉백 강도 — 일반 5.5 · 스킬 8.5 · 치명타 11 · 필살 14 (dealDamage가 결정)
+      dx = (u.side === 'ally' ? -1 : 1) * q * kb;
       dy = -q * 2;
       tilt = (u.side === 'ally' ? -1 : 1) * q * 0.13;
       flash = (p < 0.65 && state.settings.shake) ? 0.88 : 0;
@@ -5839,6 +5949,7 @@ function updateHud(){
   updateGoButton();
   updateGauges();
   renderBattleSummary();
+  updateOnboard3Ui();
 }
 function updateChip(){
   const chip = $('#vp-chip');
@@ -6196,10 +6307,23 @@ function calcDmg(atk, mult, def, critChance){
   const d = atk * mult * (1 - def / (def + 120)) * rand * (crit ? 1.55 : 1);
   return { dmg: Math.max(1, Math.round(d)), crit };
 }
+let _floatUidSeq = 0;
 function spawnFloat(u, text, color, big){
-  const x = u ? u.x + (u._dx || 0) : VW / 2;
-  const y = u ? u.y - u.h * 0.75 : VH / 2;
-  rt.floats.push({ x, y, text, color, big: !!big, t0: rt.clock, life: big ? 0.95 : 0.8 });
+  const now = rt.clock;
+  if(u && !u._fuid) u._fuid = ++_floatUidSeq;
+  const key = u ? ('u' + u._fuid) : 'global';
+  const baseX = u ? u.x + (u._dx || 0) : VW / 2;
+  const baseY = u ? u.y - u.h * 0.75 : VH / 2;
+  /* 🎯 동시 다발 플로팅 텍스트 — 같은 유닛의 최근 0.45초 내 텍스트 개수 기준으로 좌우 X 오프셋 분산 + 위로 슬롯 스택 */
+  const recentN = rt.floats.reduce((n, f) => n + ((f.unitKey === key && now - f.t0 <= 0.45) ? 1 : 0), 0);
+  const side = recentN === 0 ? 0 : ((recentN % 2 === 1) ? -1 : 1);
+  const ring = Math.ceil(recentN / 2);
+  const xStep = Math.max(22, VW * 0.12);
+  const yStep = Math.max(12, (u ? u.h : 38) * 0.3);
+  const xOff = side * ring * xStep;
+  const slot = Math.min(recentN, 5);
+  const yOff = slot * yStep;
+  rt.floats.push({ x: baseX + xOff, y: baseY - yOff, text, color, big: !!big, t0: now, life: big ? 0.95 : 0.8, unitKey: key, xOff, slot });
 }
 /* ☠🟣💫🌀 2026-12-23 — 보스 4종 상태이상 효과 배수·힐 보정 헬퍼 */
 function curseTakenMult(u){ return (u && u.st && u.st.curse && u.st.curse.turns > 0) ? (1 + CURSE_TAKEN_ADD) : 1; }
@@ -6235,6 +6359,35 @@ function applyStatusList(tgt, stats, srcAtk, mm){
   }
 }
 
+/* 💥 히트스톱 3단계 차등 + 가벼운 수평 넉백 (2026-12-25) — 약타(평타) 0.05s · 스킬 0.09s · 치명타 0.14s · 아스텔 필살 0.18s */
+const HITSTOP = Object.freeze({ basic: 0.05, skill: 0.09, crit: 0.14, passive: 0.16, ultimate: 0.18 });
+const HIT_KNOCK = Object.freeze({ basic: 5.5, skill: 8.5, crit: 11, passive: 12, ultimate: 14 });
+function hitstopTier(opt){
+  opt = opt || {};
+  if(opt.ultimate) return 'ultimate';
+  if(opt.crit) return 'crit';
+  if(opt.passive) return 'passive';
+  if(opt.skill) return 'skill';
+  return 'basic';
+}
+function hitstopFor(opt){
+  opt = opt || {};
+  if(opt.hitstop != null && isFinite(opt.hitstop)) return opt.hitstop;
+  let v = (opt.skill ? HITSTOP.skill : HITSTOP.basic);
+  if(opt.passive) v = Math.max(v, HITSTOP.passive);
+  if(opt.crit) v = Math.max(v, HITSTOP.crit);
+  if(opt.ultimate) v = Math.max(v, HITSTOP.ultimate);
+  return v;
+}
+function knockFor(opt){
+  opt = opt || {};
+  if(opt.kb != null && isFinite(opt.kb)) return opt.kb;
+  if(opt.ultimate) return HIT_KNOCK.ultimate;
+  if(opt.crit) return HIT_KNOCK.crit;
+  if(opt.passive) return HIT_KNOCK.passive;
+  if(opt.skill) return HIT_KNOCK.skill;
+  return HIT_KNOCK.basic;
+}
 /* 피해 적용 */
 async function dealDamage(src, tgt, amount, opt){
   opt = opt || {};
@@ -6248,10 +6401,15 @@ async function dealDamage(src, tgt, amount, opt){
   if(B && B.xmas && tgt.side === 'enemy' && tgt.kind === 'xmas_goblin') dmg = Math.max(1, Math.round(dmg * xmasEnemyTakenMult(tgt)));
   tgt.hp = Math.max(0, tgt.hp - dmg);
   if(B && B.xmas && tgt.side === 'ally') xmasTrackLowHp(B, tgt);   // 아군 최저 HP% 기록 (검증·시뮬레이션용)
-  tgt.anim = { type:'hit', t0: rt.clock, dur: 0.3 };
+  tgt.anim = { type:'hit', t0: rt.clock, dur: 0.3, kb: knockFor(opt) };
   tgt.flashT = 1;
   B.flashT = Math.max(B.flashT || 0, 0.55);
-  rt.hitstop = 0.12;
+  const hs = hitstopFor(opt);
+  rt.hitstop = Math.max(rt.hitstop, hs);
+  rt.lastHitstop = hs;
+  if(!Array.isArray(rt.hitstopLog)) rt.hitstopLog = [];
+  rt.hitstopLog.push({ v: hs, tier: hitstopTier(opt), crit: !!opt.crit, skill: !!opt.skill, ultimate: !!opt.ultimate, passive: !!opt.passive, kb: knockFor(opt) });
+  if(rt.hitstopLog.length > 80) rt.hitstopLog.shift();
   rt.shake = Math.max(rt.shake, opt.crit ? 2.6 : 1.4);
   addParts(opt.crit ? 7 : 4, tgt.x + (tgt._dx || 0), tgt.y - tgt.h * 0.55,
     opt.crit ? '#FFD27A' : '#E8B4A0', opt.crit ? 22 : 16, 0.42, opt.crit ? 2 : 1);
@@ -6495,7 +6653,7 @@ async function applyCardHit(actor, tgt, card, prof, mm, token){
   addHitFx(actor, tgt, card.fx || 'slash', prof);
   addHitParts(tgt, card.fx, prof);
   addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}`, 'dmg');
-  await dealDamage(actor, tgt, r.dmg, { crit: r.crit });
+  await dealDamage(actor, tgt, r.dmg, { crit: r.crit, skill: card.cd > 0, ultimate: actor.id === 'astell' && card.id === 'valhalla' });
   if(token !== battleToken) return false;
   // 아스텔 고유 신격 패시브: 0.3% 즉사 / 10% 현재 HP 30% 반감 (2026-12-24 H3 — 저레벨 아스텔 원맨쇼 완화: 즉사 1%→0.3% · 반감 50%→30%)
   // 2026-12-25 TOP5 P1: 두 피해 모두 trueDmg — 적 보호 태세(prot)에 깎이지 않는 고정 피해
@@ -6505,13 +6663,13 @@ async function applyCardHit(actor, tgt, card, prof, mm, token){
       const execDmg = Math.max(1, tgt.hp);
       spawnFloat(tgt, '💀 즉사!', '#FFD700', true);
       addLog(`　✨ [신벌 즉사] ${tgt.name} 즉사! (-${execDmg})`, 'good');
-      await dealDamage(actor, tgt, execDmg, { crit: true, trueDmg: true });
+      await dealDamage(actor, tgt, execDmg, { crit: true, trueDmg: true, passive: true });
       if(token !== battleToken) return false;
     } else if(passiveRoll < 0.103){
       const cutDmg = Math.max(1, Math.floor(tgt.hp * 0.3));
       spawnFloat(tgt, '⚡ 반감 -30%', '#FFE46A', true);
       addLog(`　⚡ [신격 반감] ${tgt.name} 체력 30% 감소 (-${cutDmg})`, 'skill');
-      await dealDamage(actor, tgt, cutDmg, { crit: true, trueDmg: true });
+      await dealDamage(actor, tgt, cutDmg, { crit: true, trueDmg: true, passive: true });
       if(token !== battleToken) return false;
     }
   }
@@ -6799,7 +6957,7 @@ async function enemyHitOnce(e, tgt, prof, opt, token){
   sfx('hurt');
   if(xmExtra > 0) xmasExtraHitFx(e, tgt, xmParts);
   addLog(`　→ ${tgt.name} -${r.dmg + xmExtra}${r.crit ? ' (치명타)' : ''}`, 'dmg');
-  await dealDamage(e, tgt, r.dmg + xmExtra, { crit: r.crit });
+  await dealDamage(e, tgt, r.dmg + xmExtra, { crit: r.crit, skill: !!(opt.skill && !opt.skill.basic) });
   if(token !== battleToken) return false;
   if(opt.stat && tgt.alive){
     applyStatusList(tgt, opt.stat, effAtk(e), 1);   // ☠ 2026-12-25 TOP5 P1: 적 DoT도 effAtk 기준
@@ -7046,7 +7204,7 @@ async function confusedStrike(actor, token){
     addHitFx(actor, tgt, 'slash', prof);
     addHitParts(tgt, 'slash', prof);
     addLog(`　→ ${tgt.name} -${r.dmg}${r.crit ? ' (치명타)' : ''}${tgt.side === 'ally' ? ' (아군 오폭!)' : ''}`, tgt.side === 'ally' ? 'bad' : 'dmg');
-    await dealDamage(actor, tgt, r.dmg, { crit: r.crit });
+    await dealDamage(actor, tgt, r.dmg, { crit: r.crit, skill: false });
     if(token !== battleToken) return;
     await sleepGame(120);
   }
@@ -7346,6 +7504,7 @@ async function runExpedition(){
   if(token !== battleToken) return;
 
   let victory = true, failKind = 'lose';
+  let totalRounds = 0;   // 📸 4-5 클리어 인증 카드용 — 조우 전체 라운드 합산
   for(let i = 0; i < encs.length; i++){
     rt.battle.encIdx = i + 1;
     rt.battle.enemies = encs[i].map((sp, j) => makeEnemy(sp, j));
@@ -7363,6 +7522,7 @@ async function runExpedition(){
     if(token !== battleToken) return;
     const res = await runEncounter(token);
     if(res.aborted || token !== battleToken) return;
+    totalRounds += (res.rounds || 0);
     if(res.result === 'win'){
       addLog(`[전투 승리] ${res.rounds}라운드 만에 적을 섬멸했다.`, 'good');
       sfx('win');
@@ -7377,10 +7537,10 @@ async function runExpedition(){
     }
   }
   if(token !== battleToken) return;
-  await finishExpedition(victory, st, token, failKind);
+  await finishExpedition(victory, st, token, failKind, totalRounds);
 }
 
-async function finishExpedition(victory, st, token, failKind){
+async function finishExpedition(victory, st, token, failKind, totalRounds){
   const zone = ZONES[st.zone];
   let clearInfo = null;
   if(victory){
@@ -7395,6 +7555,7 @@ async function finishExpedition(victory, st, token, failKind){
       firstBonus = FIRST_CLEAR_BONUS_1_1;
       state.gold += firstBonus;
       sfx('coin');
+      onboard3MaybeStart();   // 🎯 1-1 최초 클리어 직후 — 파티 2명 이하 신규 계정이면 3인 편성 가이드 시작
     }
     const xpGain = 40 * (st.zone + 1) * st.idx;
     for(const id of state.party){
@@ -7441,7 +7602,8 @@ async function finishExpedition(victory, st, token, failKind){
       showResult(`원정 성공!\n+${fmt(gold)}G` + bonusLine + dropLine + nextLine, true);
     }
     clearInfo = { key: st.key, label: st.label, name: st.name, zoneName: zone.name, zoneCode: zone.code,
-      gold, firstBonus, dropDef: dropDef || null, dropUid: dropUid || null, nextKey, hasNext, newBoss, pinnedStage };
+      gold, firstBonus, dropDef: dropDef || null, dropUid: dropUid || null, nextKey, hasNext, newBoss, pinnedStage,
+      rounds: totalRounds || 0, party: state.party.slice(), power: partyPower() };
   } else {
     state.winStreak = 0; state.defeats++;
     sfx('lose');
@@ -7525,6 +7687,121 @@ async function finishExpedition(victory, st, token, failKind){
 
 
 /* ══════════════════════════════════════════════════════════
+   🎯 3인 편성 온보딩 가이드 — 1-1 최초 클리어 직후 · 파티 2명 이하 · 가이드 미완료 신규 계정 한정
+   · 1-1 최초 클리어(firstClear) + 보유·출전 2명 이하 + 1-2 미클리어 계정에서만 시작
+   · 흐름: ① 주점에서 무료 1회 모집(0G · 신규 용병 확정) → ② 3번째 용병 편성 → ③ 완료(1-2 도전)
+   · 기존 세이브(이미 3인 이상 보유/출전 · 1-2 이상 클리어)는 상태 'none' 유지 → 어떤 UI도 뜨지 않음
+   ══════════════════════════════════════════════════════════ */
+function onboard3Active(){ const g = state.onboard3; return !!g && (g.status === 'tavern' || g.status === 'party'); }
+function onboard3Eligible(){
+  const g = state.onboard3;
+  if(!g || g.status !== 'none') return false;
+  if(state.cleared && state.cleared['1-2']) return false;
+  if(Object.keys(state.owned || {}).length >= 3) return false;
+  if((state.party || []).length >= 3) return false;
+  return (state.party || []).length <= 2;
+}
+function onboard3MaybeStart(){
+  if(!onboard3Eligible()) return false;
+  state.onboard3 = { status:'tavern', freePull:true, pulledId:'', at: Date.now() };
+  addLog('[🎯 가이드] 3인 편성 가이드 시작 — 주점에서 무료 1회 모집 → 3번째 용병 편성!', 'sys');
+  updateOnboard3Ui();
+  return true;
+}
+function onboard3Finish(silent){
+  const g = state.onboard3; if(!g || g.status === 'done' || g.status === 'none') return;
+  g.status = 'done'; g.freePull = false;
+  addLog('[🎯 가이드] 3인 편성 완성 — 이제 1-2에 도전하세요!', 'good');
+  if(!silent) toast('🎉 3인 편성 완성! 이제 1-2에 도전하세요.');
+  saveState(); updateOnboard3Ui();
+  if(rt.modalKind === 'tavern' || rt.modalKind === 'roster') refreshModal();
+}
+function onboard3Sync(){
+  const g = state.onboard3; if(!g || g.status === 'done' || g.status === 'none') return;
+  if((state.cleared && state.cleared['1-2']) || (state.party || []).length >= 3){ onboard3Finish(false); return; }
+  if(Object.keys(state.owned || {}).length >= 3){ g.status = 'party'; g.freePull = false; }
+  updateOnboard3Ui();
+}
+function onboard3Skip(){
+  const g = state.onboard3; if(!g || g.status === 'done' || g.status === 'none') return;
+  g.status = 'done'; g.freePull = false;
+  saveState(); updateOnboard3Ui();
+  toast('가이드를 닫았습니다. 주점에서 자유롭게 모집·편성할 수 있어요.');
+}
+function onboard3Deploy(mercId){
+  const g = state.onboard3; if(!g) return { ok:false, msg:'가이드가 없습니다.' };
+  if(rt.busy) return { ok:false, msg:'원정 중에는 편성을 바꿀 수 없습니다.' };
+  let id = mercId || g.pulledId;
+  if(!(id && state.owned[id] && MERC[id])) id = MERC_IDS.find(x => state.owned[x] && !(state.party || []).includes(x)) || null;
+  if(!id) return { ok:false, msg:'편성할 새 용병이 없습니다.' };
+  if(!state.party.includes(id)){
+    if(state.party.length >= 4) return { ok:false, msg:'출전 슬롯(4명)이 가득 찼습니다.' };
+    state.party.push(id);
+    g.pulledId = id;
+  }
+  sfx('up');
+  saveState(); updateHud(); renderPartyCards(); renderInfo();
+  if(rt.modalKind) refreshModal();
+  if((state.party || []).length >= 3) onboard3Finish(false);
+  else { g.status = 'party'; updateOnboard3Ui(); }
+  return { ok:true, id, party: (state.party || []).slice(), status: g.status };
+}
+function onboard3AfterPull(results){
+  const g = state.onboard3; if(!g || g.status === 'done' || g.status === 'none') return;
+  const nw = (results || []).find(r => r && r.isNew);
+  if(nw) g.pulledId = nw.merc;
+  onboard3Sync();
+}
+function renderOnboard3ClearTip(){
+  return `<div class="ob3-cr-head">🎯 3인 편성 가이드<small>2명으로는 1-2가 어려워요 — 3번째 용병을 무료로 영입하세요!</small></div>
+    <div class="ob3-steps"><span class="on">① 주점 · 무료 1회 모집</span><span>② 3번째 용병 편성</span><span>③ 1-2 도전</span></div>
+    <button type="button" class="ob3-cta" data-ob3="go-tavern">🍺 주점에서 무료 1회 모집하러 가기 <b>→</b></button>`;
+}
+function updateOnboard3Ui(){
+  const g = state.onboard3 || {};
+  const active = onboard3Active();
+  document.querySelectorAll('.menu-btn').forEach(b => {
+    const on = active && ((g.status === 'tavern' && b.dataset.modal === 'tavern') || (g.status === 'party' && b.dataset.modal === 'roster'));
+    b.classList.toggle('ob3-target', !!on);
+  });
+  const el = document.getElementById('onboard3-banner');
+  if(!el) return;
+  if(!active || rt.mode === 'battle' || rt.titleOpen){ el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  const title = document.getElementById('ob3-title'), sub = document.getElementById('ob3-sub'), btn = document.getElementById('ob3-action');
+  if(g.status === 'tavern'){
+    if(title) title.textContent = '🎯 3인 편성 가이드 ① — 주점 무료 1회 모집';
+    if(sub) sub.textContent = '👇 아래 [🍺 주점]을 눌러 새 용병 1명을 0G로 영입하세요';
+    if(btn){ btn.textContent = '🍺 주점 열기'; btn.dataset.ob3 = 'go-tavern'; }
+  } else {
+    const m = (g.pulledId && MERC[g.pulledId]) || null;
+    const nm = m ? m.short : '새 용병';
+    if(title) title.textContent = `🎯 3인 편성 가이드 ② — ${nm} 편성하기`;
+    if(sub) sub.textContent = `${nm}${josa(nm, '을')} 3번째 출전 용병으로 넣으면 1-2 준비 완료!`;
+    if(btn){ btn.textContent = `➕ ${nm} 편성`; btn.dataset.ob3 = 'deploy'; }
+  }
+}
+function handleOnboard3Act(act){
+  sfx('click');
+  if(act === 'go-tavern'){
+    hideClearResult();
+    rt.tavTab = 'recruit';
+    openModal('tavern');
+    const mb = document.getElementById('modal-body'); if(mb) mb.scrollTop = 0;
+    updateOnboard3Ui();
+    return;
+  }
+  if(act === 'deploy'){
+    const r = onboard3Deploy();
+    if(!r.ok){ toast(r.msg); return; }
+    updateOnboard3Ui();
+    return;
+  }
+  if(act === 'skip'){ onboard3Skip(); return; }
+}
+
+
+/* ══════════════════════════════════════════════════════════
    8. 가챠
    ══════════════════════════════════════════════════════════ */
 function rollOne(){
@@ -7557,7 +7834,8 @@ function grantMerc(mercId){
   res.codexNew = registerCodexMerc(mercId);   // 📖 도감 최초 획득 시 영구 보너스
   return res;
 }
-function rollMany(n){
+function rollMany(n, opt){
+  opt = opt || {};
   const results = [];
   for(let i = 0; i < n; i++){
     let grade;
@@ -7573,7 +7851,12 @@ function rollMany(n){
       grade = rollOne();
     }
     const pool = POOL[grade];
-    const mercId = pool[Math.floor(Math.random() * pool.length)];
+    let mercId = pool[Math.floor(Math.random() * pool.length)];
+    /* 🎯 3인 편성 가이드 무료 1회 — 이미 보유한 용병이 걸리면 같은 등급 풀의 미보유 용병으로 확정 (3인 편성 보장) */
+    if(opt.guaranteeNew && state.owned[mercId]){
+      const fresh = pool.filter(id => !state.owned[id]);
+      if(fresh.length) mercId = fresh[Math.floor(Math.random() * fresh.length)];
+    }
     const g = grantMerc(mercId);
     g.uid = 'r' + i + '_' + Math.random().toString(36).slice(2, 7);
     results.push(g);
@@ -7586,13 +7869,18 @@ function bestGrade(results){
   return 'N';
 }
 function doPull(n){
-  const cost = n === 1 ? 300 : 2700;
+  const g = state.onboard3 || {};
+  const freeGuide = (n === 1 && g.status === 'tavern' && g.freePull === true);   // 🎯 3인 편성 가이드 — 무료 1회 모집(0G · 신규 용병 확정)
+  const cost = freeGuide ? 0 : (n === 1 ? 300 : 2700);
   if(rt.busy){ toast('원정 중에는 모집할 수 없습니다.'); return; }
   if(state.gold < cost){ sfx('click'); toast('골드가 부족합니다. (' + fmt(cost) + 'G 필요)'); return; }
   if(rt.pendingReveal) return;
   state.gold -= cost;
-  const results = rollMany(n);
+  if(freeGuide) g.freePull = false;
+  const results = rollMany(n, freeGuide ? { guaranteeNew: true } : null);
   missionMark('pull');
+  if(freeGuide) addLog('[🎯 가이드] 무료 1회 모집 — 새 용병을 영입했습니다!', 'good');
+  onboard3AfterPull(results);
   const top = bestGrade(results);
   rt.pendingReveal = results;
   rt.lastPull = { results, revealed: false };
@@ -7755,6 +8043,7 @@ function openModal(kind){
   $('#modal-backdrop').classList.remove('hidden');
   refreshModal();
   const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;   // B-1: 어떤 모달을 열든 항상 맨 위부터 (이전 모달의 스크롤 위치 이월 방지)
+  updateOnboard3Ui();
 }
 function closeModal(){
   const backToTitle = !!rt.titleCodexReturn;              // B-4: 타이틀 📖 용병 도감에서 연 모달이면 닫을 때 타이틀로 복귀
@@ -7763,6 +8052,7 @@ function closeModal(){
   $('#modal-backdrop').classList.add('hidden');
   const mb = $('#modal-body');
   if(mb){ mb.innerHTML = ''; mb.scrollTop = 0; }
+  updateOnboard3Ui();
   if(backToTitle) showTitle();
 }
 function hideModalSilent(){
@@ -7861,7 +8151,16 @@ function renderTavern(){
     gridCls = arr.length === 1 ? 'g-grid single' : 'g-grid';
     resHtml = arr.map(resultCardHtml).join('');
   }
-  const can1 = state.gold >= 300, can10 = state.gold >= 2700;
+  const obG = state.onboard3 || {};
+  const obActive = onboard3Active();
+  const obFree = !!(obActive && obG.status === 'tavern' && obG.freePull === true);
+  const obPulledM = (obG.pulledId && MERC[obG.pulledId]) || null;
+  const obPulledName = obPulledM ? obPulledM.short : '새 용병';
+  const obTipHtml = obActive ? `<div class="ob3-tavtip" role="status">${obG.status === 'tavern'
+      ? '🎯 <b>3인 편성 가이드 ①</b> — 아래 <b>[단차 모집 · 무료 1회]</b>를 눌러 새 용병을 영입하세요! (0G · 신규 용병 확정)'
+      : `🎯 <b>3인 편성 가이드 ②</b> — 획득한 <b>${obPulledName}</b>${josa(obPulledName, '을')} 3번째 출전 용병으로 편성하세요.`}</div>` : '';
+  const obDeployHtml = (obActive && obG.status === 'party') ? `<div class="ob3-deploy"><div class="ob3-dtxt">🎯 <b>3인 편성 가이드 ②</b> — <b>${obPulledName}</b>${josa(obPulledName, '을')} 파티에 편성하면 1-2 준비 완료!</div><button type="button" class="ob3-cta" data-ob3="deploy">➕ ${obPulledName} 3번째로 편성하기</button></div>` : '';
+  const can1 = obFree || state.gold >= 300, can10 = state.gold >= 2700;
   return tabs + `
   ${unionHtml}
   <div class="pity-box">
@@ -7870,8 +8169,10 @@ function renderTavern(){
     <div class="pity-rate" id="pity-rate">SSR 확률 ${ssrLine}</div>
     <div class="pity-sub">SSR ${pct1(ssrBase).toFixed(1)}%(기본) · SR ${pct1(GACHA_RATE.SR).toFixed(1)}% · R ${pct1(GACHA_RATE.R).toFixed(1)}% · N ${pct1(GACHA_RATE.N).toFixed(1)}% — MASTER(사천왕) 모집 미출현 · 용병 조합 전용<br>10연차마다 SR 이상 1명 확정 · SSR은 뽑을수록 1회당 +0.1%p(최대 +5.0%p) 누적 상승, 70회차부터 급상승, 80회 이내 확정<br><b>실질 평균 확률(소프트 천장·10연 마지막 확정 슬롯 포함 · 코드 계산치·100만 회 실측): 단차 SSR 3.17% · SR 3.00% → 10연 SSR 3.58% · SR 7.63%</b> — 10연의 약 56.5%에서 확정 슬롯이 열리고(그 자리 SSR 15% 이상) 전체 SR의 약 63%가 그 슬롯에서 나옵니다.</div>
   </div>
+  ${obTipHtml}
+  ${obDeployHtml}
   <div class="pull-btns">
-    <button class="btn-pull" data-act="pull1" ${can1 ? '' : 'disabled'}><b>단차 모집</b><span>300G</span></button>
+    <button class="btn-pull${obFree ? ' ob3-pulse' : ''}" data-act="pull1" ${can1 ? '' : 'disabled'}><b>단차 모집</b><span>${obFree ? '🎁 무료 1회 (0G · 가이드)' : '300G'}</span></button>
     <button class="btn-pull gold" data-act="pull10" ${can10 ? '' : 'disabled'}><b>10연 모집</b><span>2,700G · SR↑ 1명 확정</span></button>
   </div>
   <div class="tav-note">
@@ -7880,6 +8181,7 @@ function renderTavern(){
     <span>누적 모집 <b>${state.pulls}회</b></span>
   </div>
   ${resHtml ? `<div class="${gridCls}">${resHtml}</div>` : ''}
+  ${(!rt.pendingReveal && rt.lastPull && rt.lastPull.revealed && rt.lastPull.results && rt.lastPull.results.length === 10) ? `<button type="button" class="sh-inline" data-act="share-ten">📸 10연차 결과 카드 공유</button>` : ''}
   ${loadHtml}
   <details class="rate-box">
     <summary>확률 정보 · 모집 용병 풀 16종 (N·R·SR·SSR)</summary>
@@ -8021,6 +8323,7 @@ function renderRoster(){
 
   <div class="sec-title">출전 용병 (최대 4명 · 왼쪽이 전열)</div>
   <div class="slot-grid">${slots}</div>
+  <button type="button" class="sh-inline" data-act="share-deck">📋 덱 공유 코드 만들기 · 복사</button>
 
   <div class="sec-title">보유 용병 (${ownedIds.length}/${MERC_IDS.length})</div>
   <div class="m-list">${list}</div>
@@ -8964,6 +9267,8 @@ $('#modal-body').addEventListener('toggle', (e) => {
   if(t && t.classList && t.classList.contains('codex-box')) rt.codexOpen = !!t.open;
 }, true);
 $('#modal-body').addEventListener('click', (e) => {
+  const obEl = e.target.closest('[data-ob3]');
+  if(obEl){ handleOnboard3Act(obEl.dataset.ob3); return; }
   const el = e.target.closest('[data-act]');
   if(!el) return;
   const act = el.dataset.act;
@@ -9021,6 +9326,8 @@ $('#modal-body').addEventListener('click', (e) => {
   }
   if(act === 'pull1'){ doPull(1); return; }
   if(act === 'pull10'){ doPull(10); return; }
+  if(act === 'share-ten'){ sfx('click'); openShare('ten', rt.lastPull && rt.lastPull.results); return; }
+  if(act === 'share-deck'){ sfx('click'); openShare('deck'); return; }
   if(act === 'union-summon'){ unionSummon(); return; }
   if(act === 'tavern-tab'){
     rt.tavTab = el.dataset.tab === 'combo' ? 'combo' : 'recruit';
@@ -9056,6 +9363,7 @@ $('#modal-body').addEventListener('click', (e) => {
       sfx('click');
     }
     saveState(); updateHud(); renderPartyCards(); refreshModal(); renderInfo();
+    onboard3Sync();
     return;
   }
   if(act === 'food'){
@@ -9501,6 +9809,12 @@ $('#tour-banner-open').addEventListener('click', () => {
   openModal('guide');
 });
 $('#tour-banner-close').addEventListener('click', () => { sfx('click'); markTourSeen(); });
+/* 🎯 3인 편성 온보딩 가이드 — 홈 배너 버튼 */
+$('#ob3-action').addEventListener('click', () => {
+  const b = $('#ob3-action');
+  handleOnboard3Act(b && b.dataset.ob3 ? b.dataset.ob3 : 'go-tavern');
+});
+$('#ob3-skip').addEventListener('click', () => { sfx('click'); onboard3Skip(); });
 /* 🎯 홈(info-box) 초반 미션 스트립 클릭 → 미션 모달 */
 $('#info-box').addEventListener('click', (e) => {
   const el = e.target.closest('[data-mission-open]');
@@ -9532,6 +9846,10 @@ $('#cr-village').addEventListener('click', () => {
 /* ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] (2026-12-24 MARK² 피드백)
    [바로 장착] → 용병 선택 → equipGearTo → 즉시 저장·HUD·파티 카드 갱신 → 결과 창의 장착 상태 표시로 전환 */
 $('#clear-result').addEventListener('click', (e) => {
+  const obEl = e.target.closest('[data-ob3]');
+  if(obEl){ handleOnboard3Act(obEl.dataset.ob3); return; }
+  const shEl = e.target.closest('[data-cr-share]');
+  if(shEl){ sfx('click'); openShare(shEl.dataset.crShare || 'clear45'); return; }
   const btn = e.target.closest('[data-cr-equip]');
   if(!btn) return;
   const cr = rt.clearResult;
@@ -10187,6 +10505,13 @@ function renderClearResultRows(info){
     ${info.firstBonus ? `<div class="xr-row total"><span>🎁 첫 출정 보너스!</span><b>+${fmt(info.firstBonus)}G</b></div>` : ''}
     ${clearDropRowHtml(info)}
     ${nextRow}`;
+  /* 📸 4-5 클리어 인증 카드 — 4-5 클리어 결과에서만 공유 버튼 노출 */
+  const shareEl = document.getElementById('cr-share');
+  if(shareEl){
+    shareEl.innerHTML = (info.key === '4-5')
+      ? `<button type="button" class="cr-share-btn" data-cr-share="clear45">📸 4-5 클리어 인증 카드 만들기 · 공유</button>`
+      : '';
+  }
 }
 function showClearResult(info){
   const el = document.getElementById('clear-result');
@@ -10209,10 +10534,15 @@ function showClearResult(info){
     delete nextEl.dataset.key;
   }
   renderClearResultRows(info);
-  /* 💡 1-1 클리어 직후 — 다음 1-2 권장 전투력(2,200) 미만인 파티에만 보강 추천 한 줄 안내 (다음 버튼은 막지 않는다) */
+  /* 💡 1-1 클리어 직후 — 🎯 3인 편성 가이드(신규·2명 이하) 또는 다음 1-2 권장 전투력 미만인 파티 보강 추천 (다음 버튼은 막지 않는다) */
   const tipEl = document.getElementById('cr-tip');
   let tipHtml = '';
-  if(info.key === '1-1' && hasNext){
+  const ob3Tip = !!(info.key === '1-1' && hasNext && onboard3Active());
+  if(ob3Tip){
+    tipHtml = renderOnboard3ClearTip();
+    info.onboard3Shown = true;
+    info.tipShown = true;
+  } else if(info.key === '1-1' && hasNext){
     const nextRec = stagePower(info.nextKey);
     const mine = partyPower();
     info.nextRecPower = nextRec;
@@ -10222,9 +10552,11 @@ function showClearResult(info){
     info.tipShown = !!tipHtml;
   }
   if(tipEl){
-    if(tipHtml){ tipEl.innerHTML = tipHtml; tipEl.classList.remove('hidden'); }
-    else { tipEl.innerHTML = ''; tipEl.classList.add('hidden'); }
+    tipEl.className = 'cr-tip' + (ob3Tip ? ' ob3' : '') + (tipHtml ? '' : ' hidden');
+    tipEl.innerHTML = tipHtml;
   }
+  const nextBtn = document.getElementById('cr-next');
+  if(nextBtn) nextBtn.classList.toggle('guide-dim', ob3Tip && !nextBtn.disabled);
   el.classList.remove('hidden');
   updateChip(); renderBattleSummary(); updateGoButton();
 }
@@ -10234,7 +10566,9 @@ function hideClearResult(){
   const el = document.getElementById('clear-result');
   if(el) el.classList.add('hidden');
   const tipEl = document.getElementById('cr-tip');
-  if(tipEl){ tipEl.innerHTML = ''; tipEl.classList.add('hidden'); }
+  if(tipEl){ tipEl.className = 'cr-tip hidden'; tipEl.innerHTML = ''; }
+  const shareEl = document.getElementById('cr-share');
+  if(shareEl) shareEl.innerHTML = '';
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -10889,6 +11223,355 @@ function titleInfo(){
   requestAnimationFrame(titleFrameLoop);
 })();
 
+/* ══════════════════════════════════════════════════════════
+   📤 원클릭 공유 카드 — 4-5 클리어 인증 · 10연차 결과 · 덱 공유 코드 (2026-12-25)
+   · Canvas 1080×1350 PNG 생성 → 미리보기 · 📥 PNG 저장(<a download>) · 📝 문구/📋 덱 코드 복사
+   · 덱 코드: BOA1D:<Base64URL(UTF-8 JSON)>:<FNV-1a 8hex> — 기존 BOA1: 세이브 코드 인코딩/체크섬 재활용
+   · 클립보드 차단 환경(미니앱 iframe 등)에서는 선택 가능한 텍스트 상자로 우아하게 fallback
+   ══════════════════════════════════════════════════════════ */
+const DECK_PREFIX = 'BOA1D:';
+const SHARE_W = 1080, SHARE_H = 1350;
+const SHARE_GRADE_COL = { N:'#8A7B66', R:'#B07A4B', SR:'#8FA3B8', SSR:'#E6C36A', MASTER:'#FF6B4A', LEGENDARY:'#FFD700' };
+const SHARE_GRADE_BG = { N:'#241c15', R:'#2a1a10', SR:'#16202c', SSR:'#2e2410', MASTER:'#2e140d', LEGENDARY:'#2e2606' };
+function deckSnapshot(){
+  const party = (state.party || []).filter(id => MERC[id] && state.owned[id]);
+  const eq = state.equipped || {};
+  return {
+    v: 1, st: state.stage || '1-1',
+    p: party.map(id => {
+      const o = state.owned[id] || { lv:1, star:1 };
+      const w = gearById((eq[id] && eq[id].weapon) || '');
+      const a = gearById((eq[id] && eq[id].armor) || '');
+      return [id, Number(o.lv) || 1, Number(o.star) || 1, w ? [w.defId, w.lv] : 0, a ? [a.defId, a.lv] : 0];
+    }),
+    pw: partyPower(), n: ownedSortedIds().length,
+  };
+}
+function encodeDeckCode(snap){
+  const bytes = new TextEncoder().encode(JSON.stringify(snap || deckSnapshot()));
+  return DECK_PREFIX + bytesToB64url(bytes) + ':' + backupChecksum(bytes);
+}
+function decodeDeckCode(code){
+  if(typeof code !== 'string') return null;
+  const s = code.trim();
+  if(s.indexOf(DECK_PREFIX) !== 0) return null;
+  const rest = s.slice(DECK_PREFIX.length);
+  const i = rest.lastIndexOf(':');
+  if(i <= 0) return null;
+  const body = rest.slice(0, i), chk = rest.slice(i + 1);
+  const bytes = b64urlToBytes(body);
+  if(!bytes) return null;
+  if(backupChecksum(bytes) !== chk) return null;
+  try{
+    const o = JSON.parse(new TextDecoder().decode(bytes));
+    if(!o || o.v !== 1 || !Array.isArray(o.p) || o.p.length > 4) return null;
+    const party = [];
+    for(const row of o.p){
+      if(!Array.isArray(row) || !MERC[row[0]]) return null;
+      party.push({ id: row[0], lv: Math.max(1, Number(row[1]) || 1), star: Math.max(1, Number(row[2]) || 1), w: Array.isArray(row[3]) ? row[3] : null, a: Array.isArray(row[4]) ? row[4] : null });
+    }
+    return { v:1, stage: (typeof o.st === 'string' && /^[1-4]-[1-5]$/.test(o.st)) ? o.st : '1-1', party, power: Math.max(0, Number(o.pw) || 0), owned: Math.max(0, Number(o.n) || party.length) };
+  }catch(e){ return null; }
+}
+function clear45ShareData(info){
+  const cr = info || rt.clearResult || {};
+  const partyIds = (Array.isArray(cr.party) ? cr.party : (state.party || [])).filter(id => MERC[id]);
+  const party = partyIds.map(id => {
+    const m = MERC[id], o = (state.owned && state.owned[id]) || { lv:1, star:1 };
+    return { id, name: m.short, fullName: m.name, grade: m.grade, role: m.role, sprite: m.sprite, lv: o.lv, star: o.star };
+  });
+  const best = GRADE_ORDER.find(g => party.some(p => p.grade === g)) || 'N';
+  const key = (cr.key && /^[1-4]-[1-5]$/.test(cr.key)) ? cr.key : '4-5';
+  const st = stageInfo(key), zone = ZONES[st.zone];
+  const now = new Date();
+  return {
+    kind: 'clear45', stageKey: key,
+    stageLabel: `${zone.code} · ${st.label}`, stageName: st.name, zoneName: zone.name,
+    rounds: Number(cr.rounds) || 0, gold: Number(cr.gold) || 0, bestGrade: best, party,
+    power: Number(cr.power) || partyPower(),
+    wins: state.wins || 0, winStreak: state.winStreak || 0,
+    owned: Object.keys(state.owned || {}).length, ownedTotal: MERC_IDS.length,
+    codex: codexData().mercs.length,
+    dateText: `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`,
+  };
+}
+function tenPullShareData(results){
+  const arr = (Array.isArray(results) ? results : ((rt.lastPull && rt.lastPull.results) || [])).filter(r => r && MERC[r.merc]).slice(0, 10);
+  const rows = arr.map(r => {
+    const m = MERC[r.merc];
+    return { merc: r.merc, name: m.short, grade: m.grade, role: m.role, sprite: m.sprite, isNew: !!r.isNew, starUp: r.starUp || 0, medals: r.medals || 0 };
+  });
+  const counts = {};
+  rows.forEach(r => { counts[r.grade] = (counts[r.grade] || 0) + 1; });
+  const best = GRADE_ORDER.find(g => rows.some(r => r.grade === g)) || 'N';
+  const now = new Date();
+  return { kind:'ten', rows, counts, bestGrade: best, pulls: state.pulls || 0,
+    dateText: `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}` };
+}
+function shareFont(size, bold){ return (bold ? 'bold ' : '') + Math.round(size) + "px Galmuri11, Pretendard, 'Apple SD Gothic Neo', sans-serif"; }
+function shareRR(ctx, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+}
+function shareTextCenter(ctx, text, x, y, size, color, bold, align){
+  ctx.font = shareFont(size, bold); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = Math.max(2, size * 0.14); ctx.strokeStyle = 'rgba(6,5,5,.9)'; ctx.lineJoin = 'round';
+  ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+function shareFitText(ctx, text, maxW){
+  if(ctx.measureText(text).width <= maxW) return text;
+  let t = String(text);
+  while(t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function shareSprite(ctx, sprite, cx, cy, maxW, maxH){
+  const im = IMG[sprite];
+  if(!im || !im.complete || !im.naturalWidth) return false;
+  const ar = im.naturalWidth / im.naturalHeight;
+  let w = maxW, h = w / ar;
+  if(h > maxH){ h = maxH; w = h * ar; }
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(im, Math.round(cx - w/2), Math.round(cy - h/2), Math.round(w), Math.round(h));
+  return true;
+}
+function drawShareBg(ctx, w, h, accent){
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#1c1418'); g.addColorStop(0.5, '#120d12'); g.addColorStop(1, '#070607');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  const rg = ctx.createRadialGradient(w*0.5, h*0.34, 20, w*0.5, h*0.34, w*0.7);
+  rg.addColorStop(0, accent + '38'); rg.addColorStop(0.55, accent + '0d'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(230,195,106,.05)';
+  for(let y = 24; y < h; y += 36) for(let x = 24; x < w; x += 36) ctx.fillRect(x, y, 3, 3);
+  ctx.strokeStyle = '#C9973A'; ctx.lineWidth = 8; ctx.strokeRect(26, 26, w-52, h-52);
+  ctx.strokeStyle = 'rgba(230,195,106,.55)'; ctx.lineWidth = 2; ctx.strokeRect(44, 44, w-88, h-88);
+  ctx.fillStyle = '#E6C36A';
+  [[44,44],[w-44,44],[44,h-44],[w-44,h-44]].forEach(([cx, cy]) => {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI/4); ctx.fillRect(-9, -9, 18, 18); ctx.restore();
+  });
+}
+function drawClear45Card(ctx, d){
+  const W = SHARE_W, H = SHARE_H;
+  drawShareBg(ctx, W, H, '#E6C36A');
+  shareTextCenter(ctx, 'BANNER OF ASTEL', W/2, 104, 30, '#C9973A', true);
+  shareTextCenter(ctx, '원정 인증서 · CLEAR CERTIFICATE', W/2, 148, 20, '#9c8a70', false);
+  shareTextCenter(ctx, `${d.stageLabel} ${d.stageName}`, W/2, 250, 62, '#FFE9A8', true);
+  shareTextCenter(ctx, '✦ 정복 완료 ✦', W/2, 326, 34, '#E6C36A', true);
+  shareTextCenter(ctx, `${d.zoneName}의 대마법사 리치를 쓰러뜨렸다`, W/2, 378, 22, '#c9b99c', false);
+  const n = Math.max(1, d.party.length);
+  const cardW = n >= 4 ? 208 : (n === 3 ? 240 : 290);
+  const gap = n >= 4 ? 24 : 30;
+  const x0 = (W - (n * cardW + (n - 1) * gap)) / 2;
+  const top = 440, cardH = 400;
+  d.party.forEach((p, i) => {
+    const x = x0 + i * (cardW + gap);
+    const col = SHARE_GRADE_COL[p.grade] || '#8A7B66';
+    ctx.save();
+    if(p.grade === 'SSR' || p.grade === 'MASTER' || p.grade === 'LEGENDARY'){ ctx.shadowColor = col; ctx.shadowBlur = 34; }
+    ctx.fillStyle = SHARE_GRADE_BG[p.grade] || '#201812'; shareRR(ctx, x, top, cardW, cardH, 20); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.lineWidth = 5; ctx.strokeStyle = col; shareRR(ctx, x + 2.5, top + 2.5, cardW - 5, cardH - 5, 18); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1.5; shareRR(ctx, x + 12, top + 12, cardW - 24, 210, 12); ctx.stroke();
+    shareSprite(ctx, p.sprite, x + cardW/2, top + 118, cardW - 58, 180);
+    ctx.font = shareFont(27, true); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,5,5,.9)'; ctx.lineJoin = 'round';
+    ctx.strokeText(p.name, x + cardW/2, top + 258); ctx.fillStyle = '#fff6e0'; ctx.fillText(p.name, x + cardW/2, top + 258);
+    ctx.font = shareFont(19, true);
+    const gw = Math.max(58, ctx.measureText(p.grade).width + 22);
+    ctx.fillStyle = col; shareRR(ctx, x + cardW/2 - gw/2, top + 286, gw, 32, 8); ctx.fill();
+    ctx.fillStyle = '#1a120e'; ctx.fillText(p.grade, x + cardW/2, top + 303);
+    ctx.font = shareFont(20, false); ctx.fillStyle = '#d8c8a8';
+    ctx.fillText(`Lv.${p.lv} · ★${p.star}`, x + cardW/2, top + 350);
+  });
+  const stats = [
+    ['총 턴', d.rounds ? `${d.rounds}R` : '—'],
+    ['최고 등급', d.bestGrade],
+    ['원정대 전투력', fmt(d.power)],
+    ['누적 승리', `${d.wins}회`],
+  ];
+  const bw = 232, bgap = 16, bx0 = (W - (bw*4 + bgap*3)) / 2, by = 886, bh = 126;
+  stats.forEach((s, i) => {
+    const x = bx0 + i * (bw + bgap);
+    ctx.fillStyle = 'rgba(16,12,10,.82)'; shareRR(ctx, x, by, bw, bh, 14); ctx.fill();
+    ctx.strokeStyle = 'rgba(201,151,58,.55)'; ctx.lineWidth = 2; shareRR(ctx, x, by, bw, bh, 14); ctx.stroke();
+    shareTextCenter(ctx, String(s[1]), x + bw/2, by + 48, 40, '#FFE9A8', true);
+    shareTextCenter(ctx, s[0], x + bw/2, by + 96, 21, '#9c8a70', false);
+  });
+  shareTextCenter(ctx, `보유 용병 ${d.owned}/${d.ownedTotal} · 도감 ${d.codex}/${d.ownedTotal} · 최고 연속 승리 ${d.winStreak}회`, W/2, 1074, 24, '#d8c8a8', false);
+  shareTextCenter(ctx, `${d.dateText} 클리어 · ${d.party.length}인 원정대`, W/2, 1118, 22, '#9c8a70', false);
+  let code = '';
+  try{ code = encodeDeckCode(deckSnapshot()); }catch(e){ code = ''; }
+  ctx.font = shareFont(18, false); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#bfa877';
+  if(code) ctx.fillText(shareFitText(ctx, code, W - 170), W/2, 1176);
+  shareTextCenter(ctx, 'psm102992-boop.github.io/banner-of-astel', W/2, 1236, 26, '#E6C36A', true);
+  shareTextCenter(ctx, '배너 오브 아스텔 — 중세 다크 판타지 전략 웹 RPG', W/2, 1280, 20, '#9c8a70', false);
+}
+function drawTenCard(ctx, d){
+  const W = SHARE_W, H = SHARE_H;
+  const bestCol = SHARE_GRADE_COL[d.bestGrade] || '#E6C36A';
+  drawShareBg(ctx, W, H, bestCol);
+  shareTextCenter(ctx, 'BANNER OF ASTEL', W/2, 100, 30, '#C9973A', true);
+  shareTextCenter(ctx, '10연차 모집 결과', W/2, 190, 62, '#FFE9A8', true);
+  shareTextCenter(ctx, `✦ 최고 등급 ${d.bestGrade} 출현! ✦`, W/2, 268, 36, bestCol, true);
+  const cols = 5, cw = 176, ch = 292, gx = 20, gy = 20;
+  const x0 = (W - (cols * cw + (cols - 1) * gx)) / 2;
+  const y0 = 322;
+  d.rows.forEach((r, i) => {
+    const cx = i % cols, cy = Math.floor(i / cols);
+    const x = x0 + cx * (cw + gx), y = y0 + cy * (ch + gy);
+    const col = SHARE_GRADE_COL[r.grade] || '#8A7B66';
+    const hi = r.grade === 'SSR' || r.grade === 'MASTER' || r.grade === 'LEGENDARY';
+    ctx.save();
+    if(hi){ ctx.shadowColor = col; ctx.shadowBlur = 30; }
+    ctx.fillStyle = SHARE_GRADE_BG[r.grade] || '#201812'; shareRR(ctx, x, y, cw, ch, 14); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.lineWidth = hi ? 5 : 3; ctx.strokeStyle = hi ? col : 'rgba(230,195,106,.35)'; shareRR(ctx, x + 2, y + 2, cw - 4, ch - 4, 12); ctx.stroke(); ctx.restore();
+    ctx.font = shareFont(18, true);
+    const gw = Math.max(48, ctx.measureText(r.grade).width + 16);
+    ctx.fillStyle = col; shareRR(ctx, x + 8, y + 8, gw, 28, 7); ctx.fill();
+    ctx.fillStyle = '#1a120e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(r.grade, x + 8 + gw/2, y + 22);
+    let tag = '', tagCol = '#FFE9A8';
+    if(r.isNew){ tag = 'NEW'; tagCol = '#FFD700'; }
+    else if(r.starUp){ tag = `★${r.starUp}`; tagCol = '#FFE46A'; }
+    else if(r.medals){ tag = `+${r.medals}`; tagCol = '#9BF07A'; }
+    if(tag){ ctx.font = shareFont(18, true); ctx.textAlign = 'right'; ctx.fillStyle = tagCol; ctx.fillText(tag, x + cw - 10, y + 26); }
+    shareSprite(ctx, r.sprite, x + cw/2, y + 112, cw - 44, 132);
+    ctx.textAlign = 'center';
+    ctx.font = shareFont(24, true); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,5,5,.9)'; ctx.lineJoin = 'round';
+    ctx.strokeText(r.name, x + cw/2, y + 224); ctx.fillStyle = '#fff6e0'; ctx.fillText(r.name, x + cw/2, y + 224);
+    ctx.font = shareFont(17, false); ctx.fillStyle = '#b9a98a'; ctx.fillText(r.role || '', x + cw/2, y + 258);
+  });
+  const cnt = GRADE_ORDER.filter(g => d.counts[g]).map(g => `${g} × ${d.counts[g]}`).join('   ');
+  shareTextCenter(ctx, cnt, W/2, 1018, 38, '#FFE9A8', true);
+  shareTextCenter(ctx, `누적 모집 ${d.pulls}회 · ${d.dateText}`, W/2, 1078, 24, '#c9b99c', false);
+  shareTextCenter(ctx, 'psm102992-boop.github.io/banner-of-astel', W/2, 1220, 26, '#E6C36A', true);
+  shareTextCenter(ctx, '배너 오브 아스텔 — 천상의 주신 아스텔을 모아 마탑을 공략하라', W/2, 1264, 20, '#9c8a70', false);
+}
+function shareCardCanvas(kind, data){
+  const cv = document.createElement('canvas');
+  cv.width = SHARE_W; cv.height = SHARE_H;
+  const ctx = cv.getContext('2d');
+  if(kind === 'clear45') drawClear45Card(ctx, data); else drawTenCard(ctx, data);
+  return cv;
+}
+function shareCardDataUrl(kind, data){
+  try{ return shareCardCanvas(kind, data).toDataURL('image/png'); }catch(e){ return ''; }
+}
+function shareClear45Text(d){
+  const partyTxt = d.party.map(p => `${p.name}(${p.grade})`).join(' · ');
+  return `⚔️ 배너 오브 아스텔 — ${d.stageLabel} ${d.stageName} 정복 인증!\n${partyTxt} · ${d.rounds ? d.rounds + '턴 클리어' : '클리어'} · 최고 등급 ${d.bestGrade} · 전투력 ${fmt(d.power)}\n덱 코드: ${encodeDeckCode(deckSnapshot())}\n${SHARE_URL}`;
+}
+function shareTenText(d){
+  const list = d.rows.map(r => `${r.grade} ${r.name}${r.isNew ? ' NEW' : ''}`).join(', ');
+  const cnt = GRADE_ORDER.filter(g => d.counts[g]).map(g => `${g}×${d.counts[g]}`).join(' ');
+  return `🎲 배너 오브 아스텔 10연차 결과 — ${cnt} (최고 ${d.bestGrade})\n${list}\n${SHARE_URL}`;
+}
+function deckShareText(){
+  const snap = deckSnapshot();
+  const code = encodeDeckCode(snap);
+  const partyTxt = snap.p.map(r => `${MERC[r[0]].short} Lv.${r[1]} ★${r[2]}`).join(' · ');
+  return `🛡️ 배너 오브 아스텔 덱 코드\n${partyTxt} · 전투력 ${fmt(snap.pw)}\n${code}\n${SHARE_URL}`;
+}
+async function copyShareText(text){
+  let ok = false;
+  try{ if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){ await navigator.clipboard.writeText(text); ok = true; } }catch(e){ ok = false; }
+  if(!ok) ok = copyTextFallback(text);
+  return ok;
+}
+function openShare(kind, payload){
+  let data = null, dataUrl = '', text = '', title = '';
+  try{
+    if(kind === 'clear45'){ data = clear45ShareData(payload); dataUrl = shareCardDataUrl('clear45', data); text = shareClear45Text(data); title = '📸 4-5 클리어 인증 카드'; }
+    else if(kind === 'ten'){ data = tenPullShareData(payload); dataUrl = shareCardDataUrl('ten', data); text = shareTenText(data); title = '📸 10연차 결과 카드'; }
+    else if(kind === 'deck'){ data = deckSnapshot(); text = deckShareText(); title = '📋 덱 공유 코드'; }
+    else return;
+  }catch(e){ toast('공유 카드를 만들지 못했습니다.'); return; }
+  rt.share = { kind, data, dataUrl, text, code: encodeDeckCode(deckSnapshot()), msg: '', fallback: '' };
+  const el = document.getElementById('share-modal');
+  const t = document.getElementById('sh-title'); if(t) t.textContent = title;
+  renderShare();
+  if(el) el.classList.remove('hidden');
+}
+function closeShare(){
+  const el = document.getElementById('share-modal'); if(el) el.classList.add('hidden');
+  rt.share = null;
+}
+function renderShare(){
+  const sh = rt.share, body = document.getElementById('sh-body'); if(!sh || !body) return;
+  const fb = `<div class="sh-codebox${sh.fallback ? '' : ' hidden'}"><div class="sh-codehead">복사가 차단된 환경이에요 — 아래 텍스트를 길게 눌러 직접 선택·복사하세요.</div><textarea id="sh-fallback" class="sh-fallback" readonly rows="5">${saveEsc(sh.fallback)}</textarea></div>`;
+  if(sh.kind === 'deck'){
+    const snap = sh.data;
+    const partyTxt = snap.p.map(r => { const m = MERC[r[0]]; return `${m.short} Lv.${r[1]} ★${r[2]}`; }).join(' · ');
+    body.innerHTML = `
+      <div class="sh-codehead">📜 현재 덱 공유 코드 — BOA1D: 체크섬 포함 · 코드 하나로 지금 편성(용병·레벨·성급·장비)을 공유해요</div>
+      <div class="sh-codebig" id="sh-deckcode">${saveEsc(sh.code)}</div>
+      <div class="sh-note">${saveEsc(partyTxt)} · 전투력 ${fmt(snap.pw)} · 보유 ${snap.n}종</div>
+      <div class="sh-actions">
+        <button type="button" class="sh-btn gold" data-sh="copy-deck">📋 덱 코드 복사</button>
+        <button type="button" class="sh-btn" data-sh="copy-text">📝 문구 복사</button>
+      </div>
+      ${sh.msg ? `<div class="sh-note ok" id="sh-msg">${saveEsc(sh.msg)}</div>` : ''}
+      ${fb}`;
+  } else {
+    body.innerHTML = `
+      <div class="sh-preview"><img id="sh-img" src="${sh.dataUrl}" alt="공유 카드 미리보기"></div>
+      <div class="sh-actions">
+        <button type="button" class="sh-btn gold" data-sh="save-png">📥 PNG 저장</button>
+        <button type="button" class="sh-btn" data-sh="copy-text">📝 문구 복사</button>
+        <button type="button" class="sh-btn" data-sh="copy-deck">📋 덱 코드 복사</button>
+      </div>
+      ${sh.msg ? `<div class="sh-note ok" id="sh-msg">${saveEsc(sh.msg)}</div>` : `<div class="sh-note">이미지를 저장하거나 문구·덱 코드를 복사해 자랑해 보세요! (클립보드가 막히면 코드 선택 창이 열립니다)</div>`}
+      ${fb}
+      <div class="sh-deckrow"><span>덱 코드</span><code id="sh-deckcode">${saveEsc(sh.code)}</code></div>`;
+  }
+}
+async function handleShareAct(act){
+  const sh = rt.share; if(!sh) return;
+  if(act === 'save-png'){
+    sfx('click');
+    try{
+      const name = sh.kind === 'clear45' ? 'banner-of-astel-4-5-clear.png' : 'banner-of-astel-10pull.png';
+      const a = document.createElement('a');
+      a.href = sh.dataUrl; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      sh.msg = '📥 PNG 저장을 시작했어요 — 저장 창이 뜨면 저장을 눌러 주세요.';
+    }catch(e){ sh.msg = 'PNG 저장이 차단됐어요 — 미리보기 이미지를 길게 눌러 저장해 주세요.'; }
+    renderShare();
+    return;
+  }
+  if(act === 'copy-deck'){
+    sfx('click');
+    const ok = await copyShareText(sh.code);
+    if(ok){ sh.fallback = ''; sh.msg = '📋 덱 코드를 복사했습니다!'; }
+    else { sh.fallback = sh.code; sh.msg = ''; }
+    renderShare();
+    return;
+  }
+  if(act === 'copy-text'){
+    sfx('click');
+    const ok = await copyShareText(sh.text);
+    if(ok){ sh.fallback = ''; sh.msg = '📝 문구를 복사했습니다! 카톡·SNS에 붙여넣어 보세요.'; }
+    else { sh.fallback = sh.text; sh.msg = ''; }
+    renderShare();
+    return;
+  }
+}
+(function initShareUi(){
+  const modal = document.getElementById('share-modal');
+  const cl = document.getElementById('sh-close');
+  if(cl) cl.addEventListener('click', () => { sfx('click'); closeShare(); });
+  if(modal) modal.addEventListener('click', (e) => {
+    if(e.target === modal){ sfx('click'); closeShare(); return; }
+    const b = e.target.closest('[data-sh]');
+    if(b) handleShareAct(b.dataset.sh);
+  });
+})();
+
 /* 검증용 읽기 전용 핸들 */
 window.__BOA__ = {
   get state(){ return state; },
@@ -10942,6 +11625,13 @@ window.__BOA__ = {
   BOSS_WARN_MS, showBossWarning,
   get bossWarnLog(){ return Array.isArray(rt.bossWarnLog) ? rt.bossWarnLog.slice() : []; },
   showClearResult, hideClearResult,
+  /* 🎯 3인 편성 온보딩 · 📤 원클릭 공유 카드 · 💥 히트스톱/넉백/플로팅 (검수용) */
+  onboard3Active, onboard3Eligible, onboard3MaybeStart, onboard3Sync, onboard3Deploy, onboard3Skip, updateOnboard3Ui, handleOnboard3Act,
+  HITSTOP, HIT_KNOCK, hitstopFor, knockFor, spawnFloat,
+  DECK_PREFIX, deckSnapshot, encodeDeckCode, decodeDeckCode, clear45ShareData, tenPullShareData, shareCardCanvas, shareCardDataUrl, shareClear45Text, shareTenText, deckShareText, openShare, closeShare, renderShare, handleShareAct, copyShareText,
+  get share(){ return rt.share; },
+  get shareOpen(){ const el = document.getElementById('share-modal'); return !!el && !el.classList.contains('hidden'); },
+  get hitstopLog(){ return Array.isArray(rt.hitstopLog) ? rt.hitstopLog.slice() : []; },
   get clearResult(){ return rt.clearResult || null; },
   get clearResultOpen(){ const el = document.getElementById('clear-result'); return !!el && !el.classList.contains('hidden'); },
   /* 검수용: 지정한 이펙트를 적 하나에 재생 (게임 상태에는 영향 없음) */
