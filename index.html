@@ -112,7 +112,8 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .tb-arrow{font-size:8px;color:#6b5a48;flex:none;}
 #tb-gauges{display:flex;gap:5px;align-items:center;justify-content:flex-end;flex:none;}
 .gauge{display:flex;align-items:center;gap:2px;font-size:9px;color:var(--sub);}
-.gauge .g-ico{font-size:9.5px;line-height:1;}
+.gauge .g-ico{font-size:9.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+.gauge .g-ico svg{width:1em;height:1em;display:block;}
 .gauge .g-bar{width:34px;height:5px;background:#0a0706;border:1px solid #000;border-radius:3px;overflow:hidden;}
 .gauge .g-bar i{display:block;height:100%;width:100%;transition:width .3s,background .3s;}
 .gauge.torch .g-bar i{background:linear-gradient(90deg,#8a3d12,#F28C28,#FFD27A);}
@@ -189,7 +190,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .p-empty{font-size:17px;color:#6f645a;line-height:1;}
 .pcard.dead{opacity:.45;filter:grayscale(.7);}
 .pcard.active{border-color:var(--brass-hi);box-shadow:0 0 0 1px rgba(230,195,106,.6), 0 0 12px rgba(230,195,106,.45);}
-.p-face-wrap{width:34px;height:28px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:3px;
+.p-face-wrap{width:54px;height:28px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:3px;
   background:radial-gradient(circle at 50% 28%, #3a2c46 0%, #171210 78%);}
 .p-face{height:52px;width:auto;max-width:none;margin-top:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.85));pointer-events:none;
   image-rendering:pixelated;}
@@ -244,9 +245,9 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 #card-hint.warn{color:var(--brass-hi);}
 
 /* ⚔ 실시간 전황 요약 바 — 로그 창 바로 위 1줄 (전투 중: 조우·라운드·남은 적·상태이상·보상 / 대기 중: 스테이지·전투력·반복) */
-#battle-summary{flex:none;margin:0 6px;min-height:22px;padding:2px 7px;display:flex;align-items:center;gap:4px;
-  background:#150e0b;border:1px solid var(--border);border-radius:5px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
-  scrollbar-width:none;font-size:9.5px;line-height:1.2;color:var(--sub);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);}
+#battle-summary{flex:none;margin:0 6px;min-height:22px;padding:2px 7px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;
+  background:#150e0b;border:1px solid var(--border);border-radius:5px;overflow:hidden;
+  font-size:9.5px;line-height:1.2;color:var(--sub);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);}
 #battle-summary::-webkit-scrollbar{display:none;}
 @media (max-width:420px){
   #battle-summary{gap:2px;padding:2px 5px;font-size:8.5px;}
@@ -254,7 +255,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 }
 #battle-summary:empty{display:none;}
 #battle-summary.battle{border-color:rgba(224,54,63,.5);background:linear-gradient(180deg,#1b1111,#120d0b);}
-#battle-summary .bs-round{flex:none;font-weight:700;color:var(--text);letter-spacing:.1px;}
+#battle-summary .bs-round{flex:none;font-weight:700;color:var(--text);letter-spacing:.1px;white-space:nowrap;}
 .bs-chip{display:inline-flex;align-items:center;flex:none;padding:1px 5px;border-radius:3px;
   background:rgba(201,151,58,.12);border:1px solid rgba(201,151,58,.35);color:var(--brass-hi);font-weight:700;font-size:9px;line-height:1.3;}
 .bs-chip.bs-muted{color:var(--sub);border-color:rgba(77,74,82,.8);background:rgba(20,14,11,.6);font-weight:400;}
@@ -336,6 +337,9 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .btn-pull:disabled{opacity:.42;filter:saturate(.4);}
 .tav-note{font-size:10.5px;color:var(--sub);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 10px;}
 .tav-note b{color:var(--brass-hi);}
+/* 주점 모집 로딩 안내 — 결과 카드 그리드(5열) 안이 아니라 모달 폭 전체 한 줄로 보여 준다 */
+.tav-loading{margin-top:10px;padding:13px 10px;text-align:center;font-size:11.5px;font-weight:700;color:var(--brass-hi);
+  background:#150e0b;border:1px dashed rgba(201,151,58,.45);border-radius:7px;line-height:1.4;}
 
 .g-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px;min-height:10px;}
 .g-grid.single{grid-template-columns:repeat(2,minmax(0,1fr));max-width:190px;margin-left:auto;margin-right:auto;}
@@ -358,7 +362,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .g-tag{position:absolute;top:2px;right:2px;font-size:7.5px;font-weight:700;padding:1px 3px;border-radius:2px;line-height:1.2;background:#241a15;color:var(--brass-hi);border:1px solid rgba(201,151,58,.5);}
 .g-tag.new{background:var(--green);color:#0e1710;border-color:#3e6b42;}
 .g-tag.medal{background:#2e2440;color:#cfc4e6;border-color:#5a4a78;}
-.gcard.g-SSR::before{content:'⚑';position:absolute;right:3px;top:20px;font-size:13px;color:rgba(230,195,106,.85);text-shadow:0 0 6px rgba(230,195,106,.9);}
+.gcard.g-SSR::before{content:'★';position:absolute;right:3px;top:20px;font-size:13px;color:rgba(230,195,106,.85);text-shadow:0 0 6px rgba(230,195,106,.9);}
 
 /* 가챠 연출 */
 .gacha-fx{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;
@@ -444,7 +448,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   box-shadow:inset 0 1px 0 rgba(255,255,230,.7), 0 2px 0 #4d3710, 0 0 16px rgba(255,215,0,.45);}
 .union-btn:active{transform:translateY(1px);}
 .union-note{font-size:9px;color:var(--sub);line-height:1.45;margin-top:5px;}
-.slot .p-face-wrap{width:36px;height:32px;}
+.slot .p-face-wrap{width:58px;height:32px;}
 .slot .p-face{height:56px;}
 .slot-name{font-size:10.5px;font-weight:700;color:var(--text);line-height:1.1;}
 .slot-x{position:absolute;top:2px;right:3px;font-size:10px;color:#c9a6a0;opacity:.8;}
@@ -454,7 +458,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   background:linear-gradient(180deg,#2c2019,#19120f);border:1.5px solid var(--border);}
 .m-row.dep{border-color:var(--brass);box-shadow:inset 0 0 0 1px rgba(230,195,106,.22), 0 0 8px rgba(201,151,58,.18);}
 .m-row:active{transform:scale(.99);}
-.m-row .p-face-wrap.small{width:34px;height:34px;flex:none;}
+.m-row .p-face-wrap.small{width:54px;height:34px;flex:none;}
 .m-row .p-face-wrap.small .p-face{height:52px;}
 .m-info{flex:1;min-width:0;}
 .m-line1{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;}
@@ -628,7 +632,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
   #viewport{min-height:130px;max-height:40dvh;}
   #panel{gap:3px;padding-top:3px;}
   #party-row .pcard, #party-row .pcard.empty{height:50px;}
-  #party-row .p-face-wrap{width:28px;height:22px;}
+  #party-row .p-face-wrap{width:44px;height:22px;}
   #party-row .p-face{height:42px;}
   #party-row .p-name{font-size:9px;margin-top:0;}
   #party-row .p-meta{font-size:7.5px;margin-top:0;}
@@ -784,7 +788,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .cm-card{padding:8px 9px;border-radius:8px;border:1.5px solid #6b3a34;background:linear-gradient(180deg,#2a1a22,#160f12);margin-bottom:6px;}
 .cm-card.ready{border-color:var(--gMASTER);box-shadow:0 0 12px rgba(255,107,74,.28), inset 0 0 10px rgba(255,107,74,.08);}
 .cm-head{display:flex;align-items:center;gap:7px;}
-.cm-face{width:38px;height:36px;flex:none;border-radius:5px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;background:radial-gradient(circle at 50% 28%, #3a2c46 0%, #171210 78%);}
+.cm-face{width:54px;height:36px;flex:none;border-radius:5px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;background:radial-gradient(circle at 50% 28%, #3a2c46 0%, #171210 78%);}
 .cm-face img{height:52px;width:auto;max-width:none;margin-top:-1px;image-rendering:pixelated;pointer-events:none;}
 .cm-info{flex:1;min-width:0;}
 .cm-name{font-size:11.5px;font-weight:700;color:#FFD9A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -849,8 +853,8 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .codex-box{margin-top:8px;padding:7px 9px;border-radius:8px;background:linear-gradient(180deg,#1f1a2a,#130f18);border:1px solid #5a4a78;}
 .codex-box summary{cursor:pointer;font-size:10.5px;font-weight:700;color:#cfc4e6;outline:none;list-style:none;line-height:1.45;}
 .codex-box summary::-webkit-details-marker{display:none;}
-.codex-box summary::after{content:' ▾';font-size:9px;color:var(--sub);}
-.codex-box[open] summary::after{content:' ▴';}
+.codex-box summary::after{content:'';display:inline-block;width:0;height:0;margin-left:4px;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4.5px solid var(--sub);vertical-align:middle;}
+.codex-box[open] summary::after{border-top:none;border-bottom:4.5px solid var(--sub);}
 .codex-box summary b{color:#FFE9A0;}
 .codex-line{font-size:9.5px;color:var(--sub);line-height:1.55;margin-top:5px;}
 .codex-line b{color:var(--brass-hi);}
@@ -978,7 +982,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
 .md-hero.g-SR{border-color:var(--gSR);} .md-hero.g-SSR{border-color:var(--gSSR);box-shadow:0 0 12px rgba(230,195,106,.25);}
 .md-hero.g-MASTER{border-color:var(--gMASTER);box-shadow:0 0 14px rgba(255,107,74,.32);}
 .md-hero.g-LEGENDARY{border-color:var(--gLEGENDARY);box-shadow:0 0 16px rgba(255,215,0,.4);}
-.md-face-wrap{flex:none;width:96px;height:104px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+.md-face-wrap{flex:none;width:136px;height:104px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 30%, #3d2f52 0%, #120d10 78%);border:1px solid rgba(230,195,106,.35);}
 .md-face{height:132px;width:auto;max-width:none;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.85));}
 .md-id{flex:1;min-width:0;}
@@ -1028,8 +1032,8 @@ button.cx-cell{font-family:inherit;color:inherit;}
 .md-fold{margin-top:10px;border-radius:8px;background:linear-gradient(180deg,#221913,#16100d);border:1.5px solid var(--border);overflow:hidden;}
 .md-fold>summary{display:flex;align-items:center;gap:6px;min-height:42px;padding:8px 10px;font-size:11px;font-weight:700;color:var(--brass-hi);cursor:pointer;list-style:none;user-select:none;}
 .md-fold>summary::-webkit-details-marker{display:none;}
-.md-fold>summary::after{content:'▾ 펼치기';margin-left:auto;font-size:9.5px;font-weight:700;color:var(--sub);}
-.md-fold[open]>summary::after{content:'▴ 접기';color:var(--brass-hi);}
+.md-fold>summary::after{content:'펼치기';margin-left:auto;font-size:9.5px;font-weight:700;color:var(--sub);padding-right:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%239C9184'/%3E%3C/svg%3E") no-repeat right center/8px 5px;}
+.md-fold[open]>summary::after{content:'접기';color:var(--brass-hi);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 6h10L5 0z' fill='%23E6C36A'/%3E%3C/svg%3E");}
 .md-fold>summary:active{background:rgba(201,151,58,.08);}
 .md-fold-body{display:flex;flex-direction:column;gap:6px;padding:0 8px 9px;}
 
@@ -1109,8 +1113,8 @@ button.cx-cell{font-family:inherit;color:inherit;}
 .ev-rules-fold > summary{list-style:none;cursor:pointer;padding:9px 10px;font-size:10.5px;font-weight:700;color:var(--brass-hi);
   display:flex;align-items:center;justify-content:space-between;gap:6px;-webkit-user-select:none;user-select:none;}
 .ev-rules-fold > summary::-webkit-details-marker{display:none;}
-.ev-rules-fold > summary::after{content:'▾';font-size:10px;color:var(--sub);}
-.ev-rules-fold[open] > summary::after{content:'▴';}
+.ev-rules-fold > summary::after{content:'';display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--sub);}
+.ev-rules-fold[open] > summary::after{border-top:none;border-bottom:5px solid var(--sub);}
 .ev-rules-fold[open] > summary{border-bottom:1px solid rgba(77,74,82,.55);}
 .ev-rules-fold > summary:active{background:#1c1410;}
 .ev-rules-body{padding:8px 9px 9px;display:flex;flex-direction:column;gap:7px;}
@@ -1305,7 +1309,8 @@ button.cx-cell{font-family:inherit;color:inherit;}
 .title-rule::before,.title-rule::after{content:'';flex:1;height:1px;
   background:linear-gradient(90deg,rgba(230,195,106,0),rgba(230,195,106,.72));}
 .title-rule::after{background:linear-gradient(90deg,rgba(230,195,106,.72),rgba(230,195,106,0));}
-.title-rule span{font-size:8.5px;line-height:1;color:var(--brass-hi);text-shadow:0 0 6px rgba(230,195,106,.6);}
+.title-rule span{display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;line-height:1;color:var(--brass-hi);text-shadow:0 0 6px rgba(230,195,106,.6);}
+.title-rule span svg{width:11px;height:11px;display:block;filter:drop-shadow(0 0 3px rgba(230,195,106,.6));}
 .title-tagline{font-size:clamp(10.5px, 2.9vw, 12.5px);color:#DCD0B6;margin:8px 0 0;line-height:1.5;
   letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.9);word-break:keep-all;}
 .title-bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;
@@ -1424,7 +1429,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
   /* 편성 파티 슬롯 */
   #party-row{gap:8px; padding:0;}
   #party-row .pcard, #party-row .pcard.empty{height:84px; padding:4px 3px 4px; border-radius:8px;}
-  #party-row .p-face-wrap{width:48px; height:42px; border-radius:4px;}
+  #party-row .p-face-wrap{width:78px; height:42px; border-radius:4px;}
   #party-row .p-face{height:76px;}
   #party-row .p-name{font-size:12px; margin-top:2px;}
   #party-row .p-hpbar{height:5px; margin-top:3px;}
@@ -1540,8 +1545,8 @@ button.cx-cell{font-family:inherit;color:inherit;}
     <div id="turnbar">
       <div id="tb-order"></div>
       <div id="tb-gauges">
-        <div class="gauge torch"><span class="g-ico">🔥</span><div class="g-bar"><i id="g-torch"></i></div><b id="g-torch-v">100</b></div>
-        <div class="gauge morale"><span class="g-ico">⚑</span><div class="g-bar"><i id="g-morale"></i></div><b id="g-morale-v">53</b></div>
+        <div class="gauge torch"><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6.6.6c.3 2-.9 3-1.8 4.2-.7 1-1.1 1.8-1.1 2.7a3 3 0 0 0 6 0c0-1.3-.6-2.2-1.4-3.2-.2.8-.6 1.2-1.1 1.5.4-1.8.2-3.8-.6-5.2Z" fill="#F28C28"/><path d="M6.2 7.3c.7.7 1.1 1.3 1.1 2a1.6 1.6 0 0 1-3.2 0c0-.7.4-1.3 1.1-2 .1.4.4.8.7 1 .1-.4.2-.8.3-1Z" fill="#FFD27A"/></svg></span><div class="g-bar"><i id="g-torch"></i></div><b id="g-torch-v">100</b></div>
+        <div class="gauge morale"><span class="g-ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 1h1.2v10H2.6z" fill="#B9A98A"/><path d="M3.8 1.5h6L8.2 3.9l1.6 2.4h-6z" fill="#8FD496"/></svg></span><div class="g-bar"><i id="g-morale"></i></div><b id="g-morale-v">53</b></div>
         <button id="btn-auto" aria-label="자동 공격" aria-pressed="false">자동</button>
         <button id="btn-repeat" aria-label="스테이지 반복" aria-pressed="false">🔁 반복</button>
       </div>
@@ -1556,7 +1561,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
       <span class="tb-ico">📖</span>
       <div class="tb-txt"><b>처음 오셨나요? 30초 게임 가이드</b><span>주점 모집 → 편성 → 원정 출발, 3단계로 알려드려요</span></div>
       <button id="tour-banner-open" class="tb-btn">보기</button>
-      <button id="tour-banner-close" class="tb-x" aria-label="튜토리얼 배너 닫기">✕</button>
+      <button id="tour-banner-close" class="tb-x" aria-label="튜토리얼 배너 닫기">×</button>
     </div>
     <div id="party-row"></div>
     <div id="cards-row" class="hidden"></div>
@@ -1581,7 +1586,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
     <div class="title-top">
       <h1 class="title-logo">배너 오브 아스텔</h1>
       <div class="title-sub">Banner of Astel</div>
-      <div class="title-rule" aria-hidden="true"><span>✦</span></div>
+      <div class="title-rule" aria-hidden="true"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 7.5 4.5 12 6 7.5 7.5 6 12 4.5 7.5 0 6 4.5 4.5Z" fill="currentColor"/></svg></span></div>
       <p class="title-tagline">별이 떨어진 밤, 봉인된 깃발이 찢어졌다.</p>
     </div>
     <div class="title-bottom">
@@ -1638,7 +1643,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
 
 <div id="modal-backdrop" class="hidden">
   <div id="modal" role="dialog" aria-modal="true">
-    <div id="modal-head"><h2 id="modal-title"></h2><button id="modal-close" aria-label="닫기">✕</button></div>
+    <div id="modal-head"><h2 id="modal-title"></h2><button id="modal-close" aria-label="닫기">×</button></div>
     <div id="modal-body"></div>
   </div>
 </div>
@@ -3343,7 +3348,7 @@ function resizeCanvas(){
      (레온·세라피나·아스텔)와 무기(창·지팡이·검) 꼭대기는 제외, 카시안의 투구 깃촉은 제외하고 투구 돔을 기준으로 함. */
 const ALLY_H = [38, 38, 38, 38];   // 슬롯과 무관하게 아군 몸집 높이를 동일하게(통일성) — 깊이감은 x·y 배치로
 const SPRITE_SCALE = {
-  otto: 1.101, gordon: 1.134, griff: 1.000, hart: 1.000, leon: 1.188, moloch: 1.000, cassian: 1.162,
+  otto: 1.101, gordon: 1.134, griff: 1.000, hart: 1.000, leon: 1.188, moloch: 1.000, cassian: 1.118,
   bella: 1.000, baldur: 1.206, aria: 1.013, ignis: 1.027, seraphina: 1.134, astell: 1.415,
   luka: 1.000, finn: 1.000, thomas: 1.000, bruno: 1.000, robin: 1.000, edric: 1.000, gareth: 1.000, selene: 1.000,
 };
@@ -3364,16 +3369,17 @@ function unitDrawnWidth(spriteKey, baseH){
 }
 /* 앞줄(frontX)에서 뒷줄로 내려가며 배치 — 이상 간격은 인접 두 몸집 폭 합의 52%(≈몸집 폭의 1.04배),
    화면 밖으로 넘치면 남은 폭에 맞게 간격을 비례 축소한다. dir=-1이면 뒤로 갈수록 왼쪽, +1이면 오른쪽. */
-function packFormation(widths, frontX, maxSpan, dir){
+function packFormation(widths, frontX, maxSpan, dir, gapK){
   const n = widths.length;
   const xs = new Array(n);
   xs.k = 1;
   if(!n) return xs;
   xs[0] = frontX;
   if(n === 1) return xs;
+  const K = gapK || 0.52;
   let gaps = [];
   for(let i = 1; i < n; i++){
-    gaps.push(clamp((widths[i-1] + widths[i]) * 0.52, Math.min(16, VW * 0.085), VW * 0.23));
+    gaps.push(clamp((widths[i-1] + widths[i]) * K, Math.min(16, VW * 0.085), VW * 0.23));
   }
   let span = gaps.reduce((s, g) => s + g, 0);
   const room = Math.max(0, maxSpan);
@@ -3469,16 +3475,18 @@ function layoutUnits(){
       rightNeed = Math.max(tagHalf, idleHalf, atkHalf);
     }
     const rightMostX = VW - 2 - rightNeed;
-    // 전열 적의 왼쪽 끝이 아군 전열의 오른쪽 끝과 맞닿지 않도록 최소 중심 위치를 잡는다
-    const frontLimit = allyFront + allyFrontHalf + (m ? ws[0] / 2 : 0);
+    // 전열 적의 왼쪽 끝이 아군 전열의 오른쪽 끝과 맞닿지 않도록 최소 중심 위치를 잡는다 (+2 여유)
+    const frontLimit = allyFront + allyFrontHalf + (m ? ws[0] / 2 + 2 : 0);
     const revW = ws.slice().reverse();
-    const revXs = m ? packFormation(revW, rightMostX, rightMostX - frontLimit, -1) : [];
+    const revXs = m ? packFormation(revW, rightMostX, rightMostX - frontLimit, -1, 0.60) : [];   // 적은 60% 간격 — 깊이 엇같림(4px)까지 감안해 몸집이 서로 닿지 않게
     return { ws, revXs };
   };
   let eh = enemyBase, lay = layoutEnemies(eh);
-  if(m && lay.revXs.k < 1){
-    const f = Math.max(0.76, Math.sqrt(lay.revXs.k));
-    eh = enemyBase.map(h => Math.max(12, Math.round(h * f)));
+  /* 자리가 모자라면(k<1) 여러 번 나눠 조금씩 줄인다 — 한 번만 줄이고 멈추면 320px 좁은 화면에서 간격이 다시 눌려 겹친다 */
+  for(let it = 0; m && lay.revXs.k < 1 && it < 5; it++){
+    const f = Math.max(0.64, Math.sqrt(lay.revXs.k));
+    if(f >= 0.995) break;
+    eh = eh.map(h => Math.max(12, Math.round(h * f)));
     lay = layoutEnemies(eh);
   }
   B.enemies.forEach((e, j) => {
@@ -4041,14 +4049,16 @@ function drawUnit(u){
 
 /* 적 HP 바 · 스킬 예고 배지의 Y 좌표 — 상단 턴 순서 바·자동/반복 버튼 아래로 내려서 그린다(서로 겹치지 않게)
    정상 배치면 기존처럼 머리 위에 붙고, 큰 적(보스)으로 머리가 상단 UI에 닿으면 배지 → HP 바 순으로 안전선 아래에 쌓는다. */
-/* 예고 배지 라벨 — 아주 좁은 캔버스(VW<175: 320px 폰)에서는 아이콘만으로 줄여 이웃 배지와 겹치지 않게 한다 */
-function intentLabelOf(sk){
+/* 예고 배지 라벨 — 아주 좁은 캔버스(VW<175: 320px 폰)이거나 이웃 적과 자리가 모자라 compact 로 줄일 때는 아이콘만으로 보여 준다 */
+function intentLabelOf(sk, compact){
   const it = sk && sk.intent;
   if(!it) return '';
-  return VW < 175 ? it.icon : (it.icon + ' ' + it.label);
+  return (compact || VW < 175) ? it.icon : (it.icon + ' ' + it.label);
 }
 function intentMinW(){ return VW < 175 ? 14 : 20; }
-/* 🎯 적 예고 배지 · HP 바 배치 계획 — 좁은 화면에서 이웃의 배지·HP 바와 겹치면 위·아래 빈 칸으로 비켜 놓는다 (좌→우 순서, 매 프레임 캐시) */
+/* 🎯 적 예고 배지 · HP 바 배치 계획 — 좁은 화면에서 이웃의 배지·HP 바와 겹치면
+   먼저 배지 라벨을 아이콘만으로 줄여 제자리(본체 머리 바로 위)에 붙이고, 그래도 겹치면 위·아래 빈 칸으로 비쳐 놓는다 (좌→우 순서, 매 프레임 캐시).
+   ※ 라벨을 그대로 둔 채 16px씩 위로 밀어 올리면 본체와 무관하게 하늘로 떠오르는 배지가 생긴다(1-2 늑대 B). */
 let _hudPlan = { key: '' };
 function planEnemyHud(){
   const B = rt.battle;
@@ -4056,47 +4066,73 @@ function planEnemyHud(){
   const ts = topSafeArt();
   const cnt = B.enemies.length;
   const key = B.enemies.map(e => (e.alive ? 1 : 0) + e.kind + e.x + '|' + e.y + '|' + e.h + '|' + (e.nextSkill && e.nextSkill.intent ? e.nextSkill.intent.label : '') + '|' + (e.boss ? 1 : 0)).join(';') + '#' + VW + '#' + VH + '#' + ts;
-  if(_hudPlan.key === key) return;
-  _hudPlan.key = key;
+  // 같은 구성의 다음 조우(1-1 1/2·2/2 모두 늑대 2마리)라도 적 객체가 새것이면 반드시 다시 계획한다
+  const sameObjs = Array.isArray(_hudPlan.refs) && _hudPlan.refs.length === B.enemies.length && _hudPlan.refs.every((r, i) => r === B.enemies[i]);
+  if(_hudPlan.key === key && sameObjs) return;
+  _hudPlan.key = key; _hudPlan.refs = B.enemies.slice();
   ctx.save();
   ctx.font = enemyTagFont(cnt);
   const items = [];
   B.enemies.forEach(e => {
-    e._hudBarY = null; e._hudBadgeY = null; e._hudBadgeX = null;
+    e._hudBarY = null; e._hudBadgeY = null; e._hudBadgeX = null; e._hudBadgeCompact = false;
     if(!e.alive) return;
-    let bw = 0;
     const sk = e.nextSkill;
-    if(sk && sk.intent) bw = Math.max(intentMinW(), Math.round(ctx.measureText(intentLabelOf(sk)).width + 6));
-    items.push({ e, bw, barW: e.boss ? 44 : cnt >= 3 ? 18 : 24, natural: e.y - e.h - 6, cx: e.x });
+    const has = !!(sk && sk.intent);
+    const bwF = has ? Math.max(intentMinW(), Math.round(ctx.measureText(intentLabelOf(sk, false)).width + 6)) : 0;
+    const bwC = has ? Math.max(intentMinW(), Math.round(ctx.measureText(intentLabelOf(sk, true)).width + 6)) : 0;
+    items.push({ e, bwF, bwC, barW: e.boss ? 44 : cnt >= 3 ? 18 : 24, natural: e.y - e.h - 6, cx: e.x });
   });
   ctx.restore();
   items.sort((a, b) => a.cx - b.cx);
   const placed = [];
   const hit = (a, b) => !(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0);
-  const offs = [0, -16, -32, -48, 16, 32, 48, -64, 64];
+  const offs = [0, -16, 16, -32, 32, -48, 48];
   const yTop = ts + 1, yBot = VH - 26;
-  const xOf = (it) => it.bw ? clamp(Math.round(it.cx - it.bw / 2), 2, Math.max(2, VW - it.bw - 2)) : 0;
-  for(const it of items){
-    const barBoxAt = (y) => ({ x0: it.cx - it.barW / 2 - 1, x1: it.cx + it.barW / 2 + 1, y0: y - 1, y1: y + 4 });
-    let chosen = null;
-    for(const off of offs){
-      const barY = Math.max(ts + 14, Math.round(it.natural + off));
-      const by = barY - 17;
-      if(by < yTop || barY + 4 > yBot) continue;
-      const bx = xOf(it);
-      const barBox = barBoxAt(barY);
-      const bdgBox = it.bw ? { x0: bx, x1: bx + it.bw, y0: by, y1: by + 10 } : null;
-      if(placed.some(p => hit(barBox, p) || (bdgBox && hit(bdgBox, p)))) continue;
-      chosen = { barY, by, bx, barBox, bdgBox };
-      break;
+  const boxAt = (it, bw, off) => {
+    const barY = Math.max(ts + 14, Math.round(it.natural + off));
+    const by = barY - 17;
+    const bx = bw ? clamp(Math.round(it.cx - bw / 2), 2, Math.max(2, VW - bw - 2)) : 0;
+    return { barY, by, bx, bw,
+      barBox: { x0: it.cx - it.barW / 2 - 1, x1: it.cx + it.barW / 2 + 1, y0: barY - 1, y1: barY + 4 },
+      bdgBox: bw ? { x0: bx, x1: bx + bw, y0: by, y1: by + 10 } : null };
+  };
+  /* ① 전원 풀 라벨(제자리) → ② 전원 아이콘만(제자리) → ③ 그래도 안 되면 항목별로 아이콘만·위아래 비침.
+     섞어 쓰기(앞 적만 풀 라벨, 뒤 적은 아이콘)보다 전원 같은 형식이 시각적으로 고르고, 제자리에 못 넣을 때만 높이를 올린다. */
+  const packAll = (compact) => {
+    const p = [], res = [];
+    for(const it of items){
+      const b = boxAt(it, compact ? it.bwC : it.bwF, 0);
+      if(b.by < yTop || b.barY + 4 > yBot) return null;
+      if(p.some(q => hit(b.barBox, q) || (b.bdgBox && hit(b.bdgBox, q)))) return null;
+      p.push(b.barBox); if(b.bdgBox) p.push(b.bdgBox);
+      res.push({ it, b, compact });
     }
-    if(!chosen){
-      const barY = Math.max(ts + 14, Math.round(it.natural));
-      chosen = { barY, by: Math.max(ts, barY - 17), bx: xOf(it), barBox: barBoxAt(barY), bdgBox: null };
+    return res;
+  };
+  let plan = packAll(false) || packAll(true);
+  if(!plan){
+    plan = [];
+    for(const it of items){
+      let chosen = null, compact = false;
+      for(const off of offs){
+        for(const c of [true, false]){
+          const b = boxAt(it, c ? it.bwC : it.bwF, off);
+          if(b.by < yTop || b.barY + 4 > yBot) continue;
+          if(placed.some(q => hit(b.barBox, q) || (b.bdgBox && hit(b.bdgBox, q)))) continue;
+          chosen = b; compact = c; break;
+        }
+        if(chosen) break;
+      }
+      if(!chosen){
+        const b = boxAt(it, it.bwC, 0);
+        chosen = Object.assign(b, { by: Math.max(ts, b.by) }); compact = true;
+      }
+      placed.push(chosen.barBox); if(chosen.bdgBox) placed.push(chosen.bdgBox);
+      plan.push({ it, b: chosen, compact });
     }
-    it.e._hudBarY = chosen.barY; it.e._hudBadgeY = chosen.by; it.e._hudBadgeX = chosen.bx;
-    placed.push(chosen.barBox);
-    if(chosen.bdgBox) placed.push(chosen.bdgBox);
+  }
+  for(const row of plan){
+    row.it.e._hudBarY = row.b.barY; row.it.e._hudBadgeY = row.b.by; row.it.e._hudBadgeX = row.b.bx; row.it.e._hudBadgeCompact = !!row.compact;
   }
 }
 function intentAnchors(u){
@@ -4116,7 +4152,7 @@ function drawIntentBadge(u){
   const cx = a.cx;
   const cnt = rt.battle ? rt.battle.enemies.length : 1;
   const basic = !!sk.basic;
-  const label = intentLabelOf(sk);
+  const label = intentLabelOf(sk, !!u._hudBadgeCompact);
   ctx.save();
   ctx.font = enemyTagFont(cnt);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -4136,12 +4172,13 @@ function drawIntentBadge(u){
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(bx + 0.5, iy + 0.5, bw - 1, bh - 1, 2.5); else ctx.rect(bx + 0.5, iy + 0.5, bw - 1, bh - 1);
   ctx.stroke();
-  // 머리 위를 가리키는 꼬리
+  // 머리 위를 가리키는 꼬리 — 배지가 화면 끝으로 밀렸으면 꼬리도 배지 안쪽에서 유닛 쪽을 향하게
+  const tailX = clamp(px(cx), bx + 4, bx + bw - 4);
   ctx.fillStyle = fill;
   ctx.beginPath();
-  ctx.moveTo(px(cx - 2.5), iy + bh);
-  ctx.lineTo(px(cx + 2.5), iy + bh);
-  ctx.lineTo(px(cx), iy + bh + 3);
+  ctx.moveTo(tailX - 2.5, iy + bh);
+  ctx.lineTo(tailX + 2.5, iy + bh);
+  ctx.lineTo(tailX, iy + bh + 3);
   ctx.closePath(); ctx.fill();
   // 라벨
   ctx.fillStyle = basic ? '#B7AB9A' : (sk.fx === 'zeroCircle' || sk.fx === 'iceCrystal' || sk.fx === 'hexOrb' ? '#EBD3FF' : '#FFE3C0');
@@ -4174,10 +4211,10 @@ function drawUnitHud(u){
       ctx.textBaseline = 'middle';
       const label = u.tag;
       const tw = Math.round(ctx.measureText(label).width + 3);
-      let ty = u.y + 2 + ((u.depth % 2) ? -11 : 0);
+      let ty = u.y + 1 + ((u.depth % 2) ? -11 : 0);
       const tyMin = topSafeArt() + 28;
       if(ty < tyMin) ty = tyMin;
-      if(ty > VH - 9) ty = VH - 9;
+      if(ty > VH - 13) ty = VH - 13;     // 이름표가 캔버스 하단 경계에 바짝 붙지 않도록 5px 여유
       // 이름표가 캔버스 좌우 끝 밖으로 잘리지 않도록 박스 안으로 밀어 넣는다
       const half = tw / 2;
       const tx = (VW - 2 - half <= 2 + half) ? VW / 2 : clamp(cx, 2 + half, VW - 2 - half);
@@ -7536,6 +7573,7 @@ function doPull(n){
   else if(top === 'R') sfx('gachaR');
   else sfx('gachaN');
   updateHud();
+  renderPartyCards(); renderInfo();   // 모집 즉시 상단 스테이지 요약(도감 수집·내 전투력) 동기화
   refreshModal();
   showGachaFx(top, () => {
     rt.pendingReveal = null;
@@ -7785,9 +7823,10 @@ function renderTavern(){
     <div class="union-note">사천왕 4명을 모두 보유하면 레전더리 [천상의 주신 아스텔]을 조합 소환할 수 있습니다. 조합하면 사천왕 4명이 각 1명씩 소모되며(중복 보유분은 1개 차감), 사천왕은 모집이 아닌 <b>⚗️ 용병 조합</b>(확정 레시피·등급 합성)으로만 다시 모을 수 있습니다.</div>
   </div>`;
   let resHtml = '';
+  let loadHtml = '';
   let gridCls = 'g-grid';
   if(rt.pendingReveal){
-    resHtml = '<div class="tav-note">주점 주인장이 운명의 패를 섞는 중…</div>';
+    loadHtml = '<div class="tav-loading" role="status">주점 주인장이 운명의 패를 섞는 중…</div>';
   } else if(rt.lastPull && rt.lastPull.revealed && rt.lastPull.results.length){
     const arr = rt.lastPull.results;
     gridCls = arr.length === 1 ? 'g-grid single' : 'g-grid';
@@ -7812,6 +7851,7 @@ function renderTavern(){
     <span>누적 모집 <b>${state.pulls}회</b></span>
   </div>
   ${resHtml ? `<div class="${gridCls}">${resHtml}</div>` : ''}
+  ${loadHtml}
   <details class="rate-box">
     <summary>확률 정보 · 모집 용병 풀 16종 (N·R·SR·SSR)</summary>
     <table class="rate-table">
@@ -7901,7 +7941,7 @@ function renderRoster(){
     if(!id){ slots += `<button class="slot" data-act="deploy" data-id=""><span class="p-empty">＋</span><span>빈 슬롯</span></button>`; continue; }
     const m = MERC[id];
     slots += `<button class="slot filled g-${m.grade}" data-act="deploy" data-id="${id}">
-      <span class="slot-x">✕</span>
+      <span class="slot-x">×</span>
       <div class="p-face-wrap"><img class="p-face" src="assets/dot/${m.sprite}.png" alt=""></div>
       <div class="slot-name">${m.short}</div>
     </button>`;
@@ -8187,7 +8227,7 @@ const GUIDE_TABS = [
 ];
 const TOUR_STEPS = [
   { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
-  { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 아래 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 5배속(1x → 2x → 3x → 5x)까지 올라갑니다.` },
+  { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 5배속(1x → 2x → 3x → 5x)까지 올라갑니다.` },
   { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 주점 모집에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며(재료 최소 성급 ★ + 골드), 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
 ];
 function renderGuideTour(){
@@ -9040,13 +9080,18 @@ $('#modal-body').addEventListener('click', (e) => {
   if(act === 'gear-pick'){
     const id = el.dataset.id, slot = el.dataset.slot;
     if(!MERC[id] || !state.owned[id] || !GEAR_SLOT_INFO[slot]) return;
+    const mb0 = $('#modal-body'); rt.gearPickScroll = mb0 ? mb0.scrollTop : 0;   // 선택창을 닫았을 때 돌아올 목록 위치
     rt.gearPick = { mercId: id, slot };
     rt.gearEquip = null; rt.gearSalvage = null;
     sfx('click'); refreshModal();
     const mb = $('#modal-body'); if(mb) mb.scrollTop = 0;
     return;
   }
-  if(act === 'gear-pick-close'){ rt.gearPick = null; sfx('click'); refreshModal(); return; }
+  if(act === 'gear-pick-close'){
+    rt.gearPick = null; sfx('click'); refreshModal();
+    const mb = $('#modal-body'); if(mb) mb.scrollTop = rt.gearPickScroll || 0;   // 닫으면 보던 위치로 복귀
+    return;
+  }
   if(act === 'gear-pick-goto'){
     rt.gearPick = null; rt.rosterTab = 'gear';
     rt.gearFilter = GEAR_SLOT_INFO[el.dataset.slot] ? el.dataset.slot : 'all';
@@ -9072,6 +9117,7 @@ $('#modal-body').addEventListener('click', (e) => {
     if(MERC[id] && GEAR_SLOT_INFO[slot]){
       const e = ensureEquipMap(id); const old = e[slot]; e[slot] = null;
       rt.gearPick = null; sfx('click'); saveState(); updateHud(); renderPartyCards(); renderInfo(); refreshModal();
+      const mb = $('#modal-body'); if(mb) mb.scrollTop = rt.gearPickScroll || 0;
       if(old) toast('장비를 해제했습니다.');
     }
     return;
@@ -9516,7 +9562,7 @@ renderInfo();
 updateTourUi();
 addLog('[시스템] 아스텔 영지 — 배너를 세우고 원정 준비를 시작한다.', 'sys');
 addLog('[안내] 주점에서 용병을 모집하고, 편성·보급에서 식량과 출전 인원을 정하라.', 'sys');
-addLog('[안내] 전투에서는 아래 전술 카드를 눌러 직접 지휘한다.', 'good');
+addLog('[안내] 전투에서는 전술 카드를 눌러 직접 지휘한다.', 'good');
 if(stateLoaded) addLog('[시스템] 저장 데이터를 불러왔다.', 'sys');
 updateSaveStatus();
 requestAnimationFrame(frame);
@@ -10741,7 +10787,7 @@ function titleAct(act){
     sfx('click');
     hideTitle(() => {
       rt.codexOpen = true;           // 편성·보급 모달의 📖 도감 수집을 펼친 상태로 연다
-      rt.titleCodexReturn = true;    // B-4: 닫기(✕·ESC·바깥 클릭) 시 캠프가 아니라 타이틀 화면으로 복귀
+      rt.titleCodexReturn = true;    // B-4: 닫기(×·ESC·바깥 클릭) 시 캠프가 아니라 타이틀 화면으로 복귀
       openModal('roster');
       const mb = document.getElementById('modal-body');
       const box = mb && mb.querySelector('.codex-box');
