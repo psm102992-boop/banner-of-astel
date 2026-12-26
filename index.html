@@ -2937,28 +2937,33 @@ const ENEMY = {
                        🌀 S4 고유 상태이상 「혼란」 — 2턴 · 행동 시 35% 확률로 적/아군 무작위 타격 (격노 시 1명 → 2명) */
                     skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'절대 영도의 마법진' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
                       stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 }, confuse:{ chance:1.0, turns:2 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
-  /* ── S5 성광의 별관 — 마탑 너머 옛 별관의 파수꾼 4종 (03 정예 · 04/05 중간보스 · 06 최종보스) ── */
-  silver_bard_corrupted: { name:'은월의 음유검사', tag:'은월의 음유검사', sprite:'silver_bard_corrupted', hp:1000, atk:100, def:45, spd:15, h:84, fx:'slash',
-                    stat:{ bleed:{ chance:0.35, turns:2, ratio:0.05 } },
+  /* ── S5 성광의 별관 — 마탑 너머 옛 별관의 파수꾼 4종 (03 정예 · 04/05 중간보스 · 06 최종보스) ──
+     2026-12-26 밸런스 보정: S5 앵커(Lv45~50 사천왕 · 방어 770~1,100 · 세라피나 상시 회복)의 회복량을 넘는 화력이 필요해
+     03/04/05 atk과 출혈·화상 계수를 실측에 맞춰 올렸다 — ③ atk 100→720 · 출혈 0.05→0.24 / ④ atk 148→640 · 화상 0.05→0.18 / ⑤ atk 158→720 · 출혈 0.06→0.19. */
+  silver_bard_corrupted: { name:'은월의 음유검사', tag:'은월의 음유검사', sprite:'silver_bard_corrupted', hp:1000, atk:720, def:45, spd:15, h:84, fx:'slash',
+                    stat:{ bleed:{ chance:0.35, turns:2, ratio:0.24 } },
                     skill:{ id:'brokenString', name:'끊어진 현의 참격', icon:'🎵', intent:{ icon:'🎵', label:'끊어진 현의 참격' }, chance:0.45, mult:1.35, target:'one', fx:'slash',
-                      stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'dash', dur:0.48, hitMs:115, elem:'slash', tint1:'dark', tint2:'purple', dashCol:['110,70,160','200,170,255'] } } },
-  crimson_golem:   { name:'심홍의 보석 골렘', tag:'심홍의 보석 골렘', sprite:'crimson_golem', hp:2400, atk:148, def:54, spd:7, h:112, boss:true, fx:'fire',
-                    stat:{ burn:{ chance:0.55, turns:2, ratio:0.05 } },
+                      stat:{ bleed:{ chance:0.6, turns:2, ratio:0.24 } }, prof:{ style:'dash', dur:0.48, hitMs:115, elem:'slash', tint1:'dark', tint2:'purple', dashCol:['110,70,160','200,170,255'] } } },
+  crimson_golem:   { name:'심홍의 보석 골렘', tag:'심홍의 보석 골렘', sprite:'crimson_golem', hp:2400, atk:640, def:54, spd:7, h:112, boss:true, fx:'fire',
+                    stat:{ burn:{ chance:0.55, turns:2, ratio:0.18 } },
                     /* 심홍의 성소 중간보스 — every 3 · 전열 2명 강타 + 화상 */
                     skill:{ id:'crimsonBurst', name:'심홍의 결정 폭발', icon:'💎', intent:{ icon:'💎', label:'심홍의 결정 폭발' }, every:3, mult:1.30, target:'front', count:2, fx:'earthCrush', shake:5,
-                      stat:{ burn:{ chance:0.7, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.70, hitMs:280, elem:'fire', leap:true } } },
-  bronze_reaper:   { name:'청동 수확자', tag:'청동 수확자', sprite:'bronze_reaper', hp:2300, atk:158, def:50, spd:13, h:112, boss:true, fx:'slash',
-                    stat:{ bleed:{ chance:0.5, turns:2, ratio:0.06 } },
+                      stat:{ burn:{ chance:0.7, turns:2, ratio:0.18 } }, prof:{ style:'slam', dur:0.70, hitMs:280, elem:'fire', leap:true } } },
+  bronze_reaper:   { name:'청동 수확자', tag:'청동 수확자', sprite:'bronze_reaper', hp:2300, atk:720, def:50, spd:13, h:112, boss:true, fx:'slash',
+                    stat:{ bleed:{ chance:0.5, turns:2, ratio:0.19 } },
                     /* 청동의 수확지 중간보스 — every 3 · 무작위 2명 낫질 + 출혈·저주 */
                     skill:{ id:'ghostScythe', name:'유령불꽃 낫', icon:'🔥', intent:{ icon:'🔥', label:'유령불꽃 낫' }, every:3, mult:1.15, target:'multi', count:2, fx:'bloodCross',
-                      stat:{ bleed:{ chance:0.8, turns:2, ratio:0.06 }, curse:{ chance:1.0, turns:2 } }, prof:{ style:'slam', dur:0.66, hitMs:250, elem:'bleed' } } },
+                      stat:{ bleed:{ chance:0.8, turns:2, ratio:0.19 }, curse:{ chance:1.0, turns:2 } }, prof:{ style:'slam', dur:0.66, hitMs:250, elem:'bleed' } } },
   lord:            { name:'별관의 군주', tag:'별관의 군주', sprite:'lord', hp:4000, atk:176, def:54, spd:12, h:112, boss:true, fx:'fire',
                     /* 2026-12-26 실전 시뮬: 초안 4,400/58은 1.0× 앵커 P5X(47,442)에서 보스 조우 20~21R·총 26~27R로 28R 상한 여유가 적어,
                        HP 4,400→4,000 · DEF 58→54로 소폭 하향 (P5X 보스 조우 17~19R·총 24R, P5B 20~21R, 0.74× P35 25~26R 경합승 — 승률 100%) */
                     stat:{ burn:{ chance:0.5, turns:2, ratio:0.05 } },
-                    /* 🔥 5-5 최종 보스 — 「별관의 흑염」 every 3 · HP 50% 이하 2페이즈 격노(enrageEvery 2) — 붉은 불씨가 번지며 흑염이 솟는다 */
+                    /* 🔥 5-5 최종 보스 — 「별관의 흑염」 every 3 · HP 50% 이하 2페이즈 격노(enrageEvery 2) — 붉은 불씨가 번지며 흑염이 솟는다
+                       ※ 2페이즈 격노(enemyEnraged): enrageAtkMult × enrageMult 로 화력이 오르고, enrageStat(화상 확정)로 번진다
+                       2026-12-26 보정: 격노 화력 ×1.85(atk) ×3.90(흑염) · 화상 100% 확률 0.24 — 앵커 P5B(41,487) 최소 HP 60%대 실측 */
+                    enrageAtkMult: 1.85,
                     skill:{ id:'annexBlight', name:'별관의 흑염', icon:'🔥', intent:{ icon:'🔥', label:'별관의 흑염' }, every:3, enrageEvery:2, mult:1.05, target:'all', fx:'fire', noProjectile:true,
-                      stat:{ burn:{ chance:0.5, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.62, hitMs:340, elem:'fire' } } },
+                      stat:{ burn:{ chance:0.5, turns:2, ratio:0.05 } }, enrageMult: 3.90, enrageStat:{ burn:{ chance:1.0, turns:2, ratio:0.24 } }, prof:{ style:'slam', dur:0.62, hitMs:340, elem:'fire' } } },
   /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
                     skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'선물 자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
@@ -3339,9 +3344,10 @@ const STAGE_TEMPO = {
   '4-1': { hp: 0.85, def: 0.85 }, '4-2': { hp: 0.85, def: 0.85 },
   '4-3': { hp: 0.80, def: 0.80 }, '4-4': { hp: 0.80, def: 0.80 },
   '4-5': { hp: 0.85, def: 0.85 },
-  /* S5 성광의 별관 — 5-1~5-5 HP·DEF ×0.85 (실전 시뮬로 조정 가능) */
-  '5-1': { hp: 0.85, def: 0.85 }, '5-2': { hp: 0.85, def: 0.85 }, '5-3': { hp: 0.85, def: 0.85 },
-  '5-4': { hp: 0.85, def: 0.85 }, '5-5': { hp: 0.85, def: 0.85 },
+  /* S5 성광의 별관 — 2026-12-26 밸런스 보정: 5-1~5-3 템포 0.85→0.93~0.94 상향 · 5-4 0.77 · 5-5 0.80
+     (적 화력·2페이즈 격노 강화로 늘어날 라운드를 28R 상한 안에 두도록 5-4·5-5는 HP·DEF 배율을 낮춤) */
+  '5-1': { hp: 0.94, def: 0.94 }, '5-2': { hp: 0.93, def: 0.93 }, '5-3': { hp: 0.94, def: 0.94 },
+  '5-4': { hp: 0.77, def: 0.77 }, '5-5': { hp: 0.80, def: 0.80 },
 };
 function encountersFor(st){
   const plan = STAGE_WAVES[st.key] || [[ZONES[st.zone].normal, ZONES[st.zone].normal]];
@@ -3385,8 +3391,12 @@ const STAGE_POWER_OVERRIDE = {
   '2-1': 2250,  '2-2': 2550,  '2-3': 2800,  '2-4': 3100,  '2-5': 3600,
   '3-1': 3900,  '3-2': 4050,  '3-3': 4200,  '3-4': 4600,  '3-5': 7000,
   '4-1': 7300,  '4-2': 7900,  '4-3': 8150,  '4-4': 9800,  '4-5': 29440,
-  /* S5 성광의 별관 — 4-5 29,440에서 엄격 증가 (실전 시뮬로 조정 가능) */
-  '5-1': 31000, '5-2': 34000, '5-3': 37000, '5-4': 41000, '5-5': 47000,
+  /* S5 성광의 별관 — 2026-12-26 실전 시뮬 실측 클리어선으로 재정렬 (4-5 29,440 < 31,000 < 33,000 < 35,000 < 38,000 < 41,000 엄격 증가 · 이전 31k/34k/37k/41k/47k)
+     [실측 근거 — 상세 표는 documents/game/banner-of-astel-promo/s5_balance_2026-12-26/REPORT.md]
+     5-1 31,000 ← P32 32,147 2/2 · P35 34,758 3/3       5-2 33,000 ← P32 32,147 2/2 · P35 34,758 3/3
+     5-3 35,000 ← P32 32,147 2/2(개인 최저 14% 경합) · P35 34,758 3/3       5-4 38,000 ← P37 37,746 2/2 · P5M 38,607 3/3 · P5X 47,442 2/2
+     5-5 41,000 ← P5M 38,607 3/3 · P5B 41,487 3/3 · P5X 47,442 2/2 (앵커 P5B 41,487 최소 HP 60%대) */
+  '5-1': 31000, '5-2': 33000, '5-3': 35000, '5-4': 38000, '5-5': 41000,
 };
 function stagePower(key){
   if(STAGE_POWER_OVERRIDE[key] != null) return STAGE_POWER_OVERRIDE[key];
@@ -3690,7 +3700,7 @@ const SPRITE_SCALE_ATK = {
   bella_atk: 1.000, baldur_atk: 1.206, aria_atk: 1.013, ignis_atk: 1.027, seraphina_atk: 1.134, astell_atk: 1.466,
   luka_atk: 1.000, finn_atk: 1.000, thomas_atk: 1.000, bruno_atk: 1.000, robin_atk: 1.000, edric_atk: 1.000, gareth_atk: 1.000, selene_atk: 1.000,
   /* S5 신규 아군 — _atk 파일이 아직 없어 실제로는 대기 포즈로 폴백되지만, 공격 포즈가 들어올 때를 대비해 같은 몸집 배율을 등록해 둔다 */
-  paladin_atk: 1.206, silver_bard_atk: 1.070, lord_atk: 1.101,
+  paladin_atk: 1.206, silver_bard_atk: 1.027, lord_atk: 1.101,
 };
 function spriteScaleFor(spriteKey){
   if(SPRITE_SCALE_ATK[spriteKey]) return SPRITE_SCALE_ATK[spriteKey];
@@ -7114,14 +7124,19 @@ async function performCard(actor, card, token){
 
 /* 적 행동 */
 /* 다음 턴 예고(Intent) 결정 — 턴 시작·종료 때 미리 뽑아 머리 위 배지로 보여 준다 */
+/* 🔥 격노 판정 — 대마법사 리치(HP 35% 이하) · 별관의 군주(HP 50% 이하 2페이즈) */
+function enemyEnraged(e){
+  if(!e || e.hp == null || e.maxHp == null) return false;
+  return (e.kind === 'lich_boss' && e.hp <= e.maxHp * LICH_ENRAGE_HP)
+      || (e.kind === 'lord' && e.hp <= e.maxHp * LORD_ENRAGE_HP);
+}
 function pickEnemySkill(e){
   const d = ENEMY[e.kind];
   const sk = d && d.skill;
   if(!sk) return ENEMY_BASIC_SKILL;
   const nextAct = (e.acts || 0) + 1;
   if(sk.every){
-    const enraged = (e.kind === 'lich_boss' && e.hp <= e.maxHp * LICH_ENRAGE_HP)
-                 || (e.kind === 'lord' && e.hp <= e.maxHp * LORD_ENRAGE_HP);   // 🔥 별관의 군주 — HP 50% 이하 2페이즈 격노
+    const enraged = enemyEnraged(e);   // 🔥 별관의 군주 — HP 50% 이하 2페이즈 격노
     const period = (enraged && sk.enrageEvery) ? sk.enrageEvery : sk.every;
     return (nextAct % period === 0) ? sk : ENEMY_BASIC_SKILL;
   }
@@ -7147,7 +7162,9 @@ function enemySkillTargets(e, sk){
 /* 적 1회 타격 피해·이펙트 적용 (단일 평타와 모든 고유 스킬이 공유) */
 async function enemyHitOnce(e, tgt, prof, opt, token){
   opt = opt || {};
-  const atk = effAtk(e);   // ☠ 역병(-25%)·공격 버프 반영
+  /* 🔥 별관의 군주 2페이즈 격노 — 공격력 배율(enrageAtkMult)이 평타·고유 스킬·화상에 모두 실린다 */
+  const enrageAtk = (enemyEnraged(e) && ENEMY[e.kind] && ENEMY[e.kind].enrageAtkMult) ? ENEMY[e.kind].enrageAtkMult : 1;
+  const atk = effAtk(e) * enrageAtk;   // ☠ 역병(-25%)·공격 버프 반영
   /* 🎄 성야 이벤트 — 🛡️ 선물 자루 가드로 예고된 '강한 반격'은 공격력 ×1.5 로 평타·강타 모두에 실린다 */
   const xmCounterOn = !!(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin' && e.xmasCounter);
   const r = calcDmg(atk, (opt.mult || 1) * (xmCounterOn ? XMAS_GIMMICK.guard.counterMult : 1), tgt.def, opt.critChance != null ? opt.critChance : 0.06);
@@ -7185,7 +7202,7 @@ async function enemyHitOnce(e, tgt, prof, opt, token){
   await dealDamage(e, tgt, r.dmg + xmExtra, { crit: r.crit, skill: !!(opt.skill && !opt.skill.basic) });
   if(token !== battleToken) return false;
   if(opt.stat && tgt.alive){
-    applyStatusList(tgt, opt.stat, effAtk(e), 1);   // ☠ 2026-12-25 TOP5 P1: 적 DoT도 effAtk 기준
+    applyStatusList(tgt, opt.stat, atk, 1);   // ☠ 2026-12-25 TOP5 P1: 적 DoT도 effAtk 기준 (🔥 군주 2페이즈는 enrageAtkMult 포함)
   }
   syncPanelHp();
   return true;
@@ -7228,7 +7245,9 @@ async function enemySkillAct(e, sk, token){
     else if(prof.style === 'claw') prof.dist = clamp(gap * 0.42, 6, 22);
   }
   if(sk.leap) prof.leap = true;
-  const opt = { mult: sk.mult || 1, fx: sk.fx || 'slash', stat: sk.stat || null, critChance: sk.critChance != null ? sk.critChance : 0.08, skill: sk };
+  /* 🔥 별관의 군주 2페이즈 격노 — 「별관의 흑염」 위력(enrageMult)·화상(enrageStat)이 오른다 */
+  const enr = enemyEnraged(e);
+  const opt = { mult: (sk.mult || 1) * (enr && sk.enrageMult ? sk.enrageMult : 1), fx: sk.fx || 'slash', stat: (enr && sk.enrageStat) ? sk.enrageStat : (sk.stat || null), critChance: sk.critChance != null ? sk.critChance : 0.08, skill: sk };
   // 스킬별 사운드 · 화면 흔들림
   if(sk.fx === 'clawX' || sk.fx === 'bloodCross') sfx('bleed');
   else if(sk.fx === 'hexOrb') sfx('plague');
