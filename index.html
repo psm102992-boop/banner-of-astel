@@ -597,7 +597,7 @@ img.dot{image-rendering:pixelated; image-rendering:crisp-edges;}
 .zone-head{display:flex;align-items:baseline;gap:7px;margin:8px 0 5px;font-size:12px;font-weight:700;color:var(--brass-hi);}
 .zone-head small{font-size:9.5px;color:var(--sub);font-weight:400;}
 .zone-head:first-child{margin-top:0;}
-.zone-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:2px 0 10px;}
+.zone-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:2px 0 10px;}
 .zone-tab{min-width:0;min-height:44px;padding:4px 3px;border-radius:7px;border:1.5px solid var(--border);
   background:linear-gradient(180deg,#2c2019,#19120f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;}
 .zone-tab b{font-size:11.5px;font-weight:700;color:var(--brass-hi);white-space:nowrap;}
@@ -1236,6 +1236,13 @@ button.cx-cell{font-family:inherit;color:inherit;}
   box-shadow:inset 0 1px 0 rgba(255,240,200,.14);}
 .cr-tip b{color:#FFD27A;}
 .cr-tip small{display:block;margin-top:2px;font-size:9px;color:var(--sub);}
+/* 🏁 S5 「성광의 별관」 진짜 귀환 엔딩 — 5-5 첫 클리어 결과 카드 안에 표시 */
+.cr-ending{padding:9px 10px;border-radius:9px;text-align:left;font-size:10.5px;line-height:1.55;
+  color:#F3E7CE;background:linear-gradient(180deg,#221a2e,#141019);border:1.5px solid #8a6a20;}
+.cr-ending .cr-end-title{font-size:11.5px;font-weight:700;color:#FFD27A;margin-bottom:4px;letter-spacing:.2px;}
+.cr-ending p{margin:0 0 5px;word-break:keep-all;}
+.cr-ending blockquote{margin:6px 0 0;padding:6px 8px;border-left:2px solid #C9973A;background:#150e0b;border-radius:0 6px 6px 0;
+  color:#FFE9A8;font-weight:700;font-size:10.5px;line-height:1.5;word-break:keep-all;}
 /* ⚔️ 원정 성공 창 — 획득 장비 [바로 장착] (2026-12-24 MARK² 피드백) */
 .cr-eq-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0;}
 .cr-eq-btn{min-height:38px;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:700;white-space:nowrap;
@@ -1713,6 +1720,7 @@ button.cx-cell{font-family:inherit;color:inherit;}
   <div class="cr-card">
     <div class="cr-head"><span class="cr-ico" id="cr-ico">🏆</span><b id="cr-title">원정 성공!</b></div>
     <div class="cr-stage" id="cr-stage"></div>
+    <div id="cr-ending" class="cr-ending hidden"></div>
     <div class="xr-rows" id="cr-rows"></div>
     <div id="cr-tip" class="cr-tip hidden"></div>
     <div id="cr-share"></div>
@@ -1961,6 +1969,48 @@ const MERC_SYNTH = {
   SR: { next:'SSR', gold:4000 },
 };
 const MERC_SYNTH_ORDER = ['N','R','SR'];
+/* 🌟 S5 성광의 별관 — 별관의 비밀 조합 (전대 기사단장 · 별관의 군주 · MASTER)
+   재료: 성광의 인장 3(5-1~5-3 클리어) + 별관의 열쇠 1(5-4 클리어) + 명예 메달 200 + 100,000G · 5-5 클리어 후 해금 */
+const LORD_COMBO = Object.freeze({ seals:3, key:1, medal:200, gold:100000 });
+const LORD_ACHV_MEDAL = 100;   // 🏆 5-5 첫 클리어 업적 '별관 정복' — 명예 메달 +100 (1회)
+function s5LordComboInfo(){
+  const s5 = state.s5 || {};
+  const seals = clamp(Math.floor(Number(s5.seals) || 0), 0, 99);
+  const key = clamp(Math.floor(Number(s5.key) || 0), 0, 99);
+  const medals = Math.max(0, Number(state.medals) || 0);
+  const unlocked = !!(state.cleared && state.cleared['5-5']);
+  const ok = unlocked && seals >= LORD_COMBO.seals && key >= LORD_COMBO.key && medals >= LORD_COMBO.medal && state.gold >= LORD_COMBO.gold;
+  return { unlocked, seals, key, medals, gold: state.gold, ok };
+}
+function s5LordCombo(){
+  if(rt.busy) return { ok:false, msg:'원정 중에는 조합할 수 없습니다.' };
+  if(rt.pendingReveal) return { ok:false, msg:'모집 연출이 끝난 뒤 다시 시도하세요.' };
+  if(!state.s5) state.s5 = { seals:0, key:0, ending:false, achv:false };
+  const info = s5LordComboInfo();
+  if(!info.unlocked) return { ok:false, msg:'5-5 별관의 옥좌를 클리어하면 열리는 비밀 조합입니다.' };
+  if(info.seals < LORD_COMBO.seals) return { ok:false, msg:`성광의 인장이 부족합니다. (보유 ${info.seals} / ${LORD_COMBO.seals})` };
+  if(info.key < LORD_COMBO.key) return { ok:false, msg:`별관의 열쇠가 부족합니다. (보유 ${info.key} / ${LORD_COMBO.key})` };
+  if(info.medals < LORD_COMBO.medal) return { ok:false, msg:`명예 메달이 부족합니다. (보유 ${fmt(info.medals)} / ${fmt(LORD_COMBO.medal)})` };
+  if(state.gold < LORD_COMBO.gold) return { ok:false, msg:`골드가 부족합니다. (${fmt(LORD_COMBO.gold)}G 필요)` };
+  state.s5.seals -= LORD_COMBO.seals;
+  state.s5.key -= LORD_COMBO.key;
+  state.medals -= LORD_COMBO.medal;
+  state.gold -= LORD_COMBO.gold;
+  const res = grantMerc('lord');
+  res.uid = 'l' + Date.now().toString(36);
+  ensurePartyAfterConsume('lord');
+  rt.lastPull = { results: [res], revealed: true };
+  missionMark('synth');
+  saveState(); updateHud(); renderPartyCards(); renderInfo();
+  sfx('gachaSSR');
+  const m = MERC.lord;
+  const tag = res.isNew ? 'NEW' : res.starUp ? `★${res.starUp}` : `메달 +${res.medals}`;
+  addLog(`[별관의 비밀 조합] 성광의 인장 ${LORD_COMBO.seals} + 별관의 열쇠 ${LORD_COMBO.key} + 명예 메달 ${LORD_COMBO.medal} + ${fmt(LORD_COMBO.gold)}G → ${m.name} (${tag})`, 'good');
+  toast(`🌟 [별관의 비밀 조합] ${m.name} 합류! (${tag})`);
+  refreshModal();
+  showGachaFx('MASTER', () => { if(rt.modalKind === 'tavern') refreshModal(); });
+  return { ok:true, result:'lord', res };
+}
 /* 📖 도감 영구 보너스 — 새 용병 1종: HP +2%·ATK +1% / 새 장비 1종: DEF +2%·ATK +1% */
 const CODEX_BONUS = { mercHp:0.02, mercAtk:0.01, gearDef:0.02, gearAtk:0.01 };
 
@@ -2028,6 +2078,11 @@ const MERC = {
     lore:'북방 마탑의 얼음 정원에서 자란 마법사. 감정을 얼려 두었기에 서리를 다루는 데는 누구보다 능하지만, 따뜻한 차 앞에서는 유난히 어색해진다.',
     quote:'움직이지 마. 숨결까지 얼어붙으면… 내가 미안해지니까.', obtain:'주점 모집 (SR)',
     trait:'후열 빙결 광역 제어 — 서리 화살 105%에 스턴 15%, 서리 폭풍은 적 전체 100%와 스턴 25%·공격 -15%(2턴). 절대 빙결은 단일 175%와 함께 스턴 55%를 노린다.' },
+  /* ── S5 성광의 별관 — 5-1 첫 클리어에서 정화되어 합류하는 은월의 음유검사 (SR · 주점 모집 풀 무변경) ── */
+  silver_bard: { name:'은월의 음유검사', short:'음유검사', grade:'SR', role:'딜러', weight:31.0, sprite:'silver_bard', basic:'은월 베기',
+    lore:'교대 종이 울리지 않아 무너진 복도에서 수십 년째 혼자 야간 당직을 서던 검사. 성광의 인장을 건네고 비로소 당직이 끝났음을 안 뒤, 끊어진 현을 다시 매고 원정대와 함께 걷기 시작했다.',
+    quote:'끊어진 현도 다시 매면 소리가 나는 법이지. 오늘은 따뜻한 노래로 할까.', obtain:'5-1 은빛 회랑 첫 클리어 합류',
+    trait:'은빛 노랫가락으로 아군을 북돋는 음유검사 — 「은월 베기」로 출혈을 남기고, 「자장가의 검」으로 적을 재우며(스턴 40%), 「은빛 노랫가락」은 적 전체를 흔들고 아군 전체 공격을 +20%(2턴) 올린다.' },
   bella:   { name:'혈월의 암살자 벨라', short:'벨라',   grade:'SSR', role:'딜러', weight:23.8, sprite:'bella',    basic:'톱니 단검',
     lore:'달이 붉게 물드는 밤에만 나타나는 그림자. 정작 동료들에게는 따뜻한 차 한 잔을 말없이 건넨다.',
     quote:'보초는 내가 설게. 넌 눈 좀 붙여.', obtain:'주점 모집 (SSR)',
@@ -2053,9 +2108,19 @@ const MERC = {
     quote:'상처는 아물 거예요. 우리가 함께 있는 동안은.', obtain:'사천왕 조합 전용',
     trait:'최상급 힐러 — 천사의 축복으로 아군 전체 220% 회복 + 상태이상 정화, 심판의 빛은 적 전체 105% 피해와 함께 아군 전체를 50% 회복시킨다. 사천왕 조합의 재료.' },
   astell:    { name:'천상의 주신 아스텔', short:'아스텔',  grade:'LEGENDARY', role:'탱커', weight:52.0, sprite:'astell',    basic:'궁니르 천벌',
-    lore:'네 명의 수호자가 하나의 깃발 아래 모일 때, 비로소 모습을 드러내는 별의 주인. 그의 귀환은 끝이 아니라, 더 큰 하늘을 마주하는 시작이다.',
+    lore:'네 명의 수호자가 하나의 깃발 아래 모일 때, 비로소 모습을 드러내는 별의 주인. 그의 귀환은 끝이 아니라, 아직 닫히지 않은 마지막 문을 함께 닫고 집으로 돌아가는 시작이다.',
     quote:'작은 횃불들이 끝내 나를 다시 불러냈군. 이제 앞으로 나아가자.', obtain:'사천왕 4인 합체',
     trait:'패시브: 공격 적중 시 10% 확률로 적 현재 체력 30% 반감 · 0.3% 확률로 즉사. 궁니르 천벌·만물의 광배·발할라의 심판 3장 모두 전체공격이며 기본 체력 ×3·공격력 ×2.' },
+  /* ── S5 성광의 별관 — 5-5 첫 클리어 확정 합류 LEGENDARY (검방패 수호 탱커 · 모집 미출현) ── */
+  paladin:   { name:'성광의 대기사', short:'대기사', grade:'LEGENDARY', role:'탱커', weight:58.0, sprite:'paladin', basic:'성광 베기',
+    lore:'별관이 닫히던 날, 동료들을 먼저 내보내고 스스로 문 안쪽에 남아 방패를 세운 수호자. 옛날 카시안이 성광에 등을 돌리기 전, 함께 같은 맹세를 세웠던 전우이기도 하다. 아스텔이 길을 여는 깃발이라면, 성광의 대기사는 아무도 다치지 않고 집으로 돌아가게 해 주는 방패다.',
+    quote:'다들 무사하군. 그거면 됐다. 자, 돌아갈 준비를 하자.', obtain:'5-5 별관의 옥좌 클리어 확정 합류',
+    trait:'성광의 방패 수호 탱커 — 「사자 방패」로 아군 전체 피해 -30%(2턴)와 적 전체 도발을 걸고, 「성광 베기」는 단일 130%에 최저 체력 아군을 회복(공격력 30%), 「성광의 맹세」는 아군 전체 회복(공격력 55%)과 상태이상 정화. 아스텔과 달리 정화·보호·버티기에 특화.' },
+  /* ── S5 성광의 별관 — 전대 기사단장 · 별관의 군주 (MASTER · 비밀 조합 전용 · 모집 미출현) ── */
+  lord:      { name:'별관의 군주', short:'군주', grade:'MASTER', role:'탱커', weight:54.0, sprite:'lord', basic:'흑염 베기',
+    lore:'아스텔이 하늘로 오르던 밤, 혼자 남아 봉인의 뒷문을 지키기로 택한 전대(前代) 기사단장. 기존 4명의 수호자(사천왕)와 별개로 별관을 지키던 다섯 번째 그림자다. 세월이 흐르며 아무도 돌아오지 않았고, 어둠을 혼자 막다가 결국 자신의 얼굴과 이름을 투구 속에 가두었다. 원정대에게 패배한 것은 그에게 패배가 아니라 비로소 당직이 끝난 날이었다.',
+    quote:'오랜만에… 불 냄새가 나는군. 건빵이 남았으면 하나만 주겠나.', obtain:'별관의 비밀 조합 전용',
+    trait:'전대 기사단장의 흑염 방벽 — 「별관의 방벽」으로 아군 전체 피해 -35%(2턴)와 적 전체 도발을 걸고, 「군주의 심판」은 적 전체 125%에 화상 확정 2턴, 「흑염 베기」는 단일 105%에 화상 25%.' },
 };
 const MERC_IDS = Object.keys(MERC);
 // LEGENDARY(아스텔)는 모집 미출현 — 사천왕 4명 조합 전용
@@ -2163,6 +2228,14 @@ const CARDS = {
     { id:'deepFreeze', name:'절대 빙결', icon:'🧊', target:'enemy', mult:1.75, fx:'iceCrystal', cd:3, desc:'단일 175%\n스턴 55%',
       stun:{ chance:0.55, turns:1 } },
   ],
+  silver_bard: [
+    { id:'moonSlash',  name:'은월 베기',     icon:'🌙', target:'enemy', mult:1.05, fx:'slash', cd:0, desc:'단일 105%\n출혈 25%',
+      stat:{ bleed:{ chance:0.25, turns:2, ratio:0.07 } } },
+    { id:'lullaby',    name:'자장가의 검',   icon:'💤', target:'enemy', mult:1.75, fx:'slash', cd:3, desc:'단일 175%\n스턴 40%',
+      stun:{ chance:0.40, turns:1 } },
+    { id:'silverSong', name:'은빛 노랫가락', icon:'🎵', target:'enemies', mult:0.85, fx:'holy', cd:4, desc:'적 전체 85%\n아군 전체 공격 +20% (2턴)',
+      allAtk:{ val:0.20, turns:2 } },
+  ],
   bella: [
     { id:'knife',  name:'톱니 단검',  icon:'🗡️', target:'enemy', mult:1.05, fx:'slash', cd:0, desc:'단일 105%\n출혈 30%',
       stat:{ bleed:{ chance:0.30, turns:2, ratio:0.07 } } },
@@ -2219,6 +2292,24 @@ const CARDS = {
     { id:'valhalla',  name:'발할라의 심판', icon:'⚡', target:'enemies', mult:2.6, fx:'holy', cd:4, desc:'전체 260% · 치명 +25%\n패시브: 10% 반감(30%) · 0.3% 즉사',
       critBonus:0.25 },
   ],
+  /* ── S5 LEGENDARY 성광의 대기사 (5-5 확정 합류 · 검방패 수호 탱커/서포트) ── */
+  paladin: [
+    { id:'holySlash',   name:'성광 베기',   icon:'⚔️', target:'enemy', mult:1.30, fx:'holy', cd:0, desc:'단일 130%\n최저 체력 아군 회복 (공격력 30%)',
+      heal:{ ratio:0.30, count:1 } },
+    { id:'lionShield',  name:'사자 방패',   icon:'🛡️', target:'allies', fx:'holy', cd:4, desc:'아군 전체 피해 -30%\n2턴 · 적 전체 도발',
+      allProt:{ prot:0.30, turns:2, taunt:2 } },
+    { id:'holyOath',    name:'성광의 맹세', icon:'🌟', target:'allies', fx:'heal', cd:3, desc:'아군 전체 회복 (공격력 55%)\n상태이상 정화',
+      heal:{ ratio:0.55, count:4, cleanse:['bleed','burn','plague','poison','curse','stun','confuse'] } },
+  ],
+  /* ── S5 MASTER 별관의 군주 (전대 기사단장 · 비밀 조합 전용) ── */
+  lord: [
+    { id:'darkFlameSlash', name:'흑염 베기',   icon:'🗡️', target:'enemy', mult:1.05, fx:'fire', cd:0, desc:'단일 105%\n화상 25%',
+      stat:{ burn:{ chance:0.25, turns:2, ratio:0.08 } } },
+    { id:'annexBulwark',   name:'별관의 방벽', icon:'🛡️', target:'allies', fx:'holy', cd:4, desc:'아군 전체 피해 -35%\n2턴 · 적 전체 도발',
+      allProt:{ prot:0.35, turns:2, taunt:2 } },
+    { id:'lordJudgment',   name:'군주의 심판', icon:'🔥', target:'enemies', mult:1.25, fx:'fire', cd:3, desc:'적 전체 125%\n화상 확정 2턴',
+      stat:{ burn:{ chance:1.0, turns:2, ratio:0.08 } } },
+  ],
 };
 
 const FOODS = {
@@ -2261,18 +2352,22 @@ const GEAR_DEFS = {
   /* ── 🎄 성야 이벤트 한정 전설 (기본 1/3/8% · 누적 5회 확정 드롭 · 상 처치 시 35% 추가 판정) ── */
   xmas_staff:      { name:'성야의 지팡이',         slot:'weapon', grade:'LEGENDARY', limited:true, base:{hp:400, atk:50, def:15, spd:1},   perLv:{hp:90,  atk:11.2, def:3.6,  spd:0.30} },
   xmas_shield:     { name:'눈꽃 방패',             slot:'armor',  grade:'LEGENDARY', limited:true, base:{hp:900, atk:10, def:54, spd:0.5}, perLv:{hp:190, atk:2.4,  def:12.6, spd:0.15} },
+  /* ── S5 성광의 별관 — 5-5 별관의 군주 전용 전설 2종 (기존 보스 전설 곡선 연장) ── */
+  annex_blackflame_sword: { name:'별관의 흑염검',   slot:'weapon', grade:'LEGENDARY', base:{hp:460, atk:58, def:18, spd:1},   perLv:{hp:102, atk:13.0, def:4.2, spd:0.35} },
+  lord_rune_plate:        { name:'군주의 룬갑주',   slot:'armor',  grade:'LEGENDARY', base:{hp:980, atk:14, def:60, spd:0.5}, perLv:{hp:206, atk:2.8,  def:14,  spd:0.15} },
 };
 const GEAR_IDS = Object.keys(GEAR_DEFS);
 const GEAR_POOLS = {
   R:  GEAR_IDS.filter(id => GEAR_DEFS[id].grade === 'R'),
   SR: GEAR_IDS.filter(id => GEAR_DEFS[id].grade === 'SR'),
 };
-// 구역(0~3 = S1~S4) 보스 전용 전설 [무기, 방어구]
+// 구역(0~4 = S1~S5) 보스 전용 전설 [무기, 방어구]
 const BOSS_GEAR = [
   ['gross_axe', 'gross_mail'],
   ['penitent_mace', 'penitent_plate'],
   ['morvan_greatsword', 'morvan_plate'],
   ['lich_staff', 'lich_robe'],
+  ['annex_blackflame_sword', 'lord_rune_plate'],
 ];
 const GEAR_DROP_RATE = { normal: 0.35, bossLegendary: 0.45, bossSR: 0.40 };
 // +0 → +1 … +9 → +10 강화 비용 (등급별 10단계)
@@ -2530,6 +2625,9 @@ function obtainHint(id){
   const m = MERC[id];
   if(!m) return '';
   if(id === 'astell') return '프레이야 · 아리아 · 이그니스 · 세라피나 4명을 모두 모은 뒤 주점 [👑 사천왕 조합]에서 소환';
+  if(id === 'silver_bard') return '5-1 은빛 회랑 첫 클리어 보상 — 정화되어 합류 (주점 모집 미출현)';
+  if(id === 'paladin') return '5-5 별관의 옥좌 클리어 확정 합류 — 클리어마다 1명(★ 돌파) (주점 모집 미출현)';
+  if(id === 'lord') return `별관의 비밀 조합 — 성광의 인장 ${LORD_COMBO.seals} + 별관의 열쇠 ${LORD_COMBO.key} + 명예 메달 ${LORD_COMBO.medal} + ${fmt(LORD_COMBO.gold)}G (5-5 클리어 후 주점 [⚗️ 용병 조합])`;
   const rec = COMBO_RECIPES.find(r => r.result === id);
   if(rec) return `조합 레시피 — ${rec.mats.map(x => `${MERC[x.id].short} ★${x.star || 1}`).join(' + ')} · ${fmt(rec.gold)}G (주점 [⚗️ 용병 조합] 탭)`;
   const rate = Math.round((GACHA_RATE[m.grade] || 0) * 1000) / 10;
@@ -2747,12 +2845,15 @@ const ZONES = [
   { code:'S2', name:'폐허 수도원', days:4, normal:'cultist', boss:'penitent_boss', bg:'bg_abbey', desc:'무너진 고딕 아치·촛불' },
   { code:'S3', name:'붉은 성채', days:6, normal:'skeleton_knight', boss:'morvan_boss', bg:'bg_citadel', desc:'붉은 달·검은 첨탑·횃불' },
   { code:'S4', name:'망자의 마탑', days:8, normal:'death_knight', boss:'lich_boss', bg:'bg_lich_tower', desc:'비전 마력·보랏빛 회랑·고대 마탑', glow:[190,130,255] },
+  /* ── S5 성광의 별관 (2026-12-26) — 마탑 너머 옛 성광의 별관. 배경은 기존 bg_lich_tower 재사용(새 에셋 0) ── */
+  { code:'S5', name:'성광의 별관', days:10, normal:'silver_bard_corrupted', boss:'lord', bg:'bg_lich_tower', desc:'마탑 너머 옛 성광의 별관·은빛 회랑·봉인의 문', glow:[255,196,120] },
 ];
 const STAGE_NAMES = [
   ['가시덤불 입구','안개 낀 침엽수림','꺾인 교수대','도깨비불 습지','가시나무 목동의 둥지'],
   ['무너진 아치','촛농 묻은 회랑','핏물 든 세례반','성가대의 그림자','가시관의 성당'],
   ['붉은 성문','박쥐의 성벽','재와 갑옷의 길','붉은 융단 회랑','사신왕의 옥좌'],
   ['마탑의 입구','비전 서고 회랑','룬의 열주로','망령의 예배당','대마법사 리치의 성소'],
+  ['은빛 회랑','심홍의 성소','청동의 수확지','봉인된 별관의 문','별관의 옥좌'],
 ];
 /* 스테이지 클리어 골드 보상 — 1-1 500G → 4-5 6,000G, 20스테이지 단조 우상향 (2026-12-25 TOP5 P0 보상 역전 수정).
    이전에는 S1만 대폭 상향(1-5 2,200G)이라 S2(900~1,900G)·S3(1,100~1,750G)가 그보다 낮아, 1-5 반복이 가장 효율인 보상 역전이 있었다.
@@ -2763,6 +2864,7 @@ const ZONE_GOLD = [
   [1550, 1700, 1850, 2000, 2200],
   [2350, 2500, 2650, 2800, 2950],
   [3000, 3300, 3600, 4000, 6000],
+  [6500, 7100, 7800, 8600, 11500],
 ];
 
 /* 적 — fx: 피격 연출, stat: 기본 공격 상태이상, skill: 예고(Intent) 후 발동하는 고유 스킬
@@ -2775,6 +2877,7 @@ const SPEED_CYCLE = [1, 2, 3, 5];
 const MAX_ROUNDS = 28;              // 원정 최대 라운드 — 넘기면 시간 초과(철수)
 const PLAGUE_ATK_MULT = 0.75;       // ☠ 역병 — 걸린 유닛의 공격력 -25%
 const LICH_ENRAGE_HP = 0.35;        // ② 대마법사 리치 격노 임계 (체력 35% 이하)
+const LORD_ENRAGE_HP = 0.50;        // 🔥 5-5 별관의 군주 2페이즈 격노 임계 (체력 50% 이하 · 스킬 주기 3→2턴)
 /* ☠ 보스 4종 고유 상태이상 (2026-12-23) — S1 중독 · S2 저주 · S3 스턴 · S4 혼란 */
 const POISON_HP_RATIO = 0.05;       // 🧪 중독 — 매 턴 최대 HP 5% 피해 · 3턴
 const CURSE_TAKEN_ADD = 0.25;       // 💀 저주 — 받는 피해 +25% · 2턴
@@ -2834,6 +2937,28 @@ const ENEMY = {
                        🌀 S4 고유 상태이상 「혼란」 — 2턴 · 행동 시 35% 확률로 적/아군 무작위 타격 (격노 시 1명 → 2명) */
                     skill:{ id:'absoluteZero', name:'절대 영도의 마법진', icon:'❄️', intent:{ icon:'🔥', label:'절대 영도의 마법진' }, every:3, enrageEvery:2, mult:1.00, target:'all', fx:'zeroCircle', noProjectile:true,
                       stat:{ plague:{ chance:0.5, turns:2, ratio:0.04 }, confuse:{ chance:1.0, turns:2 } }, prof:{ style:'shot', dur:0.5, hitMs:420 } } },
+  /* ── S5 성광의 별관 — 마탑 너머 옛 별관의 파수꾼 4종 (03 정예 · 04/05 중간보스 · 06 최종보스) ── */
+  silver_bard_corrupted: { name:'은월의 음유검사', tag:'은월의 음유검사', sprite:'silver_bard_corrupted', hp:1000, atk:100, def:45, spd:15, h:84, fx:'slash',
+                    stat:{ bleed:{ chance:0.35, turns:2, ratio:0.05 } },
+                    skill:{ id:'brokenString', name:'끊어진 현의 참격', icon:'🎵', intent:{ icon:'🎵', label:'끊어진 현의 참격' }, chance:0.45, mult:1.35, target:'one', fx:'slash',
+                      stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'dash', dur:0.48, hitMs:115, elem:'slash', tint1:'dark', tint2:'purple', dashCol:['110,70,160','200,170,255'] } } },
+  crimson_golem:   { name:'심홍의 보석 골렘', tag:'심홍의 보석 골렘', sprite:'crimson_golem', hp:2400, atk:148, def:54, spd:7, h:112, boss:true, fx:'fire',
+                    stat:{ burn:{ chance:0.55, turns:2, ratio:0.05 } },
+                    /* 심홍의 성소 중간보스 — every 3 · 전열 2명 강타 + 화상 */
+                    skill:{ id:'crimsonBurst', name:'심홍의 결정 폭발', icon:'💎', intent:{ icon:'💎', label:'심홍의 결정 폭발' }, every:3, mult:1.30, target:'front', count:2, fx:'earthCrush', shake:5,
+                      stat:{ burn:{ chance:0.7, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.70, hitMs:280, elem:'fire', leap:true } } },
+  bronze_reaper:   { name:'청동 수확자', tag:'청동 수확자', sprite:'bronze_reaper', hp:2300, atk:158, def:50, spd:13, h:112, boss:true, fx:'slash',
+                    stat:{ bleed:{ chance:0.5, turns:2, ratio:0.06 } },
+                    /* 청동의 수확지 중간보스 — every 3 · 무작위 2명 낫질 + 출혈·저주 */
+                    skill:{ id:'ghostScythe', name:'유령불꽃 낫', icon:'🔥', intent:{ icon:'🔥', label:'유령불꽃 낫' }, every:3, mult:1.15, target:'multi', count:2, fx:'bloodCross',
+                      stat:{ bleed:{ chance:0.8, turns:2, ratio:0.06 }, curse:{ chance:1.0, turns:2 } }, prof:{ style:'slam', dur:0.66, hitMs:250, elem:'bleed' } } },
+  lord:            { name:'별관의 군주', tag:'별관의 군주', sprite:'lord', hp:4000, atk:176, def:54, spd:12, h:112, boss:true, fx:'fire',
+                    /* 2026-12-26 실전 시뮬: 초안 4,400/58은 1.0× 앵커 P5X(47,442)에서 보스 조우 20~21R·총 26~27R로 28R 상한 여유가 적어,
+                       HP 4,400→4,000 · DEF 58→54로 소폭 하향 (P5X 보스 조우 17~19R·총 24R, P5B 20~21R, 0.74× P35 25~26R 경합승 — 승률 100%) */
+                    stat:{ burn:{ chance:0.5, turns:2, ratio:0.05 } },
+                    /* 🔥 5-5 최종 보스 — 「별관의 흑염」 every 3 · HP 50% 이하 2페이즈 격노(enrageEvery 2) — 붉은 불씨가 번지며 흑염이 솟는다 */
+                    skill:{ id:'annexBlight', name:'별관의 흑염', icon:'🔥', intent:{ icon:'🔥', label:'별관의 흑염' }, every:3, enrageEvery:2, mult:1.05, target:'all', fx:'fire', noProjectile:true,
+                      stat:{ burn:{ chance:0.5, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.62, hitMs:340, elem:'fire' } } },
   /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
                     skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'선물 자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
@@ -2872,6 +2997,8 @@ function defaultState(){
     firstClear: {},
     /* 🎯 3인 편성 온보딩 가이드 — status: none | tavern(주점 모집 유도) | party(3번째 편성 유도) | done */
     onboard3: { status:'none', freePull:false, pulledId:'', at:0 },
+    /* 🔮 S5 성광의 별관 — 성광의 인장(seals) · 별관의 열쇠(key) · 진짜 귀환 엔딩(ending) · 업적 '별관 정복'(achv) */
+    s5: { seals:0, key:0, ending:false, achv:false },
   };
 }
 function sanitize(raw){
@@ -2978,6 +3105,14 @@ function sanitize(raw){
       s.onboard3.status = 'party';
     }
   }
+  /* 🔮 S5 성광의 별관 신규 필드 — 기존 세이브(필드 없음)는 0/false로 보충하고, 알 수 없는 값은 정수·불리언으로 보정한다 */
+  const s5Raw = (raw.s5 && typeof raw.s5 === 'object') ? raw.s5 : {};
+  s.s5 = {
+    seals: clamp(Math.floor(Number(s5Raw.seals) || 0), 0, 99),
+    key: clamp(Math.floor(Number(s5Raw.key) || 0), 0, 99),
+    ending: s5Raw.ending === true,
+    achv: s5Raw.achv === true,
+  };
   return s;
 }
 let stateLoaded = false;   // 시작 시 기존 저장 데이터를 실제로 불러왔는지
@@ -3050,6 +3185,8 @@ const STAGE_MULT = {
   '2-1':1.77, '2-2':1.99, '2-3':2.23, '2-4':2.32, '2-5':2.81,
   '3-1':3.15, '3-2':3.54, '3-3':3.97, '3-4':4.45, '3-5':5.00,
   '4-1':5.56, '4-2':6.18, '4-3':6.88, '4-4':7.20, '4-5':8.50,
+  /* S5 성광의 별관 (2026-12-26) — 4-5 8.50에서 ×1.11~1.12 리듬을 이어 5-5 14.20까지 단조 상승 */
+  '5-1':9.45, '5-2':10.45, '5-3':11.55, '5-4':12.80, '5-5':14.20,
 };
 /* 2026-12-24 템포 컷: 4-4 망령의 예배당은 7.65→7.20 배율 완화와 STAGE_TEMPO(HP·DEF ×0.80)을 함께 적용했다.
    (4-4 웨이브 2를 [데스 나이트×2·망령 마도사]로 바꾸는 안은 실측 0/4승으로 효과가 없어, 배율 7.20 안을 채택 — R44 3/4승·23~25라운드) */
@@ -3144,6 +3281,54 @@ const STAGE_WAVES = {
   '4-3': [['death_knight','death_knight'], ['death_knight','lich_wraith','lich_wraith']],
   '4-4': [['death_knight','lich_wraith','lich_wraith'], ['death_knight','death_knight','skeleton_knight']],
   '4-5': [['death_knight','death_knight','lich_wraith'], ['lich_boss','death_knight','lich_wraith']],
+  /* S5 성광의 별관 — 5-1 정예 03 · 5-2 중간보스 04 · 5-3 중간보스 05 · 5-4 문지기 3인 변주(03·04·05) · 5-5 최종보스 06 */
+  '5-1': [['death_knight','lich_wraith'], ['lich_wraith','lich_wraith','silver_bard_corrupted']],
+  '5-2': [['skeleton_knight','death_knight','lich_wraith'], ['crimson_golem','lich_wraith']],
+  '5-3': [['death_knight','lich_wraith','lich_wraith'], ['bronze_reaper','skeleton_knight','skeleton_knight']],
+  '5-4': [['silver_bard_corrupted','bronze_reaper'], ['crimson_golem','silver_bard_corrupted']],
+  '5-5': [['death_knight','death_knight','lich_wraith'], ['lord','lich_wraith','lich_wraith']],
+};
+/* 📜 S5 「성광의 별관」 원정 서사 — 입장 · 조우 · 2페이즈 격노 · 클리어 · 진짜 귀환 엔딩
+   원문: s5_plan_2026-12-24/S5_서사_및_캐릭터바이블_2026-12-24.md (땅에 붙인 귀환 완결장 톤 그대로) */
+const STAGE_LORE = {
+  '5-1': {
+    enter: '비바람에 지붕이 반쯤 내려앉은 별관의 복도. 한때 노래로 병사들의 잠을 재우던 곳에, 이제는 젖은 돌냄새와 끊어진 현 소리만 남아 있다.',
+    who: ['silver_bard_corrupted'],
+    encounter: '「은월의 음유검사」 — “교대 종은 울리지 않았소. 돌아가시오… 여긴 아직 끝나지 않았소.”',
+    clear: '검을 내려놓은 자의 품에서 첫 번째 성광의 인장이 나온다. 그제야 원정대는 이곳이 적이 아니라 끝나지 않은 당직임을 깨닫는다. 인장을 건네받은 음유검사는 끊어진 현을 다시 매며, “그 문이 닫히는 날까지는… 같이 걷겠소.”라며 정화된 모습으로 원정대에 합류한다.',
+  },
+  '5-2': {
+    enter: '식어 가던 화로가 아직 붉게 남아 있는 예배당. 문지방에는 옛날 누군가 두고 간 닳은 방패가 기대어 있다.',
+    who: ['crimson_golem'],
+    encounter: '「심홍의 보석 골렘」 — “봉인 해제 기록 없음. 물러나라. 더는 누구도 들어올 수 없다.”',
+    clear: '붉은 결정이 금이 가며 두 번째 성광의 인장이 떨어진다. 오토가 묵묵히 성소의 꺼진 등불 하나를 횃불로 다시 붙여 놓는다.',
+  },
+  '5-3': {
+    enter: '낙엽과 녹슨 투구가 뒤엉킨 안뜰. 멀리서 들리는 건 괴물의 포효가 아니라, 오래된 철 낫이 돌을 긁는 단조로운 소리다.',
+    who: ['bronze_reaper'],
+    encounter: '「청동 수확자」 — “누구의 이름으로 돌아가려 하는가. 잊힌 자리는… 함부로 지나갈 수 없다.”',
+    clear: '낫이 땅에 꽂히며 세 번째 성광의 인장이 손에 들어온다. 고든이 명패를 닦아 품에 넣는다. “돌아가면, 동네 사람들이라도 이름은 알아야죠.”',
+  },
+  '5-4': {
+    enter: '세 개의 인장을 홈에 끼우자 묵직한 쇠문이 열린다. 문 너머로 짙은 한기와 오래된 향 냄새가 동시에 흘러나온다.',
+    who: ['silver_bard_corrupted','crimson_golem','bronze_reaper'],
+    encounter: '마지막 관문 앞에서 세 수호자의 잔영이 다시 선다. 악의는 없다. — “깃발을 다시 세웠다면… 이 문도, 너희 손으로 닫아라.”',
+    clear: '별관의 열쇠가 손에 떨어진다. 하르트가 불을 낮추고, 고든이 아껴 둔 마지막 건빵을 쪼개어 돌려 가며 먹는다. 이제 내일이면 끝이다.',
+  },
+  '5-5': {
+    enter: '높은 천장 아래, 녹슨 왕좌와 부러진 깃대가 놓여 있다. 그 앞에 흑철 갑옷을 입은 사내가 혼자 검을 짚고 서 있다.',
+    who: ['lord'],
+    encounter: '「별관의 군주」 — “오래 걸렸군. 이제야… 이 자리를 넘길 사람들이 온 것인가.”',
+    phase2: '「별관의 군주」 — “가벼운 마음으로 닫을 수 있는 문이 아니다. 끝까지 버텨 보아라!”',
+    phase2fx: '투구 틈으로 붉은 불씨가 번지며 마지막 시험처럼 흑염이 솟는다.',
+    clear: '군주가 마침내 검을 눕히고, 붉은 안광이 조용히 꺼진다. 봉인 뒤에 갇혀 있던 성광의 대기사가 문밖으로 걸어 나와 지친 원정대 앞에 방패를 내려놓는다.',
+    endingTitle: '🏁 진짜 귀환 — 성광의 별관',
+    ending: [
+      '군주가 마침내 검을 눕히고, 붉은 안광이 조용히 꺼진다. 봉인 뒤에 갇혀 있던 성광의 대기사가 문밖으로 걸어 나와 지친 원정대 앞에 방패를 내려놓는다.',
+      '원정대는 하늘의 별을 보러 가지 않는다. 꺼져 가는 횃불을 들고, 처음 건빵을 나누어 먹던 모닥불과 집으로 돌아가는 길에 선다.',
+    ],
+    endingQuote: '거창한 영웅은 없었다. 그래도 우리는 약속대로, 모두의 깃발을 들고 집으로 돌아왔다.',
+  },
 };
 /* ⏱ 2026-12-24 전투 템포 컷 — S3 후반~S4에서 적 HP·DEF가 함께 커져 라운드가 길어지던 구간(3-3~4-5)을 완화한다.
    적 hp·def만 아래 배율로 줄이고 atk·spd·기믹·보상·STAGE_MULT는 그대로 — "맞는 아픔은 유지한 짧고 쫄깃한 전투".
@@ -3154,6 +3339,9 @@ const STAGE_TEMPO = {
   '4-1': { hp: 0.85, def: 0.85 }, '4-2': { hp: 0.85, def: 0.85 },
   '4-3': { hp: 0.80, def: 0.80 }, '4-4': { hp: 0.80, def: 0.80 },
   '4-5': { hp: 0.85, def: 0.85 },
+  /* S5 성광의 별관 — 5-1~5-5 HP·DEF ×0.85 (실전 시뮬로 조정 가능) */
+  '5-1': { hp: 0.85, def: 0.85 }, '5-2': { hp: 0.85, def: 0.85 }, '5-3': { hp: 0.85, def: 0.85 },
+  '5-4': { hp: 0.85, def: 0.85 }, '5-5': { hp: 0.85, def: 0.85 },
 };
 function encountersFor(st){
   const plan = STAGE_WAVES[st.key] || [[ZONES[st.zone].normal, ZONES[st.zone].normal]];
@@ -3197,6 +3385,8 @@ const STAGE_POWER_OVERRIDE = {
   '2-1': 2250,  '2-2': 2550,  '2-3': 2800,  '2-4': 3100,  '2-5': 3600,
   '3-1': 3900,  '3-2': 4050,  '3-3': 4200,  '3-4': 4600,  '3-5': 7000,
   '4-1': 7300,  '4-2': 7900,  '4-3': 8150,  '4-4': 9800,  '4-5': 29440,
+  /* S5 성광의 별관 — 4-5 29,440에서 엄격 증가 (실전 시뮬로 조정 가능) */
+  '5-1': 31000, '5-2': 34000, '5-3': 37000, '5-4': 41000, '5-5': 47000,
 };
 function stagePower(key){
   if(STAGE_POWER_OVERRIDE[key] != null) return STAGE_POWER_OVERRIDE[key];
@@ -3383,8 +3573,11 @@ const SPRITE_NAMES = ['otto','gordon','griff','hart','moloch','leon','bella','ca
   'baldur','aria','ignis','seraphina','astell',
   'luka','finn','thomas','bruno','robin','edric','gareth','selene',
   'wolf','gross_boss','cultist','penitent_boss','morvan_boss','skeleton_knight',
-  'death_knight','lich_wraith','lich_boss','xmas_goblin','golden_golem'];
+  'death_knight','lich_wraith','lich_boss','xmas_goblin','golden_golem',
+  /* S5 성광의 별관 — 03 타락/정화 · 04 · 05 · 06(군주) · 11(대기사) 대기 포즈 (공격 포즈 파일 없음 → drawUnit이 대기 포즈로 자동 폴백) */
+  'silver_bard_corrupted','crimson_golem','bronze_reaper','lord','silver_bard','paladin'];
 // 용병 21종(신규 8종·사천왕 4인·레전더리 아스텔 포함) + 적 몬스터 9종 공격 포즈(*_atk) — IMG·SIL·RED 자동 생성 대상
+// ※ S5 신규 6종은 _atk 파일이 없어 ATK_NAMES에 넣지 않는다(404 방지) — drawUnit의 atkIm 폴백으로 대기 포즈를 그린다.
 const ATK_NAMES = ['otto_atk','gordon_atk','griff_atk','hart_atk','moloch_atk','leon_atk','bella_atk','cassian_atk',
   'baldur_atk','aria_atk','ignis_atk','seraphina_atk','astell_atk',
   'luka_atk','finn_atk','thomas_atk','bruno_atk','robin_atk','edric_atk','gareth_atk','selene_atk',
@@ -3488,11 +3681,16 @@ const SPRITE_SCALE = {
   otto: 1.101, gordon: 1.134, griff: 1.000, hart: 1.000, leon: 1.188, moloch: 1.000, cassian: 1.118,
   bella: 1.000, baldur: 1.206, aria: 1.013, ignis: 1.027, seraphina: 1.134, astell: 1.415,
   luka: 1.000, finn: 1.000, thomas: 1.000, bruno: 1.000, robin: 1.000, edric: 1.000, gareth: 1.000, selene: 1.000,
+  /* S5 신규 아군 — 11 성광의 대기사(몸집 63/76) · 03 은월의 음유검사 정화(몸집 74/76) · 06 별관의 군주 아군(몸집 69/76)
+     ※ 적으로 나오는 06 별관의 군주는 SPRITE_SCALE을 쓰지 않는다(drawUnit·layoutUnits의 적 경로는 ×1) — h:112 그대로다. */
+  paladin: 1.206, silver_bard: 1.027, lord: 1.101,
 };
 const SPRITE_SCALE_ATK = {
   otto_atk: 1.101, gordon_atk: 1.152, griff_atk: 1.000, hart_atk: 1.000, leon_atk: 1.188, moloch_atk: 1.041, cassian_atk: 1.169,
   bella_atk: 1.000, baldur_atk: 1.206, aria_atk: 1.013, ignis_atk: 1.027, seraphina_atk: 1.134, astell_atk: 1.466,
   luka_atk: 1.000, finn_atk: 1.000, thomas_atk: 1.000, bruno_atk: 1.000, robin_atk: 1.000, edric_atk: 1.000, gareth_atk: 1.000, selene_atk: 1.000,
+  /* S5 신규 아군 — _atk 파일이 아직 없어 실제로는 대기 포즈로 폴백되지만, 공격 포즈가 들어올 때를 대비해 같은 몸집 배율을 등록해 둔다 */
+  paladin_atk: 1.206, silver_bard_atk: 1.070, lord_atk: 1.101,
 };
 function spriteScaleFor(spriteKey){
   if(SPRITE_SCALE_ATK[spriteKey]) return SPRITE_SCALE_ATK[spriteKey];
@@ -3598,7 +3796,8 @@ function layoutUnits(){
   // 적: 오른쪽 절반, j=0이 전열(왼쪽). 맨 뒤(오른쪽 끝)에서부터 앞으로 채워 화면 밖으로 잘리지 않게 한다
   const allyFrontHalf = nA ? allyW[0] / 2 : 0;
   const layoutEnemies = (hs) => {
-    const ws = B.enemies.map((e, j) => unitDrawnWidth(ENEMY[e.kind].sprite, hs[j]));
+    /* 적 스프라이트는 SPRITE_SCALE(아군 몸집 통일 보정)을 쓰지 않는다 — 아군 'lord'와 같은 그림을 쓰는 06 별관의 군주만을 위해 적 경로는 ×1 고정 */
+    const ws = B.enemies.map((e, j) => hs[j] * spriteAspect(ENEMY[e.kind].sprite, 1));
     // 🖼️ 오른쪽 잘림 방지 — 가장 오른쪽 적은 몸통(대기·공격 포즈 중 가장 넓은 폭)과 이름표까지 캔버스 안에 들어오게 오른쪽 여백을 확보한다
     let rightNeed = 0;
     if(m){
@@ -4108,7 +4307,7 @@ function drawUnit(u){
   const spriteKey = (atkIm && atkIm.complete && atkIm.naturalWidth) ? name + '_atk' : name;
   const im = IMG[spriteKey];
   if(!im || !im.complete || !im.naturalWidth) return;
-  const scl = spriteScaleFor(spriteKey);            // 🧍 프레임별 몸집 통일 보정
+  const scl = (u.side === 'ally') ? spriteScaleFor(spriteKey) : 1;   // 🧍 프레임별 몸집 통일 보정 (적은 ×1 고정 — 아군 'lord'와 같은 그림을 쓰는 06 별관의 군주 포함)
   const h = u.h * scl, w = h * (im.naturalWidth / im.naturalHeight);
   // 🛡 상단 안전선 클램프 — 도약·부상(dy)·기울기(tilt)로 머리 꼭대기가 턴 순서 바·화면 위로 넘쳐 잘리지 않게 모션만 줄인다
   let dyCut = 0;
@@ -6200,7 +6399,8 @@ function renderInfo(){
     <div class="info-line">조우 <b>${encs.length}회</b> · 적 <b>${enemyName}</b> · 보상 <b>${fmt(ZONE_GOLD[st.zone][st.idx-1])}G</b></div>
     <div class="info-line">적 구성 <b>${encDesc}</b> · 권장 전투력 <span class="info-pw${mine < rec ? ' low' : ''}">${fmt(rec)}</span> / 내 <span class="info-pw">${fmt(mine)}</span></div>
     <div class="info-line">편성 <b>${comp}</b></div>${st.key === '3-5' ? `
-    <div class="info-line st-hint" style="color:#FFE08A">💫 사신왕 모르반은 「성채의 흑철 파동」으로 전열 1명을 스턴(75%)시킵니다 — <b>정화 스킬 권장</b>: 몰록 「기도」·토마스 「소박한 기도」·세라피나 「천사의 축복」</div>` : ''}
+    <div class="info-line st-hint" style="color:#FFE08A">💫 사신왕 모르반은 「성채의 흑철 파동」으로 전열 1명을 스턴(75%)시킵니다 — <b>정화 스킬 권장</b>: 몰록 「기도」·토마스 「소박한 기도」·세라피나 「천사의 축복」</div>` : ''}${STAGE_LORE[st.key] ? `
+    <div class="info-line st-hint st-lore" style="color:#F3D9A0">📜 ${STAGE_LORE[st.key].enter}</div>${st.key === '5-5' ? `<div class="info-line st-hint" style="color:#FFD9A0">🔥 별관의 군주는 HP 50% 이하에서 2페이즈 격노 — 「별관의 흑염」이 전체 공격·화상으로 번집니다(<b>정화 스킬 권장</b>).</div>` : ''}` : ''}
     <div class="info-line">${codexSummaryLine()}</div>`;
 }
 
@@ -6465,6 +6665,10 @@ const ALLY_STYLE = {
   edric:     { style:'shot',   dur:0.36, proj:'bolt', flightMs:180, fx:'twang' },                                        // 장궁 저격
   gareth:    { style:'slam',   dist:24, dur:0.60, hitMs:220, elem:'slash' },                                             // 양손 워해머 내려치기
   selene:    { style:'shot',   dur:0.38, proj:'frostorb', flightMs:230, launchMs:70, fx:'staffGlow', tint:'110,225,250' }, // 서리 마법
+  /* S5 신규 아군 — 은월의 음유검사(정화) · 성광의 대기사 · 별관의 군주 */
+  silver_bard: { style:'dash', dist:34, dur:0.42, hitMs:105, elem:'silver', tint1:'silver', tint2:'purple', dashCol:['200,190,255','110,90,200'] }, // 은월 참격 돌진
+  paladin:     { style:'slam', dist:22, dur:0.52, hitMs:180, elem:'holy' },                                                                  // 성광 검 내려찍기
+  lord:        { style:'slam', dist:24, dur:0.56, hitMs:190, elem:'fire' },                                                                  // 흑염 검 내려찍기
 };
 const ENEMY_STYLE = {
   wolf:            { style:'claw', dist:20, dur:0.40, hitMs:110 },                                                // 근접 할퀴기
@@ -6478,6 +6682,11 @@ const ENEMY_STYLE = {
   lich_boss:       { style:'shot', dur:0.46, proj:'soul', flightMs:260, fx:'staffGlow', tint:'185,120,255', launchMs:90 },  // 소울 블래스트
   xmas_goblin:     { style:'slam', dist:20, dur:0.50, hitMs:180, elem:'slash' },                                    // 선물 자루 휘두르기
   vault_golem:     { style:'slam', dist:20, dur:0.52, hitMs:180, elem:'slash' },                                    // 황금 망치 내려찍기
+  /* S5 성광의 별관 적 4종 */
+  silver_bard_corrupted: { style:'dash', dist:20, dur:0.44, hitMs:110, elem:'slash', tint1:'dark', tint2:'purple', dashCol:['110,70,160','200,170,255'] }, // 끊어진 현의 참격
+  crimson_golem:   { style:'slam', dist:20, dur:0.56, hitMs:190, elem:'fire' },                                     // 심홍의 결정 강타
+  bronze_reaper:   { style:'slam', dist:20, dur:0.54, hitMs:190, elem:'bleed' },                                    // 유령불꽃 낫
+  lord:            { style:'slam', dist:20, dur:0.56, hitMs:200, elem:'fire' },                                     // 별관의 흑염
 };
 function attackProfile(u, card, tgt){
   let p;
@@ -6911,7 +7120,8 @@ function pickEnemySkill(e){
   if(!sk) return ENEMY_BASIC_SKILL;
   const nextAct = (e.acts || 0) + 1;
   if(sk.every){
-    const enraged = e.kind === 'lich_boss' && e.hp <= e.maxHp * LICH_ENRAGE_HP;
+    const enraged = (e.kind === 'lich_boss' && e.hp <= e.maxHp * LICH_ENRAGE_HP)
+                 || (e.kind === 'lord' && e.hp <= e.maxHp * LORD_ENRAGE_HP);   // 🔥 별관의 군주 — HP 50% 이하 2페이즈 격노
     const period = (enraged && sk.enrageEvery) ? sk.enrageEvery : sk.every;
     return (nextAct % period === 0) ? sk : ENEMY_BASIC_SKILL;
   }
@@ -7355,6 +7565,20 @@ async function runEncounter(token){
         await sleepGame(500);
         if(token !== battleToken) return { aborted: true };
       }
+      /* 🔥 5-5 별관의 군주(06) — 생명 50% 이하 2페이즈 격노: 붉은 불씨가 번지며 흑염이 솟는다 (every 3 → 격노 시 enrageEvery 2) */
+      const lordE = B.enemies.find(e => e.alive && e.kind === 'lord');
+      if(lordE && !B.lordPhase && lordE.hp <= lordE.maxHp * LORD_ENRAGE_HP){
+        B.lordPhase = true;
+        const lordLore = (typeof STAGE_LORE !== 'undefined' && STAGE_LORE['5-5']) ? STAGE_LORE['5-5'] : null;
+        addLog(`🔥 [별관의 군주 · 2페이즈 격노] ${lordLore ? lordLore.phase2 + ' ' + lordLore.phase2fx : '「별관의 군주」 — “가벼운 마음으로 닫을 수 있는 문이 아니다. 끝까지 버텨 보아라!” 투구 틈으로 붉은 불씨가 번지며 흑염이 솟는다.'}`, 'sys');
+        sfx('boss_warn');
+        addFx('firePillar', lordE, { life: 1.0, w: 120, x: lordE.x, y: lordE.y - lordE.h * 0.52 });
+        addFx('fire', lordE, { life: 1.0, w: 170 });
+        addParts(12, lordE.x, lordE.y - lordE.h * 0.5, '#FF6A3A', 30, 0.8, 2);
+        if(state.settings.shake) rt.shake = Math.max(rt.shake, 5.5);
+        await sleepGame(520);
+        if(token !== battleToken) return { aborted: true };
+      }
       if(B.shroud){
         for(const a of aliveList(B.allies)){
           const d = Math.max(1, Math.round(a.maxHp * 0.03));
@@ -7500,7 +7724,7 @@ async function runExpedition(){
   rt.battle = {
     zone: st.zone, allies, enemies: [], round: 1, queue: [], qi: 0, actor: null,
     encIdx: 1, encTotal: encs.length,
-    phase: 'idle', torch: 100, moraleMult: 0.85 + morale / 200, flashT: 0, stageKey: st.key, shroud: false, lichPhase: false,
+    phase: 'idle', torch: 100, moraleMult: 0.85 + morale / 200, flashT: 0, stageKey: st.key, shroud: false, lichPhase: false, lordPhase: false,
   };
   rt.mode = 'battle';
   bgmHoldBattle = false;
@@ -7515,18 +7739,26 @@ async function runExpedition(){
   sfx('click');
   $('#action-row').classList.add('hidden');
   addLog(`[원정] ${zone.code} ${st.label} ${st.name} · ${zone.days}일 일정 · 사기 ${morale}`, 'sys');
+  /* 📜 S5 「성광의 별관」 — 입장 서사 한 줄 */
+  const stageLore = STAGE_LORE[st.key] || null;
+  if(stageLore) addLog(`📜 ${st.name} — ${stageLore.enter}`, 'sys');
   await sleepGame(500);
   if(token !== battleToken) return;
 
   let victory = true, failKind = 'lose';
   let totalRounds = 0;   // 📸 4-5 클리어 인증 카드용 — 조우 전체 라운드 합산
+  let storyShown = false;   // 📜 S5 조우 서사는 원정당 1회만
   for(let i = 0; i < encs.length; i++){
     rt.battle.encIdx = i + 1;
     rt.battle.enemies = encs[i].map((sp, j) => makeEnemy(sp, j));
     rt.battle.enemies.forEach(e => { e.nextSkill = pickEnemySkill(e); e.acts = 0; });
     layoutUnits();
-    rt.battle.round = 1; rt.battle.queue = []; rt.battle.qi = 0; rt.battle.actor = null; rt.battle.shroud = false; rt.battle.lichPhase = false;
+    rt.battle.round = 1; rt.battle.queue = []; rt.battle.qi = 0; rt.battle.actor = null; rt.battle.shroud = false; rt.battle.lichPhase = false; rt.battle.lordPhase = false;
     addLog(`[조우 ${i+1}/${encs.length}] ${rt.battle.enemies.map(e => e.name).join(', ')} 출현!`, 'sys');
+    if(stageLore && !storyShown && encs[i].some(sp => stageLore.who.indexOf(sp.kind) >= 0)){
+      storyShown = true;
+      addLog(`📜 ${stageLore.encounter}`, 'sys');
+    }
     updateChip(); renderTurnBar();
     const bossEnemy = rt.battle.enemies.find(e => e.boss);
     if(bossEnemy){
@@ -7588,6 +7820,36 @@ async function finishExpedition(victory, st, token, failKind, totalRounds){
     if(st.key === '1-2') missionMark('clear12');
     addLog(`[원정 완료] ${zone.code} ${st.label} 승리 · +${fmt(gold)}G · 경험치 +${xpGain}`, 'good');
     if(firstBonus) addLog(`🎁 첫 출정 보너스! +${fmt(firstBonus)}G (1-1 최초 클리어)`, 'good');
+    /* 🔮 S5 성광의 별관 — 성광의 인장(5-1~5-3) · 별관의 열쇠(5-4) · 정화 합류(5-1 첫 클리어) · 확정 합류(5-5 클리어) · 진짜 귀환 엔딩(5-5 첫 클리어) · 업적 '별관 정복' */
+    let relic = null, mercJoin = null, ending = false, achv = null;
+    if(!state.s5 || typeof state.s5 !== 'object') state.s5 = { seals:0, key:0, ending:false, achv:false };
+    if(st.key === '5-1' || st.key === '5-2' || st.key === '5-3'){
+      state.s5.seals = Math.min(99, (state.s5.seals || 0) + 1);
+      relic = { kind:'seal', gain:1, have: state.s5.seals };
+      addLog(`🔮 성광의 인장을 손에 넣었다 (보유 ${state.s5.seals})`, 'good');
+    } else if(st.key === '5-4'){
+      state.s5.key = Math.min(99, (state.s5.key || 0) + 1);
+      relic = { kind:'key', gain:1, have: state.s5.key };
+      addLog(`🗝 별관의 열쇠를 손에 넣었다 (보유 ${state.s5.key})`, 'good');
+    }
+    if(st.key === '5-1' && wasNew){
+      const jr = grantMerc('silver_bard');
+      mercJoin = { id:'silver_bard', res:jr, note: jr.isNew ? '정화 합류' : (jr.starUp ? `★${jr.starUp} 돌파` : `명예 메달 +${jr.medals}`) };
+      addLog(`⭐ ${MERC.silver_bard.name}${josa(MERC.silver_bard.name, '이')} 정화되어 원정대에 합류했다!`, 'good');
+    }
+    if(st.key === '5-5'){
+      const jr = grantMerc('paladin');
+      mercJoin = { id:'paladin', res:jr, note: jr.isNew ? '확정 합류' : (jr.starUp ? `★${jr.starUp} 돌파` : `명예 메달 +${jr.medals}`) };
+      addLog(`⭐ ${MERC.paladin.name}${josa(MERC.paladin.name, '이')} 원정대에 합류했다!`, 'good');
+      if(wasNew){
+        state.s5.ending = true; ending = true;
+        if(!state.s5.achv){ state.s5.achv = true; state.medals += LORD_ACHV_MEDAL; achv = { name:'별관 정복', medal: LORD_ACHV_MEDAL }; addLog(`🏆 업적 '별관 정복' 달성 — 명예 메달 +${LORD_ACHV_MEDAL}`, 'good'); }
+      }
+    }
+    if(STAGE_LORE[st.key]) addLog(`📜 ${STAGE_LORE[st.key].clear}`, 'sys');
+    const relicLine = relic ? `\n${relic.kind === 'seal' ? '🔮 성광의 인장' : '🗝 별관의 열쇠'} +${relic.gain} (보유 ${relic.have})` : '';
+    const joinLine = mercJoin ? `\n⭐ ${MERC[mercJoin.id].name} — ${mercJoin.note}` : '';
+    const achvLine = achv ? `\n🏆 업적 '${achv.name}' 달성 · 명예 메달 +${achv.medal}` : '';
     /* ▶ 다음 스테이지 수동 버튼 — 반복 OFF(반복 없이 출발 포함)는 결과 화면에서 직접 고른다:
          [🔁 다시 도전] [▶ 다음 스테이지 (X-Y)] [🏠 마을] — 자동으로 다음 스테이지로 밀려 넘어가지 않는다.
        🔁 반복으로 돌던 판(또는 반복이 켜진 원정)은 기존처럼 현재 스테이지 고정 · 결과 선택 화면 없음. */
@@ -7612,12 +7874,13 @@ async function finishExpedition(victory, st, token, failKind, totalRounds){
     const newBoss = wasNew && st.idx === 5;
     if(newBoss){
       addLog(`🚩 ${zone.name}에 아스텔의 배너를 게양했다!`, 'sys');
-      showResult(`🚩 ${zone.name} 정복!\n+${fmt(gold)}G` + bonusLine + dropLine + nextLine, true);
+      showResult(`🚩 ${zone.name} 정복!\n+${fmt(gold)}G` + bonusLine + dropLine + relicLine + joinLine + achvLine + nextLine, true);
     } else {
-      showResult(`원정 성공!\n+${fmt(gold)}G` + bonusLine + dropLine + nextLine, true);
+      showResult(`원정 성공!\n+${fmt(gold)}G` + bonusLine + dropLine + relicLine + joinLine + achvLine + nextLine, true);
     }
     clearInfo = { key: st.key, label: st.label, name: st.name, zoneName: zone.name, zoneCode: zone.code,
       gold, firstBonus, dropDef: dropDef || null, dropUid: dropUid || null, nextKey, hasNext, newBoss, pinnedStage,
+      relic, mercJoin, ending, achv,
       rounds: totalRounds || 0, party: state.party.slice(), power: partyPower() };
   } else {
     state.winStreak = 0; state.defeats++;
@@ -8285,8 +8548,8 @@ function renderTavern(){
     <summary>확률 정보 · 모집 용병 풀 16종 (N·R·SR·SSR)</summary>
     <table class="rate-table">
       <tr><th>등급</th><th>확률</th><th>용병</th><th>중복</th></tr>
-      <tr><td style="color:#FFD700;font-weight:700">LEGENDARY</td><td>—</td><td>천상의 주신 아스텔</td><td>모집 미출현 · 사천왕 4인 조합 전용 (중복 시 5,000G·메달 50)</td></tr>
-      <tr><td style="color:#FF6B4A;font-weight:700">MASTER</td><td>—</td><td>프레이야, 아리아, 이그니스, 세라피나</td><td>모집 미출현 · ⚗️ 용병 조합 전용 (별 +1, 최대 5성 / 최대 시 메달 100)</td></tr>
+      <tr><td style="color:#FFD700;font-weight:700">LEGENDARY</td><td>—</td><td>천상의 주신 아스텔 · 성광의 대기사</td><td>모집 미출현 · 아스텔=사천왕 4인 조합 / 대기사=5-5 클리어 확정 합류 (최대 시 메달 200)</td></tr>
+      <tr><td style="color:#FF6B4A;font-weight:700">MASTER</td><td>—</td><td>프레이야, 아리아, 이그니스, 세라피나 · 별관의 군주</td><td>모집 미출현 · ⚗️ 용병 조합 전용 (별관의 군주=별관의 비밀 조합 · 5-5 클리어 후 / 별 +1, 최대 5성 / 최대 시 메달 100)</td></tr>
       <tr><td>SSR</td><td>${pct1(ssrBase).toFixed(1)}% + 누적<br><span style="font-size:9px;color:var(--sub)">실질 평균 3.17%(단차) · 3.58%(10연)</span></td><td>카시안, 벨라</td><td>별 +1 (최대 5성) / 최대 시 메달 40</td></tr>
       <tr><td>SR</td><td>${pct1(GACHA_RATE.SR).toFixed(1)}%<br><span style="font-size:9px;color:var(--sub)">실질 평균 7.63%(10연 · 확정 슬롯 포함)</span></td><td>몰록, 레온, 가레스, 셀레네</td><td>별 +1 (최대 5성) / 최대 시 메달 15</td></tr>
       <tr><td>R</td><td>${pct1(GACHA_RATE.R).toFixed(1)}%</td><td>그리프, 하르트, 에드릭</td><td>별 +1 (최대 4성) / 최대 시 메달 5</td></tr>
@@ -8299,6 +8562,7 @@ function renderTavern(){
       · <b>실질 평균 확률</b>(단차 기본 확률 + 10연 마지막 확정 슬롯 보정 포함 · 코드 계산치·100만 회 실측): <b>단차 SSR 3.17% · SR 3.00%</b> / <b>10연 SSR 3.58% · SR 7.63%</b>. 10연은 매 배치의 약 56.5%에서 마지막 자리 SR 이상 확정 슬롯이 열리고(그 자리 SSR 15% 이상), 전체 SR의 약 63%가 이 확정 슬롯에서 나옵니다. 공시 기본 확률(SSR 1.0% · SR 3.0% · R 26.0% · N 70.0%)에 소프트 천장·확정 슬롯 보정이 더해진 값입니다.<br>
       · SSR 소프트 천장: 기본 ${pct1(ssrBase).toFixed(1)}%, SSR 미획득 1회당 +0.1%p 누적(최대 +5.0%p) → 70회차 10%부터 매 회차 +10%p, 80회차 이내 100% 확정. SSR을 획득하면 누적 보너스는 0%로 초기화되며, 카운터는 이월됩니다.<br>
       · LEGENDARY(천상의 주신 아스텔)는 주점 모집에 등장하지 않으며, 주점 상단 [👑 사천왕 조합]에서 사천왕 4명을 모두 보유하면 소환됩니다.<br>
+      · S5 성광의 별관 신규 — <b>은월의 음유검사</b>(5-1 첫 클리어 정화 합류) · <b>별관의 군주</b>(별관의 비밀 조합) · <b>성광의 대기사</b>(5-5 클리어 확정 합류)는 주점 모집에 등장하지 않습니다(모집 풀 16종 불변).<br>
       · 별 1개당 스탯 +8%, 같은 용병 중복 시 별이 오릅니다.<br>
       · ⚗️ <b>[용병 조합]</b> 탭에서 재료를 모아 사천왕을 확정 조합하거나, 남는 N/R/SR 용병 2명을 합성해 상위 등급을 뽑을 수 있습니다.<br>
       · 📖 도감: 새 용병·장비를 <b>최초</b> 획득할 때마다 영구 보너스가 쌓입니다(용병 HP +2%·ATK +1% / 장비 DEF +2%·ATK +1%).
@@ -8348,6 +8612,10 @@ function renderTavernCombo(){
       <button class="cm-grade-btn" data-act="combo-grade" data-grade="${gr}" ${can ? '' : 'disabled'}>합성<small>${fmt(cfg.gold)}G</small></button>
     </div>`;
   }).join('');
+  /* 🌟 ④ 별관의 비밀 조합 — S5 성광의 별관 (성광의 인장 3 + 별관의 열쇠 1 + 명예 메달 200 + 100,000G → 별관의 군주 · 5-5 클리어 후 해금) */
+  const sc = s5LordComboInfo(), lm = MERC.lord;
+  const lockTxt = !sc.unlocked ? '🔒 5-5 별관의 옥좌를 클리어하면 열리는 비밀 조합입니다.'
+    : (sc.ok ? '재료가 모두 갖춰졌습니다 — 전대 기사단장 「별관의 군주」가 합류합니다.' : '5-1~5-3의 성광의 인장 3개 · 5-4의 별관의 열쇠 1개 · 명예 메달 200 · 100,000G가 필요합니다.');
   return `
   <div class="sec-title">① 확정 사천왕 조합 (레시피 4종)</div>
   <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">희박한 모집 확률에 기대지 않고, 모은 용병 2명 + 골드로 사천왕을 확정 제작합니다. 재료 용병은 <b>최소 성급(★)</b> 이상을 보유해야 하며(공용 재료 ★3 · SR/SSR 재료 ★2 — 오토·고든·그리프·하르트 ★3 / 레온·몰록·벨라·카시안 ★2), 조합 시 각 1명(중복 보유분은 ★ 1개)이 차감됩니다. 출전 용병이 모자라게 남으면 남은 용병으로 자동 편성됩니다.</div>
@@ -8356,7 +8624,20 @@ function renderTavernCombo(){
   <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-bottom:6px">미출전 용병(또는 출전 용병의 중복 여유분) 같은 등급 2명 + 골드로 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
   ${grades}
   <div class="sec-title">③ 사천왕 조합 → 아스텔</div>
-  <div class="union-note" style="margin-top:0;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border)">사천왕 4명(프레이야 · 아리아 · 이그니스 · 세라피나)을 모두 모으면 <b>[🍺 용병 모집]</b> 탭 맨 위의 <b>[👑 사천왕 조합]</b>에서 레전더리 [천상의 주신 아스텔]을 조합 소환할 수 있습니다.</div>`;
+  <div class="union-note" style="margin-top:0;padding:7px 9px;border-radius:7px;background:#150e0b;border:1px solid var(--border)">사천왕 4명(프레이야 · 아리아 · 이그니스 · 세라피나)을 모두 모으면 <b>[🍺 용병 모집]</b> 탭 맨 위의 <b>[👑 사천왕 조합]</b>에서 레전더리 [천상의 주신 아스텔]을 조합 소환할 수 있습니다.</div>
+  <div class="sec-title">④ 🌟 별관의 비밀 조합 — 전대 기사단장</div>
+  <div class="cm-card${sc.ok ? ' ready' : ''}" data-recipe="lord">
+    <div class="cm-head">
+      <div class="cm-face"><img src="assets/dot/${lm.sprite}.png" alt=""></div>
+      <div class="cm-info">
+        <div class="cm-name"><em>${lm.grade}</em>${lm.name}</div>
+        <div class="cm-sub">${lm.role} · ${lm.weight.toFixed(1)}kg · ${(CARDS.lord || []).slice(0, 2).map(c => c.name).join(' · ')}</div>
+      </div>
+    </div>
+    <div class="cm-mats"><span class="cm-mat ${sc.seals >= LORD_COMBO.seals ? 'on' : 'off'}">🔮 성광의 인장 ${sc.seals}/${LORD_COMBO.seals}</span><span class="cm-plus">+</span><span class="cm-mat ${sc.key >= LORD_COMBO.key ? 'on' : 'off'}">🗝 별관의 열쇠 ${sc.key}/${LORD_COMBO.key}</span><span class="cm-plus">+</span><span class="cm-mat ${sc.medals >= LORD_COMBO.medal ? 'on' : 'off'}">🏅 메달 ${fmt(sc.medals)}/${fmt(LORD_COMBO.medal)}</span><span class="cm-plus">+</span><span class="cm-gold${sc.gold >= LORD_COMBO.gold ? '' : ' lack'}">${fmt(LORD_COMBO.gold)}G</span></div>
+    <button class="cm-btn" data-act="s5-lord-combo" ${sc.ok ? '' : 'disabled'}>🌟 별관의 군주 조합 소환</button>
+    <div class="cm-note" style="font-size:9.5px;color:var(--sub);line-height:1.5;margin-top:4px">${lockTxt} (MASTER · 주점 모집 미출현)</div>
+  </div>`;
 }
 function renderRoster(){
   const cap = capacity(), w = totalWeight();
@@ -8635,7 +8916,7 @@ function upgradeFacility(key){
 function renderStages(){
   const curZone = stageInfo(state.stage).zone;
   let html = vaultBannerHtml() + `<div class="load-note" style="margin-bottom:8px">현재 편성 전투력 <b style="color:var(--brass-hi)">${fmt(partyPower())}</b> · 출전 인원 ${state.party.length}명 · 원정을 떠날 스테이지를 고르세요.</div>`;
-  // S1~S4 지역 바로가기 버튼 — 모바일·폴드 화면에서도 4등분 그리드로 안착
+  // S1~S5 지역 바로가기 버튼 — 모바일·폴드 화면에서도 5등분 그리드로 안착
   html += `<div class="zone-tabs">`;
   ZONES.forEach((z, zi) => {
     const zc = !!state.cleared[`${zi+1}-5`];
@@ -8680,7 +8961,7 @@ const GUIDE_TABS = [
 const TOUR_STEPS = [
   { icon:'🍺 🎒', title:'용병 모집 & 마차 적재', body:`<b>주점</b>에서 시작 골드 <b>3,000G</b>로 <b>10연 모집(2,700G)</b>이 바로 가능합니다. 10연마다 <b>SR 이상 1명 확정</b>.<br><br><b>편성·보급</b>에서 <b>마차 적재량(kg)</b> 안에 용병을 최대 4명까지 배치하세요. 왼쪽 슬롯이 <b>전열 탱커</b> 자리이고, 식량 무게도 적재량에 포함됩니다.` },
   { icon:'⚔️ 🤖', title:'전술 카드 & 자동 공격 · 스테이지 반복', body:`전투가 시작되면 내 용병 차례에 <b>전술 카드 3장</b>이 뜹니다. 카드를 눌러 지휘하고, 적을 탭하면 표적을 지정할 수 있습니다(키보드 1~3).<br><br>빠르게 돌리고 싶다면 상단 <b>[자동]</b> 버튼으로 <b>자동 공격</b>을 켜세요 — 아군이 스킬을 스스로 골라 공격합니다. <b>스테이지 반복</b>은 옆의 <b>[🔁 반복]</b> 버튼에서 <b>5 · 10 · 20 · 50회 · ∞</b>로 따로 설정합니다. 상단 <b>1x</b> 버튼은 5배속(1x → 2x → 3x → 5x)까지 올라갑니다.` },
-  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 주점 모집에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며(재료 최소 성급 ★ + 골드), 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
+  { icon:'👑 🎁', title:'보스 장비 & 사천왕 조합', body:`보스(<b>1-5 그로스 · 2-5 참회자 · 3-5 모르반 · 4-5 대마법사 리치 · 5-5 별관의 군주</b>)는 <b>전용 전설 장비</b>를 45% 확률로 드롭합니다. 장비는 <b>+10</b>까지 강화하고, 남는 장비는 분해해 골드로 바꾸세요.<br><br>등급은 <b>N → R → SR → SSR → MASTER → LEGENDARY</b>. 사천왕 4인(<b>프레이야·아리아·이그니스·세라피나</b>)은 주점 모집에서 나오지 않고 <b>⚗️ 용병 조합</b>으로만 얻으며(재료 최소 성급 ★ + 골드), 4명을 모으면 주점에서 <b>천상의 주신 아스텔</b>을 조합 소환할 수 있습니다.` },
 ];
 function renderGuideTour(){
   const n = TOUR_STEPS.length;
@@ -8706,7 +8987,7 @@ function renderGuideStarter(){
     ['🏰', '골드로 영지·장비 강화', `<b>마구간</b>=적재량↑ · <b>대장간</b>=ATK·DEF↑ · <b>주점</b>=출발 사기↑(식량과 주점 Lv.로 <b>🚩 사기</b>를 올리면 전투력 배율·지속 피해가 커집니다). 보스가 떨군 <b>전설 장비</b>는 편성·보급의 <b>⚔️ 장비함</b>에서 <b>+10</b>까지 강화합니다.`],
   ];
   const path = ZONES.map(z => `${z.code} ${z.name}`).join(' → ');
-  return `<div class='gd-hero'><span class='gd-ico'>🗺️</span><div><b>목표: 대마법사 리치의 마탑 정복</b><span>${path}</span></div></div>` +
+  return `<div class='gd-hero'><span class='gd-ico'>🗺️</span><div><b>목표: 5개 구역/25단계 — 대마법사 리치의 마탑, 그리고 성광의 별관</b><span>${path}</span></div></div>` +
     steps.map(([ic, t, d], i) => `<div class='gd-step'><span class='gd-num'>${i + 1}</span><span class='gd-sico'>${ic}</span><div class='gd-sb'><div class='gd-st'>${t}</div><div class='gd-sd'>${d}</div></div></div>`).join('') +
     `<div class='gd-note'><b>🔥 횃불(빛):</b> 라운드마다 -2 감소 · 70을 넘는 동안 아군 치명타 +5%<br><b>🚩 사기:</b> 식량·주점 Lv.·연승으로 상승 → 상단 HUD 전투력 배율(×0.80~1.20)·출혈·화상 피해 증가</div>` +
     `<div class='gd-note'><b>첫 30초 순서:</b> 🍺 주점 → 10연 모집 → 🎒 편성·보급에서 출전 확인 → ⚔️ 원정 출발. 막히면 언제든 상단 <b>❓ 가이드</b>를 여세요.</div>`;
@@ -8734,7 +9015,7 @@ function renderGuideBattle(){
       <li><b>🔥 횃불(빛)</b> — 전투 시작 시 <b>100</b>에서 시작해 <b>라운드마다 -2</b>씩 줄어듭니다(최소 0). <b>횃불이 70을 넘는 동안</b>(71 이상) 아군 전체 <b>치명타 +5%</b>. 상단 ↕ 게이지와 숫자로 확인하세요.</li>
       <li><b>🚩 사기</b> — <b>출발 사기 = 50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12). <b>식량</b>(건빵 0 · 말린 고기 +8 · 꿀술 +15)과 <b>주점</b> Lv.로 올리며, 사기에 따라 상단 HUD <b>전투력 배율</b>(×0.80~1.20)이 보정됩니다.</li>
       <li>사기가 높을수록 아군 <b>출혈·화상 지속 피해</b>가 커집니다(피해 배율 0.85 + 사기/200). 패배하면 연승 보너스 초기화.</li>
-      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 4종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 75% 확률 · 예고 배지 💫 「성채의 흑철 파동」) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명). <b>3-5 모르반은 정화 스킬 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
+      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 5종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 75% 확률 · 예고 배지 💫 「성채의 흑철 파동」) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명) · <b>5-5 별관의 군주 🔥 흑염</b>(전체 공격 + 화상 · HP 50% 이하 2페이즈 격노 — 스킬 주기 3→2턴). <b>3-5 모르반은 정화 스킬 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
     </ul>
   </div>
   <div class='gd-card'><h4>⚡ 자동 공격 · 🔁 스테이지 반복 · 배속</h4>
@@ -8747,7 +9028,7 @@ function renderGuideUnion(){
   const order = ['N', 'R', 'SR', 'SSR', 'MASTER', 'LEGENDARY'];
   const gradeRows = order.map(g => {
     const d = GRADE[g];
-    const note = g === 'MASTER' ? '사천왕 · 모집 미출현 · 용병 조합 전용' : g === 'LEGENDARY' ? '천상의 주신 아스텔' : '';
+    const note = g === 'MASTER' ? '사천왕 4인 · 별관의 군주 · 모집 미출현 · 용병 조합 전용' : g === 'LEGENDARY' ? '천상의 주신 아스텔 · 성광의 대기사' : '';
     return `<div class='gd-row'><span><span class='gd-tag' style='background:${d.c}'>${g}</span> <span style='font-size:9px;color:var(--sub)'>${note}</span></span><b>×${d.mult.toFixed(2)} · Lv.${d.maxLv} · ★${d.maxStar}</b></div>`;
   }).join('');
   const rateRows = GACHA_RATE_ORDER.map(g => {
@@ -8780,6 +9061,10 @@ function renderGuideUnion(){
     <div class='gd-note'><b>조합 골드 (2026-12-24 조정)</b> — ${COMBO_STAR_RULE} · 골드 프레이야·세라피나 <b>30,000G</b> / 아리아·이그니스 <b>50,000G</b>. S4 스테이지 골드를 완만하게 조정한 것에 맞춰 사천왕 조합 비용을 상향한 것으로, 사천왕 1명 → 4명 → 아스텔 순서로 골드를 모아 가는 목표감을 줍니다.</div>
     <div class='gd-note'>등급 합성: <b>N+N → R (${fmt(MERC_SYNTH.N.gold)}G)</b> · <b>R+R → SR (${fmt(MERC_SYNTH.R.gold)}G)</b> · <b>SR+SR → SSR (${fmt(MERC_SYNTH.SR.gold)}G)</b> — 미출전·중복 여유분 2명을 소모해 상위 등급 랜덤 1명을 뽑습니다. 출전 중인 마지막 1명은 소모하지 않습니다.</div>
   </div>
+  <div class='gd-card acc'><h4>🔮 S5 성광의 별관 — 신규 합류 3인</h4>
+    <p><b>은월의 음유검사</b>(SR)는 5-1 은빛 회랑 첫 클리어에서 정화되어 합류하고, <b>성광의 대기사</b>(LEGENDARY)는 5-5 별관의 옥좌 클리어마다 확정 합류(★ 돌파)합니다. <b>별관의 군주</b>(MASTER)는 5-5 클리어 후 주점 [⚗️ 용병 조합]의 <b>별관의 비밀 조합</b> — 성광의 인장 3 + 별관의 열쇠 1 + 명예 메달 200 + 100,000G — 으로 합류합니다.</p>
+    <div class='gd-note'>성광의 인장은 5-1·5-2·5-3 클리어마다, 별관의 열쇠는 5-4 클리어마다 1개씩 얻습니다. 주점 모집 풀 16종은 그대로입니다. 5개 구역/25단계.</div>
+  </div>
   <div class='gd-card acc'><h4>📖 도감 영구 보너스</h4>
     <p><b>새 용병 1종</b> 최초 획득 → 전체 용병 <b>HP +2% · ATK +1%</b> · <b>새 장비 1종</b> 최초 획득 → 전체 용병 <b>DEF +2% · ATK +1%</b>. 도감 기록은 영구히 남으며 기존 보유 용병·장비도 자동 등록됩니다.</p>
     <div class='gd-note'>${codexSummaryLine()}</div>
@@ -8791,6 +9076,7 @@ function renderGuideGear(){
     { key:'2-5', name:'가시관 고행자 (참회자)' },
     { key:'3-5', name:'사신왕 모르반' },
     { key:'4-5', name:'대마법사 리치' },
+    { key:'5-5', name:'별관의 군주' },
   ];
   const bosses = BOSS_GEAR.map((pair, zi) => {
     const b = bossMeta[zi], z = ZONES[zi];
@@ -8806,13 +9092,13 @@ function renderGuideGear(){
     const base = GEAR_SALVAGE_BASE[g];
     return `<div class='gd-row'><span><span class='gd-tag' style='background:${GRADE[g].c}'>${g}</span></span><b>+1 ${fmt(arr[0])}G → +${GEAR_MAX_LV} ${fmt(arr[arr.length - 1])}G<br><span style='font-weight:400;color:var(--sub);font-size:9px'>총 ${fmt(total)}G · 분해 ${fmt(base)}G~${fmt(base * 4)}G</span></b></div>`;
   }).join('');
-  return `<div class='gd-hero'><span class='gd-ico'>🎁</span><div><b>보스 전용 전설 장비 8종</b><span>구역 보스(1-5 · 2-5 · 3-5 · 4-5) 승리 시 <b style='color:var(--brass-hi)'>45%</b> 확률로 그 보스 전용 전설 2종 중 1종(무기·방어구 각 50%)이 드롭됩니다.</span></div></div>
+  return `<div class='gd-hero'><span class='gd-ico'>🎁</span><div><b>보스 전용 전설 장비 10종</b><span>구역 보스(1-5 · 2-5 · 3-5 · 4-5 · 5-5) 승리 시 <b style='color:var(--brass-hi)'>45%</b> 확률로 그 보스 전용 전설 2종 중 1종(무기·방어구 각 50%)이 드롭됩니다.</span></div></div>
   ${bosses}
   <div class='gd-card'><h4>⚒️ 강화(+10) · 분해</h4>
     <p>장비는 편성·보급의 <b>⚔️ 장비함</b>에서 <b>골드로 확정 강화</b>합니다(실패·파괴 없음, 최대 <b>+${GEAR_MAX_LV}</b>). 강화 1단계마다 스탯이 오르고, 장착하면 용병 스탯에 바로 합산됩니다.</p>
     ${gradeCost}
     <div class='gd-note'><b>분해</b>는 <b>미장착 장비만</b> 가능하며 기본값 ×(1 + 0.3 × 강화 단계)의 골드를 돌려받습니다(장착 중 분해 불가).<br>
-    <b>일반 스테이지</b> 승리 시 35% 확률로 장비 드롭 — S1~S2는 공용 R 4종, S3~S4는 공용 SR 4종. 보스 전설 미당첨 시 40% 확률로 공용 SR이 드롭됩니다.<br>
+    <b>일반 스테이지</b> 승리 시 35% 확률로 장비 드롭 — S1~S2는 공용 R 4종, S3~S5는 공용 SR 4종. 보스 전설 미당첨 시 40% 확률로 공용 SR이 드롭됩니다.<br>
     <b>공용 R:</b> 철제 장검 · 사냥꾼 석궁 · 가죽 갑옷 · 철제 사슬갑옷 / <b>공용 SR:</b> 은빛 미늘창 · 비전 지팡이 · 미스릴 흉갑 · 순례자의 성광 로브<br>
     <b>장비 합성:</b> 장비함 상단 [⚗️ 장비 합성] — 미장착 R 2개 + ${fmt(GEAR_SYNTH.R.gold)}G → 무작위 SR +0 · 미장착 SR 2개 + ${fmt(GEAR_SYNTH.SR.gold)}G → 무작위 보스 전용 전설 +0.</div>
   </div>`;
@@ -9462,6 +9748,11 @@ $('#modal-body').addEventListener('click', (e) => {
   }
   if(act === 'combo-grade'){
     const r = comboGrade(el.dataset.grade);
+    if(!r.ok){ sfx('click'); toast(r.msg); }
+    return;
+  }
+  if(act === 's5-lord-combo'){
+    const r = s5LordCombo();
     if(!r.ok){ sfx('click'); toast(r.msg); }
     return;
   }
@@ -10623,6 +10914,9 @@ function renderClearResultRows(info){
   document.getElementById('cr-rows').innerHTML = `
     <div class="xr-row"><span>원정 보상</span><b>+${fmt(info.gold)}G</b></div>
     ${info.firstBonus ? `<div class="xr-row total"><span>🎁 첫 출정 보너스!</span><b>+${fmt(info.firstBonus)}G</b></div>` : ''}
+    ${info.relic ? `<div class="xr-row leg"><span>${info.relic.kind === 'seal' ? '🔮 성광의 인장' : '🗝 별관의 열쇠'}</span><b>+${info.relic.gain} · 보유 ${info.relic.have}</b></div>` : ''}
+    ${info.mercJoin ? `<div class="xr-row total"><span>⭐ 합류</span><b>${MERC[info.mercJoin.id].name} — ${info.mercJoin.note}</b></div>` : ''}
+    ${info.achv ? `<div class="xr-row leg"><span>🏆 업적</span><b>'${info.achv.name}' 달성 · 명예 메달 +${info.achv.medal}</b></div>` : ''}
     ${clearDropRowHtml(info)}
     ${nextRow}`;
   /* 📸 4-5 클리어 인증 카드 — 4-5 클리어 결과에서만 공유 버튼 노출 */
@@ -10638,6 +10932,15 @@ function showClearResult(info){
   if(!el || !info) return;
   rt.clearResult = info;
   rt.clearEquipPick = (rt.clearEquipPick && rt.clearEquipPick === info.dropUid) ? rt.clearEquipPick : null;
+  /* 🏁 S5 진짜 귀환 엔딩 — 5-5 첫 클리어 결과에만 표시 */
+  const endEl = document.getElementById('cr-ending');
+  if(endEl){
+    const lore = info.ending ? STAGE_LORE['5-5'] : null;
+    if(lore && lore.ending){
+      endEl.innerHTML = `<div class="cr-end-title">${lore.endingTitle}</div>` + lore.ending.map(l => `<p>${l}</p>`).join('') + `<blockquote>“${lore.endingQuote}”</blockquote>`;
+      endEl.classList.remove('hidden');
+    } else { endEl.innerHTML = ''; endEl.classList.add('hidden'); }
+  }
   const hasNext = !!info.hasNext;
   document.getElementById('cr-ico').textContent = info.newBoss ? '🚩' : '🏆';
   document.getElementById('cr-title').textContent = info.newBoss ? `${info.zoneName} 정복!` : '원정 성공!';
@@ -10689,6 +10992,8 @@ function hideClearResult(){
   if(tipEl){ tipEl.className = 'cr-tip hidden'; tipEl.innerHTML = ''; }
   const shareEl = document.getElementById('cr-share');
   if(shareEl) shareEl.innerHTML = '';
+  const endEl = document.getElementById('cr-ending');
+  if(endEl){ endEl.innerHTML = ''; endEl.classList.add('hidden'); }
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -11703,6 +12008,8 @@ window.__BOA__ = {
   get saveBackup(){ return saveBackupState(); },
   rt, canDepart, totalWeight, capacity, foodWeight, departMorale, partyPower,
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, GACHA_RATE_ORDER, GACHA_SOFT_STEP, GACHA_SOFT_CAP, GACHA_HARD_FROM, GACHA_PITY_MAX, gachaSoftBonus, gachaSsrChance, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
+  /* 🔮 S5 성광의 별관 (검수용) */
+  STAGE_LORE, LORD_COMBO, LORD_ACHV_MEDAL, LORD_ENRAGE_HP, s5LordComboInfo, s5LordCombo, grantMerc, STAGE_WAVES, SPRITE_NAMES,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER, STAGE_MULT, STAGE_TEMPO, ZONE_GOLD,
   GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
   GEAR_SYNTH, GEAR_SYNTH_ORDER, COMBO_RECIPES, COMBO_STAR_RULE, comboMatOk, MERC_SYNTH, MERC_SYNTH_ORDER, CODEX_BONUS, ENEMY_BASIC_SKILL,
