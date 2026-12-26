@@ -1550,6 +1550,15 @@ button.cx-cell{font-family:inherit;color:inherit;}
 .ob3-steps span{font-size:9px;padding:2px 6px;border-radius:10px;border:1px solid #6b5230;background:#150e0b;color:#cfc2aa;}
 .ob3-steps span.on{border-color:#FFD700;color:#FFE9A8;background:#3a2c10;font-weight:700;}
 .cr-tip.ob3{background:linear-gradient(180deg,#3a2c10,#1f1708);border-color:var(--brass-hi);}
+/* 🎯 적재 안전망 — 3인 편성 후 적재 초과(마구간 업그레이드 유도) 상태 */
+#onboard3-banner.ob3-over{border-color:#F07A6A;background:linear-gradient(180deg,#3a1f1a 0%,#1f100d 100%);box-shadow:0 0 0 1px rgba(240,122,106,.35),0 0 12px rgba(240,122,106,.35);animation:none;}
+#onboard3-banner.ob3-over .ob3-txt b{color:#FFD9D2;white-space:normal;letter-spacing:0;}
+#onboard3-banner.ob3-over .ob3-txt span{-webkit-line-clamp:3;color:#f0d6cf;}
+@media (max-width:350px){ #onboard3-banner{gap:5px;padding:6px 6px;} #onboard3-banner .ob3-x{width:22px;} #onboard3-banner .ob3-btn{padding:0 7px;}
+  #onboard3-banner.ob3-over .ob3-btn{font-size:9.5px;} #onboard3-banner.ob3-over .ob3-txt b{font-size:10px;} #onboard3-banner.ob3-over .ob3-txt span{font-size:8.5px;line-height:1.3;} }
+.ob3-overbox{border-color:#F07A6A;background:linear-gradient(180deg,#3a1f1a,#1f1210);}
+.ob3-overbox .ob3-dtxt b{color:#FFD9D2;}
+.ob3-cta[disabled]{opacity:.5;}
 .cr-btn.next.guide-dim{opacity:.62; filter:saturate(.65);}   /* 🎯 온보딩 중에는 가이드 CTA를 먼저 누르도록 다음 스테이지 버튼을 덜 튀게 (누르는 건 그대로 가능) */
 
 /* ───────── 📤 원클릭 공유 카드 (4-5 클리어 · 10연차 · 덱 공유 코드) ───────── */
@@ -2051,6 +2060,7 @@ const MERC = {
 const MERC_IDS = Object.keys(MERC);
 // LEGENDARY(아스텔)는 모집 미출현 — 사천왕 4명 조합 전용
 const POOL = { MASTER:['baldur','aria','ignis','seraphina'], SSR:['cassian','bella'], SR:['moloch','leon','gareth','selene'], R:['griff','hart','edric'], N:['otto','gordon','luka','finn','thomas','bruno','robin'] }; 
+const GACHA_POOL_IDS = GACHA_RATE_ORDER.reduce((a, g) => a.concat(POOL[g] || []), []);   // 주점 모집 풀 전체(16종) — 온보딩 무료 1회 무게 필터의 전체 후보
 
 /* ── 용병별 전술 카드 (기본 + 고유 스킬 1~2장) ──
    target: enemy | enemies | ally | allies | self
@@ -2949,18 +2959,23 @@ function sanitize(raw){
   Object.keys(fcRaw).forEach(k => { if(fcRaw[k] === true) s.firstClear[k] = true; });
   /* 🎯 3인 편성 온보딩 — 새 필드(기존 세이브는 'none') · 이미 3인 이상 보유·출전 또는 1-2 이상 클리어 계정은 대상 제외 */
   const obRaw = (raw.onboard3 && typeof raw.onboard3 === 'object') ? raw.onboard3 : {};
-  const obStatus = ['none','tavern','party','done'].indexOf(obRaw.status) >= 0 ? obRaw.status : 'none';
+  const obStatus = ['none','tavern','party','over','done'].indexOf(obRaw.status) >= 0 ? obRaw.status : 'none';
   s.onboard3 = {
     status: obStatus,
     freePull: obRaw.freePull === true && obStatus === 'tavern',
     pulledId: (typeof obRaw.pulledId === 'string' && MERC[obRaw.pulledId]) ? obRaw.pulledId : '',
     at: Math.max(0, Number(obRaw.at) || 0),
   };
-  if(s.onboard3.status === 'tavern' || s.onboard3.status === 'party'){
-    if(s.cleared['1-2'] || (s.party || []).length >= 3){
+  if(s.onboard3.status === 'tavern' || s.onboard3.status === 'party' || s.onboard3.status === 'over'){
+    if(s.cleared['1-2']){
       s.onboard3.status = 'done'; s.onboard3.freePull = false;
+    } else if((s.party || []).length >= 3){
+      if(s.onboard3.status === 'over'){ s.onboard3.freePull = false; }   // 적재 초과 안내 유지 — 적재가 해소됐는지는 화면 갱신(onboard3Sync)에서 판정
+      else { s.onboard3.status = 'done'; s.onboard3.freePull = false; }
     } else if(Object.keys(s.owned || {}).length >= 3){
       s.onboard3.status = 'party'; s.onboard3.freePull = false;
+    } else if(s.onboard3.status === 'over'){
+      s.onboard3.status = 'party';
     }
   }
   return s;
@@ -3085,12 +3100,12 @@ function unitPower(s){ return s.atk*2 + s.def*1.5 + s.hp*0.25 + s.spd*4; }
 function hasQuartermaster(){ return state.party.some(id => MERC[id].role === '보급'); }
 function capacity(){ return STABLE_CAP[state.fac.stable - 1] + (hasQuartermaster() ? 15 : 0); }
 function currentStageDays(){ return ZONES[stageInfo(state.stage).zone].days; }
-function foodWeight(){
-  const n = state.party.length;
+function foodWeightFor(n, qm){
   if(!n) return 0;
-  const raw = n * currentStageDays() * FOODS[state.food].kg * (hasQuartermaster() ? 0.85 : 1);
+  const raw = n * currentStageDays() * FOODS[state.food].kg * (qm ? 0.85 : 1);
   return Math.ceil(raw * 10 - 1e-9) / 10;
 }
+function foodWeight(){ return foodWeightFor(state.party.length, hasQuartermaster()); }
 function totalWeight(){
   let w = foodWeight();
   for(const id of state.party) w += MERC[id].weight;
@@ -7693,6 +7708,23 @@ async function finishExpedition(victory, st, token, failKind, totalRounds){
    · 기존 세이브(이미 3인 이상 보유/출전 · 1-2 이상 클리어)는 상태 'none' 유지 → 어떤 UI도 뜨지 않음
    ══════════════════════════════════════════════════════════ */
 function onboard3Active(){ const g = state.onboard3; return !!g && (g.status === 'tavern' || g.status === 'party'); }
+/* 🎯 적재 안전망 — 3번째 용병을 넣었을 때 마차 적재 한도(capacity) 안에 드는 최대 무게.
+   1-1 직후 기본 파티(오토 52.2 + 고든 30.0 · Lv.1 마구간 120 + 보급 15 = 135kg · 식량 5.1kg) 기준 47.7kg 이하. */
+function onboard3AllowWeight(){
+  const party = state.party || [];
+  const curW = party.reduce((s, id) => s + MERC[id].weight, 0);
+  const foodNext = foodWeightFor(party.length + 1, hasQuartermaster());   // 3번째 편성 후 식량 무게(새 용병 영입으로 보급 보유 여부는 바뀌지 않음)
+  return r1(capacity() - curW - foodNext);
+}
+/* 현재 편성이 실제로 마차 적재 한도를 넘었으면 초과 정보, 아니면 null */
+function onboard3Overweight(){
+  const w = totalWeight(), cap = capacity();
+  if(w <= cap + 1e-9) return null;
+  const lv = state.fac.stable, maxed = lv >= FAC.stable.maxLv;
+  const cost = maxed ? 0 : FAC.stable.costs[lv - 1];
+  const nextCap = maxed ? STABLE_CAP[lv - 1] : STABLE_CAP[lv];
+  return { w, cap, over: r1(w - cap), lv, maxed, cost, nextCap, canUp: !maxed && state.gold >= cost };
+}
 function onboard3Eligible(){
   const g = state.onboard3;
   if(!g || g.status !== 'none') return false;
@@ -7710,16 +7742,31 @@ function onboard3MaybeStart(){
 }
 function onboard3Finish(silent){
   const g = state.onboard3; if(!g || g.status === 'done' || g.status === 'none') return;
+  /* ⚠ 적재 안전망 — 3번째 편성 완료 시점에 실제 적재 무게를 검사. 초과면 완료 안내 대신 '적재 초과 · 마구간 업그레이드' 안내 상태('over')로 둔다. */
+  const over = (state.cleared && state.cleared['1-2']) ? null : onboard3Overweight();
+  if(over){
+    const fresh = (g.status !== 'over');
+    g.status = 'over'; g.freePull = false;
+    if(fresh){
+      addLog(`[🎯 가이드] 3인 편성 완료 — 다만 적재 초과! ${over.w.toFixed(1)}/${over.cap}kg (${over.over.toFixed(1)}kg 초과)로 1-2 출발 불가. ${over.maxed ? '마구간이 최고 등급이라 편성을 줄여야 합니다.' : `마구간 Lv.${over.lv + 1}(${fmt(over.cost)}G → 적재 ${over.nextCap}kg)로 늘려 주세요.`}`, 'bad');
+      if(!silent) toast(`⚠ 적재 초과 — 1-2 출발 불가! ${over.w.toFixed(1)}/${over.cap}kg · ${over.maxed ? '편성을 줄여 주세요.' : `마구간 Lv.${over.lv + 1}(${fmt(over.cost)}G → 적재 ${over.nextCap}kg)`}`);
+      saveState();
+    }
+    updateOnboard3Ui();
+    if(rt.modalKind === 'tavern' || rt.modalKind === 'roster' || rt.modalKind === 'estate') refreshModal();
+    return;
+  }
   g.status = 'done'; g.freePull = false;
   addLog('[🎯 가이드] 3인 편성 완성 — 이제 1-2에 도전하세요!', 'good');
   if(!silent) toast('🎉 3인 편성 완성! 이제 1-2에 도전하세요.');
   saveState(); updateOnboard3Ui();
-  if(rt.modalKind === 'tavern' || rt.modalKind === 'roster') refreshModal();
+  if(rt.modalKind === 'tavern' || rt.modalKind === 'roster' || rt.modalKind === 'estate') refreshModal();
 }
 function onboard3Sync(){
   const g = state.onboard3; if(!g || g.status === 'done' || g.status === 'none') return;
   if((state.cleared && state.cleared['1-2']) || (state.party || []).length >= 3){ onboard3Finish(false); return; }
-  if(Object.keys(state.owned || {}).length >= 3){ g.status = 'party'; g.freePull = false; }
+  if(g.status === 'over'){ g.status = Object.keys(state.owned || {}).length >= 3 ? 'party' : 'tavern'; g.freePull = false; }   // 3인에서 2인으로 되돌리면 다시 편성 단계로
+  if(Object.keys(state.owned || {}).length >= 3 && g.status !== 'party'){ g.status = 'party'; g.freePull = false; }
   updateOnboard3Ui();
 }
 function onboard3Skip(){
@@ -7760,16 +7807,33 @@ function renderOnboard3ClearTip(){
 function updateOnboard3Ui(){
   const g = state.onboard3 || {};
   const active = onboard3Active();
+  const over = (g.status === 'over');
+  const ov = over ? onboard3Overweight() : null;
+  if(over && !ov){ onboard3Sync(); return; }   // 적재 초과가 이미 해소됨(리로드·외부 변경) → 완료 처리
   document.querySelectorAll('.menu-btn').forEach(b => {
-    const on = active && ((g.status === 'tavern' && b.dataset.modal === 'tavern') || (g.status === 'party' && b.dataset.modal === 'roster'));
+    const on = (active && ((g.status === 'tavern' && b.dataset.modal === 'tavern') || (g.status === 'party' && b.dataset.modal === 'roster')))
+      || (over && b.dataset.modal === 'estate');
     b.classList.toggle('ob3-target', !!on);
   });
   const el = document.getElementById('onboard3-banner');
   if(!el) return;
-  if(!active || rt.mode === 'battle' || rt.titleOpen){ el.classList.add('hidden'); return; }
+  el.classList.toggle('ob3-over', over);
+  if((!active && !over) || rt.mode === 'battle' || rt.titleOpen){ el.classList.add('hidden'); return; }
   el.classList.remove('hidden');
   const title = document.getElementById('ob3-title'), sub = document.getElementById('ob3-sub'), btn = document.getElementById('ob3-action');
-  if(g.status === 'tavern'){
+  if(over){
+    if(title) title.textContent = '⚠ 적재 초과 — 1-2 출발 불가';
+    if(sub){
+      if(ov.maxed) sub.textContent = `${ov.w.toFixed(1)}/${ov.cap}kg (${ov.over.toFixed(1)}kg 초과) — 마구간 최고 등급, 편성을 줄여 주세요`;
+      else if(ov.canUp) sub.textContent = `${ov.w.toFixed(1)}/${ov.cap}kg (${ov.over.toFixed(1)}kg 초과) — 마구간 Lv.${ov.lv + 1}(${fmt(ov.cost)}G → 적재 ${ov.nextCap}kg)`;
+      else sub.textContent = `${ov.w.toFixed(1)}/${ov.cap}kg (${ov.over.toFixed(1)}kg 초과) — 마구간 Lv.${ov.lv + 1}에 ${fmt(ov.cost)}G 필요 (보유 ${fmt(state.gold)}G)`;
+    }
+    if(btn){
+      if(ov.maxed){ btn.textContent = '🎒 편성 열기'; btn.dataset.ob3 = 'go-roster'; }
+      else if(ov.canUp){ btn.textContent = `🐎 마구간 Lv.${ov.lv + 1} 강화`; btn.dataset.ob3 = 'upgrade-stable'; }
+      else { btn.textContent = '🏰 영지 열기'; btn.dataset.ob3 = 'go-estate'; }
+    }
+  } else if(g.status === 'tavern'){
     if(title) title.textContent = '🎯 3인 편성 가이드 ① — 주점 무료 1회 모집';
     if(sub) sub.textContent = '👇 아래 [🍺 주점]을 눌러 새 용병 1명을 0G로 영입하세요';
     if(btn){ btn.textContent = '🍺 주점 열기'; btn.dataset.ob3 = 'go-tavern'; }
@@ -7788,6 +7852,29 @@ function handleOnboard3Act(act){
     rt.tavTab = 'recruit';
     openModal('tavern');
     const mb = document.getElementById('modal-body'); if(mb) mb.scrollTop = 0;
+    updateOnboard3Ui();
+    return;
+  }
+  if(act === 'go-estate'){
+    hideClearResult();
+    openModal('estate');
+    updateOnboard3Ui();
+    return;
+  }
+  if(act === 'go-roster'){
+    hideClearResult();
+    openModal('roster');
+    updateOnboard3Ui();
+    return;
+  }
+  if(act === 'upgrade-stable'){
+    hideClearResult();
+    const r = upgradeFacility('stable');
+    if(!r.ok){ toast(r.msg); return; }
+    addLog(`[영지] ${r.name} Lv.${r.lv} 업그레이드 완료! ${r.eff}`, 'good');
+    if(rt.modalKind) refreshModal();
+    onboard3Sync();
+    if(!(state.onboard3 && state.onboard3.status === 'done')) toast(`${r.name} Lv.${r.lv} 업그레이드 완료! ${r.eff}`);
     updateOnboard3Ui();
     return;
   }
@@ -7837,6 +7924,7 @@ function grantMerc(mercId){
 function rollMany(n, opt){
   opt = opt || {};
   const results = [];
+  const maxW = (opt.maxWeight != null && isFinite(opt.maxWeight)) ? Number(opt.maxWeight) : null;   // 🎯 온보딩 무료 1회 무게 상한
   for(let i = 0; i < n; i++){
     let grade;
     const guaranteedSlot = (n === 10 && i === 9 && !results.some(r => r.grade === 'SR' || r.grade === 'SSR'));
@@ -7852,10 +7940,20 @@ function rollMany(n, opt){
     }
     const pool = POOL[grade];
     let mercId = pool[Math.floor(Math.random() * pool.length)];
-    /* 🎯 3인 편성 가이드 무료 1회 — 이미 보유한 용병이 걸리면 같은 등급 풀의 미보유 용병으로 확정 (3인 편성 보장) */
-    if(opt.guaranteeNew && state.owned[mercId]){
+    /* 🎯 3인 편성 가이드 무료 1회 — 미보유 용병 확정 + 3번째로 편성해도 적재 한도 안에 드는 용병으로 한정.
+       (1-1 직후 오토·고든 기준 47.7kg 이하 = 핀·토마스·로빈·그리프·하르트·에드릭·몰록·셀레네·벨라 — 루카·브루노·레온·가레스·카시안 제외)
+       · 같은 등급에 통과 후보가 없으면 전체 등급 통과 후보 → 그것도 없으면 기존처럼 같은 등급 미보유 풀로 안전 폴백. */
+    if(opt.guaranteeNew){
       const fresh = pool.filter(id => !state.owned[id]);
-      if(fresh.length) mercId = fresh[Math.floor(Math.random() * fresh.length)];
+      const fit = maxW == null ? fresh : fresh.filter(id => MERC[id].weight <= maxW + 1e-9);
+      let cand = fit;
+      if(!cand.length && maxW != null){
+        const allFit = GACHA_POOL_IDS.filter(id => !state.owned[id] && MERC[id].weight <= maxW + 1e-9);
+        if(allFit.length) cand = allFit;
+      }
+      if(!cand.length) cand = fresh;
+      if(cand.length) mercId = cand[Math.floor(Math.random() * cand.length)];
+      /* cand도 비어 있으면(그 등급 전원 보유) 기존처럼 추첨된 mercId 유지 — 안전 폴백 */
     }
     const g = grantMerc(mercId);
     g.uid = 'r' + i + '_' + Math.random().toString(36).slice(2, 7);
@@ -7877,7 +7975,7 @@ function doPull(n){
   if(rt.pendingReveal) return;
   state.gold -= cost;
   if(freeGuide) g.freePull = false;
-  const results = rollMany(n, freeGuide ? { guaranteeNew: true } : null);
+  const results = rollMany(n, freeGuide ? { guaranteeNew: true, maxWeight: onboard3AllowWeight() } : null);
   missionMark('pull');
   if(freeGuide) addLog('[🎯 가이드] 무료 1회 모집 — 새 용병을 영입했습니다!', 'good');
   onboard3AfterPull(results);
@@ -8319,6 +8417,11 @@ function renderRoster(){
     <div class="load-note">마구간 Lv.${state.fac.stable} <b>${STABLE_CAP[state.fac.stable-1]}kg</b>${qm ? ' + 고든 보급 <b>+15kg</b>' : ' · 고든 출전 시 +15kg'} · 용병 ${r1(w - fw).toFixed(1)}kg + 식량 ${fw.toFixed(1)}kg</div>
     ${over > 1e-9 ? `<div class="warn-text">⚠ ${over.toFixed(1)}kg 초과 — 이대로는 출발할 수 없습니다.</div>` : `<div class="load-note" style="margin-top:2px">여유 적재 <b>${(cap - w).toFixed(1)}kg</b></div>`}
   </div>
+  ${(() => {   // 🎯 온보딩 '적재 초과' 안내 — 마구간 업그레이드 버튼까지 바로 제공
+    if(!(state.onboard3 && state.onboard3.status === 'over')) return '';
+    const ov = onboard3Overweight(); if(!ov) return '';
+    return `<div class="ob3-deploy ob3-overbox" role="status"><div class="ob3-dtxt">⚠ <b>적재 초과로 1-2 출발 불가</b> — ${ov.w.toFixed(1)}/${ov.cap}kg (${ov.over.toFixed(1)}kg 초과)<br>${ov.maxed ? '마구간이 최고 등급이니 편성을 줄여 주세요.' : `마구간 Lv.${ov.lv + 1} 업그레이드(${fmt(ov.cost)}G → 적재 ${ov.nextCap}kg)로 늘리면 바로 출발할 수 있어요.`}</div>${ov.maxed ? '' : `<button type="button" class="ob3-cta" data-act="upgrade" data-fac="stable" ${ov.canUp ? '' : 'disabled'}>🐎 마구간 Lv.${ov.lv + 1} 업그레이드 (${fmt(ov.cost)}G)</button>`}</div>`;
+  })()}
   ${codexBoxHtml()}
 
   <div class="sec-title">출전 용병 (최대 4명 · 왼쪽이 전열)</div>
@@ -8505,12 +8608,29 @@ function renderEstate(){
   <div class="load-box" style="display:flex;justify-content:space-between;align-items:center">
     <span style="font-size:11.5px">보유 골드</span><b style="font-size:17px;color:var(--brass-hi)">🪙 ${fmt(state.gold)}G</b>
   </div>
+  ${(() => {   // 🎯 온보딩 '적재 초과' 안내 — 영지에서 마구간을 올려 바로 출발할 수 있게 한다
+    if(!(state.onboard3 && state.onboard3.status === 'over')) return '';
+    const ov = onboard3Overweight(); if(!ov) return '';
+    return `<div class="ob3-tavtip" role="status">⚠ <b>적재 초과 — 1-2 출발 불가</b> · 현재 ${ov.w.toFixed(1)}/${ov.cap}kg (${ov.over.toFixed(1)}kg 초과)<br>${ov.maxed ? '마구간이 최고 등급이니 편성을 줄여 주세요.' : `마구간을 <b>Lv.${ov.lv + 1}(${fmt(ov.cost)}G → 적재 ${ov.nextCap}kg)</b>로 올리면 바로 출발할 수 있어요.`}</div>`;
+  })()}
   <div class="sec-title">영지 시설</div>
   ${cards}
   <div class="depart-info">전체 편성 전투력 <b>${fmt(partyPower())}</b> · 원정 승리 <b>${state.wins}회</b> · 패배 <b>${state.defeats}회</b> · 연속 승리 <b>${state.winStreak}회</b></div>
   <div class="reset-zone" id="reset-zone">
     <button class="reset-btn" data-act="reset-ask">데이터 초기화</button>
   </div>`;
+}
+/* 영지 시설 업그레이드 — 영지 모달 버튼 · 온보딩 '적재 초과' 안내 버튼이 같은 로직을 쓰도록 분리 */
+function upgradeFacility(key){
+  const f = FAC[key];
+  if(!f) return { ok:false, msg:'없는 시설입니다.' };
+  const lv = state.fac[key];
+  if(lv >= f.maxLv) return { ok:false, msg:`${f.name}${josa(f.name, '은')} 이미 최고 등급입니다.` };
+  const cost = f.costs[lv - 1];
+  if(state.gold < cost) return { ok:false, msg:`골드가 부족합니다. (${fmt(cost)}G 필요)` };
+  state.gold -= cost; state.fac[key]++;
+  sfx('up'); saveState(); updateHud(); renderPartyCards();
+  return { ok:true, name:f.name, lv:state.fac[key], eff:f.eff(state.fac[key]), cost };
 }
 function renderStages(){
   const curZone = stageInfo(state.stage).zone;
@@ -9370,17 +9490,17 @@ $('#modal-body').addEventListener('click', (e) => {
     if(state.food === el.dataset.food) return;
     state.food = el.dataset.food; sfx('click');
     saveState(); updateHud(); refreshModal();
+    onboard3Sync();   // 🎯 적재 초과 안내 중이면 식량 변경 후 출발 가능 여부를 다시 판정
     return;
   }
   if(act === 'upgrade'){
-    const key = el.dataset.fac, f = FAC[key], lv = state.fac[key];
-    if(lv >= f.maxLv) return;
-    const cost = f.costs[lv - 1];
-    if(state.gold < cost){ sfx('click'); toast('골드가 부족합니다.'); return; }
-    state.gold -= cost; state.fac[key]++;
-    sfx('up'); saveState(); updateHud(); renderPartyCards();
-    toast(`${f.name} Lv.${state.fac[key]} 업그레이드 완료! ${f.eff(state.fac[key])}`);
+    const wasOver = !!(state.onboard3 && state.onboard3.status === 'over');
+    const r = upgradeFacility(el.dataset.fac);
+    if(!r.ok){ sfx('click'); toast(r.msg); return; }
     refreshModal();
+    onboard3Sync();   // 🎯 적재 초과 안내 중이면 업그레이드 후 출발 가능 여부를 다시 판정
+    /* upgradeFacility → updateHud 안에서 온보딩이 이미 완료됐으면 '3인 편성 완성' 토스트를 덮어쓰지 않는다 */
+    if(!(wasOver && state.onboard3 && state.onboard3.status === 'done')) toast(`${r.name} Lv.${r.lv} 업그레이드 완료! ${r.eff}`);
     return;
   }
   if(act === 'roster-tab'){
@@ -11626,7 +11746,7 @@ window.__BOA__ = {
   get bossWarnLog(){ return Array.isArray(rt.bossWarnLog) ? rt.bossWarnLog.slice() : []; },
   showClearResult, hideClearResult,
   /* 🎯 3인 편성 온보딩 · 📤 원클릭 공유 카드 · 💥 히트스톱/넉백/플로팅 (검수용) */
-  onboard3Active, onboard3Eligible, onboard3MaybeStart, onboard3Sync, onboard3Deploy, onboard3Skip, updateOnboard3Ui, handleOnboard3Act,
+  onboard3Active, onboard3Eligible, onboard3MaybeStart, onboard3Sync, onboard3Deploy, onboard3Skip, onboard3Finish, updateOnboard3Ui, handleOnboard3Act, onboard3AllowWeight, onboard3Overweight, upgradeFacility,
   HITSTOP, HIT_KNOCK, hitstopFor, knockFor, spawnFloat,
   DECK_PREFIX, deckSnapshot, encodeDeckCode, decodeDeckCode, clear45ShareData, tenPullShareData, shareCardCanvas, shareCardDataUrl, shareClear45Text, shareTenText, deckShareText, openShare, closeShare, renderShare, handleShareAct, copyShareText,
   get share(){ return rt.share; },
