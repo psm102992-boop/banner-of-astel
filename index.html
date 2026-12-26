@@ -2907,7 +2907,7 @@ function sanitize(raw){
   }
   s.party = (Array.isArray(s.party) ? s.party : []).filter((id,i,arr) => MERC[id] && s.owned[id] && arr.indexOf(id) === i).slice(0, 4);
   if(!s.party.length) s.party = Object.keys(s.owned).slice(0, 4);
-  if(!s.stage || !/^[1-4]-[1-5]$/.test(s.stage)) s.stage = '1-1';
+  if(!s.stage || !/^[1-5]-[1-5]$/.test(s.stage)) s.stage = '1-1';
   sanitizeGear(s);
   sanitizeCodex(s);
   /* 🎄 성야 이벤트 신규 필드 — 기존 세이브(필드 없음)는 기본값 보충, 일일 입장은 KST 날짜로 자정 리셋 */
@@ -8876,7 +8876,7 @@ const BACKUP_PREFIX = 'BOA1:';
 const BACKUP_MAX_CHARS = 200000;        // 코드 문자열 상한 (약 100KB 세이브까지)
 const BACKUP_MAX_JSON = 400000;         // 복원한 JSON 문자열 상한
 const IMPORT_BAD_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
-const STAGE_KEY_RE = /^[1-4]-[1-5]$/;
+const STAGE_KEY_RE = /^[1-5]-[1-5]$/;
 
 function saveEsc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function saveBackupState(){
@@ -11270,7 +11270,7 @@ function decodeDeckCode(code){
       if(!Array.isArray(row) || !MERC[row[0]]) return null;
       party.push({ id: row[0], lv: Math.max(1, Number(row[1]) || 1), star: Math.max(1, Number(row[2]) || 1), w: Array.isArray(row[3]) ? row[3] : null, a: Array.isArray(row[4]) ? row[4] : null });
     }
-    return { v:1, stage: (typeof o.st === 'string' && /^[1-4]-[1-5]$/.test(o.st)) ? o.st : '1-1', party, power: Math.max(0, Number(o.pw) || 0), owned: Math.max(0, Number(o.n) || party.length) };
+    return { v:1, stage: (typeof o.st === 'string' && /^[1-5]-[1-5]$/.test(o.st)) ? o.st : '1-1', party, power: Math.max(0, Number(o.pw) || 0), owned: Math.max(0, Number(o.n) || party.length) };
   }catch(e){ return null; }
 }
 function clear45ShareData(info){
@@ -11281,7 +11281,7 @@ function clear45ShareData(info){
     return { id, name: m.short, fullName: m.name, grade: m.grade, role: m.role, sprite: m.sprite, lv: o.lv, star: o.star };
   });
   const best = GRADE_ORDER.find(g => party.some(p => p.grade === g)) || 'N';
-  const key = (cr.key && /^[1-4]-[1-5]$/.test(cr.key)) ? cr.key : '4-5';
+  const key = (cr.key && /^[1-5]-[1-5]$/.test(cr.key)) ? cr.key : '4-5';
   const st = stageInfo(key), zone = ZONES[st.zone];
   const now = new Date();
   return {
