@@ -2913,6 +2913,25 @@ const ENEMY = {
                     enrageAtkMult: 1.85,
                     skill:{ id:'annexBlight', name:'별관의 흑염', icon:'🔥', intent:{ icon:'🔥', label:'별관의 흑염' }, every:3, enrageEvery:2, mult:1.05, target:'all', fx:'fire', noProjectile:true,
                       stat:{ burn:{ chance:0.5, turns:2, ratio:0.05 } }, enrageMult: 3.90, enrageStat:{ burn:{ chance:1.0, turns:2, ratio:0.24 } }, prof:{ style:'slam', dur:0.62, hitMs:340, elem:'fire' } } },
+  /* ── S5 성광의 별관 신규 몬스터 4종 (2026-12-27 v1.2.2) — 5-1~5-5 조우의 S4 잔재 18칸을 대체 (5-1~5-5 조우는 S5 전용 26/26) ──
+     · N1 꺼진 등불의 사제(lamp_priest): 화상·저주 원거리 지원 · N2 녹슨 종루 파수병(bell_warden): 방어·스턴 탱커
+     · N3 타락한 깃발 기수(banner_lancer): 출혈·적 전체 공격 버프 정예(teamAtk 신설) · N4 별관의 파수 석상(annex_gargoyle): 방어 무시 돌진(pierce 신설)
+     스탯·스킬 배율은 DESIGN.md 초안(S4급)을 S5 실측 기준으로 조정한 값 — s5_new_monsters_deploy_2026-12-27/REPORT.md 참고. */
+  lamp_priest:     { name:'꺼진 등불의 사제', tag:'등불 사제', sprite:'lamp_priest', hp:560, atk:420, def:40, spd:11, h:84, fx:'fire',
+                    stat:{ burn:{ chance:0.35, turns:2, ratio:0.16 } },
+                    skill:{ id:'undyingIncense', name:'꺼지지 않는 향불', icon:'🪔', intent:{ icon:'🪔', label:'꺼지지 않는 향불' }, every:3, mult:1.10, target:'multi', count:2, fx:'fire',
+                      stat:{ burn:{ chance:0.8, turns:2, ratio:0.16 }, curse:{ chance:0.5, turns:2 } }, prof:{ style:'shot', proj:'orb', flightMs:240, launchMs:80, dur:0.46, tint:'255,176,96', fx:'staffGlow' } } },
+  bell_warden:     { name:'녹슨 종루 파수병', tag:'종루 파수병', sprite:'bell_warden', hp:620, atk:460, def:52, spd:8, h:90, fx:'slash',
+                    stat:{ bleed:{ chance:0.30, turns:2, ratio:0.08 } },
+                    skill:{ id:'brokenBellToll', name:'깨진 종의 울림', icon:'🔔', intent:{ icon:'🔔', label:'깨진 종의 울림' }, every:3, mult:0.80, target:'front', count:2, fx:'blackIronWave', noProjectile:true,
+                      frontStun:{ chance:0.35, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
+  banner_lancer:   { name:'타락한 깃발 기수', tag:'깃발 기수', sprite:'banner_lancer', hp:800, atk:540, def:52, spd:14, h:92, fx:'slash',
+                    stat:{ bleed:{ chance:0.30, turns:2, ratio:0.10 } },
+                    skill:{ id:'silverBannerCharge', name:'은빛 깃발의 돌격', icon:'🚩', intent:{ icon:'🚩', label:'은빛 깃발의 돌격' }, chance:0.45, mult:1.50, target:'one', fx:'slash',
+                      stat:{ bleed:{ chance:0.7, turns:2, ratio:0.10 } }, teamAtk:{ val:0.15, turns:2 }, prof:{ style:'dash', dur:0.50, hitMs:120, elem:'slash' } } },
+  annex_gargoyle:  { name:'별관의 파수 석상', tag:'파수 석상', sprite:'annex_gargoyle', hp:900, atk:760, def:72, spd:7, h:94, fx:'earthCrush',
+                    skill:{ id:'crimsonSealCharge', name:'붉은 봉인의 돌진', icon:'💥', intent:{ icon:'💥', label:'붉은 봉인의 돌진' }, every:3, mult:1.35, target:'one', fx:'earthCrush', pierce:0.35,
+                      frontStun:{ chance:0.25, turns:1 }, prof:{ style:'slam', dur:0.66, hitMs:230, elem:'fire', leap:true } } },
   /* ── 🎄 성야 이벤트 — 선물 자루 산타 고블린 (체력·공격력은 입장 시 파티 전투력에 맞춰 보정) ── */
   xmas_goblin:    { name:'선물 자루 산타 고블린', tag:'산타 고블린', sprite:'xmas_goblin', hp:1000, atk:45, def:20, spd:8, h:96, boss:true, fx:'slash',
                     skill:{ id:'sackBash', name:'선물 자루 강타', icon:'🎁', intent:{ icon:'🎁', label:'선물 자루 강타' }, every:3, mult:1.15, target:'one', fx:'slash',
@@ -3255,12 +3274,13 @@ const STAGE_WAVES = {
   '4-3': [['death_knight','death_knight'], ['death_knight','lich_wraith','lich_wraith']],
   '4-4': [['death_knight','lich_wraith','lich_wraith'], ['death_knight','death_knight','skeleton_knight']],
   '4-5': [['death_knight','death_knight','lich_wraith'], ['lich_boss','death_knight','lich_wraith']],
-  /* S5 성광의 별관 — 5-1 정예 03 · 5-2 중간보스 04 · 5-3 중간보스 05 · 5-4 문지기 3인 변주(03·04·05) · 5-5 최종보스 06 */
-  '5-1': [['death_knight','lich_wraith'], ['lich_wraith','lich_wraith','silver_bard_corrupted']],
-  '5-2': [['skeleton_knight','death_knight','lich_wraith'], ['crimson_golem','lich_wraith']],
-  '5-3': [['death_knight','lich_wraith','lich_wraith'], ['bronze_reaper','skeleton_knight','skeleton_knight']],
-  '5-4': [['silver_bard_corrupted','bronze_reaper'], ['crimson_golem','silver_bard_corrupted']],
-  '5-5': [['death_knight','death_knight','lich_wraith'], ['lord','lich_wraith','lich_wraith']],
+  /* S5 성광의 별관 — 2026-12-27 v1.2.2: S4 잔재 18칸 → 신규 몬스터 4종 19칸 + 기존 S5 4종 7칸 (S5 전용 26/26 · 웨이브 칸 수 2/3·3/2·3/3·2/2·3/3 그대로)
+     5-1 정예 03 · 5-2 중간보스 04 · 5-3 중간보스 05 · 5-4 문지기 변주(03·04·05 + 파수 석상) · 5-5 최종보스 06 (DESIGN.md §3-2) */
+  '5-1': [['banner_lancer','lamp_priest'], ['lamp_priest','lamp_priest','silver_bard_corrupted']],
+  '5-2': [['bell_warden','banner_lancer','lamp_priest'], ['crimson_golem','annex_gargoyle']],
+  '5-3': [['bell_warden','banner_lancer','lamp_priest'], ['bronze_reaper','bell_warden','bell_warden']],
+  '5-4': [['silver_bard_corrupted','bronze_reaper'], ['crimson_golem','annex_gargoyle']],
+  '5-5': [['banner_lancer','banner_lancer','bell_warden'], ['lord','lamp_priest','lamp_priest']],
 };
 /* 📜 S5 「성광의 별관」 원정 서사 — 입장 · 조우 · 2페이즈 격노 · 클리어 · 5-5 클리어 서사(한 장의 끝, 다음 길의 시작)
    원문: s5_plan_2026-12-24/S5_서사_및_캐릭터바이블_2026-12-24.md (땅에 붙인 톤 그대로 · 2026-12-27 v1.2.1에서 다음 원정으로 이어지는 결말로 수정) */
@@ -3303,6 +3323,14 @@ const STAGE_LORE = {
     ],
     endingQuote: '한 번의 당직은 끝났다. 그래도 우리의 깃발은 아직 내려지지 않았다.',
   },
+};
+/* 🪔 2026-12-27 v1.2.2 — S5 신규 몬스터 4종 대기 화면 한 줄 안내 (예고 배지와 함께 어떤 스킬을 조심할지 알린다) */
+const S5_NEW_HINT = {
+  '5-1': '🪔 꺼진 등불의 사제는 「꺼지지 않는 향불」로 화상·저주를, 🚩 타락한 깃발 기수는 「은빛 깃발의 돌격」으로 적 전체 공격력 +15%를 노립니다.',
+  '5-2': '💥 별관의 파수 석상은 「붉은 봉인의 돌진」으로 방어 35%를 무시하고 스턴(25%)을 노립니다. 🔔 녹슨 종루 파수병은 전열 스턴(35%)·방어 태세.',
+  '5-3': '🔔 녹슨 종루 파수병은 「깨진 종의 울림」으로 전열을 스턴(35%)시키고 방어 태세를 취합니다. 🪔 등불 사제의 저주는 받는 피해를 키웁니다.',
+  '5-4': '💥 별관의 파수 석상은 「붉은 봉인의 돌진」으로 방어 35%를 무시하고 스턴(25%)을 노립니다.',
+  '5-5': '🪔 군주 곁의 등불 사제 2명은 화상·저주로 번지고, 🚩 타락한 깃발 기수는 적 전체 공격력을 올립니다.',
 };
 /* ⏱ 2026-12-24 전투 템포 컷 — S3 후반~S4에서 적 HP·DEF가 함께 커져 라운드가 길어지던 구간(3-3~4-5)을 완화한다.
    적 hp·def만 아래 배율로 줄이고 atk·spd·기믹·보상·STAGE_MULT는 그대로 — "맞는 아픔은 유지한 짧고 쫄깃한 전투".
@@ -3548,13 +3576,15 @@ const rt = {
 let battleToken = 0;
 const drawErrors = [];
 
-const SPRITE_NAMES = ['otto','gordon','griff','hart','moloch','leon','bella','cassian','wagon',
+const SPRITE_NAMES = ['otto','gordon','griff','hart','moloch','leon','bella','cassian',
   'baldur','aria','ignis','seraphina','astell',
   'luka','finn','thomas','bruno','robin','edric','gareth','selene',
   'wolf','gross_boss','cultist','penitent_boss','morvan_boss','skeleton_knight',
   'death_knight','lich_wraith','lich_boss','xmas_goblin','golden_golem',
   /* S5 성광의 별관 — 03 타락/정화 · 04 · 05 · 06(군주=적 전용) · 11(대기사) 대기 포즈 (공격 포즈 파일 없음 → drawUnit이 대기 포즈로 자동 폴백) */
-  'silver_bard_corrupted','crimson_golem','bronze_reaper','lord','silver_bard','paladin'];
+  'silver_bard_corrupted','crimson_golem','bronze_reaper','lord','silver_bard','paladin',
+  /* S5 신규 몬스터 4종 (2026-12-27 v1.2.2) — 대기 포즈 전용(ATK_NAMES 미등록 → drawUnit이 대기 포즈로 자동 폴백) */
+  'lamp_priest','bell_warden','banner_lancer','annex_gargoyle'];
 // 용병 21종(신규 8종·사천왕 4인·레전더리 아스텔 포함) + 적 몬스터 9종 공격 포즈(*_atk) — IMG·SIL·RED 자동 생성 대상
 // ※ S5 신규 6종은 _atk 파일이 없어 ATK_NAMES에 넣지 않는다(404 방지) — drawUnit의 atkIm 폴백으로 대기 포즈를 그린다.
 const ATK_NAMES = ['otto_atk','gordon_atk','griff_atk','hart_atk','moloch_atk','leon_atk','bella_atk','cassian_atk',
@@ -3564,11 +3594,19 @@ const ATK_NAMES = ['otto_atk','gordon_atk','griff_atk','hart_atk','moloch_atk','
   'death_knight_atk','lich_wraith_atk','lich_boss_atk','xmas_goblin_atk','golden_golem_atk'];
 const BG_NAMES = ['bg_forest','bg_abbey','bg_citadel','bg_lich_tower','bg_xmas_square'];
 const IMG = {}, RED = {}, SIL = {};
+/* 📦 2026-12-27 v1.2.2 — 미니앱 폴더 파일 한도 80 유지: 사용 중인 소형 공격 포즈 2장(finn_atk·bruno_atk)은
+   개별 PNG 대신 이 페이지 안에 data URI로 내장한다(화면·동작 동일 · loadImages가 같은 IMG 키로 로드).
+   원본 파일은 backups/2026-12-27-pre-s5-monsters/assets_removed/ 에 보존. */
+const INLINE_IMG = {
+  finn_atk: 'data:image/png;base64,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',
+  bruno_atk: 'data:image/png;base64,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',
+};
+function imgSrcOf(n, dir){ return INLINE_IMG[n] || ('assets/' + dir + n + '.png'); }
 
 function loadImages(){
   SPRITE_NAMES.forEach(n => {
     const im = new Image();
-    im.src = 'assets/dot/' + n + '.png';
+    im.src = imgSrcOf(n, 'dot/');
     imgStats[n] = 'pending';
     im.onload = () => { imgStats[n] = im.naturalWidth + 'x' + im.naturalHeight; makeRed(n, im); };
     im.onerror = () => { imgStats[n] = 'error'; };
@@ -3576,7 +3614,7 @@ function loadImages(){
   });
   ATK_NAMES.forEach(n => {
     const im = new Image();
-    im.src = 'assets/dot/' + n + '.png';
+    im.src = imgSrcOf(n, 'dot/');
     imgStats[n] = 'pending';
     im.onload = () => { imgStats[n] = im.naturalWidth + 'x' + im.naturalHeight; makeRed(n, im); };
     im.onerror = () => { imgStats[n] = 'error'; };
@@ -6379,7 +6417,7 @@ function renderInfo(){
     <div class="info-line">적 구성 <b>${encDesc}</b> · 권장 전투력 <span class="info-pw${mine < rec ? ' low' : ''}">${fmt(rec)}</span> / 내 <span class="info-pw">${fmt(mine)}</span></div>
     <div class="info-line">편성 <b>${comp}</b></div>${st.key === '3-5' ? `
     <div class="info-line st-hint" style="color:#FFE08A">💫 사신왕 모르반은 「성채의 흑철 파동」으로 전열 1명을 스턴(75%)시킵니다 — <b>정화 스킬 권장</b>: 몰록 「기도」·토마스 「소박한 기도」·세라피나 「천사의 축복」</div>` : ''}${STAGE_LORE[st.key] ? `
-    <div class="info-line st-hint st-lore" style="color:#F3D9A0">📜 ${STAGE_LORE[st.key].enter}</div>${st.key === '5-5' ? `<div class="info-line st-hint" style="color:#FFD9A0">🔥 별관의 군주는 HP 50% 이하에서 2페이즈 격노 — 「별관의 흑염」이 전체 공격·화상으로 번집니다(<b>정화 스킬 권장</b>).</div>` : ''}` : ''}
+    <div class="info-line st-hint st-lore" style="color:#F3D9A0">📜 ${STAGE_LORE[st.key].enter}</div>${st.key === '5-5' ? `<div class="info-line st-hint" style="color:#FFD9A0">🔥 별관의 군주는 HP 50% 이하에서 2페이즈 격노 — 「별관의 흑염」이 전체 공격·화상으로 번집니다(<b>정화 스킬 권장</b>).</div>` : ''}${S5_NEW_HINT[st.key] ? `<div class="info-line st-hint" style="color:#F3D9A0">${S5_NEW_HINT[st.key]}</div>` : ''}` : ''}
     <div class="info-line">${codexSummaryLine()}</div>`;
 }
 
@@ -6711,6 +6749,11 @@ const ENEMY_STYLE = {
   crimson_golem:   { style:'slam', dist:20, dur:0.56, hitMs:190, elem:'fire' },                                     // 심홍의 결정 강타
   bronze_reaper:   { style:'slam', dist:20, dur:0.54, hitMs:190, elem:'bleed' },                                    // 유령불꽃 낫
   lord:            { style:'slam', dist:20, dur:0.56, hitMs:200, elem:'fire' },                                     // 별관의 흑염
+  /* S5 신규 몬스터 4종 (2026-12-27 v1.2.2) */
+  lamp_priest:     { style:'shot', dur:0.40, proj:'orb', flightMs:240, fx:'staffGlow', tint:'255,176,96', launchMs:80 },  // 등잔 불씨
+  bell_warden:     { style:'slam', dist:20, dur:0.52, hitMs:190, elem:'slash' },                                     // 녹슨 미늘창
+  banner_lancer:   { style:'dash', dist:20, dur:0.46, hitMs:120, elem:'slash' },                                     // 깃창 찌르기
+  annex_gargoyle:  { style:'slam', dist:20, dur:0.56, hitMs:200, elem:'fire' },                                      // 석조 발톱
 };
 function attackProfile(u, card, tgt){
   let p;
@@ -7181,7 +7224,9 @@ async function enemyHitOnce(e, tgt, prof, opt, token){
   const atk = effAtk(e) * enrageAtk;   // ☠ 역병(-25%)·공격 버프 반영
   /* 🎄 성야 이벤트 — 🛡️ 선물 자루 가드로 예고된 '강한 반격'은 공격력 ×1.5 로 평타·강타 모두에 실린다 */
   const xmCounterOn = !!(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin' && e.xmasCounter);
-  const r = calcDmg(atk, (opt.mult || 1) * (xmCounterOn ? XMAS_GIMMICK.guard.counterMult : 1), tgt.def, opt.critChance != null ? opt.critChance : 0.06);
+  /* 🗿 2026-12-27 v1.2.2 — 적 스킬 방어 무시(pierce): 스킬에 pierce가 있으면 대상 DEF의 그 비율만큼을 빼고 피해를 계산한다 (별관의 파수 석상 「붉은 봉인의 돌진」) */
+  const defEff = tgt.def * (1 - ((opt.skill && opt.skill.pierce) || 0));
+  const r = calcDmg(atk, (opt.mult || 1) * (xmCounterOn ? XMAS_GIMMICK.guard.counterMult : 1), defEff, opt.critChance != null ? opt.critChance : 0.06);
   /* 🎄 성야 이벤트 — 공격력 기반 피해는 대상 최대 HP 25% 상한(1턴 즉사 방지) · 최대 HP 비례 강타/반격은 방어력 무시로 별도 합산 */
   let xmParts = null;
   if(rt.battle && rt.battle.xmas && e.kind === 'xmas_goblin'){
@@ -7343,7 +7388,7 @@ async function enemySkillAct(e, sk, token){
       if(token !== battleToken) return;
     }
   }
-  // 자가 방어 버프 (모르반 「성채의 흑철 파동」)
+  // 자가 방어 버프 (모르반 「성채의 흑철 파동」·녹슨 종루 파수병 「깨진 종의 울림」)
   if(sk.selfGuard){
     e.buff.prot = { val: sk.selfGuard.prot, turns: sk.selfGuard.turns };
     addFx('shield', e, { w: e.h * 1.35 });
@@ -7351,6 +7396,18 @@ async function enemySkillAct(e, sk, token){
     addLog(`　${e.name} 방어 태세 (피해 -${Math.round(sk.selfGuard.prot * 100)}% · ${sk.selfGuard.turns}턴)`, 'skill');
     await sleepGame(240);
     if(token !== battleToken) return;
+  }
+  // 🚩 적 전체 공격 버프 (타락한 깃발 기수 「은빛 깃발의 돌격」) — 살아 있는 적 전원에게 공격력 +val (turns턴)
+  if(sk.teamAtk){
+    const mates = aliveList(rt.battle.enemies);
+    for(const m of mates){ m.buff.atk = { val: sk.teamAtk.val, turns: sk.teamAtk.turns }; }
+    if(mates.length){
+      addFx('shield', e, { w: e.h * 1.5 });
+      spawnFloat(e, '공격↑', '#FFB347', true);
+      addLog(`　적 전체 공격력 +${Math.round(sk.teamAtk.val * 100)}% (${sk.teamAtk.turns}턴)`, 'skill');
+      await sleepGame(240);
+      if(token !== battleToken) return;
+    }
   }
   await sleepGame(120);
 }
@@ -12020,7 +12077,7 @@ window.__BOA__ = {
   rt, canDepart, totalWeight, capacity, foodWeight, departMorale, partyPower,
   stageUnlocked, mercStats, encountersFor, MERC, GRADE, GRADE_ORDER, GACHA_RATE, GACHA_RATE_ORDER, GACHA_SOFT_STEP, GACHA_SOFT_CAP, GACHA_HARD_FROM, GACHA_PITY_MAX, gachaSoftBonus, gachaSsrChance, UNION_IDS, UNION_COST, ZONES, ENEMY, CARDS,
   /* 🔮 S5 성광의 별관 (검수용) */
-  STAGE_LORE, LORD_ACHV_MEDAL, LORD_MIGRATE_MEDAL, LORD_ENRAGE_HP, grantMerc, STAGE_WAVES, SPRITE_NAMES,
+  STAGE_LORE, S5_NEW_HINT, INLINE_IMG, ATK_NAMES, BG_NAMES, LORD_ACHV_MEDAL, LORD_MIGRATE_MEDAL, LORD_ENRAGE_HP, grantMerc, STAGE_WAVES, SPRITE_NAMES,
   FAC, STABLE_CAP, stageInfo, nextStageKey, STAGE_ORDER, STAGE_MULT, STAGE_TEMPO, ZONE_GOLD,
   GEAR_DEFS, GEAR_IDS, GEAR_POOLS, BOSS_GEAR, GEAR_MAX_LV, GEAR_UPG_COST, GEAR_DROP_RATE, GEAR_SLOTS, GEAR_SLOT_INFO,
   GEAR_SYNTH, GEAR_SYNTH_ORDER, COMBO_RECIPES, COMBO_STAR_RULE, comboMatOk, MERC_SYNTH, MERC_SYNTH_ORDER, CODEX_BONUS, ENEMY_BASIC_SKILL,
