@@ -2897,9 +2897,10 @@ const ENEMY = {
                       stat:{ bleed:{ chance:0.6, turns:2, ratio:0.05 } }, prof:{ style:'slam', dur:0.60, hitMs:215, elem:'slash' } } },
   morvan_boss:    { name:'사신왕 모르반', tag:'모르반', sprite:'morvan_boss', hp:3300, atk:150, def:70, spd:11, h:106, boss:true, fx:'fire',
                     stat:{ burn:{ chance:0.6, turns:2, ratio:0.05 } },
-                    /* 💫 S3 고유 상태이상 「스턴」 — 전열 1명 1턴 행동 불가 (예고 배지 💫 「성채의 흑철 파동」으로 미리 경고 · 정화로 즉시 해제 가능) */
-                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'💫', label:'성채의 흑철 파동' }, every:3, mult:0.70, target:'all', fx:'blackIronWave', noProjectile:true,
-                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, frontStun:{ chance:0.75, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
+                    /* 💫 S3 고유 상태이상 「스턴」 — 전열 1명 1턴 행동 불가 (예고 배지 💫 「성채의 흑철 파동」으로 미리 경고 · 정화로 즉시 해제 가능)
+                       2027-01-01 밸런스 보정(800판 실측): 「성채의 흑철 파동」 위력 0.70→0.60 · 스턴 확률 0.75→0.60 — 7,000~7,800 힐러/정화 파티가 비벼볼 수 있게 최소 완화(HP 3300·ATK 150·DEF 70·죽음의 장막은 유지). 근거: rebalance_2027-01-01/REBALANCE_REPORT.md */
+                    skill:{ id:'blackIronWave', name:'성채의 흑철 파동', icon:'🛡️', intent:{ icon:'💫', label:'성채의 흑철 파동' }, every:3, mult:0.60, target:'all', fx:'blackIronWave', noProjectile:true,
+                      stat:{ burn:{ chance:0.35, turns:2, ratio:0.05 } }, frontStun:{ chance:0.60, turns:1 }, selfGuard:{ prot:0.35, turns:2 }, prof:{ style:'shot', dur:0.5, hitMs:340 } } },
   /* ── S4 망자의 마탑 — 대마법사 리치와 수하들 ── */
   death_knight:   { name:'데스 나이트', tag:'데스 나이트', sprite:'death_knight', hp:780, atk:108, def:56, spd:10, h:92, fx:'frost',
                     stat:{ bleed:{ chance:0.45, turns:2, ratio:0.05 } },
@@ -3371,9 +3372,10 @@ const STAGE_TEMPO = {
   '4-3': { hp: 0.80, def: 0.80 }, '4-4': { hp: 0.80, def: 0.80 },
   '4-5': { hp: 0.85, def: 0.85 },
   /* S5 성광의 별관 — 2026-12-26 밸런스 보정: 5-1~5-3 템포 0.85→0.93~0.94 상향 · 5-4 0.77 · 5-5 0.80
-     (적 화력·2페이즈 격노 강화로 늘어날 라운드를 28R 상한 안에 두도록 5-4·5-5는 HP·DEF 배율을 낮춤) */
-  '5-1': { hp: 0.94, def: 0.94 }, '5-2': { hp: 0.93, def: 0.93 }, '5-3': { hp: 0.94, def: 0.94 },
-  '5-4': { hp: 0.77, def: 0.77 }, '5-5': { hp: 0.80, def: 0.80 },
+     (적 화력·2페이즈 격노 강화로 늘어날 라운드를 28R 상한 안에 두도록 5-4·5-5는 HP·DEF 배율을 낮춤)
+     2027-01-01 밸런스 보정(800판 실측): 5-2 0.93→0.87(신규 몬스터로 커진 5-1→5-2 난이도 계단 완화) · 5-3 0.94→0.98 · 5-4 0.77→0.79(5-3·5-4 여유 축소로 5-1→5-5 곡선을 매끄럽게) — 5-1·5-5·권장 전투력(31k/33k/35k/38k/41k)은 유지. */
+  '5-1': { hp: 0.94, def: 0.94 }, '5-2': { hp: 0.87, def: 0.87 }, '5-3': { hp: 0.98, def: 0.98 },
+  '5-4': { hp: 0.79, def: 0.79 }, '5-5': { hp: 0.80, def: 0.80 },
 };
 function encountersFor(st){
   const plan = STAGE_WAVES[st.key] || [[ZONES[st.zone].normal, ZONES[st.zone].normal]];
@@ -6489,8 +6491,8 @@ function renderInfo(){
     <div class="info-line">조우 <b>${encs.length}회</b> · 적 <b>${enemyName}</b> · 보상 <b>${fmt(ZONE_GOLD[st.zone][st.idx-1])}G</b></div>
     <div class="info-line">적 구성 <b>${encDesc}</b> · 권장 전투력 <span class="info-pw${mine < rec ? ' low' : ''}">${fmt(rec)}</span> / 내 <span class="info-pw">${fmt(mine)}</span></div>
     <div class="info-line">편성 <b>${comp}</b></div>${st.key === '3-5' ? `
-    <div class="info-line st-hint" style="color:#FFE08A">💫 사신왕 모르반은 「성채의 흑철 파동」으로 전열 1명을 스턴(75%)시킵니다 — <b>정화 스킬 권장</b>: 몰록 「기도」·토마스 「소박한 기도」·세라피나 「천사의 축복」</div>` : ''}${STAGE_LORE[st.key] ? `
-    <div class="info-line st-hint st-lore" style="color:#F3D9A0">📜 ${STAGE_LORE[st.key].enter}</div>${st.key === '5-5' ? `<div class="info-line st-hint" style="color:#FFD9A0">🔥 별관의 군주는 HP 50% 이하에서 2페이즈 격노 — 「별관의 흑염」이 전체 공격·화상으로 번집니다(<b>정화 스킬 권장</b>).</div>` : ''}${S5_NEW_HINT[st.key] ? `<div class="info-line st-hint" style="color:#F3D9A0">${S5_NEW_HINT[st.key]}</div>` : ''}` : ''}
+    <div class="info-line st-hint" style="color:#FFE08A">💫 사신왕 모르반은 「성채의 흑철 파동」으로 전열 1명을 스턴(60%)시킵니다 — <b>정화·힐러 편성 권장</b>: 몰록 「기도」·토마스 「소박한 기도」·세라피나 「천사의 축복」</div>` : ''}${STAGE_LORE[st.key] ? `
+    <div class="info-line st-hint st-lore" style="color:#F3D9A0">📜 ${STAGE_LORE[st.key].enter}</div>${st.key === '5-5' ? `<div class="info-line st-hint" style="color:#FFD9A0">🔥 별관의 군주는 HP 50% 이하에서 2페이즈 격노 — 「별관의 흑염」이 전체 공격·화상으로 번집니다 — <b>정화·힐러 편성 권장</b>.</div>` : ''}${S5_NEW_HINT[st.key] ? `<div class="info-line st-hint" style="color:#F3D9A0">${S5_NEW_HINT[st.key]}</div>` : ''}` : ''}
     <div class="info-line">${codexSummaryLine()}</div>`;
 }
 
@@ -9162,7 +9164,7 @@ function renderGuideBattle(){
       <li><b>🔥 횃불(빛)</b> — 전투 시작 시 <b>100</b>에서 시작해 <b>라운드마다 -2</b>씩 줄어듭니다(최소 0). <b>횃불이 70을 넘는 동안</b>(71 이상) 아군 전체 <b>치명타 +5%</b>. 상단 ↕ 게이지와 숫자로 확인하세요.</li>
       <li><b>🚩 사기</b> — <b>출발 사기 = 50 + 식량 보너스 + 주점 Lv.×3 + 연승 보너스</b>(연승 1회당 +3, 최대 +12). <b>식량</b>(건빵 0 · 말린 고기 +8 · 꿀술 +15)과 <b>주점</b> Lv.로 올리며, 사기에 따라 상단 HUD <b>전투력 배율</b>(×0.80~1.20)이 보정됩니다.</li>
       <li>사기가 높을수록 아군 <b>출혈·화상 지속 피해</b>가 커집니다(피해 배율 0.85 + 사기/200). 패배하면 연승 보너스 초기화.</li>
-      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 5종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 75% 확률 · 예고 배지 💫 「성채의 흑철 파동」) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명) · <b>5-5 별관의 군주 🔥 흑염</b>(전체 공격 + 화상 · HP 50% 이하 2페이즈 격노 — 스킬 주기 3→2턴). <b>3-5 모르반은 정화 스킬 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
+      <li>상태이상: <b>출혈 · 화상 · 역병(공격 -25%)</b> — 보스 5종은 고유 상태이상을 건다: <b>1-5 그로스 🧪 중독</b>(매 턴 최대 HP 5% · 3턴) · <b>2-5 고행자 💀 저주</b>(받는 피해 +25% · 치유 -40% · 2턴) · <b>3-5 모르반 💫 스턴</b>(전열 1명 1턴 행동 불가 · 60% 확률 · 예고 배지 💫 「성채의 흑철 파동」) · <b>4-5 리치 🌀 혼란</b>(2턴 · 행동 시 35% 확률로 적/아군 무작위 타격, 격노 시 2명) · <b>5-5 별관의 군주 🔥 흑염</b>(전체 공격 + 화상 · HP 50% 이하 2페이즈 격노 — 스킬 주기 3→2턴). <b>3-5 모르반은 정화·힐러 편성 권장</b> — 힐러의 정화 스킬(몰록 기도·독한 처방 · 토마스 소박한 기도 · 세라피나 천사의 축복 · 고든 빈틈없는 보급)로 해제하세요.</li>
     </ul>
   </div>
   <div class='gd-card'><h4>⚡ 자동 공격 · 🔁 스테이지 반복 · 배속</h4>
